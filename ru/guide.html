@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Руководство — PeerDesk</title>
+<meta content="Руководство по установке PeerDesk, входу в Google, подключению, управлению с телефона и устранению неполадок." name="description"/>
+<link href="https://peerdesk.daldaltown.com/ru/guide.html" rel="canonical"/>
+<link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<link href="https://peerdesk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://peerdesk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://peerdesk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://peerdesk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://peerdesk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://peerdesk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://peerdesk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://peerdesk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://peerdesk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg" width="32"/>PeerDesk</a>
+<nav aria-label="Главное меню" class="nav">
+<a href="./#features">Возможности</a>
+<a href="./#security">Безопасность</a>
+<a aria-current="page" href="guide.html">Руководство</a>
+<a href="../app/?lang=ru">Веб-управление</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../guide.html">한국어</option><option data-lang="en" value="../en/guide.html">English</option><option data-lang="ja" value="../ja/guide.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/guide.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/guide.html">繁體中文</option><option data-lang="es" value="../es/guide.html">Español</option><option data-lang="fr" value="../fr/guide.html">Français</option><option data-lang="de" value="../de/guide.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/guide.html">Português (Brasil)</option><option data-lang="it" value="../it/guide.html">Italiano</option><option data-lang="ru" selected="" value="../ru/guide.html">Русский</option><option data-lang="vi" value="../vi/guide.html">Tiếng Việt</option><option data-lang="th" value="../th/guide.html">ไทย</option><option data-lang="id" value="../id/guide.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/guide.html">Türkçe</option><option data-lang="pl" value="../pl/guide.html">Polski</option><option data-lang="nl" value="../nl/guide.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Скачать бесплатно</a>
+</div>
+</header>
+<main class="wrap doc" id="main">
+<h1>Руководство</h1>
+<p>Как установить PeerDesk и соединить свои компьютеры.</p>
+<h2 id="install">1. Установка</h2>
+<ol>
+<li>Запустите <a href="./#download">установщик</a> (<code>PeerDesk-Setup.exe</code>). Когда появится запрос на права администратора, нажмите <b>Да</b>.</li>
+<li>Если появится окно «Windows защитила ваш компьютер», нажмите <b>Подробнее → Выполнить в любом случае</b>. Это окно показывается, пока готовится сертификат подписи кода.</li>
+<li>Нажмите <b>Далее → Установить → Готово</b>, и откроется окно PeerDesk.</li>
+</ol>
+<p class="note">После установки программа регистрируется как служба Windows и запускается при каждой загрузке. Принимать подключения можно даже на экране до входа в систему.</p>
+<h2 id="login">2. Вход с учётной записью Google</h2>
+<ol>
+<li>Нажмите <b>Войти через Google</b> внизу боковой панели — откроется браузер.</li>
+<li>Выберите учётную запись и предоставьте разрешения. Если появится экран «Приложение не проверено Google», нажмите <b>Дополнительные настройки → Перейти на страницу PeerDesk</b>.</li>
+<li>Установите PeerDesk и на другие компьютеры, к которым хотите подключаться, и войдите с <b>той же учётной записью Google</b>. В течение минуты они появятся в списках <b>Мои компьютеры</b> друг у друга.</li>
+</ol>
+<p class="note">PeerDesk использует только скрытую папку приложения на Google Диске. Другие файлы на вашем Google Диске он не читает и не изменяет. Учётная запись является ключом ко всем компьютерам, поэтому обязательно включите для неё двухэтапную аутентификацию.</p>
+<h2 id="connect">3. Подключение</h2>
+<p>В списке <b>Мои компьютеры</b> дважды щёлкните карточку или нажмите [Подключиться]. Зелёная точка означает, что компьютер включён.</p>
+<h3>Меню удалённого экрана</h3>
+<p>Наведите указатель на небольшую вкладку в верхней части экрана по центру, и меню раскроется. Меню можно перетащить в любое удобное место.</p>
+<table>
+<thead><tr><th scope="col">Меню</th><th scope="col">Содержимое</th></tr></thead>
+<tbody>
+<tr><td>Мониторы</td><td>Показ всех мониторов или выбор одного, автоматическая подгонка мониторов, скрытие экрана, разрешение и масштаб виртуального монитора</td></tr>
+<tr><td>Качество</td><td>Скорость, баланс или качество, максимальная частота кадров</td></tr>
+<tr><td>Ввод</td><td>Только просмотр, общий буфер обмена, отправка Ctrl+Alt+Del</td></tr>
+<tr><td>Файлы</td><td>Отправка и получение файлов, проводник удалённого компьютера</td></tr>
+<tr><td>Вид</td><td>Полный экран, фактический размер, сведения о подключении, звук, отправка звука вашего микрофона</td></tr>
+<tr><td>Безопасность</td><td>Автоблокировка, скрытие экрана, автоматическое отключение при бездействии, перезагрузка и выключение удалённого компьютера</td></tr>
+</tbody>
+</table>
+<h3>Сочетания клавиш</h3>
+<table>
+<thead><tr><th scope="col">Сочетания клавиш</th><th scope="col">Действие</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Отключиться (удалённый компьютер сразу блокируется)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Временно вернуть себе клавиатуру и мышь</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Полный экран ↔ оконный режим</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Включить или выключить режим «только просмотр»</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Отправить Ctrl+Alt+Del на удалённый компьютер</td></tr>
+</tbody>
+</table>
+<h2 id="code">4. Подключение без учётной записи Google</h2>
+<ol>
+<li>На странице <b>Подключение по коду</b> компьютера, к которому будут подключаться, нажмите [Копировать] рядом с <b>Код этого компьютера</b>, а затем нажмите <b>Одноразовый номер</b>, чтобы создать 6-значный номер.</li>
+<li>На компьютере, с которого будете подключаться, введите этот код и одноразовый номер в разделе <b>Подключение по коду → Подключиться к другому компьютеру</b> и нажмите <b>Добавить в список</b>.</li>
+<li>Если номер верный, компьютер добавится в ваш список, и дальше подключаться можно двойным щелчком. Номер можно ввести не более 3 раз в течение 5 минут.</li>
+</ol>
+<h2 id="web">5. Управление с телефона и из браузера (бета)</h2>
+<ol>
+<li>Откройте в браузере на телефоне или другом компьютере страницу <a href="../app/?lang=ru">веб-управления</a>.</li>
+<li>При первом использовании на странице <b>Подключение по коду</b> управляемого компьютера найдите <b>Код этого компьютера</b> и <b>Одноразовый номер</b> и введите их в поле <b>Добавить компьютер</b> на веб-странице. Если номер верный, компьютер разрешит этот браузер.</li>
+<li>В дальнейшем для подключения достаточно выбрать компьютер в списке.</li>
+</ol>
+<p>Одно касание экрана — щелчок, долгое нажатие или касание двумя пальцами — правый щелчок, движение двумя пальцами — прокрутка, разведение двух пальцев — увеличение. Текст вводится кнопкой клавиатуры, а нижний ряд клавиш отправляет Ctrl, Alt, Win и стрелки. Если сменить <b>Режим касания</b> на панели инструментов, курсором можно управлять, как сенсорной панелью ноутбука.</p>
+<p>Это бета-функция. Копирование файлов, звук и одновременный просмотр нескольких мониторов поддерживаются только в установленном приложении.</p>
+<h2 id="support">6. Помощь с компьютером знакомого</h2>
+<p>Если человек, которому нужна помощь, скачает и запустит <a href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Support.exe"><b>средство поддержки PeerDesk</b></a>, без установки на экране появятся код и одноразовый номер. Введите их в разделе <b>Подключение по коду</b> своего PeerDesk — и подключение установлено. Когда окно средства поддержки закрывается, подключение и записи о разрешении полностью удаляются.</p>
+<h2 id="uninstall">7. Удаление</h2>
+<p>Выберите «Параметры → Приложения → Установленные приложения → <b>PeerDesk</b> → Удалить». При удалении программа спросит, нужно ли стереть и настройки этого компьютера. Если выбрать <b>Нет</b>, после повторной установки всё можно будет использовать как прежде.</p>
+<h2 id="trouble">8. Если подключиться не удаётся</h2>
+<ul>
+<li>Убедитесь, что другой компьютер включён и подключён к интернету, а статус <b>Этот компьютер</b> в окне PeerDesk зелёный.</li>
+<li>Убедитесь, что на обоих компьютерах выполнен вход с одной и той же учётной записью Google. Если вы только что вошли, подождите около минуты.</li>
+<li>Убедитесь, что корпоративное защитное ПО не блокирует PeerDesk.</li>
+<li>Если не помогло, нажмите <b>Настройки → Сообщить о проблеме</b> и напишите нам на <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>PeerDesk © 2026 Daldaltown Co., Ltd. Предоставляется бесплатно.</p>
+<p>Связаться: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Меню нижнего колонтитула">
+<a href="guide.html">Руководство</a>
+<a href="releases.html">История изменений</a>
+<a href="../app/?lang=ru">Веб-управление</a>
+<a href="privacy.html">Политика конфиденциальности</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

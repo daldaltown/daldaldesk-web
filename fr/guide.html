@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guide d'utilisation — PeerDesk</title>
+<meta content="Installation de PeerDesk, connexion Google, connexion aux ordinateurs, contrôle depuis un téléphone et dépannage." name="description"/>
+<link href="https://peerdesk.daldaltown.com/fr/guide.html" rel="canonical"/>
+<link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<link href="https://peerdesk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://peerdesk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://peerdesk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://peerdesk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://peerdesk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://peerdesk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://peerdesk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://peerdesk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://peerdesk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg" width="32"/>PeerDesk</a>
+<nav aria-label="Menu principal" class="nav">
+<a href="./#features">Fonctionnalités</a>
+<a href="./#security">Sécurité</a>
+<a aria-current="page" href="guide.html">Guide d'utilisation</a>
+<a href="../app/?lang=fr">Contrôle web</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../guide.html">한국어</option><option data-lang="en" value="../en/guide.html">English</option><option data-lang="ja" value="../ja/guide.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/guide.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/guide.html">繁體中文</option><option data-lang="es" value="../es/guide.html">Español</option><option data-lang="fr" selected="" value="../fr/guide.html">Français</option><option data-lang="de" value="../de/guide.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/guide.html">Português (Brasil)</option><option data-lang="it" value="../it/guide.html">Italiano</option><option data-lang="ru" value="../ru/guide.html">Русский</option><option data-lang="vi" value="../vi/guide.html">Tiếng Việt</option><option data-lang="th" value="../th/guide.html">ไทย</option><option data-lang="id" value="../id/guide.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/guide.html">Türkçe</option><option data-lang="pl" value="../pl/guide.html">Polski</option><option data-lang="nl" value="../nl/guide.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Téléchargement gratuit</a>
+</div>
+</header>
+<main class="wrap doc" id="main">
+<h1>Guide d'utilisation</h1>
+<p>Voici comment installer PeerDesk et connecter vos ordinateurs entre eux.</p>
+<h2 id="install">1. Installation</h2>
+<ol>
+<li>Lancez le <a href="./#download">programme d'installation</a> (<code>PeerDesk-Setup.exe</code>). Si une fenêtre demande les droits d'administrateur, cliquez sur <b>Oui</b>.</li>
+<li>Si la fenêtre « Windows a protégé votre ordinateur » s'affiche, cliquez sur <b>Informations complémentaires → Exécuter quand même</b>. Cette fenêtre apparaît tant que le certificat de signature de code est en préparation.</li>
+<li>Cliquez sur <b>Suivant → Installer → Terminer</b> : la fenêtre PeerDesk s'ouvre.</li>
+</ol>
+<p class="note">Une fois installé, PeerDesk est enregistré comme service Windows et se lance automatiquement à chaque démarrage. Il peut accepter des connexions même depuis l'écran précédant l'ouverture de session.</p>
+<h2 id="login">2. Se connecter avec un compte Google</h2>
+<ol>
+<li>Cliquez sur <b>Se connecter avec Google</b> en bas de la barre latérale : le navigateur s'ouvre.</li>
+<li>Choisissez un compte et accordez les autorisations. Si l'écran « Google n'a pas validé cette application » s'affiche, cliquez sur <b>Avancé → Accéder à PeerDesk</b>.</li>
+<li>Installez-le aussi sur les autres ordinateurs à connecter, puis connectez-vous avec le <b>même compte Google</b>. En moins d'une minute, ils apparaissent dans la liste <b>Mes ordinateurs</b> les uns des autres.</li>
+</ol>
+<p class="note">PeerDesk n'utilise que le dossier d'application masqué de Google Drive. Il ne lit ni ne modifie aucun autre fichier de votre Google Drive. Votre compte étant la clé de tous vos ordinateurs, activez impérativement la validation en deux étapes sur votre compte Google.</p>
+<h2 id="connect">3. Connexion</h2>
+<p>Dans <b>Mes ordinateurs</b>, double-cliquez sur une carte ou appuyez sur [Connecter]. Un point vert indique un ordinateur allumé.</p>
+<h3>Menu de l'écran distant</h3>
+<p>Passez la souris sur le petit onglet situé en haut au centre de l'écran pour déployer le menu. Vous pouvez le faire glisser à l'endroit de votre choix.</p>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Contenu</th></tr></thead>
+<tbody>
+<tr><td>Moniteurs</td><td>Afficher tous les moniteurs ou en choisir un, adaptation automatique des moniteurs, masquage de l'écran, résolution et échelle du moniteur virtuel</td></tr>
+<tr><td>Qualité</td><td>Vitesse, Équilibré, Qualité, fréquence d'images maximale</td></tr>
+<tr><td>Saisie</td><td>Lecture seule, partage du presse-papiers, envoi de Ctrl+Alt+Del</td></tr>
+<tr><td>Fichiers</td><td>Envoi et réception de fichiers, explorateur de fichiers distant</td></tr>
+<tr><td>Affichage</td><td>Plein écran, taille réelle, affichage des infos de connexion, son, envoi de mon microphone</td></tr>
+<tr><td>Sécurité</td><td>Verrouillage automatique, masquage de l'écran, déconnexion automatique en cas d'inactivité, redémarrage et arrêt de l'ordinateur distant</td></tr>
+</tbody>
+</table>
+<h3>Raccourcis clavier</h3>
+<table>
+<thead><tr><th scope="col">Raccourcis clavier</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Terminer la connexion (l'ordinateur distant se verrouille immédiatement)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Reprendre temporairement votre clavier et votre souris</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Plein écran ↔ mode fenêtre</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Activer ou désactiver la lecture seule</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Envoyer Ctrl+Alt+Del à l'ordinateur distant</td></tr>
+</tbody>
+</table>
+<h2 id="code">4. Connexion sans compte Google</h2>
+<ol>
+<li>Sur la page <b>Connexion avec un code</b> de l'ordinateur auquel vous voulez vous connecter, [Copiez] le <b>Code de cet ordinateur</b>, puis cliquez sur <b>Obtenir un numéro</b> pour créer un numéro à 6 chiffres.</li>
+<li>Sur l'ordinateur depuis lequel vous vous connectez, dans <b>Connexion avec un code → Se connecter à un autre ordinateur</b>, saisissez ce code et le numéro à usage unique, puis cliquez sur <b>Ajouter à la liste</b>.</li>
+<li>Si le numéro est correct, l'ordinateur est ajouté à votre liste ; ensuite, un double-clic suffit pour vous connecter. Le numéro peut être saisi jusqu'à 3 fois en 5 minutes.</li>
+</ol>
+<h2 id="web">5. Contrôle depuis un téléphone ou un navigateur (bêta)</h2>
+<ol>
+<li>Depuis un téléphone ou le navigateur d'un autre ordinateur, ouvrez la page <a href="../app/?lang=fr">Contrôle web</a>.</li>
+<li>La première fois, sur la page <b>Connexion avec un code</b> de l'ordinateur à contrôler, relevez le <b>Code de cet ordinateur</b> et le <b>numéro à usage unique</b>, puis saisissez-les dans <b>Ajouter un ordinateur</b> sur la page web. Si le numéro est correct, cet ordinateur autorise ce navigateur.</li>
+<li>Ensuite, il suffit de toucher l'ordinateur dans la liste pour vous connecter directement.</li>
+</ol>
+<p>Un appui sur l'écran correspond à un clic ; un appui long ou un appui à deux doigts correspond à un clic droit ; faire glisser deux doigts permet de défiler et les écarter permet de zoomer. Saisissez du texte avec le bouton du clavier et envoyez Ctrl, Alt, Win et les touches fléchées avec la rangée de touches du bas. En changeant le <b>Mode tactile</b> dans la barre d'outils, vous pouvez déplacer le curseur comme avec le pavé tactile d'un ordinateur portable.</p>
+<p>Il s'agit d'une fonction bêta. La copie de fichiers, le son et l'affichage simultané de plusieurs moniteurs ne sont pris en charge que par l'application installée.</p>
+<h2 id="support">6. Dépanner l'ordinateur d'un proche</h2>
+<p>Demandez à la personne à dépanner de télécharger et de lancer l'<a href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Support.exe"><b>outil d'assistance PeerDesk</b></a> : sans installation, un code et un numéro à usage unique s'affichent. Saisissez ce code et ce numéro dans <b>Connexion avec un code</b> de votre PeerDesk pour vous connecter. Quand la fenêtre de l'outil d'assistance est fermée, la connexion et l'autorisation disparaissent entièrement.</p>
+<h2 id="uninstall">7. Désinstallation</h2>
+<p>Cliquez sur Paramètres → Applications → Applications installées → <b>PeerDesk</b> → Désinstaller. Lors de la désinstallation, il vous est demandé si les paramètres de cet ordinateur doivent aussi être supprimés. Si vous choisissez <b>Non</b>, vous retrouverez tout tel quel en réinstallant.</p>
+<h2 id="trouble">8. Si la connexion échoue</h2>
+<ul>
+<li>Vérifiez que l'autre ordinateur est allumé et connecté à Internet, et que l'état de <b>Ordinateur actuel</b> dans la fenêtre PeerDesk est vert.</li>
+<li>Vérifiez que les deux ordinateurs sont connectés avec le même compte Google. Si vous venez de vous connecter, patientez environ une minute.</li>
+<li>Vérifiez qu'un logiciel de sécurité d'entreprise ne bloque pas PeerDesk.</li>
+<li>Si le problème persiste, cliquez sur <b>Paramètres → Signaler un problème</b>, puis écrivez-nous à <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>PeerDesk © 2026 Daldaltown Co., Ltd. Fourni gratuitement.</p>
+<p>Contact : <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu de pied de page">
+<a href="guide.html">Guide d'utilisation</a>
+<a href="releases.html">Notes de version</a>
+<a href="../app/?lang=fr">Contrôle web</a>
+<a href="privacy.html">Politique de confidentialité</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
