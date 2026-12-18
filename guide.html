@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사용 안내 — PeerDesk</title>
+<meta name="description" content="PeerDesk 설치, Google 로그인, 연결, 휴대폰 제어와 문제 해결 방법을 안내합니다.">
+<link rel="canonical" href="https://peerdesk.daldaltown.com/guide.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/peerdesk-256.png">
+<link rel="stylesheet" href="assets/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32">PeerDesk</a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="./#features">기능</a>
+      <a href="./#security">보안</a>
+      <a href="guide.html" aria-current="page">사용 안내</a>
+      <a href="app/">웹으로 제어</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="./#download">무료 다운로드</a>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+<h1>사용 안내</h1>
+<p>PeerDesk를 설치하고 내 컴퓨터끼리 연결하는 방법입니다.</p>
+
+<h2 id="install">1. 설치</h2>
+<ol>
+  <li><a href="./#download">설치 파일</a>(<code>PeerDesk-Setup.exe</code>)을 실행합니다. 관리자 권한을 묻는 창이 뜨면 <b>예</b>를 누릅니다.</li>
+  <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누릅니다. 코드 서명 인증서를 준비하는 동안 표시되는 창입니다.</li>
+  <li><b>다음 → 설치 → 마침</b>을 누르면 PeerDesk 창이 열립니다.</li>
+</ol>
+<p class="note">설치하면 Windows 서비스로 등록되어 부팅할 때마다 자동으로 실행됩니다. 로그인하기 전 화면에서도 연결을 받을 수 있습니다.</p>
+
+<h2 id="login">2. Google 계정으로 로그인</h2>
+<ol>
+  <li>사이드바 아래쪽의 <b>Google 로그인</b>을 누르면 브라우저가 열립니다.</li>
+  <li>계정을 고르고 권한을 허용합니다. "Google에서 확인하지 않은 앱" 화면이 나오면 <b>고급 → PeerDesk(으)로 이동</b>을 누릅니다.</li>
+  <li>연결할 다른 컴퓨터에도 설치한 뒤 <b>같은 Google 계정</b>으로 로그인합니다. 1분 안에 서로의 <b>내 컴퓨터</b> 목록에 나타납니다.</li>
+</ol>
+<p class="note">PeerDesk는 Google 드라이브의 숨은 앱 폴더만 사용합니다. 사용자의 Google 드라이브에 있는 다른 파일은 읽거나 바꾸지 않습니다. 계정이 곧 모든 컴퓨터의 열쇠이므로 Google 계정에 2단계 인증을 꼭 켜 두십시오.</p>
+
+<h2 id="connect">3. 연결</h2>
+<p><b>내 컴퓨터</b>에서 카드를 두 번 클릭하거나 [연결]을 누릅니다. 초록 점은 켜져 있는 컴퓨터입니다.</p>
+<h3>원격 화면 메뉴</h3>
+<p>화면 위쪽 가운데의 작은 탭에 마우스를 올리면 메뉴가 펼쳐집니다. 메뉴를 끌어서 원하는 곳에 둘 수 있습니다.</p>
+<table>
+  <thead><tr><th scope="col">메뉴</th><th scope="col">내용</th></tr></thead>
+  <tbody>
+    <tr><td>모니터</td><td>모든 모니터 보기 또는 모니터 하나 고르기, 모니터 자동 맞춤, 화면 가리기, 가상 모니터 해상도와 배율</td></tr>
+    <tr><td>화질</td><td>속도 우선·균형·화질 우선, 최대 프레임</td></tr>
+    <tr><td>입력</td><td>보기 전용, 클립보드 공유, Ctrl+Alt+Del 보내기</td></tr>
+    <tr><td>파일</td><td>파일 보내기·받기, 원격 컴퓨터 파일 탐색기</td></tr>
+    <tr><td>보기</td><td>전체 화면, 실제 크기로 보기, 연결 정보 표시, 소리, 내 마이크 소리 보내기</td></tr>
+    <tr><td>보안</td><td>자동 잠금, 화면 가리기, 입력이 없으면 자동으로 끊기, 원격 컴퓨터 다시 시작·끄기</td></tr>
+  </tbody>
+</table>
+<h3>단축키</h3>
+<table>
+  <thead><tr><th scope="col">단축키</th><th scope="col">동작</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>연결 종료(원격 컴퓨터는 즉시 잠김)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>내 키보드·마우스를 잠시 되찾기</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>전체 화면 ↔ 창 모드</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>보기 전용 켜기·끄기</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>원격 컴퓨터에 Ctrl+Alt+Del 보내기</td></tr>
+  </tbody>
+</table>
+
+<h2 id="code">4. Google 계정 없이 연결</h2>
+<ol>
+  <li>연결받을 컴퓨터의 <b>코드로 연결</b> 페이지에서 <b>현재 컴퓨터의 코드</b>를 [복사]하고, <b>일회용 번호</b>를 눌러 6자리 번호를 만듭니다.</li>
+  <li>연결할 컴퓨터의 <b>코드로 연결 → 다른 컴퓨터에 연결</b>에 그 코드와 일회용 번호를 넣고 <b>목록에 추가</b>를 누릅니다.</li>
+  <li>번호가 맞으면 내 목록에 추가되고, 이후에는 두 번 클릭으로 연결합니다. 번호는 5분 동안 3번까지 입력할 수 있습니다.</li>
+</ol>
+
+<h2 id="web">5. 휴대폰·브라우저에서 제어 (베타)</h2>
+<ol>
+  <li>휴대폰이나 다른 컴퓨터의 브라우저에서 <a href="app/">웹으로 제어</a> 페이지를 엽니다.</li>
+  <li>처음 한 번, 제어할 컴퓨터의 <b>코드로 연결</b> 페이지에서 <b>현재 컴퓨터의 코드</b>와 <b>일회용 번호</b>를 확인해 웹 페이지의 <b>컴퓨터 추가</b>에 입력합니다. 번호가 맞으면 그 컴퓨터가 이 브라우저를 허용합니다.</li>
+  <li>이후에는 목록에서 컴퓨터를 눌러 바로 연결합니다.</li>
+</ol>
+<p>화면을 한 번 누르면 클릭, 길게 누르거나 두 손가락으로 누르면 오른쪽 클릭, 두 손가락으로 밀면 스크롤, 두 손가락으로 벌리면 확대입니다. 키보드 버튼으로 글자를 입력하고, 아래쪽 키 줄로 Ctrl·Alt·Win·방향키를 보냅니다. 도구 막대의 <b>터치 방식</b>을 바꾸면 노트북 터치패드처럼 커서를 움직일 수 있습니다.</p>
+<p>베타 기능입니다. 파일 복사·소리·여러 모니터 동시 보기는 설치형 앱에서만 지원합니다.</p>
+
+<h2 id="support">6. 지인의 컴퓨터 도와주기</h2>
+<p>도움받을 분이 <a href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Support.exe"><b>PeerDesk 지원 도구</b></a>를 내려받아 실행하면, 설치 없이 코드와 일회용 번호가 표시됩니다. 그 코드와 번호를 내 PeerDesk의 <b>코드로 연결</b>에 입력하면 연결됩니다. 지원 도구 창을 닫으면 연결과 허용 기록이 모두 사라집니다.</p>
+
+<h2 id="uninstall">7. 제거</h2>
+<p>설정 → 앱 → 설치된 앱 → <b>PeerDesk</b> → 제거를 누릅니다. 제거할 때 현재 컴퓨터의 설정까지 지울지 묻습니다. <b>아니요</b>를 고르면 다시 설치했을 때 그대로 사용할 수 있습니다.</p>
+
+<h2 id="trouble">8. 연결이 되지 않을 때</h2>
+<ul>
+  <li>상대 컴퓨터가 켜져 있고 인터넷에 연결되어 있는지, PeerDesk 창의 <b>현재 컴퓨터</b> 상태가 초록색인지 확인하십시오.</li>
+  <li>두 컴퓨터가 같은 Google 계정으로 로그인했는지 확인하십시오. 로그인 직후라면 1분쯤 기다리십시오.</li>
+  <li>회사 보안 프로그램이 PeerDesk를 막고 있지 않은지 확인하십시오.</li>
+  <li>그래도 되지 않으면 <b>설정 → 문제 보고</b>를 누른 뒤 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 알려 주십시오.</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img src="assets/daldaltown.png" alt="달달타운" width="173" height="26">
+      <p>PeerDesk © 2026 달달타운 주식회사. 무료로 제공합니다.</p>
+      <p>문의 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+    </div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="guide.html">사용 안내</a>
+      <a href="releases.html">변경 내역</a>
+      <a href="app/">웹으로 제어</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

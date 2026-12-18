@@ -1,0 +1,874 @@
+// PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
+import init, { device_id, parse_code, pair, connect, set_english } from "./pkg/peerdesk_web.js";
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+// ---------- Language ----------
+// Korean for Korean browsers, English for every other; ?lang=ko or ?lang=en overrides.
+const ENGLISH = (params.get("lang") || navigator.language || "").toLowerCase().split("-")[0] !== "ko";
+const L = (ko, en) => (ENGLISH ? en : ko);
+if (ENGLISH) {
+  document.documentElement.lang = "en";
+  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = el.dataset.en;
+  for (const el of document.querySelectorAll("[data-en-label]")) {
+    el.setAttribute("aria-label", el.dataset.enLabel);
+    if (el.title) el.title = el.dataset.enLabel;
+  }
+  for (const el of document.querySelectorAll("[data-en-alt]")) el.alt = el.dataset.enAlt;
+}
+// Only for tests with a local relay; normal use goes through the public relays.
+const RELAY = params.get("relay") || undefined;
+
+// ---------- Stored state ----------
+const store = {
+  get(k, d) {
+    try { const v = localStorage.getItem("peerdesk." + k); return v === null ? d : JSON.parse(v); }
+    catch { return d; }
+  },
+  set(k, v) { localStorage.setItem("peerdesk." + k, JSON.stringify(v)); },
+};
+
+function hex(bytes) { return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(""); }
+
+function secret() {
+  let s = store.get("secret", null);
+  if (!s || !/^[0-9a-f]{64}$/.test(s)) {
+    s = hex(crypto.getRandomValues(new Uint8Array(32)));
+    store.set("secret", s);
+  }
+  return s;
+}
+
+function guessDevice() {
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return "iPhone";
+  if (/iPad|Macintosh.*Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iPad";
+  if (/Android/.test(ua)) return /Mobile/.test(ua) ? L("Android 휴대폰", "Android phone") : L("Android 태블릿", "Android tablet");
+  if (/Macintosh/.test(ua)) return "Mac";
+  if (/Windows/.test(ua)) return "Windows";
+  if (/Linux|CrOS/.test(ua)) return /CrOS/.test(ua) ? "Chromebook" : "Linux";
+  return L("기타 기기", "Other device");
+}
+
+const myName = () => store.get("name", "") || L(`웹 브라우저 (${guessDevice()})`, `Web browser (${guessDevice()})`);
+const computers = () => store.get("computers", []);
+const saveComputers = (list) => store.set("computers", list);
+const shortId = (id) => id.slice(0, 16).toUpperCase().match(/.{4}/g).join("-");
+
+// ---------- Home ----------
+const MONITOR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>';
+
+function renderList() {
+  const list = computers();
+  const ul = $("computers");
+  ul.replaceChildren();
+  $("empty").hidden = list.length > 0;
+  for (const c of list) {
+    const li = document.createElement("li");
+    li.className = "computer";
+    li.innerHTML = `
+      <div class="icon">${MONITOR_ICON}</div>
+      <div><h3></h3><p class="id"></p></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-small" data-connect>${L("연결", "Connect")}</button>
+        <button type="button" class="more" aria-label="${L("메뉴", "Menu")}" data-menu>⋯</button>
+      </div>
+      <div popover class="menu card-menu">
+        <button type="button" data-rename>${L("이름 바꾸기", "Rename")}</button>
+        <button type="button" data-remove>${L("목록에서 삭제", "Remove from list")}</button>
+      </div>`;
+    li.querySelector("h3").textContent = c.name;
+    li.querySelector(".id").textContent = shortId(c.id);
+    const menu = li.querySelector("[popover]");
+    const menuBtn = li.querySelector("[data-menu]");
+    menuBtn.addEventListener("click", () => {
+      const r = menuBtn.getBoundingClientRect();
+      menu.style.top = `${Math.min(r.bottom + 6, innerHeight - 120)}px`;
+      menu.style.left = `${Math.max(8, r.right - 220)}px`;
+      menu.style.translate = "0 0";
+      menu.togglePopover();
+    });
+    li.querySelector("[data-connect]").addEventListener("click", () => startSession(c));
+    li.querySelector("[data-rename]").addEventListener("click", () => {
+      menu.hidePopover();
+      openRename(c);
+    });
+    li.querySelector("[data-remove]").addEventListener("click", () => {
+      menu.hidePopover();
+      if (confirm(L(`'${c.name}'을(를) 목록에서 삭제하시겠습니까?\n다시 추가하려면 코드와 일회용 번호가 필요합니다.`, `Remove '${c.name}' from the list?\nTo add it again you need its code and a one-time number.`))) {
+        saveComputers(computers().filter((x) => x.id !== c.id));
+        renderList();
+      }
+    });
+    ul.append(li);
+  }
+}
+
+let renaming = null;
+function openRename(c) {
+  renaming = c;
+  $("rename-input").value = c.name;
+  $("rename").showModal();
+}
+$("rename-cancel").addEventListener("click", () => $("rename").close());
+$("rename").addEventListener("close", () => {
+  const d = $("rename");
+  const name = $("rename-input").value.trim();
+  if (d.returnValue === "ok" && renaming && name) {
+    saveComputers(computers().map((x) => (x.id === renaming.id ? { ...x, name } : x)));
+    renderList();
+  }
+  d.returnValue = "";
+  renaming = null;
+});
+
+// ---------- Add a computer ----------
+function openAdd() {
+  $("add-form").reset();
+  $("add-error").textContent = "";
+  $("add").showModal();
+}
+$("add-open").addEventListener("click", openAdd);
+$("add-open-2").addEventListener("click", openAdd);
+$("add-cancel").addEventListener("click", () => $("add").close());
+
+$("add-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("add-error");
+  err.textContent = "";
+  const t = parse_code($("add-code").value);
+  if (!t) {
+    err.textContent = L("코드 형식이 올바르지 않습니다. 원격 컴퓨터의 PeerDesk에서 [복사]한 코드를 그대로 붙여 넣으십시오.", "The code is not valid. Paste the code exactly as copied with [Copy] in PeerDesk on the remote computer.");
+    $("add-code").focus();
+    return;
+  }
+  const pin = $("add-pin").value.replace(/\D/g, "");
+  if (pin && pin.length !== 6) {
+    err.textContent = L("일회용 번호는 숫자 6자리입니다.", "The one-time number has 6 digits.");
+    $("add-pin").focus();
+    return;
+  }
+  const name = t.name || L(`컴퓨터 ${t.id.slice(0, 4).toUpperCase()}`, `Computer ${t.id.slice(0, 4).toUpperCase()}`);
+  if (pin) {
+    const btn = $("add-submit");
+    btn.disabled = true;
+    btn.textContent = L("확인하는 중…", "Checking…");
+    try {
+      const r = await pair(secret(), t.id, pin, myName(), RELAY);
+      if (r.startsWith("wrong:")) {
+        const left = Number(r.slice(6));
+        err.textContent = left > 0
+          ? L(`일회용 번호가 맞지 않습니다. 다시 확인하여 입력하십시오. (남은 기회 ${left}번)`, `The one-time number is incorrect. Please check it and try again. (${left} tries left)`)
+          : L("일회용 번호가 맞지 않거나 5분이 지났습니다.\n원격 컴퓨터에서 새 번호를 만든 뒤 다시 입력하십시오.", "The one-time number is incorrect or 5 minutes have passed.\nCreate a new number on the remote computer and enter it again.");
+        return;
+      }
+      if (r === "refused") {
+        err.textContent = L(`'${name}'이(가) 일회용 번호를 받지 않았습니다.\n원격 컴퓨터에서 번호를 만들었는지 확인하십시오.`, `'${name}' did not accept a one-time number.\nCheck that a number was created on the remote computer.`);
+        return;
+      }
+    } catch (x) {
+      err.textContent = String(x);
+      return;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = L("추가", "Add");
+    }
+  }
+  const list = computers().filter((x) => x.id !== t.id);
+  list.push({ id: t.id, name, added: Date.now() });
+  saveComputers(list);
+  renderList();
+  $("add").close();
+});
+
+// ---------- This browser ----------
+function renderMe() {
+  const id = device_id(secret());
+  $("my-code").textContent = `${myName().replace(/@/g, "")}@${id}@${id}`;
+  $("my-name").value = store.get("name", "");
+  $("my-name").placeholder = myName();
+}
+$("my-name").addEventListener("change", () => {
+  store.set("name", $("my-name").value.trim().replace(/[@"\\]/g, ""));
+  renderMe();
+});
+$("copy-code").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("my-code").textContent);
+    $("copy-code").textContent = L("복사됨", "Copied");
+    setTimeout(() => ($("copy-code").textContent = L("복사", "Copy")), 1500);
+  } catch {
+    getSelection().selectAllChildren($("my-code"));
+  }
+});
+
+// ---------- Remote session ----------
+const QUALITY = {
+  speed: { fps: 60, kbps: 4000 },
+  balanced: { fps: 30, kbps: 6000 },
+  quality: { fps: 60, kbps: 20000 },
+};
+
+let S = null; // the open WebSession
+let target = null; // the computer being shown
+let display = 0; // the host display being shown
+let displays = [];
+let decoder = null, codec = "", needKey = true, lastKeyAsk = 0;
+let frameW = 0, frameH = 0;
+let frames = 0;
+let statsTimer = 0, wakeLock = null;
+const view = { zoom: 1, x: 0, y: 0, fit: 1 };
+const cursors = new Map(); // shape id -> canvas
+let cursor = { display: 0, x: 0, y: 0, visible: false, shape: 0 };
+let mode = store.get("touchMode", "direct"); // "direct" or "touchpad"
+const pad = { x: 0.5, y: 0.5 }; // touchpad pointer, 0..1
+
+const screen = $("screen");
+const ctx = screen.getContext("2d", { alpha: false, desynchronized: true });
+
+function setStatus(text, final = false) {
+  const st = $("status");
+  st.hidden = !text;
+  st.classList.toggle("done", final);
+  $("status-text").textContent = text || "";
+  $("status-actions").hidden = !final;
+}
+
+function toast(text, action, onAction, ms = 4000) {
+  const t = $("toast");
+  t.replaceChildren(document.createTextNode(text));
+  if (action) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = action;
+    b.addEventListener("click", () => { onAction(); t.hidden = true; });
+    t.append(b);
+  }
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.hidden = true), ms);
+}
+
+async function startSession(c) {
+  if (!("VideoDecoder" in window)) {
+    alert(L("이 브라우저는 원격 화면 재생(WebCodecs)을 지원하지 않습니다.\n최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen (WebCodecs).\nUse a recent Chrome, Edge or Safari (16.4 or later)."));
+    return;
+  }
+  target = c;
+  document.body.classList.add("in-session");
+  $("session").hidden = false;
+  resetVideo();
+  setStatus(L(`'${c.name}'에 연결하는 중입니다…`, `Connecting to '${c.name}'…`));
+  try {
+    S = await connect(secret(), c.id, myName(), RELAY, onEvent);
+  } catch (x) {
+    S = null;
+    setStatus(String(x), true);
+    return;
+  }
+  try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
+  clearInterval(statsTimer);
+  statsTimer = setInterval(showStats, 1000);
+}
+
+function endSession(text) {
+  clearInterval(statsTimer);
+  $("stats").textContent = "";
+  try { S?.release_all(); } catch { /* closed */ }
+  try { S?.close(); } catch { /* closed */ }
+  S = null;
+  wakeLock?.release?.();
+  wakeLock = null;
+  closeDecoder();
+  hideKeyboard();
+  if (text) setStatus(text, true);
+}
+
+function leave() {
+  endSession();
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  $("session").hidden = true;
+  document.body.classList.remove("in-session");
+  setStatus("");
+}
+
+$("tb-end").addEventListener("click", leave);
+$("to-list").addEventListener("click", leave);
+$("reconnect").addEventListener("click", () => target && startSession(target));
+
+function showStats() {
+  if (!S) return;
+  const rtt = Math.round(S.rtt_ms());
+  $("stats").textContent = `${rtt}ms · ${frames}fps`;
+  frames = 0;
+}
+
+const DEBUG = params.has("debug");
+function onEvent(e) {
+  if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
+  switch (e.type) {
+    case "waiting":
+      setStatus(L("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…", "Waiting for the remote computer to allow the connection…"));
+      break;
+    case "welcome":
+      document.title = `${e.host || target.name} — PeerDesk`;
+      setDisplays(e.displays, e.streaming);
+      setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
+      break;
+    case "displays":
+      setDisplays(e.displays, e.streaming);
+      break;
+    case "frame":
+      onFrame(e);
+      break;
+    case "cursor":
+      cursor = e;
+      drawCursor();
+      break;
+    case "cursorShape":
+      addCursorShape(e);
+      break;
+    case "clipboard":
+      toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("이 기기에 복사", "Copy to this device"), () => navigator.clipboard?.writeText(e.text));
+      break;
+    case "notice":
+      toast(e.text);
+      break;
+    case "chat":
+      toast(L(`메시지: ${e.text}`, `Message: ${e.text}`), null, null, 8000);
+      break;
+    case "ended":
+      endSession(e.text);
+      break;
+  }
+}
+
+function setDisplays(list, streaming) {
+  displays = list;
+  if (streaming !== display) resetVideo();
+  display = streaming;
+  const menu = $("monitor-menu");
+  menu.replaceChildren();
+  list.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "menuitemradio");
+    b.setAttribute("aria-checked", String(d.id === display));
+    b.innerHTML = L(`모니터 ${i + 1}<small></small>`, `Monitor ${i + 1}<small></small>`);
+    b.querySelector("small").textContent = `${d.width}×${d.height}${d.primary ? L(" · 주 모니터", " · primary") : ""}`;
+    b.addEventListener("click", () => {
+      menu.hidePopover();
+      const q = QUALITY[store.get("quality", "balanced")];
+      S?.stream(d.id, q.fps, q.kbps);
+    });
+    menu.append(b);
+  });
+  $("tb-monitor").hidden = list.length < 2;
+}
+
+// ----- Video -----
+function resetVideo() {
+  closeDecoder();
+  needKey = true;
+}
+
+function closeDecoder() {
+  try { if (decoder && decoder.state !== "closed") decoder.close(); } catch { /* already closed */ }
+  decoder = null;
+  codec = "";
+}
+
+function askKeyframe() {
+  const now = performance.now();
+  if (S && now - lastKeyAsk > 300) {
+    lastKeyAsk = now;
+    S.request_keyframe(display);
+  }
+}
+
+function makeDecoder(c) {
+  closeDecoder();
+  codec = c;
+  decoder = new VideoDecoder({
+    output: drawFrame,
+    error: () => { decoder = null; codec = ""; needKey = true; askKeyframe(); },
+  });
+  decoder.configure({ codec: c, optimizeForLatency: true });
+}
+
+function onFrame(e) {
+  if (e.display !== display) return;
+  if (e.keyframe && e.codec && (!decoder || decoder.state === "closed" || e.codec !== codec)) {
+    makeDecoder(e.codec);
+  }
+  if (!decoder || decoder.state !== "configured") { askKeyframe(); return; }
+  if (needKey && !e.keyframe) { askKeyframe(); return; }
+  // Behind: skip to the next keyframe rather than show old pictures late.
+  if (decoder.decodeQueueSize > 4 && !e.keyframe) { needKey = true; askKeyframe(); return; }
+  needKey = false;
+  try {
+    decoder.decode(new EncodedVideoChunk({
+      type: e.keyframe ? "key" : "delta",
+      timestamp: e.id * 1000,
+      data: e.data,
+    }));
+  } catch {
+    needKey = true;
+    askKeyframe();
+  }
+}
+
+function drawFrame(f) {
+  frames++;
+  const w = f.displayWidth, h = f.displayHeight;
+  if (w !== frameW || h !== frameH) {
+    frameW = w; frameH = h;
+    screen.width = w; screen.height = h;
+    layout(true);
+  }
+  ctx.drawImage(f, 0, 0);
+  f.close();
+  if (!$("status").hidden && !$("status").classList.contains("done")) setStatus("");
+}
+
+// ----- Layout and zoom -----
+function layout(refit = false) {
+  if (!frameW) return;
+  const W = innerWidth, H = innerHeight;
+  view.fit = Math.min(W / frameW, H / frameH);
+  if (refit) view.zoom = 1;
+  clampView();
+  const wrap = $("screen-wrap");
+  wrap.style.width = `${frameW}px`;
+  wrap.style.height = `${frameH}px`;
+  apply();
+}
+
+function scale() { return view.fit * view.zoom; }
+
+function clampView() {
+  const s = scale(), W = innerWidth, H = innerHeight;
+  const w = frameW * s, h = frameH * s;
+  view.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, view.x));
+  view.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, view.y));
+}
+
+function apply() {
+  $("screen-wrap").style.transform = `translate(${view.x}px, ${view.y}px) scale(${scale()})`;
+  $("session").classList.toggle("pixelated", scale() >= 2);
+}
+
+function zoomAt(cx, cy, zoom) {
+  const old = scale();
+  view.zoom = Math.min(6, Math.max(1, zoom));
+  const s = scale();
+  view.x = cx - (cx - view.x) * (s / old);
+  view.y = cy - (cy - view.y) * (s / old);
+  clampView();
+  apply();
+}
+
+addEventListener("resize", () => layout());
+
+/** Screen point -> remote position 0..1 on the shown display. */
+function toRemote(cx, cy) {
+  const s = scale();
+  return {
+    x: Math.min(1, Math.max(0, (cx - view.x) / (frameW * s))),
+    y: Math.min(1, Math.max(0, (cy - view.y) / (frameH * s))),
+  };
+}
+
+function sendMove(p) {
+  S?.mouse_move(display, Math.round(p.x * 65535), Math.round(p.y * 65535));
+}
+
+// ----- Cursor -----
+function addCursorShape(e) {
+  const c = document.createElement("canvas");
+  c.width = e.width; c.height = e.height;
+  c.getContext("2d").putImageData(new ImageData(e.rgba, e.width, e.height), 0, 0);
+  c.hotX = e.hotX; c.hotY = e.hotY;
+  cursors.set(e.id, c);
+  if (cursors.size > 64) cursors.delete(cursors.keys().next().value);
+  drawCursor();
+}
+
+function drawCursor() {
+  const el = $("cursor");
+  const shape = cursors.get(cursor.shape);
+  if (!cursor.visible || cursor.display !== display || !shape || !frameW) { el.hidden = true; return; }
+  if (el.shape !== cursor.shape) {
+    el.width = shape.width; el.height = shape.height;
+    el.getContext("2d").drawImage(shape, 0, 0);
+    el.shape = cursor.shape;
+  }
+  const x = (cursor.x / 65535) * frameW - shape.hotX;
+  const y = (cursor.y / 65535) * frameH - shape.hotY;
+  // The cursor keeps its own size however far the screen is zoomed.
+  const k = Math.max(1, 1 / scale());
+  el.style.transform = `translate(${x}px, ${y}px) scale(${Math.min(k, 3)})`;
+  el.hidden = false;
+  if (mode === "touchpad") { pad.x = cursor.x / 65535; pad.y = cursor.y / 65535; }
+}
+
+// ----- Mouse (computers with a mouse) -----
+const stage = $("stage");
+let pendingMove = null;
+function queueMove(p) {
+  if (!pendingMove) requestAnimationFrame(() => { sendMove(pendingMove); pendingMove = null; });
+  pendingMove = p;
+}
+
+stage.addEventListener("contextmenu", (e) => e.preventDefault());
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  if (!S) return;
+  if (e.ctrlKey) { zoomAt(e.clientX, e.clientY, view.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); return; }
+  const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
+  const dy = -e.deltaY * unit * 1.2, dx = e.deltaX * unit * 1.2;
+  const clamp = (v) => Math.max(-32767, Math.min(32767, Math.round(v)));
+  if (Math.abs(dy) >= 1) S.wheel(clamp(dy), false);
+  if (Math.abs(dx) >= 1) S.wheel(clamp(dx), true);
+}, { passive: false });
+
+// ----- Touch -----
+const touches = new Map(); // pointerId -> {x, y, sx, sy, t}
+let gesture = null;
+
+function click(button = 0) { S?.mouse_button(button, true); S?.mouse_button(button, false); }
+
+stage.addEventListener("pointerdown", (e) => {
+  if (!S) return;
+  stage.setPointerCapture(e.pointerId);
+  if (e.pointerType === "mouse" || e.pointerType === "pen") {
+    sendMove(toRemote(e.clientX, e.clientY));
+    S.mouse_button(e.button, true);
+    return;
+  }
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() });
+  if (touches.size === 1) {
+    gesture = { kind: "one", moved: false, dragging: false, start: performance.now() };
+    gesture.timer = setTimeout(() => {
+      if (!gesture || gesture.kind !== "one" || gesture.moved) return;
+      navigator.vibrate?.(12);
+      if (mode === "direct") {
+        sendMove(toRemote(e.clientX, e.clientY));
+        click(2);
+        gesture.used = true;
+      } else {
+        S.mouse_button(0, true); // touchpad: hold to drag
+        gesture.dragging = true;
+      }
+    }, 520);
+  } else if (touches.size === 2) {
+    clearTimeout(gesture?.timer);
+    if (gesture?.dragging) S.mouse_button(0, false);
+    const [a, b] = [...touches.values()];
+    gesture = {
+      kind: "two", mode: null, start: performance.now(), moved: false,
+      dist: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      zoom: view.zoom, vx: view.x, vy: view.y, acc: 0,
+    };
+  }
+});
+
+stage.addEventListener("pointermove", (e) => {
+  if (!S) return;
+  if (e.pointerType === "mouse" || e.pointerType === "pen") { queueMove(toRemote(e.clientX, e.clientY)); return; }
+  const t = touches.get(e.pointerId);
+  if (!t) return;
+  const px = t.x, py = t.y;
+  t.x = e.clientX; t.y = e.clientY;
+  if (!gesture) return;
+  if (gesture.kind === "one") {
+    if (!gesture.moved && Math.hypot(t.x - t.sx, t.y - t.sy) > 8) {
+      gesture.moved = true;
+      clearTimeout(gesture.timer);
+      if (mode === "direct" && !gesture.used) {
+        sendMove(toRemote(t.sx, t.sy));
+        S.mouse_button(0, true);
+        gesture.dragging = true;
+      }
+    }
+    if (!gesture.moved) return;
+    if (mode === "direct") {
+      if (gesture.dragging) queueMove(toRemote(t.x, t.y));
+    } else {
+      const s = scale() * (frameW || 1);
+      const k = 1.6 / s;
+      pad.x = Math.min(1, Math.max(0, pad.x + (t.x - px) * k));
+      pad.y = Math.min(1, Math.max(0, pad.y + ((t.y - py) * 1.6) / (scale() * (frameH || 1))));
+      queueMove(pad);
+    }
+  } else if (gesture.kind === "two" && touches.size >= 2) {
+    const [a, b] = [...touches.values()];
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    if (!gesture.mode) {
+      if (Math.abs(dist - gesture.dist) > 24) gesture.mode = "zoom";
+      else if (Math.hypot(mid.x - gesture.mid.x, mid.y - gesture.mid.y) > 10) gesture.mode = "scroll";
+      else return;
+      gesture.moved = true;
+    }
+    if (gesture.mode === "zoom") {
+      const z = Math.min(6, Math.max(1, gesture.zoom * (dist / gesture.dist)));
+      const s0 = view.fit * gesture.zoom, s1 = view.fit * z;
+      view.zoom = z;
+      view.x = mid.x - (gesture.mid.x - gesture.vx) * (s1 / s0);
+      view.y = mid.y - (gesture.mid.y - gesture.vy) * (s1 / s0);
+      clampView();
+      apply();
+      drawCursor();
+    } else {
+      gesture.acc += t.y - py;
+      while (Math.abs(gesture.acc) >= 24) {
+        const dir = Math.sign(gesture.acc);
+        S.wheel(dir > 0 ? 120 : -120, false);
+        gesture.acc -= dir * 24;
+      }
+    }
+  }
+});
+
+function pointerEnd(e) {
+  if (!S) return;
+  if (e.pointerType === "mouse" || e.pointerType === "pen") { S.mouse_button(e.button, false); return; }
+  const t = touches.get(e.pointerId);
+  touches.delete(e.pointerId);
+  if (!t || !gesture) return;
+  if (gesture.kind === "one") {
+    clearTimeout(gesture.timer);
+    if (gesture.dragging) S.mouse_button(0, false);
+    else if (!gesture.moved && !gesture.used && e.type === "pointerup") {
+      if (mode === "direct") sendMove(toRemote(t.sx, t.sy));
+      click(0);
+    }
+    gesture = null;
+  } else if (gesture.kind === "two") {
+    if (touches.size === 0) {
+      if (!gesture.moved && performance.now() - gesture.start < 300 && e.type === "pointerup") {
+        if (mode === "direct") {
+          const [p] = [t];
+          sendMove(toRemote(p.sx, p.sy));
+        }
+        click(2);
+      }
+      gesture = null;
+    }
+  }
+}
+stage.addEventListener("pointerup", pointerEnd);
+stage.addEventListener("pointercancel", pointerEnd);
+
+$("tb-mode").addEventListener("click", () => {
+  mode = mode === "direct" ? "touchpad" : "direct";
+  store.set("touchMode", mode);
+  $("tb-mode").setAttribute("aria-pressed", String(mode === "touchpad"));
+  toast(mode === "touchpad"
+    ? L("터치패드 방식: 밀어서 포인터 이동, 탭은 클릭, 길게 누른 채 밀면 끌기, 두 손가락 탭은 오른쪽 클릭입니다.", "Touchpad mode: slide to move the pointer, tap to click, long-press and slide to drag, two-finger tap to right-click.")
+    : L("직접 터치 방식: 누른 곳을 클릭, 길게 누르면 오른쪽 클릭, 두 손가락으로 스크롤과 확대를 합니다.", "Direct touch: tap to click where you touch, long-press to right-click, two fingers to scroll and zoom."), null, null, 6000);
+});
+$("tb-mode").setAttribute("aria-pressed", String(mode === "touchpad"));
+
+// ----- Keyboard -----
+const mods = new Set();
+const SHIFTED = { "~": "`", "!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0", "_": "-", "+": "=", "{": "[", "}": "]", "|": "\\", ":": ";", "\"": "'", "<": ",", ">": ".", "?": "/" };
+const PLAIN = { "`": "Backquote", "-": "Minus", "=": "Equal", "[": "BracketLeft", "]": "BracketRight", "\\": "Backslash", ";": "Semicolon", "'": "Quote", ",": "Comma", ".": "Period", "/": "Slash", " ": "Space", "\n": "Enter", "\t": "Tab" };
+
+function codeFor(ch) {
+  if (/^[a-z]$/.test(ch)) return ["Key" + ch.toUpperCase(), false];
+  if (/^[A-Z]$/.test(ch)) return ["Key" + ch, true];
+  if (/^[0-9]$/.test(ch)) return ["Digit" + ch, false];
+  if (PLAIN[ch]) return [PLAIN[ch], false];
+  if (SHIFTED[ch]) { const [c] = codeFor(SHIFTED[ch]); return [c, true]; }
+  return null;
+}
+
+function tap(code, shift = false) {
+  if (!S) return;
+  const held = [...mods];
+  for (const m of held) S.key(m, true);
+  if (shift && !mods.has("ShiftLeft")) S.key("ShiftLeft", true);
+  S.key(code, true);
+  S.key(code, false);
+  if (shift && !mods.has("ShiftLeft")) S.key("ShiftLeft", false);
+  for (const m of held.reverse()) S.key(m, false);
+  if (held.length) {
+    mods.clear();
+    document.querySelectorAll("#keys [data-mod]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  }
+}
+
+let pasteQueue = "";
+function typeText(text) {
+  for (const ch of text) {
+    const k = codeFor(ch);
+    if (k && !pasteQueue) tap(k[0], k[1]);
+    else pasteQueue += ch;
+  }
+  if (pasteQueue) {
+    // Korean and other letters go through the clipboard, then Ctrl+V.
+    const t = pasteQueue;
+    pasteQueue = "";
+    S?.clipboard(t);
+    setTimeout(() => { mods.add("ControlLeft"); tap("KeyV"); }, 150);
+  }
+}
+
+const kbd = $("kbd");
+const SENTINEL = "  ";
+function resetKbd() { kbd.value = SENTINEL; kbd.setSelectionRange(2, 2); }
+
+function showKeyboard() {
+  $("keys").hidden = false;
+  resetKbd();
+  kbd.focus({ preventScroll: true });
+  $("tb-keyboard").setAttribute("aria-pressed", "true");
+}
+function hideKeyboard() {
+  $("keys").hidden = true;
+  kbd.blur();
+  $("tb-keyboard").setAttribute("aria-pressed", "false");
+}
+$("tb-keyboard").addEventListener("click", () => ($("keys").hidden ? showKeyboard() : hideKeyboard()));
+
+let composedAt = 0, composedText = "";
+kbd.addEventListener("beforeinput", (e) => {
+  if (e.isComposing || e.inputType === "insertCompositionText") return;
+  e.preventDefault();
+  switch (e.inputType) {
+    case "insertText":
+      if (e.data && !(performance.now() - composedAt < 80 && e.data === composedText)) typeText(e.data);
+      break;
+    case "insertLineBreak":
+    case "insertParagraph":
+      tap("Enter");
+      break;
+    case "deleteContentBackward":
+      tap("Backspace");
+      break;
+    case "deleteContentForward":
+      tap("Delete");
+      break;
+  }
+  resetKbd();
+});
+kbd.addEventListener("compositionend", (e) => {
+  composedAt = performance.now();
+  composedText = e.data || "";
+  if (composedText) typeText(composedText);
+  setTimeout(resetKbd, 0);
+});
+
+// Physical keyboards (computers, tablets with a keyboard): send keys as they are.
+function physical(e, down) {
+  if (!S || $("session").hidden) return;
+  if (document.activeElement === kbd && (!e.code || e.key === "Unidentified" || e.key === "Process")) return;
+  if (document.activeElement && document.activeElement.closest?.(".menu, dialog")) return;
+  if (!e.code) return;
+  if (S.key(e.code, down)) e.preventDefault();
+}
+addEventListener("keydown", (e) => physical(e, true));
+addEventListener("keyup", (e) => physical(e, false));
+addEventListener("blur", () => S?.release_all());
+
+$("keys").addEventListener("pointerdown", (e) => e.preventDefault()); // keep the phone keyboard open
+$("keys").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.mod) {
+    const on = !mods.has(b.dataset.mod);
+    on ? mods.add(b.dataset.mod) : mods.delete(b.dataset.mod);
+    b.setAttribute("aria-pressed", String(on));
+  } else if (b.dataset.key) {
+    tap(b.dataset.key);
+  }
+});
+
+// ----- Menus -----
+$("quality-menu").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-q]");
+  if (!b) return;
+  store.set("quality", b.dataset.q);
+  const q = QUALITY[b.dataset.q];
+  S?.stream(display, q.fps, q.kbps);
+  markQuality();
+  $("quality-menu").hidePopover();
+});
+function markQuality() {
+  const cur = store.get("quality", "");
+  document.querySelectorAll("#quality-menu [data-q]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.q === cur)));
+}
+markQuality();
+
+$("more-menu").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  $("more-menu").hidePopover();
+  switch (b.dataset.act) {
+    case "fullscreen":
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else {
+        await $("session").requestFullscreen?.().catch(() => {});
+        navigator.keyboard?.lock?.().catch(() => {});
+      }
+      break;
+    case "sas":
+      S?.sas();
+      break;
+    case "paste":
+      try {
+        const t = await navigator.clipboard.readText();
+        if (t) { S?.clipboard(t); toast(L("원격 컴퓨터의 클립보드에 넣었습니다. Ctrl+V로 붙여 넣으십시오.", "Put on the remote computer's clipboard. Press Ctrl+V to paste.")); }
+      } catch {
+        toast(L("클립보드를 읽지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not read the clipboard. Allow clipboard access in the browser."));
+      }
+      break;
+    case "fit":
+      view.zoom = 1;
+      layout();
+      drawCursor();
+      break;
+  }
+});
+
+// Fade the toolbar while the screen is used, so it covers less.
+let dimTimer = 0;
+stage.addEventListener("pointerdown", () => {
+  clearTimeout(dimTimer);
+  dimTimer = setTimeout(() => $("toolbar").classList.add("dim"), 2500);
+});
+$("toolbar").addEventListener("pointerenter", () => $("toolbar").classList.remove("dim"));
+$("toolbar").addEventListener("focusin", () => $("toolbar").classList.remove("dim"));
+$("toolbar").addEventListener("pointerdown", () => $("toolbar").classList.remove("dim"));
+
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && S) {
+    needKey = true;
+    askKeyframe();
+    try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
+  } else if (S) {
+    S.release_all();
+  }
+});
+
+// ---------- Start ----------
+async function main() {
+  if (!isSecureContext || !("VideoDecoder" in window)) {
+    const n = $("unsupported");
+    n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
+    n.hidden = false;
+  }
+  await init();
+  set_english(ENGLISH);
+  renderMe();
+  renderList();
+  window.peerdesk = { ready: true }; // for tests
+}
+main().catch((x) => {
+  const n = $("unsupported");
+  n.textContent = L(`PeerDesk를 불러오지 못했습니다: ${x}`, `Could not load PeerDesk: ${x}`);
+  n.hidden = false;
+});

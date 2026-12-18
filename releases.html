@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>변경 내역 — PeerDesk</title>
+<meta name="description" content="PeerDesk 버전별 변경 내역(릴리스 노트)입니다.">
+<link rel="canonical" href="https://peerdesk.daldaltown.com/releases.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/peerdesk-256.png">
+<link rel="stylesheet" href="assets/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="32" height="32">PeerDesk</a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="./#features">기능</a>
+      <a href="./#security">보안</a>
+      <a href="guide.html">사용 안내</a>
+      <a href="releases.html" aria-current="page">변경 내역</a>
+      <a href="app/">웹으로 제어</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="./#download">무료 다운로드</a>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+<h1>변경 내역</h1>
+<p>PeerDesk 버전별 변경 내역입니다. 설치된 PeerDesk는 새 버전을 자동으로 받습니다(0.9.16부터). 모든 설치 파일은 <a href="https://github.com/daldaltown/peerdesk-web/releases">GitHub 릴리스</a>에서도 받을 수 있습니다.</p>
+
+<section class="release" id="v0.9.16">
+<h2>0.9.16 <span class="tag">최신</span> <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>자동 업데이트 방식을 바꾸었습니다. 각 컴퓨터가 이 사이트의 릴리스에서 새 버전을 직접 확인해 설치합니다(켜진 지 2분 뒤, 이후 30분마다). Google 로그인과 관계없이 동작하고, 컴퓨터가 한 대뿐이어도 업데이트됩니다.</li>
+  <li><b>0.9.15 이하를 쓰는 컴퓨터는 0.9.16을 한 번 직접 설치하십시오.</b> 그다음 버전부터는 자동으로 업데이트됩니다.</li>
+  <li>문제 보고 기록이 PeerDesk에 로그인한 Google 계정의 드라이브에 저장됩니다. 구글 드라이브 계정을 여러 개 연결한 컴퓨터에서 다른 계정에 저장되던 문제를 고쳤습니다.</li>
+  <li>연결 기록 [전체 보기]를 메모장에서 안정적으로 엽니다.</li>
+</ul>
+<p class="en" lang="en">Auto-update now checks the published releases directly (2 minutes after start, then every 30 minutes), with or without Google sign-in. Computers on 0.9.15 or older: install 0.9.16 once by hand.</p>
+<p class="dl-old"><a href="https://github.com/daldaltown/peerdesk-web/releases/tag/v0.9.16">0.9.16 설치 파일</a></p>
+</section>
+
+<section class="release" id="v0.9.15">
+<h2>0.9.15 <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>원격 컴퓨터의 실제 모니터가 꺼지지 않던 문제를 고쳤습니다.</li>
+  <li>인텔 그래픽 노트북을 원격 컴퓨터로 쓸 때 화면이 오지 않던 문제를 고쳤습니다(하드웨어 인코더가 실패하면 다른 인코더로 전환).</li>
+  <li>노트북이 화면 복제 상태일 때 가상 모니터가 1대만 생기던 문제를 고쳤습니다.</li>
+  <li>도구 막대 메뉴를 열어 둔 동안 원격 화면이 멈추던 문제를 고쳤습니다.</li>
+  <li>연결이 끊겼다 다시 연결할 때 첫 시도가 실패하던 문제를 고쳤습니다.</li>
+</ul>
+<p class="en" lang="en">Fixes: host monitors not turning off, Intel laptop hosts sending no picture, one virtual monitor in duplicate mode, frozen view while a menu is open, first reconnect attempt failing.</p>
+<p class="dl-old"><a href="https://github.com/daldaltown/peerdesk-web/releases/tag/v0.9.15">0.9.15 설치 파일</a></p>
+</section>
+
+<section class="release" id="v0.9.14">
+<h2>0.9.14 <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>영어 지원: 앱, 설치 프로그램, 웹 제어 페이지를 영어로도 쓸 수 있습니다. 설정 → 일반 → 언어에서 바꿉니다.</li>
+</ul>
+<p class="en" lang="en">English support for the app, installer and web control page (Settings → General → Language).</p>
+<p class="dl-old"><a href="https://github.com/daldaltown/peerdesk-web/releases/tag/v0.9.14">0.9.14 설치 파일</a></p>
+</section>
+
+<section class="release" id="v0.9.13">
+<h2>0.9.13 <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>업데이트 서명 키를 새로 바꾸었습니다. 0.9.12 이하는 한 번 직접 설치해야 합니다.</li>
+  <li>화면 문구: '이 컴퓨터'를 '현재 컴퓨터'로 바꾸었습니다.</li>
+  <li>PeerDesk-Support.exe: 설치 없이 실행하는 원격 지원용 파일을 함께 제공합니다.</li>
+  <li>웹 제어(베타): 휴대폰과 브라우저에서 내 컴퓨터를 제어합니다.</li>
+</ul>
+<p class="en" lang="en">New update signing key (0.9.12 or older: install once by hand); web control (beta); PeerDesk-Support.exe for help without installing.</p>
+<p class="dl-old"><a href="https://github.com/daldaltown/peerdesk-web/releases/tag/v0.9.13">0.9.13 설치 파일</a></p>
+</section>
+
+<section class="release" id="v0.9.10">
+<h2>0.9.10 – 0.9.12 <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>Ctrl+C / Ctrl+V와 끌어 놓기로 두 컴퓨터 사이에 파일 복사, 클립보드 그림 공유</li>
+  <li>꺼진 컴퓨터 원격으로 켜기(Wake-on-LAN), 원격 다시 시작 후 자동 재연결</li>
+  <li>일회용 번호로 컴퓨터 추가, 연결 기록, 채팅, 원격 파일 탐색기, 문제 보고</li>
+  <li>게임용 마우스 모드, 한/영·한자 키 전달, Pretendard 글꼴, 보안 점검 반영</li>
+  <li>PeerDesk 웹사이트와 달달타운 프리웨어 표시</li>
+</ul>
+<p class="en" lang="en">File copy and picture clipboard, Wake-on-LAN, one-time number pairing, history, chat, remote file browser, problem report, game mouse, website.</p>
+</section>
+
+<section class="release" id="v0.9.0">
+<h2>0.9.0 – 0.9.9 <time datetime="2026-12-18">2026-12-18</time></h2>
+<ul>
+  <li>자동 업데이트(서명 확인), Ctrl+Alt+Del·다시 시작·종료, 보기 전용, 사용하지 않으면 연결 종료</li>
+  <li>멀티 모니터 개선: 모니터 사이 마우스 이동, 전환할 때 검은 화면, 주 모니터의 도구 막대</li>
+  <li>잠금 화면·로그인 뒤 빠른 재연결, 최소화·창 모드 전환 오류 수정</li>
+  <li>오버레이와 앱 아이콘 새 디자인, 격식 있는 문구, 설정 페이지, 코드 연결 화면</li>
+  <li>패킷 손실 복구, 화질 자동 조절, Opus 소리, 자동으로 숨는 도구 막대</li>
+</ul>
+<p class="en" lang="en">Signed auto-update, session tools, multi-monitor and reconnect fixes, redesign, settings, loss recovery, adaptive bitrate.</p>
+</section>
+
+<section class="release" id="v0.7">
+<h2>0.7 – 0.8 <time datetime="2026-12-17">2026-12-17</time></h2>
+<ul>
+  <li>원격 컴퓨터 화면 가리기와 로컬 입력 차단, 마이크 음성 보내기</li>
+  <li>메인 창 새 디자인(사이드바와 컴퓨터 카드), 원격 화면 위 떠 있는 도구 막대</li>
+  <li>원격 컴퓨터의 실제 모니터를 끄고 가상 모니터를 보는 쪽 모니터 수와 해상도에 맞춤</li>
+  <li>중계 경로에 맞춘 화질, 다른 앱의 가상 모니터 무시</li>
+</ul>
+<p class="en" lang="en">Privacy screen, voice, new main window and floating toolbar, host monitors matched to the viewer's.</p>
+</section>
+
+<section class="release" id="v0.3">
+<h2>0.3 – 0.6 <time datetime="2026-12-16">2026-12-16</time></h2>
+<ul>
+  <li>어디서나 연결(직접 연결, 안 되면 중계), Google 계정으로 내 컴퓨터 자동 등록</li>
+  <li>설치 프로그램: 그대로 업그레이드, 완전 삭제</li>
+  <li>도구 막대와 모니터 전환, 클립보드 공유, 파일 전송, 원격 소리</li>
+  <li>모니터 여러 대를 각 모니터에 띄우기, 서명된 가상 모니터로 보는 쪽 화면에 맞춤</li>
+</ul>
+<p class="en" lang="en">Connect anywhere, Google sign-in, installer upgrades, toolbar, clipboard, files, sound, multi-monitor and virtual displays.</p>
+</section>
+
+<section class="release" id="v0.1">
+<h2>0.1 – 0.2 <time datetime="2026-12-14">2026-12-14</time></h2>
+<ul>
+  <li>첫 버전: 하드웨어 H.264 화면 전송, 입력 전달, 연결 끊으면 화면 잠금, 부팅 시 자동 실행, GUI 앱과 설치 프로그램</li>
+</ul>
+<p class="en" lang="en">First versions: hardware H.264 streaming, input, lock on disconnect, start at boot, GUI app and installer.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img src="assets/daldaltown.png" alt="달달타운" width="173" height="26">
+      <p>PeerDesk © 2026 달달타운 주식회사. 무료로 제공합니다.</p>
+      <p>문의 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+    </div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="guide.html">사용 안내</a>
+      <a href="releases.html">변경 내역</a>
+      <a href="app/">웹으로 제어</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
