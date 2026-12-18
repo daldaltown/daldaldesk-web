@@ -271,7 +271,6 @@ export function connect(secret_hex, host_id, name, relay, on_event) {
 }
 
 /**
- * This browser's id (its public key, 64 hex digits), from its secret.
  * @param {string} secret_hex
  * @returns {string}
  */
@@ -341,6 +340,15 @@ export function parse_code(text) {
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.parse_code(ptr0, len0);
     return ret;
+}
+
+/**
+ * This browser's id (its public key, 64 hex digits), from its secret.
+ * Speak English (true) or Korean (false) in messages from now on.
+ * @param {boolean} on
+ */
+export function set_english(on) {
+    wasm.set_english(on);
 }
 function __wbg_get_imports() {
     const import0 = {

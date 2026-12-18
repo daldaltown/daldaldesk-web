@@ -1,8 +1,22 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect } from "./pkg/peerdesk_web.js";
+import init, { device_id, parse_code, pair, connect, set_english } from "./pkg/peerdesk_web.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+
+// ---------- Language ----------
+// Korean for Korean browsers, English for every other; ?lang=ko or ?lang=en overrides.
+const ENGLISH = (params.get("lang") || navigator.language || "").toLowerCase().split("-")[0] !== "ko";
+const L = (ko, en) => (ENGLISH ? en : ko);
+if (ENGLISH) {
+  document.documentElement.lang = "en";
+  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = el.dataset.en;
+  for (const el of document.querySelectorAll("[data-en-label]")) {
+    el.setAttribute("aria-label", el.dataset.enLabel);
+    if (el.title) el.title = el.dataset.enLabel;
+  }
+  for (const el of document.querySelectorAll("[data-en-alt]")) el.alt = el.dataset.enAlt;
+}
 // Only for tests with a local relay; normal use goes through the public relays.
 const RELAY = params.get("relay") || undefined;
 
@@ -30,14 +44,14 @@ function guessDevice() {
   const ua = navigator.userAgent;
   if (/iPhone/.test(ua)) return "iPhone";
   if (/iPad|Macintosh.*Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iPad";
-  if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android 휴대폰" : "Android 태블릿";
+  if (/Android/.test(ua)) return /Mobile/.test(ua) ? L("Android 휴대폰", "Android phone") : L("Android 태블릿", "Android tablet");
   if (/Macintosh/.test(ua)) return "Mac";
   if (/Windows/.test(ua)) return "Windows";
   if (/Linux|CrOS/.test(ua)) return /CrOS/.test(ua) ? "Chromebook" : "Linux";
-  return "기타 기기";
+  return L("기타 기기", "Other device");
 }
 
-const myName = () => store.get("name", "") || `웹 브라우저 (${guessDevice()})`;
+const myName = () => store.get("name", "") || L(`웹 브라우저 (${guessDevice()})`, `Web browser (${guessDevice()})`);
 const computers = () => store.get("computers", []);
 const saveComputers = (list) => store.set("computers", list);
 const shortId = (id) => id.slice(0, 16).toUpperCase().match(/.{4}/g).join("-");
@@ -57,12 +71,12 @@ function renderList() {
       <div class="icon">${MONITOR_ICON}</div>
       <div><h3></h3><p class="id"></p></div>
       <div class="actions">
-        <button type="button" class="btn btn-primary btn-small" data-connect>연결</button>
-        <button type="button" class="more" aria-label="메뉴" data-menu>⋯</button>
+        <button type="button" class="btn btn-primary btn-small" data-connect>${L("연결", "Connect")}</button>
+        <button type="button" class="more" aria-label="${L("메뉴", "Menu")}" data-menu>⋯</button>
       </div>
       <div popover class="menu card-menu">
-        <button type="button" data-rename>이름 바꾸기</button>
-        <button type="button" data-remove>목록에서 삭제</button>
+        <button type="button" data-rename>${L("이름 바꾸기", "Rename")}</button>
+        <button type="button" data-remove>${L("목록에서 삭제", "Remove from list")}</button>
       </div>`;
     li.querySelector("h3").textContent = c.name;
     li.querySelector(".id").textContent = shortId(c.id);
@@ -82,7 +96,7 @@ function renderList() {
     });
     li.querySelector("[data-remove]").addEventListener("click", () => {
       menu.hidePopover();
-      if (confirm(`'${c.name}'을(를) 목록에서 삭제하시겠습니까?\n다시 추가하려면 코드와 일회용 번호가 필요합니다.`)) {
+      if (confirm(L(`'${c.name}'을(를) 목록에서 삭제하시겠습니까?\n다시 추가하려면 코드와 일회용 번호가 필요합니다.`, `Remove '${c.name}' from the list?\nTo add it again you need its code and a one-time number.`))) {
         saveComputers(computers().filter((x) => x.id !== c.id));
         renderList();
       }
@@ -125,32 +139,32 @@ $("add-form").addEventListener("submit", async (e) => {
   err.textContent = "";
   const t = parse_code($("add-code").value);
   if (!t) {
-    err.textContent = "코드 형식이 올바르지 않습니다. 원격 컴퓨터의 PeerDesk에서 [복사]한 코드를 그대로 붙여 넣으십시오.";
+    err.textContent = L("코드 형식이 올바르지 않습니다. 원격 컴퓨터의 PeerDesk에서 [복사]한 코드를 그대로 붙여 넣으십시오.", "The code is not valid. Paste the code exactly as copied with [Copy] in PeerDesk on the remote computer.");
     $("add-code").focus();
     return;
   }
   const pin = $("add-pin").value.replace(/\D/g, "");
   if (pin && pin.length !== 6) {
-    err.textContent = "일회용 번호는 숫자 6자리입니다.";
+    err.textContent = L("일회용 번호는 숫자 6자리입니다.", "The one-time number has 6 digits.");
     $("add-pin").focus();
     return;
   }
-  const name = t.name || `컴퓨터 ${t.id.slice(0, 4).toUpperCase()}`;
+  const name = t.name || L(`컴퓨터 ${t.id.slice(0, 4).toUpperCase()}`, `Computer ${t.id.slice(0, 4).toUpperCase()}`);
   if (pin) {
     const btn = $("add-submit");
     btn.disabled = true;
-    btn.textContent = "확인하는 중…";
+    btn.textContent = L("확인하는 중…", "Checking…");
     try {
       const r = await pair(secret(), t.id, pin, myName(), RELAY);
       if (r.startsWith("wrong:")) {
         const left = Number(r.slice(6));
         err.textContent = left > 0
-          ? `일회용 번호가 맞지 않습니다. 다시 확인하여 입력하십시오. (남은 기회 ${left}번)`
-          : "일회용 번호가 맞지 않거나 5분이 지났습니다.\n원격 컴퓨터에서 새 번호를 만든 뒤 다시 입력하십시오.";
+          ? L(`일회용 번호가 맞지 않습니다. 다시 확인하여 입력하십시오. (남은 기회 ${left}번)`, `The one-time number is incorrect. Please check it and try again. (${left} tries left)`)
+          : L("일회용 번호가 맞지 않거나 5분이 지났습니다.\n원격 컴퓨터에서 새 번호를 만든 뒤 다시 입력하십시오.", "The one-time number is incorrect or 5 minutes have passed.\nCreate a new number on the remote computer and enter it again.");
         return;
       }
       if (r === "refused") {
-        err.textContent = `'${name}'이(가) 일회용 번호를 받지 않았습니다.\n원격 컴퓨터에서 번호를 만들었는지 확인하십시오.`;
+        err.textContent = L(`'${name}'이(가) 일회용 번호를 받지 않았습니다.\n원격 컴퓨터에서 번호를 만들었는지 확인하십시오.`, `'${name}' did not accept a one-time number.\nCheck that a number was created on the remote computer.`);
         return;
       }
     } catch (x) {
@@ -158,7 +172,7 @@ $("add-form").addEventListener("submit", async (e) => {
       return;
     } finally {
       btn.disabled = false;
-      btn.textContent = "추가";
+      btn.textContent = L("추가", "Add");
     }
   }
   const list = computers().filter((x) => x.id !== t.id);
@@ -182,8 +196,8 @@ $("my-name").addEventListener("change", () => {
 $("copy-code").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($("my-code").textContent);
-    $("copy-code").textContent = "복사됨";
-    setTimeout(() => ($("copy-code").textContent = "복사"), 1500);
+    $("copy-code").textContent = L("복사됨", "Copied");
+    setTimeout(() => ($("copy-code").textContent = L("복사", "Copy")), 1500);
   } catch {
     getSelection().selectAllChildren($("my-code"));
   }
@@ -238,14 +252,14 @@ function toast(text, action, onAction, ms = 4000) {
 
 async function startSession(c) {
   if (!("VideoDecoder" in window)) {
-    alert("이 브라우저는 원격 화면 재생(WebCodecs)을 지원하지 않습니다.\n최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.");
+    alert(L("이 브라우저는 원격 화면 재생(WebCodecs)을 지원하지 않습니다.\n최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen (WebCodecs).\nUse a recent Chrome, Edge or Safari (16.4 or later)."));
     return;
   }
   target = c;
   document.body.classList.add("in-session");
   $("session").hidden = false;
   resetVideo();
-  setStatus(`'${c.name}'에 연결하는 중입니다…`);
+  setStatus(L(`'${c.name}'에 연결하는 중입니다…`, `Connecting to '${c.name}'…`));
   try {
     S = await connect(secret(), c.id, myName(), RELAY, onEvent);
   } catch (x) {
@@ -295,12 +309,12 @@ function onEvent(e) {
   if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
   switch (e.type) {
     case "waiting":
-      setStatus("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…");
+      setStatus(L("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…", "Waiting for the remote computer to allow the connection…"));
       break;
     case "welcome":
       document.title = `${e.host || target.name} — PeerDesk`;
       setDisplays(e.displays, e.streaming);
-      setStatus("화면을 받는 중입니다…");
+      setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
       break;
     case "displays":
       setDisplays(e.displays, e.streaming);
@@ -316,13 +330,13 @@ function onEvent(e) {
       addCursorShape(e);
       break;
     case "clipboard":
-      toast("원격 컴퓨터에서 글자를 복사했습니다.", "이 기기에 복사", () => navigator.clipboard?.writeText(e.text));
+      toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("이 기기에 복사", "Copy to this device"), () => navigator.clipboard?.writeText(e.text));
       break;
     case "notice":
       toast(e.text);
       break;
     case "chat":
-      toast(`메시지: ${e.text}`, null, null, 8000);
+      toast(L(`메시지: ${e.text}`, `Message: ${e.text}`), null, null, 8000);
       break;
     case "ended":
       endSession(e.text);
@@ -341,8 +355,8 @@ function setDisplays(list, streaming) {
     b.type = "button";
     b.setAttribute("role", "menuitemradio");
     b.setAttribute("aria-checked", String(d.id === display));
-    b.innerHTML = `모니터 ${i + 1}<small></small>`;
-    b.querySelector("small").textContent = `${d.width}×${d.height}${d.primary ? " · 주 모니터" : ""}`;
+    b.innerHTML = L(`모니터 ${i + 1}<small></small>`, `Monitor ${i + 1}<small></small>`);
+    b.querySelector("small").textContent = `${d.width}×${d.height}${d.primary ? L(" · 주 모니터", " · primary") : ""}`;
     b.addEventListener("click", () => {
       menu.hidePopover();
       const q = QUALITY[store.get("quality", "balanced")];
@@ -653,8 +667,8 @@ $("tb-mode").addEventListener("click", () => {
   store.set("touchMode", mode);
   $("tb-mode").setAttribute("aria-pressed", String(mode === "touchpad"));
   toast(mode === "touchpad"
-    ? "터치패드 방식: 밀어서 포인터 이동, 탭은 클릭, 길게 누른 채 밀면 끌기, 두 손가락 탭은 오른쪽 클릭입니다."
-    : "직접 터치 방식: 누른 곳을 클릭, 길게 누르면 오른쪽 클릭, 두 손가락으로 스크롤과 확대를 합니다.", null, null, 6000);
+    ? L("터치패드 방식: 밀어서 포인터 이동, 탭은 클릭, 길게 누른 채 밀면 끌기, 두 손가락 탭은 오른쪽 클릭입니다.", "Touchpad mode: slide to move the pointer, tap to click, long-press and slide to drag, two-finger tap to right-click.")
+    : L("직접 터치 방식: 누른 곳을 클릭, 길게 누르면 오른쪽 클릭, 두 손가락으로 스크롤과 확대를 합니다.", "Direct touch: tap to click where you touch, long-press to right-click, two fingers to scroll and zoom."), null, null, 6000);
 });
 $("tb-mode").setAttribute("aria-pressed", String(mode === "touchpad"));
 
@@ -807,9 +821,9 @@ $("more-menu").addEventListener("click", async (e) => {
     case "paste":
       try {
         const t = await navigator.clipboard.readText();
-        if (t) { S?.clipboard(t); toast("원격 컴퓨터의 클립보드에 넣었습니다. Ctrl+V로 붙여 넣으십시오."); }
+        if (t) { S?.clipboard(t); toast(L("원격 컴퓨터의 클립보드에 넣었습니다. Ctrl+V로 붙여 넣으십시오.", "Put on the remote computer's clipboard. Press Ctrl+V to paste.")); }
       } catch {
-        toast("클립보드를 읽지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.");
+        toast(L("클립보드를 읽지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not read the clipboard. Allow clipboard access in the browser."));
       }
       break;
     case "fit":
@@ -844,16 +858,17 @@ document.addEventListener("visibilitychange", async () => {
 async function main() {
   if (!isSecureContext || !("VideoDecoder" in window)) {
     const n = $("unsupported");
-    n.textContent = "이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.";
+    n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
   await init();
+  set_english(ENGLISH);
   renderMe();
   renderList();
   window.peerdesk = { ready: true }; // for tests
 }
 main().catch((x) => {
   const n = $("unsupported");
-  n.textContent = `PeerDesk를 불러오지 못했습니다: ${x}`;
+  n.textContent = L(`PeerDesk를 불러오지 못했습니다: ${x}`, `Could not load PeerDesk: ${x}`);
   n.hidden = false;
 });
