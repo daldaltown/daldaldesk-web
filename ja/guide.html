@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>使い方ガイド — PeerDesk</title>
+<meta content="PeerDesk のインストール、Google へのサインイン、接続、スマートフォンからの操作、トラブルシューティングをご案内します。" name="description"/>
+<link href="https://peerdesk.daldaltown.com/ja/guide.html" rel="canonical"/>
+<link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<link href="https://peerdesk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://peerdesk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://peerdesk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://peerdesk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://peerdesk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://peerdesk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://peerdesk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://peerdesk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://peerdesk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg" width="32"/>PeerDesk</a>
+<nav aria-label="メイン メニュー" class="nav">
+<a href="./#features">機能</a>
+<a href="./#security">セキュリティ</a>
+<a aria-current="page" href="guide.html">使い方ガイド</a>
+<a href="../app/?lang=ja">Web コントロール</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../guide.html">한국어</option><option data-lang="en" value="../en/guide.html">English</option><option data-lang="ja" selected="" value="../ja/guide.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/guide.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/guide.html">繁體中文</option><option data-lang="es" value="../es/guide.html">Español</option><option data-lang="fr" value="../fr/guide.html">Français</option><option data-lang="de" value="../de/guide.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/guide.html">Português (Brasil)</option><option data-lang="it" value="../it/guide.html">Italiano</option><option data-lang="ru" value="../ru/guide.html">Русский</option><option data-lang="vi" value="../vi/guide.html">Tiếng Việt</option><option data-lang="th" value="../th/guide.html">ไทย</option><option data-lang="id" value="../id/guide.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/guide.html">Türkçe</option><option data-lang="pl" value="../pl/guide.html">Polski</option><option data-lang="nl" value="../nl/guide.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">無料ダウンロード</a>
+</div>
+</header>
+<main class="wrap doc" id="main">
+<h1>使い方ガイド</h1>
+<p>PeerDesk をインストールして、自分のコンピューター同士を接続する方法です。</p>
+<h2 id="install">1. インストール</h2>
+<ol>
+<li><a href="./#download">インストーラー</a> (<code>PeerDesk-Setup.exe</code>) を実行します。管理者権限の確認ウィンドウが表示されたら、<b>はい</b>をクリックします。</li>
+<li>「Windows によって PC が保護されました」というウィンドウが表示されたら、<b>詳細情報 → 実行</b>をクリックします。コード署名証明書を準備している間に表示されるウィンドウです。</li>
+<li><b>次へ → インストール → 完了</b>をクリックすると、PeerDesk のウィンドウが開きます。</li>
+</ol>
+<p class="note">インストールすると Windows サービスとして登録され、起動のたびに自動で実行されます。サインイン前の画面でも接続を受け付けられます。</p>
+<h2 id="login">2. Google アカウントでサインイン</h2>
+<ol>
+<li>サイドバー下部の <b>Google でサインイン</b>をクリックすると、ブラウザーが開きます。</li>
+<li>アカウントを選択して、アクセス許可を承認します。「Google はこのアプリを確認していません」という画面が表示されたら、<b>詳細 → PeerDesk (安全ではないページ) に移動</b>をクリックします。</li>
+<li>接続したい他のコンピューターにもインストールし、<b>同じ Google アカウント</b>でサインインします。1 分以内に、お互いの<b>マイコンピューター</b>の一覧に表示されます。</li>
+</ol>
+<p class="note">PeerDesk が使用するのは、Google ドライブの非表示のアプリ フォルダーのみです。Google ドライブにあるその他のファイルを読み取ったり変更したりすることはありません。アカウントはすべてのコンピューターの鍵になるため、Google アカウントで必ず 2 段階認証プロセスを有効にしてください。</p>
+<h2 id="connect">3. 接続</h2>
+<p><b>マイコンピューター</b>でカードをダブルクリックするか、[接続] を押します。緑の点は電源が入っているコンピューターです。</p>
+<h3>リモート画面のメニュー</h3>
+<p>画面上部中央の小さなタブにマウスを合わせると、メニューが開きます。メニューはドラッグして好きな場所に移動できます。</p>
+<table>
+<thead><tr><th scope="col">メニュー</th><th scope="col">内容</th></tr></thead>
+<tbody>
+<tr><td>モニター</td><td>すべてのモニターの表示または 1 台の選択、モニターの自動調整、画面の非表示、仮想モニターの解像度と拡大率</td></tr>
+<tr><td>画質</td><td>速度優先・バランス・画質優先、最大フレーム レート</td></tr>
+<tr><td>入力</td><td>表示のみ、クリップボードの共有、Ctrl+Alt+Del の送信</td></tr>
+<tr><td>ファイル</td><td>ファイルの送受信、リモート ファイル ブラウザー</td></tr>
+<tr><td>表示</td><td>全画面、実寸表示、接続情報の表示、サウンド、マイクの送信</td></tr>
+<tr><td>セキュリティ</td><td>自動ロック、画面の非表示、操作がないときの自動切断、リモートコンピューターの再起動・シャットダウン</td></tr>
+</tbody>
+</table>
+<h3>ショートカット</h3>
+<table>
+<thead><tr><th scope="col">ショートカット</th><th scope="col">動作</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>切断 (リモートコンピューターは直ちにロックされます)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>手元のキーボードとマウスを一時的に取り戻す</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>全画面 ↔ ウィンドウ モード</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>表示のみのオン・オフ</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>リモートコンピューターに Ctrl+Alt+Del を送信</td></tr>
+</tbody>
+</table>
+<h2 id="code">4. Google アカウントなしで接続</h2>
+<ol>
+<li>接続を受けるコンピューターの<b>コードで接続</b>ページで<b>このコンピューターのコード</b>を [コピー] し、<b>ワンタイム番号</b>をクリックして 6 桁の番号を作成します。</li>
+<li>接続元のコンピューターの<b>コードで接続 → 他のコンピューターに接続</b>に、そのコードとワンタイム番号を入力して、<b>一覧に追加</b>をクリックします。</li>
+<li>番号が正しければ一覧に追加され、次回からはダブルクリックで接続できます。番号は 5 分以内に最大 3 回まで入力できます。</li>
+</ol>
+<h2 id="web">5. スマートフォンやブラウザーから操作 (ベータ)</h2>
+<ol>
+<li>スマートフォンや他のコンピューターのブラウザーで、<a href="../app/?lang=ja">Web コントロール</a>ページを開きます。</li>
+<li>最初の 1 回だけ、操作したいコンピューターの<b>コードで接続</b>ページで<b>このコンピューターのコード</b>と<b>ワンタイム番号</b>を確認し、Web ページの<b>コンピューターを追加</b>に入力します。番号が正しければ、そのコンピューターがこのブラウザーを許可します。</li>
+<li>次回からは、一覧のコンピューターをタップするだけですぐに接続できます。</li>
+</ol>
+<p>画面を 1 回タップするとクリック、長押しまたは 2 本指でタップすると右クリック、2 本指でスライドするとスクロール、2 本指で広げるとズームです。キーボード ボタンで文字を入力し、下部のキー列で Ctrl・Alt・Win・矢印キーを送信します。ツール バーの<b>タッチ方式</b>を切り替えると、ノート PC のタッチパッドのようにカーソルを動かせます。</p>
+<p>ベータ機能です。ファイルのコピー、サウンド、複数モニターの同時表示は、インストール版のアプリでのみ利用できます。</p>
+<h2 id="support">6. 知人のコンピューターをサポートする</h2>
+<p>サポートを受ける方が <a href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Support.exe"><b>PeerDesk サポート ツール</b></a>をダウンロードして実行すると、インストールなしでコードとワンタイム番号が表示されます。そのコードと番号を、ご自身の PeerDesk の<b>コードで接続</b>に入力すると接続されます。サポート ツールのウィンドウを閉じると、接続と許可の記録はすべて消去されます。</p>
+<h2 id="uninstall">7. アンインストール</h2>
+<p>設定 → アプリ → インストールされているアプリ → <b>PeerDesk</b> → アンインストールをクリックします。アンインストール時に、このコンピューターの設定まで削除するかどうかを確認されます。<b>いいえ</b>を選ぶと、再インストールしたときにそのまま使い続けられます。</p>
+<h2 id="trouble">8. 接続できないとき</h2>
+<ul>
+<li>相手のコンピューターの電源が入ってインターネットに接続されていること、PeerDesk ウィンドウの<b>このコンピューター</b>の状態が緑色であることを確認してください。</li>
+<li>2 台のコンピューターが同じ Google アカウントでサインインしているかを確認してください。サインインした直後の場合は、1 分ほどお待ちください。</li>
+<li>社内のセキュリティ ソフトが PeerDesk をブロックしていないかを確認してください。</li>
+<li>それでも接続できない場合は、<b>設定 → 問題を報告</b>を押してから、<a href="mailto:info@daldaltown.com">info@daldaltown.com</a> までご連絡ください。</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>PeerDesk © 2026 Daldaltown Co., Ltd. 無料で提供しています。</p>
+<p>お問い合わせ <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="フッター メニュー">
+<a href="guide.html">使い方ガイド</a>
+<a href="releases.html">更新履歴</a>
+<a href="../app/?lang=ja">Web コントロール</a>
+<a href="privacy.html">プライバシー ポリシー</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

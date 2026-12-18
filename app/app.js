@@ -1,21 +1,76 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, set_english } from "./pkg/peerdesk_web.js";
+import init, { device_id, parse_code, pair, connect, set_language } from "./pkg/peerdesk_web.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 
 // ---------- Language ----------
-// Korean for Korean browsers, English for every other; ?lang=ko or ?lang=en overrides.
-const ENGLISH = (params.get("lang") || navigator.language || "").toLowerCase().split("-")[0] !== "ko";
-const L = (ko, en) => (ENGLISH ? en : ko);
-if (ENGLISH) {
-  document.documentElement.lang = "en";
-  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = el.dataset.en;
-  for (const el of document.querySelectorAll("[data-en-label]")) {
-    el.setAttribute("aria-label", el.dataset.enLabel);
-    if (el.title) el.title = el.dataset.enLabel;
+// The languages PeerDesk speaks (same order as the app). The choice is kept in
+// localStorage "peerdesk.lang" (shared with the website); ?lang=xx overrides it, and
+// without either the browser's language is used. Texts are keyed by their English.
+const LANGS = [
+  ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"],
+  ["zh-TW", "繁體中文"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"],
+  ["pt-BR", "Português (Brasil)"], ["it", "Italiano"], ["ru", "Русский"],
+  ["vi", "Tiếng Việt"], ["th", "ไทย"], ["id", "Bahasa Indonesia"], ["tr", "Türkçe"],
+  ["pl", "Polski"], ["nl", "Nederlands"],
+];
+function langFromTag(tag) {
+  const t = (tag || "").toLowerCase().replace("_", "-");
+  const [p, ...rest] = t.split("-");
+  if (p === "zh") return rest.some((x) => ["hant", "tw", "hk", "mo"].includes(x)) ? "zh-TW" : "zh-CN";
+  if (p === "pt") return "pt-BR";
+  if (p === "in" || p === "ms") return "id";
+  return LANGS.find(([c]) => c === p)?.[0] || null;
+}
+function pickLang() {
+  const asked = langFromTag(params.get("lang"));
+  if (asked) return asked;
+  try {
+    const saved = JSON.parse(localStorage.getItem("peerdesk.lang") || "null");
+    if (LANGS.some(([c]) => c === saved)) return saved;
+  } catch {}
+  for (const t of navigator.languages || [navigator.language]) {
+    const l = langFromTag(t);
+    if (l) return l;
   }
-  for (const el of document.querySelectorAll("[data-en-alt]")) el.alt = el.dataset.enAlt;
+  return "en";
+}
+const LANG = pickLang();
+let DICT = {};
+if (LANG !== "ko" && LANG !== "en") {
+  try { DICT = await (await fetch(`i18n/${LANG}.json`)).json(); } catch {}
+}
+const T = (en) => DICT[en] || en;
+const L = (ko, en) => (LANG === "ko" ? ko : T(en));
+// Text with {0}, {1}… filled in from vals.
+const LF = (ko, en, vals) => L(ko, en).replace(/\{(\d+)\}/g, (_, i) => String(vals[+i]));
+document.documentElement.lang = LANG;
+if (LANG !== "ko") {
+  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = T(el.dataset.en);
+  for (const el of document.querySelectorAll("[data-en-label]")) {
+    el.setAttribute("aria-label", T(el.dataset.enLabel));
+    if (el.title) el.title = T(el.dataset.enLabel);
+  }
+  for (const el of document.querySelectorAll("[data-en-alt]")) el.alt = T(el.dataset.enAlt);
+}
+// Links back to the website go to its pages in this language.
+if (LANG !== "ko") {
+  for (const el of document.querySelectorAll('.site-header a[href^="../"]')) {
+    el.setAttribute("href", "../" + LANG + "/" + el.getAttribute("href").slice(3));
+  }
+}
+{
+  const sel = $("lang");
+  if (sel) {
+    for (const [c, name] of LANGS) sel.add(new Option(name, c, false, c === LANG));
+    sel.addEventListener("change", () => {
+      localStorage.setItem("peerdesk.lang", JSON.stringify(sel.value));
+      const u = new URL(location.href);
+      u.searchParams.delete("lang");
+      location.replace(u);
+    });
+  }
 }
 // Only for tests with a local relay; normal use goes through the public relays.
 const RELAY = params.get("relay") || undefined;
@@ -51,7 +106,7 @@ function guessDevice() {
   return L("기타 기기", "Other device");
 }
 
-const myName = () => store.get("name", "") || L(`웹 브라우저 (${guessDevice()})`, `Web browser (${guessDevice()})`);
+const myName = () => store.get("name", "") || LF("웹 브라우저 ({0})", "Web browser ({0})", [guessDevice()]);
 const computers = () => store.get("computers", []);
 const saveComputers = (list) => store.set("computers", list);
 const shortId = (id) => id.slice(0, 16).toUpperCase().match(/.{4}/g).join("-");
@@ -96,7 +151,7 @@ function renderList() {
     });
     li.querySelector("[data-remove]").addEventListener("click", () => {
       menu.hidePopover();
-      if (confirm(L(`'${c.name}'을(를) 목록에서 삭제하시겠습니까?\n다시 추가하려면 코드와 일회용 번호가 필요합니다.`, `Remove '${c.name}' from the list?\nTo add it again you need its code and a one-time number.`))) {
+      if (confirm(LF("'{0}'을(를) 목록에서 삭제하시겠습니까?\n다시 추가하려면 코드와 일회용 번호가 필요합니다.", "Remove '{0}' from the list?\nTo add it again you need its code and a one-time number.", [c.name]))) {
         saveComputers(computers().filter((x) => x.id !== c.id));
         renderList();
       }
@@ -149,7 +204,7 @@ $("add-form").addEventListener("submit", async (e) => {
     $("add-pin").focus();
     return;
   }
-  const name = t.name || L(`컴퓨터 ${t.id.slice(0, 4).toUpperCase()}`, `Computer ${t.id.slice(0, 4).toUpperCase()}`);
+  const name = t.name || LF("컴퓨터 {0}", "Computer {0}", [t.id.slice(0, 4).toUpperCase()]);
   if (pin) {
     const btn = $("add-submit");
     btn.disabled = true;
@@ -159,12 +214,12 @@ $("add-form").addEventListener("submit", async (e) => {
       if (r.startsWith("wrong:")) {
         const left = Number(r.slice(6));
         err.textContent = left > 0
-          ? L(`일회용 번호가 맞지 않습니다. 다시 확인하여 입력하십시오. (남은 기회 ${left}번)`, `The one-time number is incorrect. Please check it and try again. (${left} tries left)`)
+          ? LF("일회용 번호가 맞지 않습니다. 다시 확인하여 입력하십시오. (남은 기회 {0}번)", "The one-time number is incorrect. Please check it and try again. ({0} tries left)", [left])
           : L("일회용 번호가 맞지 않거나 5분이 지났습니다.\n원격 컴퓨터에서 새 번호를 만든 뒤 다시 입력하십시오.", "The one-time number is incorrect or 5 minutes have passed.\nCreate a new number on the remote computer and enter it again.");
         return;
       }
       if (r === "refused") {
-        err.textContent = L(`'${name}'이(가) 일회용 번호를 받지 않았습니다.\n원격 컴퓨터에서 번호를 만들었는지 확인하십시오.`, `'${name}' did not accept a one-time number.\nCheck that a number was created on the remote computer.`);
+        err.textContent = LF("'{0}'이(가) 일회용 번호를 받지 않았습니다.\n원격 컴퓨터에서 번호를 만들었는지 확인하십시오.", "'{0}' did not accept a one-time number.\nCheck that a number was created on the remote computer.", [name]);
         return;
       }
     } catch (x) {
@@ -259,7 +314,7 @@ async function startSession(c) {
   document.body.classList.add("in-session");
   $("session").hidden = false;
   resetVideo();
-  setStatus(L(`'${c.name}'에 연결하는 중입니다…`, `Connecting to '${c.name}'…`));
+  setStatus(LF("'{0}'에 연결하는 중입니다…", "Connecting to '{0}'…", [c.name]));
   try {
     S = await connect(secret(), c.id, myName(), RELAY, onEvent);
   } catch (x) {
@@ -336,7 +391,7 @@ function onEvent(e) {
       toast(e.text);
       break;
     case "chat":
-      toast(L(`메시지: ${e.text}`, `Message: ${e.text}`), null, null, 8000);
+      toast(LF("메시지: {0}", "Message: {0}", [e.text]), null, null, 8000);
       break;
     case "ended":
       endSession(e.text);
@@ -355,7 +410,7 @@ function setDisplays(list, streaming) {
     b.type = "button";
     b.setAttribute("role", "menuitemradio");
     b.setAttribute("aria-checked", String(d.id === display));
-    b.innerHTML = L(`모니터 ${i + 1}<small></small>`, `Monitor ${i + 1}<small></small>`);
+    b.innerHTML = LF("모니터 {0}<small></small>", "Monitor {0}<small></small>", [i + 1]);
     b.querySelector("small").textContent = `${d.width}×${d.height}${d.primary ? L(" · 주 모니터", " · primary") : ""}`;
     b.addEventListener("click", () => {
       menu.hidePopover();
@@ -862,13 +917,13 @@ async function main() {
     n.hidden = false;
   }
   await init();
-  set_english(ENGLISH);
+  set_language(LANG);
   renderMe();
   renderList();
   window.peerdesk = { ready: true }; // for tests
 }
 main().catch((x) => {
   const n = $("unsupported");
-  n.textContent = L(`PeerDesk를 불러오지 못했습니다: ${x}`, `Could not load PeerDesk: ${x}`);
+  n.textContent = LF("PeerDesk를 불러오지 못했습니다: {0}", "Could not load PeerDesk: {0}", [x]);
   n.hidden = false;
 });

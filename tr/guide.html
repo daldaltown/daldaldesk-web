@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kullanım kılavuzu — PeerDesk</title>
+<meta content="PeerDesk kurulumu, Google ile oturum açma, bağlanma, telefondan denetleme ve sorun giderme yöntemlerini anlatır." name="description"/>
+<link href="https://peerdesk.daldaltown.com/tr/guide.html" rel="canonical"/>
+<link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<link href="https://peerdesk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://peerdesk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://peerdesk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://peerdesk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://peerdesk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://peerdesk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://peerdesk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://peerdesk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://peerdesk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://peerdesk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://peerdesk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://peerdesk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://peerdesk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg" width="32"/>PeerDesk</a>
+<nav aria-label="Ana menü" class="nav">
+<a href="./#features">Özellikler</a>
+<a href="./#security">Güvenlik</a>
+<a aria-current="page" href="guide.html">Kullanım kılavuzu</a>
+<a href="../app/?lang=tr">Web denetimi</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../guide.html">한국어</option><option data-lang="en" value="../en/guide.html">English</option><option data-lang="ja" value="../ja/guide.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/guide.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/guide.html">繁體中文</option><option data-lang="es" value="../es/guide.html">Español</option><option data-lang="fr" value="../fr/guide.html">Français</option><option data-lang="de" value="../de/guide.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/guide.html">Português (Brasil)</option><option data-lang="it" value="../it/guide.html">Italiano</option><option data-lang="ru" value="../ru/guide.html">Русский</option><option data-lang="vi" value="../vi/guide.html">Tiếng Việt</option><option data-lang="th" value="../th/guide.html">ไทย</option><option data-lang="id" value="../id/guide.html">Bahasa Indonesia</option><option data-lang="tr" selected="" value="../tr/guide.html">Türkçe</option><option data-lang="pl" value="../pl/guide.html">Polski</option><option data-lang="nl" value="../nl/guide.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Ücretsiz indir</a>
+</div>
+</header>
+<main class="wrap doc" id="main">
+<h1>Kullanım kılavuzu</h1>
+<p>PeerDesk'i kurma ve kendi bilgisayarlarınızı birbirine bağlama yöntemi.</p>
+<h2 id="install">1. Kurulum</h2>
+<ol>
+<li><a href="./#download">Kurulum dosyasını</a> (<code>PeerDesk-Setup.exe</code>) çalıştırın. Yönetici izni soran bir pencere görünürse <b>Evet</b>'e tıklayın.</li>
+<li>"Windows bilgisayarınızı korudu" penceresi görünürse <b>Daha fazla bilgi → Yine de çalıştır</b>'a tıklayın. Bu pencere, kod imzalama sertifikası hazırlanırken görüntülenir.</li>
+<li><b>İleri → Kur → Son</b>'a tıkladığınızda PeerDesk penceresi açılır.</li>
+</ol>
+<p class="note">Kurulumdan sonra PeerDesk bir Windows hizmeti olarak kaydedilir ve her açılışta otomatik çalışır. Oturum açmadan önceki ekranda bile bağlantı kabul edebilir.</p>
+<h2 id="login">2. Google hesabıyla oturum açma</h2>
+<ol>
+<li>Kenar çubuğunun alt kısmındaki <b>Google ile oturum aç</b>'a tıkladığınızda tarayıcı açılır.</li>
+<li>Hesabınızı seçin ve izinleri verin. "Google bu uygulamayı doğrulamadı" ekranı çıkarsa <b>Gelişmiş → PeerDesk'e git</b>'e tıklayın.</li>
+<li>Bağlanmak istediğiniz diğer bilgisayarlara da kurun ve <b>aynı Google hesabıyla</b> oturum açın. 1 dakika içinde birbirlerinin <b>Bilgisayarlarım</b> listesinde görünürler.</li>
+</ol>
+<p class="note">PeerDesk yalnızca Google Drive'daki gizli uygulama klasörünü kullanır. Google Drive'ınızdaki diğer dosyaları okumaz veya değiştirmez. Hesap tüm bilgisayarlarınızın anahtarı olduğundan Google hesabınızda mutlaka 2 adımlı doğrulamayı açın.</p>
+<h2 id="connect">3. Bağlanma</h2>
+<p><b>Bilgisayarlarım</b> içinde kartı çift tıklayın veya [Bağlan]'a basın. Yeşil nokta, açık olan bilgisayarı gösterir.</p>
+<h3>Uzak ekran menüsü</h3>
+<p>Ekranın üst ortasındaki küçük sekmenin üzerine fareyi getirdiğinizde menü açılır. Menüyü sürükleyerek istediğiniz yere taşıyabilirsiniz.</p>
+<table>
+<thead><tr><th scope="col">Menü</th><th scope="col">İçerik</th></tr></thead>
+<tbody>
+<tr><td>Monitör</td><td>Tüm monitörleri göster veya tek bir monitör seç, otomatik monitör uyumu, ekranı gizle, sanal monitör çözünürlüğü ve ölçeği</td></tr>
+<tr><td>Kalite</td><td>Hız öncelikli · dengeli · kalite öncelikli, en yüksek kare hızı</td></tr>
+<tr><td>Giriş</td><td>Yalnızca görüntüleme, pano paylaşımı, Ctrl+Alt+Del gönderme</td></tr>
+<tr><td>Dosyalar</td><td>Dosya gönderme ve alma, uzak bilgisayar dosya tarayıcısı</td></tr>
+<tr><td>Görünüm</td><td>Tam ekran, gerçek boyutta görüntüleme, bağlantı bilgisini gösterme, ses, mikrofon sesini gönderme</td></tr>
+<tr><td>Güvenlik</td><td>Otomatik kilit, ekranı gizle, girişsiz kalınca otomatik bağlantı kesme, uzak bilgisayarı yeniden başlatma veya kapatma</td></tr>
+</tbody>
+</table>
+<h3>Kısayollar</h3>
+<table>
+<thead><tr><th scope="col">Kısayollar</th><th scope="col">Eylem</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Bağlantıyı sonlandır (uzak bilgisayar hemen kilitlenir)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Klavyenizi ve farenizi geçici olarak geri al</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Tam ekran ↔ pencere modu</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Yalnızca görüntülemeyi aç/kapat</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Uzak bilgisayara Ctrl+Alt+Del gönder</td></tr>
+</tbody>
+</table>
+<h2 id="code">4. Google hesabı olmadan bağlanma</h2>
+<ol>
+<li>Bağlantıyı alacak bilgisayarın <b>Kodla bağlan</b> sayfasında <b>Geçerli bilgisayarın kodu</b>'nu [Kopyala]'yın ve <b>Tek kullanımlık numara</b>'ya tıklayarak 6 haneli bir numara oluşturun.</li>
+<li>Bağlanacak bilgisayarın <b>Kodla bağlan → Başka bir bilgisayara bağlan</b> bölümüne bu kodu ve tek kullanımlık numarayı girip <b>Listeye ekle</b>'ye tıklayın.</li>
+<li>Numara doğruysa bilgisayar listenize eklenir ve sonrasında çift tıklayarak bağlanırsınız. Numara 5 dakika içinde en fazla 3 kez girilebilir.</li>
+</ol>
+<h2 id="web">5. Telefondan veya tarayıcıdan denetleme (beta)</h2>
+<ol>
+<li>Telefonunuzun veya başka bir bilgisayarın tarayıcısında <a href="../app/?lang=tr">Web denetimi</a> sayfasını açın.</li>
+<li>İlk seferde, denetleyeceğiniz bilgisayarın <b>Kodla bağlan</b> sayfasındaki <b>Geçerli bilgisayarın kodu</b>'nu ve <b>Tek kullanımlık numara</b>'yı kontrol edip web sayfasındaki <b>Bilgisayar ekle</b> alanına girin. Numara doğruysa o bilgisayar bu tarayıcıya izin verir.</li>
+<li>Sonrasında listeden bilgisayara dokunarak doğrudan bağlanırsınız.</li>
+</ol>
+<p>Ekrana bir kez dokunmak tıklamadır; uzun basmak veya iki parmakla dokunmak sağ tıklamadır; iki parmakla kaydırmak kaydırma, iki parmağı açmak yakınlaştırmadır. Klavye düğmesiyle yazı yazabilir, alttaki tuş satırıyla Ctrl, Alt, Win ve yön tuşlarını gönderebilirsiniz. Araç çubuğundaki <b>Dokunmatik mod</b>'u değiştirirseniz imleci dizüstü bilgisayarın dokunmatik yüzeyi gibi hareket ettirebilirsiniz.</p>
+<p>Bu bir beta özelliğidir. Dosya kopyalama, ses ve birden fazla monitörü aynı anda görüntüleme yalnızca kurulan uygulamada desteklenir.</p>
+<h2 id="support">6. Tanıdığınız birinin bilgisayarına yardım etme</h2>
+<p>Yardım alacak kişi <a href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Support.exe"><b>PeerDesk destek aracını</b></a> indirip çalıştırdığında, kurulum gerektirmeden kod ve tek kullanımlık numara görüntülenir. Bu kodu ve numarayı kendi PeerDesk'inizde <b>Kodla bağlan</b> bölümüne girdiğinizde bağlantı kurulur. Destek aracının penceresini kapattığınızda bağlantı ve izin kayıtlarının tümü silinir.</p>
+<h2 id="uninstall">7. Kaldırma</h2>
+<p>Ayarlar → Uygulamalar → Yüklü uygulamalar → <b>PeerDesk</b> → Kaldır'a tıklayın. Kaldırırken geçerli bilgisayarın ayarlarının da silinip silinmeyeceği sorulur. <b>Hayır</b>'ı seçerseniz yeniden kurduğunuzda olduğu gibi kullanmaya devam edebilirsiniz.</p>
+<h2 id="trouble">8. Bağlanılamadığında</h2>
+<ul>
+<li>Karşı bilgisayarın açık ve internete bağlı olduğunu, PeerDesk penceresindeki <b>Geçerli bilgisayar</b> durumunun yeşil olduğunu kontrol edin.</li>
+<li>İki bilgisayarın da aynı Google hesabıyla oturum açtığını kontrol edin. Yeni oturum açtıysanız yaklaşık 1 dakika bekleyin.</li>
+<li>Şirketin güvenlik programının PeerDesk'i engellemediğini kontrol edin.</li>
+<li>Yine de olmuyorsa <b>Ayarlar → Sorun bildir</b>'e tıklayın ve ardından <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> adresine bildirin.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>PeerDesk © 2026 Daldaltown Co., Ltd. Ücretsiz olarak sunulur.</p>
+<p>İletişim: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Alt bilgi menüsü">
+<a href="guide.html">Kullanım kılavuzu</a>
+<a href="releases.html">Sürüm notları</a>
+<a href="../app/?lang=tr">Web denetimi</a>
+<a href="privacy.html">Gizlilik politikası</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

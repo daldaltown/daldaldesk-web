@@ -111,6 +111,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .screen.front .card { height: 64px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 var(--line); position: relative; }
 .screen.front .card::after { content: ""; position: absolute; left: 12px; top: 14px; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-tint); }
 .latency {
+  margin: 0;
   position: absolute; right: 6%; top: 8%;
   background: rgb(11 18 34 / .82); color: #fff; font-size: 13px; padding: 7px 12px; border-radius: 999px;
   backdrop-filter: blur(6px);
@@ -208,3 +209,13 @@ kbd { font: inherit; font-size: .9em; padding: 1px 7px; border: 1px solid var(--
 .release .tag { font-size: 13px; }
 .release .en { color: var(--muted); font-size: 15px; }
 .release .dl-old { font-size: 14px; margin: 0; }
+
+/* Language menu in the header */
+.lang-select {
+  font: inherit; font-size: 14px; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px 28px 6px 10px; min-height: 36px;
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7385' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; background-size: 14px;
+}
+.lang-select:hover { background-color: var(--bg-soft); }
