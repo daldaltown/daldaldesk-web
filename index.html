@@ -153,7 +153,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>무료 다운로드</h2>
-        <p>연결하려는 컴퓨터마다 설치하십시오. 새 버전은 한 대에만 설치하면 나머지 컴퓨터가 자동으로 따라 업데이트합니다.</p>
+        <p>연결하려는 컴퓨터마다 설치하십시오. 설치한 뒤에는 새 버전이 나오면 각 컴퓨터가 자동으로 업데이트합니다.</p>
       </div>
       <div class="downloads">
         <div class="dl main">
@@ -161,6 +161,7 @@
           <h3>Windows</h3>
           <p>Windows 10(2004 이상)·11, 64비트. 설치 프로그램 하나로 원격 제어와 원격 접속을 모두 지원합니다.</p>
           <a class="btn btn-primary" href="https://github.com/daldaltown/peerdesk-web/releases/latest/download/PeerDesk-Setup.exe">설치 파일 받기</a>
+          <p class="ver">버전 <span id="latest-version">0.9.16</span> · <a href="releases.html">변경 내역</a></p>
         </div>
         <div class="dl">
           <span class="tag">베타</span>
@@ -205,7 +206,7 @@
         </details>
         <details name="faq">
           <summary>문의는 어디로 합니까?</summary>
-          <p><a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 보내 주십시오. 프로그램의 '문제 보고' 버튼을 누르면 원인 파악에 필요한 기록이 사용자의 Google 드라이브에 저장되어 함께 보내기 편합니다.</p>
+          <p><a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 보내 주십시오. 프로그램의 <b>설정 → 문제 보고</b>를 누르면 원인 파악에 필요한 기록이 한 폴더에 모입니다(구글 드라이브 앱이 있으면 내 드라이브\PeerDesk, 없으면 바탕 화면). 그 폴더를 압축해 보내 주십시오.</p>
         </details>
       </div>
     </div>
@@ -221,10 +222,21 @@
     </div>
     <nav aria-label="바닥글 메뉴">
       <a href="guide.html">사용 안내</a>
+      <a href="releases.html">변경 내역</a>
       <a href="app/">웹으로 제어</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
   </div>
 </footer>
+<script>
+// The version shown follows the latest release; the number above is the fallback.
+fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => {
+    const v = j && /^v?(\d+(\.\d+)+)$/.exec(j.tag_name || "");
+    if (v) document.getElementById("latest-version").textContent = v[1];
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
