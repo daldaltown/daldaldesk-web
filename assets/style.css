@@ -215,8 +215,8 @@ kbd { font: inherit; font-size: .9em; padding: 1px 7px; border: 1px solid var(--
 
 /* Download version line and release notes */
 .dl .ver { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-.release { border-top: 1px solid var(--line); margin-top: 32px; }
-.release h2 { font-size: 24px; margin: 20px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.release { border-top: 1px solid var(--line); margin-top: 28px; padding-block: 0; }
+.doc .release h2 { font-size: 24px; margin: 24px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
 .release h2 time { font-size: 15px; font-weight: 400; color: var(--muted); }
 .release .tag { font-size: 13px; }
 .release .en { color: var(--muted); font-size: 15px; }
