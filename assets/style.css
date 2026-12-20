@@ -155,7 +155,7 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .panel ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; color: #b8c2d8; }
 
 /* Download */
-.downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
 .dl { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .dl.main { border: 2px solid var(--accent); box-shadow: 0 20px 40px -24px rgb(47 107 255 / .5); }
 .dl p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
@@ -203,6 +203,10 @@ kbd { font: inherit; font-size: .9em; padding: 1px 7px; border: 1px solid var(--
 
 /* Download version line and release notes */
 .dl .ver { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+/* Buttons stay on one line and line up across the cards, with or without a line below. */
+.dl .btn { white-space: nowrap; padding-inline: 14px; font-size: 15px; }
+.dl p.ver { flex: 0 0 auto; min-height: 22px; }
+.dl:not(:has(.ver))::after { content: ""; display: block; height: 34px; }
 .release { border-top: 1px solid var(--line); margin-top: 28px; padding-block: 0; }
 .doc .release h2 { font-size: 24px; margin: 24px 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
 .release h2 time { font-size: 15px; font-weight: 400; color: var(--muted); }
