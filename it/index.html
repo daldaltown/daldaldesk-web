@@ -27,6 +27,7 @@
 <a href="#security">Sicurezza</a>
 <a href="guide.html">Guida all'uso</a>
 <a href="../app/?lang=it">Controllo web</a>
+<a href="#beta">Richiedi la beta</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../">한국어</option><option data-lang="en" value="../en/">English</option><option data-lang="ja" value="../ja/">日本語</option><option data-lang="zh-CN" value="../zh-CN/">简体中文</option><option data-lang="zh-TW" value="../zh-TW/">繁體中文</option><option data-lang="es" value="../es/">Español</option><option data-lang="fr" value="../fr/">Français</option><option data-lang="de" value="../de/">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/">Português (Brasil)</option><option data-lang="it" selected="" value="../it/">Italiano</option><option data-lang="ru" value="../ru/">Русский</option><option data-lang="vi" value="../vi/">Tiếng Việt</option><option data-lang="th" value="../th/">ไทย</option><option data-lang="id" value="../id/">Bahasa Indonesia</option><option data-lang="tr" value="../tr/">Türkçe</option><option data-lang="pl" value="../pl/">Polski</option><option data-lang="nl" value="../nl/">Nederlands</option></select>
 <a class="btn btn-primary btn-small" href="#download">Download gratuito</a>
 </div>
@@ -176,7 +177,52 @@
 <a class="btn btn-ghost" href="../app/?lang=it">Usa nel browser</a>
 </div>
 </div>
+<p class="fineprint"><b>Avviso beta:</b> per accedere con un account Google, <a href="#beta">richiedi prima l'accesso</a>. La connessione con codice, lo strumento di assistenza remota e il controllo web funzionano senza richiesta.</p>
 <p class="fineprint">Se al primo avvio compare la finestra «Windows ha protetto il PC», fai clic su <b>Ulteriori informazioni → Esegui comunque</b>. Per i dettagli consulta la <a href="guide.html#install">guida all'uso</a>.</p>
+</div>
+</section>
+<section id="beta">
+<div class="wrap">
+<div class="section-head">
+<h2>Richiedi l'accesso alla beta</h2>
+<p>PeerDesk è in beta. In base alle norme di Google, durante la beta possono accedere a PeerDesk solo gli account Google registrati in anticipo da Daldaltown. Inviaci l'account Google che userai: ti avviseremo via email appena sarà registrato.</p>
+</div>
+<div class="beta">
+<div class="beta-info">
+<h3>Richiede una richiesta</h3>
+<ul>
+<li>Accedere con un account Google per collegare automaticamente i tuoi computer</li>
+</ul>
+<h3>Funziona subito, senza richiesta</h3>
+<ul>
+<li>Connessione con codice e numero monouso (senza account)</li>
+<li>Strumento di assistenza remota</li>
+<li>Controllo web da telefono o browser</li>
+</ul>
+<p class="fineprint">Durante la beta il numero di account registrabili è limitato, quindi le richieste vengono registrate in ordine di arrivo.</p>
+</div>
+<form class="beta-form" id="beta-form">
+<label for="beta-email">Account Google da usare</label>
+<span class="hint" id="beta-email-hint">es. name@gmail.com</span>
+<input aria-describedby="beta-email-hint" autocomplete="email" data-error="beta-email-error" id="beta-email" name="email" required="" spellcheck="false" type="email"/>
+<p class="error-msg" id="beta-email-error">Inserisci un indirizzo email nel formato name@gmail.com.</p>
+<label class="check"><input id="beta-agree" required="" type="checkbox"/> <span>Accetto che questo indirizzo venga usato solo per registrarmi a PeerDesk e avvisarmi della registrazione. (<a href="privacy.html#beta">Informativa sulla privacy</a>)</span></label>
+<button class="btn btn-primary" type="submit">Scrivi l'email di richiesta</button>
+<p class="fineprint">Il pulsante apre la tua app di posta. Controlla il messaggio e invialo.</p>
+<div class="beta-fallback" hidden="" id="beta-fallback">
+<p>Se l'app di posta non si apre, copia il testo qui sotto e invialo a <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
+<pre data-keep="" id="beta-text"></pre>
+<span class="copy"><button class="btn btn-ghost btn-small" id="beta-copy" type="button">Copia testo</button><span class="tip" role="status"></span></span>
+</div>
+<div hidden="">
+<p id="beta-subject">Richiesta di accesso alla beta di PeerDesk</p>
+<p id="beta-body">Vorrei usare la beta di PeerDesk.</p>
+<p id="beta-account">Account Google</p>
+<p id="beta-copied">Copiato</p>
+<p id="beta-copy-failed">Copia non riuscita</p>
+</div>
+</form>
+</div>
 </div>
 </section>
 <section aria-labelledby="faq">
@@ -189,7 +235,7 @@
 </details>
 <details name="faq">
 <summary>Serve una registrazione o un server?</summary>
-<p>No. Basta accedere con l'account Google che hai già. Puoi anche connetterti senza account Google, con un codice e un numero monouso.</p>
+<p>No. Accedi con l'account Google che hai già. Durante la beta, però, devi prima <a href="#beta">richiedere l'accesso</a> per poter accedere. Puoi anche connetterti senza account Google, con un codice e un numero monouso.</p>
 </details>
 <details name="faq">
 <summary>Funziona anche se i router dell'ufficio e di casa sono diversi?</summary>
@@ -235,6 +281,45 @@ fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
     if (v) document.getElementById("latest-version").textContent = v[1];
   })
   .catch(() => {});
+
+// Beta request: compose the request mail in the page's language.
+(() => {
+  const form = document.getElementById("beta-form");
+  const t = id => document.getElementById(id).textContent.trim();
+  const email = document.getElementById("beta-email");
+  // Name the error in aria-describedby only while the field is invalid.
+  const describe = () => {
+    const ids = ["beta-email-hint"];
+    if (email.matches(":user-invalid")) ids.push(email.dataset.error);
+    email.setAttribute("aria-describedby", ids.join(" "));
+    email.setAttribute("aria-invalid", email.matches(":user-invalid"));
+  };
+  email.addEventListener("blur", describe);
+  email.addEventListener("input", describe);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) { describe(); return; }
+    const account = email.value.trim();
+    const body = `${t("beta-body")}\n\n${t("beta-account")}: ${account}\nLanguage: ${document.documentElement.lang}\n`;
+    document.getElementById("beta-text").textContent = body;
+    document.getElementById("beta-fallback").hidden = false;
+    location.href = "mailto:info@daldaltown.com?subject=" +
+      encodeURIComponent(t("beta-subject")) + "&body=" + encodeURIComponent(body);
+  });
+  const button = document.getElementById("beta-copy");
+  let timer;
+  button.addEventListener("click", async () => {
+    const tip = button.nextElementSibling;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(document.getElementById("beta-text").innerText.trim());
+    } catch { ok = false; }
+    clearTimeout(timer);
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = t(ok ? "beta-copied" : "beta-copy-failed")));
+    timer = setTimeout(() => (tip.textContent = ""), 2000);
+  });
+})();
 </script>
 </body>
 </html>

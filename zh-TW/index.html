@@ -27,6 +27,7 @@
 <a href="#security">安全</a>
 <a href="guide.html">使用指南</a>
 <a href="../app/?lang=zh-TW">網頁控制</a>
+<a href="#beta">申請測試版</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../">한국어</option><option data-lang="en" value="../en/">English</option><option data-lang="ja" value="../ja/">日本語</option><option data-lang="zh-CN" value="../zh-CN/">简体中文</option><option data-lang="zh-TW" selected="" value="../zh-TW/">繁體中文</option><option data-lang="es" value="../es/">Español</option><option data-lang="fr" value="../fr/">Français</option><option data-lang="de" value="../de/">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/">Português (Brasil)</option><option data-lang="it" value="../it/">Italiano</option><option data-lang="ru" value="../ru/">Русский</option><option data-lang="vi" value="../vi/">Tiếng Việt</option><option data-lang="th" value="../th/">ไทย</option><option data-lang="id" value="../id/">Bahasa Indonesia</option><option data-lang="tr" value="../tr/">Türkçe</option><option data-lang="pl" value="../pl/">Polski</option><option data-lang="nl" value="../nl/">Nederlands</option></select>
 <a class="btn btn-primary btn-small" href="#download">免費下載</a>
 </div>
@@ -176,7 +177,52 @@
 <a class="btn btn-ghost" href="../app/?lang=zh-TW">在瀏覽器中使用</a>
 </div>
 </div>
+<p class="fineprint"><b>測試期說明：</b>要用 Google 帳戶登入，需要先<a href="#beta">申請使用</a>。用代碼連線、遠端協助工具和網頁控制不需申請即可使用。</p>
 <p class="fineprint">首次執行時如果出現「Windows 已保護你的電腦」視窗，請點選<b>更多資訊 → 仍要執行</b>。詳情請參閱<a href="guide.html#install">使用指南</a>。</p>
+</div>
+</section>
+<section id="beta">
+<div class="wrap">
+<div class="section-head">
+<h2>申請使用測試版</h2>
+<p>PeerDesk 目前處於測試期。依據 Google 的政策，測試期間只有 Daldaltown 事先登錄的 Google 帳戶才能登入 PeerDesk。請將要使用的 Google 帳戶寄給我們，登錄完成後會以電子郵件通知您。</p>
+</div>
+<div class="beta">
+<div class="beta-info">
+<h3>需要申請的功能</h3>
+<ul>
+<li>用 Google 帳戶登入，讓自己的電腦之間自動連線</li>
+</ul>
+<h3>不需申請即可使用的功能</h3>
+<ul>
+<li>用代碼和一次性號碼連線（不需帳戶）</li>
+<li>遠端協助工具</li>
+<li>在手機或瀏覽器上透過網頁控制</li>
+</ul>
+<p class="fineprint">測試期間可登錄的帳戶數量有限，將依申請順序登錄。</p>
+</div>
+<form class="beta-form" id="beta-form">
+<label for="beta-email">要使用的 Google 帳戶</label>
+<span class="hint" id="beta-email-hint">例如：name@gmail.com</span>
+<input aria-describedby="beta-email-hint" autocomplete="email" data-error="beta-email-error" id="beta-email" name="email" required="" spellcheck="false" type="email"/>
+<p class="error-msg" id="beta-email-error">請依 name@gmail.com 的格式輸入電子郵件地址。</p>
+<label class="check"><input id="beta-agree" required="" type="checkbox"/> <span>我同意此地址僅用於登錄使用 PeerDesk 及寄送登錄通知。（<a href="privacy.html#beta">隱私權政策</a>）</span></label>
+<button class="btn btn-primary" type="submit">撰寫申請郵件</button>
+<p class="fineprint">按下按鈕會開啟郵件程式。請確認內容後寄出。</p>
+<div class="beta-fallback" hidden="" id="beta-fallback">
+<p>如果郵件程式沒有開啟，請複製下方內容並寄到 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>。</p>
+<pre data-keep="" id="beta-text"></pre>
+<span class="copy"><button class="btn btn-ghost btn-small" id="beta-copy" type="button">複製內容</button><span class="tip" role="status"></span></span>
+</div>
+<div hidden="">
+<p id="beta-subject">PeerDesk 測試版使用申請</p>
+<p id="beta-body">我想申請使用 PeerDesk 測試版。</p>
+<p id="beta-account">Google 帳戶</p>
+<p id="beta-copied">已複製</p>
+<p id="beta-copy-failed">無法複製</p>
+</div>
+</form>
+</div>
 </div>
 </section>
 <section aria-labelledby="faq">
@@ -189,7 +235,7 @@
 </details>
 <details name="faq">
 <summary>需要註冊會員或另設伺服器嗎？</summary>
-<p>不需要。使用您現有的 Google 帳號登入即可。沒有 Google 帳號時，也可以透過代碼和一次性號碼進行連線。</p>
+<p>不需要。用您現有的 Google 帳戶登入即可。不過測試期間需要先<a href="#beta">申請使用</a>才能登入。也可以不用 Google 帳戶，透過代碼和一次性號碼連線。</p>
 </details>
 <details name="faq">
 <summary>公司和家裡的路由器不同，也能連線嗎？</summary>
@@ -235,6 +281,45 @@ fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
     if (v) document.getElementById("latest-version").textContent = v[1];
   })
   .catch(() => {});
+
+// Beta request: compose the request mail in the page's language.
+(() => {
+  const form = document.getElementById("beta-form");
+  const t = id => document.getElementById(id).textContent.trim();
+  const email = document.getElementById("beta-email");
+  // Name the error in aria-describedby only while the field is invalid.
+  const describe = () => {
+    const ids = ["beta-email-hint"];
+    if (email.matches(":user-invalid")) ids.push(email.dataset.error);
+    email.setAttribute("aria-describedby", ids.join(" "));
+    email.setAttribute("aria-invalid", email.matches(":user-invalid"));
+  };
+  email.addEventListener("blur", describe);
+  email.addEventListener("input", describe);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) { describe(); return; }
+    const account = email.value.trim();
+    const body = `${t("beta-body")}\n\n${t("beta-account")}: ${account}\nLanguage: ${document.documentElement.lang}\n`;
+    document.getElementById("beta-text").textContent = body;
+    document.getElementById("beta-fallback").hidden = false;
+    location.href = "mailto:info@daldaltown.com?subject=" +
+      encodeURIComponent(t("beta-subject")) + "&body=" + encodeURIComponent(body);
+  });
+  const button = document.getElementById("beta-copy");
+  let timer;
+  button.addEventListener("click", async () => {
+    const tip = button.nextElementSibling;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(document.getElementById("beta-text").innerText.trim());
+    } catch { ok = false; }
+    clearTimeout(timer);
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = t(ok ? "beta-copied" : "beta-copy-failed")));
+    timer = setTimeout(() => (tip.textContent = ""), 2000);
+  });
+})();
 </script>
 </body>
 </html>

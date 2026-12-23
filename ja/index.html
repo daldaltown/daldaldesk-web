@@ -27,6 +27,7 @@
 <a href="#security">セキュリティ</a>
 <a href="guide.html">使い方ガイド</a>
 <a href="../app/?lang=ja">Web コントロール</a>
+<a href="#beta">ベータ申込み</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../">한국어</option><option data-lang="en" value="../en/">English</option><option data-lang="ja" selected="" value="../ja/">日本語</option><option data-lang="zh-CN" value="../zh-CN/">简体中文</option><option data-lang="zh-TW" value="../zh-TW/">繁體中文</option><option data-lang="es" value="../es/">Español</option><option data-lang="fr" value="../fr/">Français</option><option data-lang="de" value="../de/">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/">Português (Brasil)</option><option data-lang="it" value="../it/">Italiano</option><option data-lang="ru" value="../ru/">Русский</option><option data-lang="vi" value="../vi/">Tiếng Việt</option><option data-lang="th" value="../th/">ไทย</option><option data-lang="id" value="../id/">Bahasa Indonesia</option><option data-lang="tr" value="../tr/">Türkçe</option><option data-lang="pl" value="../pl/">Polski</option><option data-lang="nl" value="../nl/">Nederlands</option></select>
 <a class="btn btn-primary btn-small" href="#download">無料ダウンロード</a>
 </div>
@@ -176,7 +177,52 @@
 <a class="btn btn-ghost" href="../app/?lang=ja">ブラウザーで使う</a>
 </div>
 </div>
+<p class="fineprint"><b>ベータ期間のお知らせ:</b> Google アカウントでログインするには、先に<a href="#beta">利用申込み</a>が必要です。コードで接続、リモートサポートツール、Web で操作は申込みなしで使えます。</p>
 <p class="fineprint">初めて実行したときに「Windows によって PC が保護されました」というウィンドウが表示された場合は、<b>詳細情報 → 実行</b>をクリックしてください。詳しくは<a href="guide.html#install">使い方ガイド</a>をご覧ください。</p>
+</div>
+</section>
+<section id="beta">
+<div class="wrap">
+<div class="section-head">
+<h2>ベータ利用の申込み</h2>
+<p>PeerDesk は現在ベータ期間です。Google のポリシーにより、ベータ期間中は Daldaltown が事前に登録した Google アカウントだけが PeerDesk にログインできます。使用する Google アカウントをお送りいただければ、登録後にメールでお知らせします。</p>
+</div>
+<div class="beta">
+<div class="beta-info">
+<h3>申込みが必要な機能</h3>
+<ul>
+<li>Google アカウントでログインし、自分のコンピューター同士を自動で接続する機能</li>
+</ul>
+<h3>申込みなしですぐ使える機能</h3>
+<ul>
+<li>コードとワンタイム番号で接続(アカウント不要)</li>
+<li>リモートサポートツール</li>
+<li>スマートフォンやブラウザーから Web で操作</li>
+</ul>
+<p class="fineprint">ベータ期間中は登録できるアカウント数に上限があるため、申込み順に登録します。</p>
+</div>
+<form class="beta-form" id="beta-form">
+<label for="beta-email">使用する Google アカウント</label>
+<span class="hint" id="beta-email-hint">例: name@gmail.com</span>
+<input aria-describedby="beta-email-hint" autocomplete="email" data-error="beta-email-error" id="beta-email" name="email" required="" spellcheck="false" type="email"/>
+<p class="error-msg" id="beta-email-error">メールアドレスを name@gmail.com の形式で入力してください。</p>
+<label class="check"><input id="beta-agree" required="" type="checkbox"/> <span>このアドレスを PeerDesk の利用登録と登録のお知らせにのみ使うことに同意します。(<a href="privacy.html#beta">プライバシーポリシー</a>)</span></label>
+<button class="btn btn-primary" type="submit">申込みメールを作成</button>
+<p class="fineprint">ボタンを押すとメールアプリが開きます。内容を確認してから送信してください。</p>
+<div class="beta-fallback" hidden="" id="beta-fallback">
+<p>メールアプリが開かない場合は、下の内容をコピーして <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> へ送ってください。</p>
+<pre data-keep="" id="beta-text"></pre>
+<span class="copy"><button class="btn btn-ghost btn-small" id="beta-copy" type="button">内容をコピー</button><span class="tip" role="status"></span></span>
+</div>
+<div hidden="">
+<p id="beta-subject">PeerDesk ベータ利用の申込み</p>
+<p id="beta-body">PeerDesk ベータの利用を申し込みます。</p>
+<p id="beta-account">Google アカウント</p>
+<p id="beta-copied">コピーしました</p>
+<p id="beta-copy-failed">コピーできませんでした</p>
+</div>
+</form>
+</div>
 </div>
 </section>
 <section aria-labelledby="faq">
@@ -189,7 +235,7 @@
 </details>
 <details name="faq">
 <summary>会員登録や専用のサーバーは必要ですか?</summary>
-<p>必要ありません。お持ちの Google アカウントでサインインするだけです。Google アカウントがなくても、コードとワンタイム番号で接続できます。</p>
+<p>不要です。お持ちの Google アカウントでログインするだけです。ただしベータ期間中は、先に<a href="#beta">利用申込み</a>をしていただく必要があります。Google アカウントなしで、コードとワンタイム番号で接続することもできます。</p>
 </details>
 <details name="faq">
 <summary>会社と自宅でルーターが違っても接続できますか?</summary>
@@ -235,6 +281,45 @@ fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
     if (v) document.getElementById("latest-version").textContent = v[1];
   })
   .catch(() => {});
+
+// Beta request: compose the request mail in the page's language.
+(() => {
+  const form = document.getElementById("beta-form");
+  const t = id => document.getElementById(id).textContent.trim();
+  const email = document.getElementById("beta-email");
+  // Name the error in aria-describedby only while the field is invalid.
+  const describe = () => {
+    const ids = ["beta-email-hint"];
+    if (email.matches(":user-invalid")) ids.push(email.dataset.error);
+    email.setAttribute("aria-describedby", ids.join(" "));
+    email.setAttribute("aria-invalid", email.matches(":user-invalid"));
+  };
+  email.addEventListener("blur", describe);
+  email.addEventListener("input", describe);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) { describe(); return; }
+    const account = email.value.trim();
+    const body = `${t("beta-body")}\n\n${t("beta-account")}: ${account}\nLanguage: ${document.documentElement.lang}\n`;
+    document.getElementById("beta-text").textContent = body;
+    document.getElementById("beta-fallback").hidden = false;
+    location.href = "mailto:info@daldaltown.com?subject=" +
+      encodeURIComponent(t("beta-subject")) + "&body=" + encodeURIComponent(body);
+  });
+  const button = document.getElementById("beta-copy");
+  let timer;
+  button.addEventListener("click", async () => {
+    const tip = button.nextElementSibling;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(document.getElementById("beta-text").innerText.trim());
+    } catch { ok = false; }
+    clearTimeout(timer);
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = t(ok ? "beta-copied" : "beta-copy-failed")));
+    timer = setTimeout(() => (tip.textContent = ""), 2000);
+  });
+})();
 </script>
 </body>
 </html>
