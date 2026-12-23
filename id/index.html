@@ -27,6 +27,7 @@
 <a href="#security">Keamanan</a>
 <a href="guide.html">Panduan</a>
 <a href="../app/?lang=id">Kontrol via web</a>
+<a href="#beta">Daftar beta</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../">한국어</option><option data-lang="en" value="../en/">English</option><option data-lang="ja" value="../ja/">日本語</option><option data-lang="zh-CN" value="../zh-CN/">简体中文</option><option data-lang="zh-TW" value="../zh-TW/">繁體中文</option><option data-lang="es" value="../es/">Español</option><option data-lang="fr" value="../fr/">Français</option><option data-lang="de" value="../de/">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/">Português (Brasil)</option><option data-lang="it" value="../it/">Italiano</option><option data-lang="ru" value="../ru/">Русский</option><option data-lang="vi" value="../vi/">Tiếng Việt</option><option data-lang="th" value="../th/">ไทย</option><option data-lang="id" selected="" value="../id/">Bahasa Indonesia</option><option data-lang="tr" value="../tr/">Türkçe</option><option data-lang="pl" value="../pl/">Polski</option><option data-lang="nl" value="../nl/">Nederlands</option></select>
 <a class="btn btn-primary btn-small" href="#download">Unduh gratis</a>
 </div>
@@ -176,7 +177,52 @@
 <a class="btn btn-ghost" href="../app/?lang=id">Gunakan di browser</a>
 </div>
 </div>
+<p class="fineprint"><b>Info beta:</b> untuk masuk dengan akun Google, <a href="#beta">ajukan akses</a> terlebih dahulu. Menghubungkan dengan kode, alat dukungan jarak jauh, dan kontrol web dapat dipakai tanpa pengajuan.</p>
 <p class="fineprint">Jika jendela "Windows melindungi PC Anda" muncul saat pertama kali dijalankan, klik <b>Informasi selengkapnya → Tetap jalankan</b>. Untuk detailnya, lihat <a href="guide.html#install">Panduan</a>.</p>
+</div>
+</section>
+<section id="beta">
+<div class="wrap">
+<div class="section-head">
+<h2>Ajukan akses beta</h2>
+<p>PeerDesk sedang dalam tahap beta. Sesuai kebijakan Google, selama beta hanya akun Google yang telah didaftarkan sebelumnya oleh Daldaltown yang dapat masuk ke PeerDesk. Kirimkan akun Google yang akan Anda gunakan, dan kami akan memberi tahu lewat email setelah akun didaftarkan.</p>
+</div>
+<div class="beta">
+<div class="beta-info">
+<h3>Perlu pengajuan</h3>
+<ul>
+<li>Masuk dengan akun Google untuk menghubungkan komputer Anda secara otomatis</li>
+</ul>
+<h3>Langsung bisa dipakai, tanpa pengajuan</h3>
+<ul>
+<li>Menghubungkan dengan kode dan nomor sekali pakai (tanpa akun)</li>
+<li>Alat bantuan jarak jauh</li>
+<li>Kontrol web dari ponsel atau browser</li>
+</ul>
+<p class="fineprint">Jumlah akun yang dapat didaftarkan selama beta terbatas, jadi pengajuan didaftarkan sesuai urutan masuk.</p>
+</div>
+<form class="beta-form" id="beta-form">
+<label for="beta-email">Akun Google yang akan digunakan</label>
+<span class="hint" id="beta-email-hint">mis. name@gmail.com</span>
+<input aria-describedby="beta-email-hint" autocomplete="email" data-error="beta-email-error" id="beta-email" name="email" required="" spellcheck="false" type="email"/>
+<p class="error-msg" id="beta-email-error">Masukkan alamat email dengan format name@gmail.com.</p>
+<label class="check"><input id="beta-agree" required="" type="checkbox"/> <span>Saya setuju alamat ini hanya digunakan untuk mendaftarkan saya ke PeerDesk dan memberi tahu hasil pendaftaran. (<a href="privacy.html#beta">Kebijakan privasi</a>)</span></label>
+<button class="btn btn-primary" type="submit">Tulis email pengajuan</button>
+<p class="fineprint">Tombol ini membuka aplikasi email Anda. Periksa isinya, lalu kirim.</p>
+<div class="beta-fallback" hidden="" id="beta-fallback">
+<p>Jika aplikasi email tidak terbuka, salin teks di bawah dan kirimkan ke <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
+<pre data-keep="" id="beta-text"></pre>
+<span class="copy"><button class="btn btn-ghost btn-small" id="beta-copy" type="button">Salin teks</button><span class="tip" role="status"></span></span>
+</div>
+<div hidden="">
+<p id="beta-subject">Pengajuan akses beta PeerDesk</p>
+<p id="beta-body">Saya ingin menggunakan PeerDesk versi beta.</p>
+<p id="beta-account">Akun Google</p>
+<p id="beta-copied">Disalin</p>
+<p id="beta-copy-failed">Gagal menyalin</p>
+</div>
+</form>
+</div>
 </div>
 </section>
 <section aria-labelledby="faq">
@@ -189,7 +235,7 @@
 </details>
 <details name="faq">
 <summary>Apakah saya perlu mendaftar atau menggunakan server tersendiri?</summary>
-<p>Tidak perlu. Cukup masuk dengan akun Google yang Anda miliki. Anda juga dapat terhubung tanpa akun Google, menggunakan kode dan nomor sekali pakai.</p>
+<p>Tidak. Anda cukup masuk dengan akun Google yang sudah Anda miliki. Namun selama beta, Anda perlu <a href="#beta">mengajukan akses</a> terlebih dahulu agar bisa masuk. Anda juga dapat terhubung tanpa akun Google, dengan kode dan nomor sekali pakai.</p>
 </details>
 <details name="faq">
 <summary>Apakah tetap terhubung jika router di kantor dan di rumah berbeda?</summary>
@@ -235,6 +281,45 @@ fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
     if (v) document.getElementById("latest-version").textContent = v[1];
   })
   .catch(() => {});
+
+// Beta request: compose the request mail in the page's language.
+(() => {
+  const form = document.getElementById("beta-form");
+  const t = id => document.getElementById(id).textContent.trim();
+  const email = document.getElementById("beta-email");
+  // Name the error in aria-describedby only while the field is invalid.
+  const describe = () => {
+    const ids = ["beta-email-hint"];
+    if (email.matches(":user-invalid")) ids.push(email.dataset.error);
+    email.setAttribute("aria-describedby", ids.join(" "));
+    email.setAttribute("aria-invalid", email.matches(":user-invalid"));
+  };
+  email.addEventListener("blur", describe);
+  email.addEventListener("input", describe);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) { describe(); return; }
+    const account = email.value.trim();
+    const body = `${t("beta-body")}\n\n${t("beta-account")}: ${account}\nLanguage: ${document.documentElement.lang}\n`;
+    document.getElementById("beta-text").textContent = body;
+    document.getElementById("beta-fallback").hidden = false;
+    location.href = "mailto:info@daldaltown.com?subject=" +
+      encodeURIComponent(t("beta-subject")) + "&body=" + encodeURIComponent(body);
+  });
+  const button = document.getElementById("beta-copy");
+  let timer;
+  button.addEventListener("click", async () => {
+    const tip = button.nextElementSibling;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(document.getElementById("beta-text").innerText.trim());
+    } catch { ok = false; }
+    clearTimeout(timer);
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = t(ok ? "beta-copied" : "beta-copy-failed")));
+    timer = setTimeout(() => (tip.textContent = ""), 2000);
+  });
+})();
 </script>
 </body>
 </html>

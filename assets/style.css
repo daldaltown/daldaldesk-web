@@ -223,3 +223,26 @@ kbd { font: inherit; font-size: .9em; padding: 1px 7px; border: 1px solid var(--
   background-repeat: no-repeat; background-position: right 8px center; background-size: 14px;
 }
 .lang-select:hover { background-color: var(--bg-soft); }
+
+/* Beta request */
+.beta { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.beta-info h3 { margin: 0 0 8px; font-size: 18px; }
+.beta-info ul { margin: 0 0 20px; padding-left: 20px; color: var(--muted); }
+.beta-info .fineprint { margin-top: 0; }
+.beta-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+.beta-form > label:first-child { font-weight: 700; }
+.beta-form .hint { color: var(--muted); font-size: 14px; }
+.beta-form input[type=email] { font: inherit; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; }
+.beta-form input[type=email]:user-invalid { border-color: #d93025; background: #fce8e6; }
+.beta-form input[type=email]:user-valid { border-color: #188038; }
+.beta-form .error-msg { display: none; margin: 0; color: #b3261e; font-size: 14px; }
+.beta-form input:user-invalid + .error-msg { display: block; }
+.beta-form .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--muted); margin: 8px 0; }
+.beta-form .check input { margin-top: 4px; min-inline-size: 18px; min-block-size: 18px; }
+.beta-form .btn { align-self: flex-start; }
+.beta-form .fineprint { margin: 0; }
+.beta-fallback { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px; }
+.beta-fallback p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.beta-fallback pre { white-space: pre-wrap; font-family: inherit; background: var(--bg-soft); border-radius: 10px; padding: 12px; font-size: 14px; margin: 0 0 8px; }
+.copy { display: inline-flex; align-items: center; gap: 10px; }
+.copy .tip { font-size: 14px; color: var(--muted); }

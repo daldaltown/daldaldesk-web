@@ -27,6 +27,7 @@
 <a href="#security">Bảo mật</a>
 <a href="guide.html">Hướng dẫn</a>
 <a href="../app/?lang=vi">Điều khiển qua web</a>
+<a href="#beta">Đăng ký bản beta</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../">한국어</option><option data-lang="en" value="../en/">English</option><option data-lang="ja" value="../ja/">日本語</option><option data-lang="zh-CN" value="../zh-CN/">简体中文</option><option data-lang="zh-TW" value="../zh-TW/">繁體中文</option><option data-lang="es" value="../es/">Español</option><option data-lang="fr" value="../fr/">Français</option><option data-lang="de" value="../de/">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/">Português (Brasil)</option><option data-lang="it" value="../it/">Italiano</option><option data-lang="ru" value="../ru/">Русский</option><option data-lang="vi" selected="" value="../vi/">Tiếng Việt</option><option data-lang="th" value="../th/">ไทย</option><option data-lang="id" value="../id/">Bahasa Indonesia</option><option data-lang="tr" value="../tr/">Türkçe</option><option data-lang="pl" value="../pl/">Polski</option><option data-lang="nl" value="../nl/">Nederlands</option></select>
 <a class="btn btn-primary btn-small" href="#download">Tải xuống miễn phí</a>
 </div>
@@ -176,7 +177,52 @@
 <a class="btn btn-ghost" href="../app/?lang=vi">Dùng trong trình duyệt</a>
 </div>
 </div>
+<p class="fineprint"><b>Thông báo bản beta:</b> để đăng nhập bằng tài khoản Google, vui lòng <a href="#beta">đăng ký sử dụng</a> trước. Kết nối bằng mã, công cụ hỗ trợ từ xa và điều khiển qua web dùng được mà không cần đăng ký.</p>
 <p class="fineprint">Nếu cửa sổ "Windows đã bảo vệ PC của bạn" xuất hiện khi chạy lần đầu, hãy nhấn <b>Thông tin khác → Vẫn chạy</b>. Xem thêm tại <a href="guide.html#install">Hướng dẫn</a>.</p>
+</div>
+</section>
+<section id="beta">
+<div class="wrap">
+<div class="section-head">
+<h2>Đăng ký dùng bản beta</h2>
+<p>PeerDesk đang trong giai đoạn beta. Theo chính sách của Google, trong giai đoạn beta chỉ những tài khoản Google được Daldaltown đăng ký trước mới đăng nhập được vào PeerDesk. Hãy gửi cho chúng tôi tài khoản Google bạn sẽ dùng, chúng tôi sẽ báo qua email sau khi đăng ký xong.</p>
+</div>
+<div class="beta">
+<div class="beta-info">
+<h3>Cần đăng ký</h3>
+<ul>
+<li>Đăng nhập bằng tài khoản Google để tự động kết nối các máy tính của bạn</li>
+</ul>
+<h3>Dùng ngay, không cần đăng ký</h3>
+<ul>
+<li>Kết nối bằng mã và số dùng một lần (không cần tài khoản)</li>
+<li>Công cụ hỗ trợ từ xa</li>
+<li>Điều khiển qua web từ điện thoại hoặc trình duyệt</li>
+</ul>
+<p class="fineprint">Trong giai đoạn beta, số tài khoản có thể đăng ký bị giới hạn nên chúng tôi đăng ký theo thứ tự nhận yêu cầu.</p>
+</div>
+<form class="beta-form" id="beta-form">
+<label for="beta-email">Tài khoản Google sẽ dùng</label>
+<span class="hint" id="beta-email-hint">VD: name@gmail.com</span>
+<input aria-describedby="beta-email-hint" autocomplete="email" data-error="beta-email-error" id="beta-email" name="email" required="" spellcheck="false" type="email"/>
+<p class="error-msg" id="beta-email-error">Nhập địa chỉ email theo định dạng name@gmail.com.</p>
+<label class="check"><input id="beta-agree" required="" type="checkbox"/> <span>Tôi đồng ý để địa chỉ này chỉ được dùng để đăng ký sử dụng PeerDesk và thông báo kết quả đăng ký. (<a href="privacy.html#beta">Chính sách quyền riêng tư</a>)</span></label>
+<button class="btn btn-primary" type="submit">Soạn email đăng ký</button>
+<p class="fineprint">Nút này sẽ mở ứng dụng email. Hãy kiểm tra nội dung rồi gửi.</p>
+<div class="beta-fallback" hidden="" id="beta-fallback">
+<p>Nếu ứng dụng email không mở, hãy sao chép nội dung bên dưới và gửi đến <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
+<pre data-keep="" id="beta-text"></pre>
+<span class="copy"><button class="btn btn-ghost btn-small" id="beta-copy" type="button">Sao chép nội dung</button><span class="tip" role="status"></span></span>
+</div>
+<div hidden="">
+<p id="beta-subject">Đăng ký dùng PeerDesk bản beta</p>
+<p id="beta-body">Tôi muốn dùng PeerDesk bản beta.</p>
+<p id="beta-account">Tài khoản Google</p>
+<p id="beta-copied">Đã sao chép</p>
+<p id="beta-copy-failed">Không sao chép được</p>
+</div>
+</form>
+</div>
 </div>
 </section>
 <section aria-labelledby="faq">
@@ -189,7 +235,7 @@
 </details>
 <details name="faq">
 <summary>Có cần đăng ký thành viên hoặc máy chủ riêng không?</summary>
-<p>Không cần. Bạn chỉ cần đăng nhập bằng tài khoản Google đang có. Bạn cũng có thể kết nối bằng mã và số dùng một lần mà không cần tài khoản Google.</p>
+<p>Không. Bạn đăng nhập bằng tài khoản Google sẵn có. Tuy nhiên trong giai đoạn beta, bạn cần <a href="#beta">đăng ký sử dụng</a> trước rồi mới đăng nhập được. Bạn cũng có thể kết nối không cần tài khoản Google, bằng mã và số dùng một lần.</p>
 </details>
 <details name="faq">
 <summary>Có kết nối được khi bộ định tuyến ở công ty và ở nhà khác nhau không?</summary>
@@ -235,6 +281,45 @@ fetch("https://api.github.com/repos/daldaltown/peerdesk-web/releases/latest")
     if (v) document.getElementById("latest-version").textContent = v[1];
   })
   .catch(() => {});
+
+// Beta request: compose the request mail in the page's language.
+(() => {
+  const form = document.getElementById("beta-form");
+  const t = id => document.getElementById(id).textContent.trim();
+  const email = document.getElementById("beta-email");
+  // Name the error in aria-describedby only while the field is invalid.
+  const describe = () => {
+    const ids = ["beta-email-hint"];
+    if (email.matches(":user-invalid")) ids.push(email.dataset.error);
+    email.setAttribute("aria-describedby", ids.join(" "));
+    email.setAttribute("aria-invalid", email.matches(":user-invalid"));
+  };
+  email.addEventListener("blur", describe);
+  email.addEventListener("input", describe);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) { describe(); return; }
+    const account = email.value.trim();
+    const body = `${t("beta-body")}\n\n${t("beta-account")}: ${account}\nLanguage: ${document.documentElement.lang}\n`;
+    document.getElementById("beta-text").textContent = body;
+    document.getElementById("beta-fallback").hidden = false;
+    location.href = "mailto:info@daldaltown.com?subject=" +
+      encodeURIComponent(t("beta-subject")) + "&body=" + encodeURIComponent(body);
+  });
+  const button = document.getElementById("beta-copy");
+  let timer;
+  button.addEventListener("click", async () => {
+    const tip = button.nextElementSibling;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(document.getElementById("beta-text").innerText.trim());
+    } catch { ok = false; }
+    clearTimeout(timer);
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = t(ok ? "beta-copied" : "beta-copy-failed")));
+    timer = setTimeout(() => (tip.textContent = ""), 2000);
+  });
+})();
 </script>
 </body>
 </html>
