@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -30,8 +30,17 @@
 <main class="wrap doc" id="main">
 <h1>История изменений</h1>
 <p>История изменений daldalDesk по версиям. Установленный daldalDesk получает новые версии автоматически (начиная с 0.9.16). Все установщики также доступны на странице <a href="https://github.com/daldaltown/daldaldesk-web/releases">выпусков GitHub</a>.</p>
+<section class="release" id="v0.9.24">
+<h2>0.9.24 <span class="tag">Последняя</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Веб-управление стало значительно быстрее. После первого подключения через сервер-ретранслятор браузер и удалённый компьютер соединяются напрямую по WebRTC, и изображение и ввод передаются без ретранслятора. При прямом соединении снимается и ограничение качества и частоты кадров (30 кадр/с).</li>
+<li>Индикатор состояния веб-управления показывает, идёт ли соединение «Напрямую» или «Через ретранслятор». В сетях, где прямые соединения заблокированы, оно, как и раньше, идёт через ретранслятор.</li>
+<li>В файле журнала удалённого компьютера теперь указывается, откуда пришли неудачные попытки подключения.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.24">Установщик 0.9.24</a></p>
+</section>
 <section class="release" id="v0.9.23">
-<h2>0.9.23 <span class="tag">Последняя</span> <time datetime="2026-12-23">2026-12-23</time></h2>
+<h2>0.9.23 <time datetime="2026-12-23">2026-12-23</time></h2>
 <ul>
 <li>Во время входа через Google кнопка меняется на «Отменить вход», и его можно сразу прервать, если браузер заблокировал вход.</li>
 <li>Продукт теперь называется daldalDesk. В приложении и на сайте новый логотип, сайт находится по адресу desk.daldaltown.com.</li>
@@ -197,6 +206,7 @@
 <a href="guide.html">Руководство</a>
 <a href="releases.html">История изменений</a>
 <a href="../app/?lang=ru">Веб-управление</a>
+<a href="feedback.html">Отзывы и предложения</a>
 <a href="privacy.html">Политика конфиденциальности</a>
 </nav>
 </div>

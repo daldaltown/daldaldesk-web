@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -30,8 +30,17 @@
 <main class="wrap doc" id="main">
 <h1>Catatan perubahan</h1>
 <p>Catatan perubahan daldalDesk untuk setiap versi. daldalDesk yang terpasang menerima versi baru secara otomatis (mulai 0.9.16). Semua file instalasi juga tersedia di <a href="https://github.com/daldaltown/daldaldesk-web/releases">rilis GitHub</a>.</p>
+<section class="release" id="v0.9.24">
+<h2>0.9.24 <span class="tag">Terbaru</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Kontrol web jauh lebih cepat. Setelah terhubung lebih dulu melalui server relai, browser dan komputer jarak jauh dihubungkan langsung dengan WebRTC, sehingga layar dan input dikirim tanpa melalui relai. Pada koneksi langsung, batas kualitas dan kecepatan bingkai (30 fps) juga dihapus.</li>
+<li>Tampilan status kontrol web menunjukkan apakah koneksi saat ini "Langsung" atau "Melalui relai". Di jaringan yang memblokir koneksi langsung, koneksi tetap melalui relai seperti sebelumnya.</li>
+<li>File log komputer jarak jauh kini juga mencatat asal percobaan koneksi yang gagal.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.24">File instalasi 0.9.24</a></p>
+</section>
 <section class="release" id="v0.9.23">
-<h2>0.9.23 <span class="tag">Terbaru</span> <time datetime="2026-12-23">2026-12-23</time></h2>
+<h2>0.9.23 <time datetime="2026-12-23">2026-12-23</time></h2>
 <ul>
 <li>Saat masuk dengan Google, tombol berubah menjadi "Batalkan masuk", sehingga Anda bisa langsung berhenti jika browser memblokir proses masuk.</li>
 <li>Produk ini sekarang bernama daldalDesk. Aplikasi dan situs web memakai logo baru, dan situs web berada di desk.daldaltown.com.</li>
@@ -197,6 +206,7 @@
 <a href="guide.html">Panduan</a>
 <a href="releases.html">Catatan perubahan</a>
 <a href="../app/?lang=id">Kontrol via web</a>
+<a href="feedback.html">Masukan &amp; ulasan</a>
 <a href="privacy.html">Kebijakan privasi</a>
 </nav>
 </div>

@@ -15,7 +15,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -210,6 +210,24 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="reviews" class="soft" data-reviews-home="" hidden="">
+<div class="wrap">
+<div class="section-head"><h2 id="reviews">Ulasan pengguna</h2>
+<p>Ulasan dari orang-orang yang telah menggunakan daldalDesk.</p></div>
+<div class="reviews" data-limit="3" data-reviews="">
+<p class="reviews-empty" hidden="">Belum ada ulasan yang dipublikasikan. Jadilah yang pertama menulis ulasan.</p>
+</div>
+<div class="review-actions">
+<a class="btn btn-primary" href="feedback.html#write-review">Tulis ulasan</a>
+<a class="btn btn-ghost" href="feedback.html#send-feedback">Kirim masukan</a>
+</div>
+<div class="fb-text" hidden="">
+<p data-msg="anon">Anonim</p>
+<p data-msg="summary">{n} ulasan · rata-rata {avg}</p>
+<p data-msg="reply">Balasan daldalDesk</p>
+</div>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -222,10 +240,12 @@
 <a href="guide.html">Panduan</a>
 <a href="releases.html">Catatan perubahan</a>
 <a href="../app/?lang=id">Kontrol via web</a>
+<a href="feedback.html">Masukan &amp; ulasan</a>
 <a href="privacy.html">Kebijakan privasi</a>
 </nav>
 </div>
 </footer>
+<script defer="" src="../assets/feedback.js?v=36dc5edebc"></script>
 <script>
 // The version shown follows the latest release; the number above is the fallback.
 fetch("https://api.github.com/repos/daldaltown/daldaldesk-web/releases/latest")
