@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=f06962f37b";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=af160c6d18";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -332,6 +332,7 @@ async function startSession(c) {
     S = s;
     sessionSince = Date.now();
     showDisplay(display); // with the chosen quality
+    if (channel) tabSend({ t: "reset", host: c.id }); // tabs left from the last session join again
   } catch (x) {
     if (no !== sessionNo) return;
     S = null;
@@ -1213,7 +1214,7 @@ function fromFollower(m) {
     case "hello": {
       if (!S) { tabSend({ t: "ended", to: m.from, text: L("연결이 끝났습니다.", "The connection has ended.") }); return; }
       tabs.set(m.from, { display: m.display | 0, visible: !!m.visible, seen: Date.now() });
-      tabSend({ t: "ev", to: m.from, e: { type: "welcome", host: document.title, displays, streaming: m.display | 0 } });
+      tabSend({ t: "ev", to: m.from, e: { type: "welcome", id: target?.id, host: document.title, displays, streaming: m.display | 0 } });
       for (const e of shapes.values()) tabSend({ t: "ev", to: m.from, e });
       restream();
       break;
@@ -1319,6 +1320,7 @@ function fromLeader(m) {
       if (m.e.type === "frame" && m.e.display !== display) return;
       if (m.e.type === "welcome") {
         if (m.e.host) document.title = m.e.host;
+        joinTab.host = m.e.id;
         setDisplays(m.e.displays, m.e.streaming);
         return;
       }
@@ -1328,7 +1330,10 @@ function fromLeader(m) {
       lastStats = m.text || "";
       break;
     case "reset":
-      joinTab.hello?.();
+      // The first tab is connected again; a tab of another computer stays as it is.
+      if (m.host && m.host !== joinTab.host) break;
+      if (S) joinTab.hello?.();
+      else joinTab();
       break;
     case "ended":
       if (!S) return;
@@ -1359,7 +1364,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=f06962f37b", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=af160c6d18", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
