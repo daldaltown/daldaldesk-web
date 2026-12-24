@@ -338,35 +338,66 @@ let direct = false;
 let directRtt = 0;
 const ICE = RELAY ? [] : [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }];
 
+// Waits before trying again: a first try can fail for a passing reason, and a path that
+// broke later would otherwise leave the session on the slow relay for good.
+const DIRECT_RETRY = [5, 15, 60, 300];
+let directTries = 0;
+let directTimer = 0;
+let toDirect = () => {};
+
 async function startDirect(s) {
   if (!("RTCPeerConnection" in window)) return;
+  directTries = 0;
+  // Datagrams to send, whichever channel is the current one.
+  s.rtc_attach((b) => toDirect(b));
+  await tryDirect(s);
+}
+
+async function tryDirect(s) {
+  let over = false;
+  const again = () => {
+    if (over || S !== s) return;
+    over = true;
+    clearTimeout(directTimer);
+    try { pc?.close(); } catch { /* closed */ }
+    const wait = DIRECT_RETRY[Math.min(directTries++, DIRECT_RETRY.length - 1)];
+    directTimer = setTimeout(() => S === s && tryDirect(s), wait * 1000);
+  };
   try {
     const p = new RTCPeerConnection({ iceServers: ICE });
     pc = p;
+    directTimer = setTimeout(again, 20000);
     // Unordered and never resent, like the app's own datagrams: a late frame is useless.
     const ch = p.createDataChannel("d", { ordered: false, maxRetransmits: 0 });
     ch.binaryType = "arraybuffer";
     ch.onopen = () => {
-      if (S !== s) return;
+      if (S !== s || over) return;
+      clearTimeout(directTimer);
+      directTries = 0;
       direct = true;
       s.rtc_open(true);
     };
     ch.onclose = () => {
-      if (S !== s || !direct) return;
-      direct = false;
-      s.rtc_open(false);
+      if (S !== s || over) return;
+      if (direct) {
+        direct = false;
+        s.rtc_open(false);
+      }
+      again();
     };
+    p.onconnectionstatechange = () => p.connectionState === "failed" && ch.onclose();
     ch.onmessage = (m) => S === s && s.rtc_datagram(new Uint8Array(m.data));
-    s.rtc_attach((b) => {
+    toDirect = (b) => {
       // More than this waiting is only delay: drop, the way a full network would.
       if (ch.readyState === "open" && ch.bufferedAmount < 256 * 1024) ch.send(b);
-    });
+    };
     await p.setLocalDescription(await p.createOffer());
     await gathered(p, 1500);
     if (S !== s) return p.close();
     s.rtc_offer(p.localDescription.sdp);
   } catch (x) {
     if (DEBUG) console.log("webrtc", x);
+    again();
   }
 }
 
@@ -382,6 +413,7 @@ function gathered(p, ms) {
 }
 
 function stopDirect() {
+  clearTimeout(directTimer);
   try { pc?.close(); } catch { /* closed */ }
   pc = null;
   direct = false;
