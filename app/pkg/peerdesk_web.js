@@ -244,6 +244,20 @@ export class WebSession {
         wasm.websession_stream(this.__wbg_ptr, display, max_fps, bitrate_kbps);
     }
     /**
+     * Shows these displays at once (the first is this tab's; the others are shown
+     * in other tabs of this browser), each at most this frame rate and bit rate.
+     * @param {Uint8Array | number[]} displays
+     * @param {number} max_fps
+     * @param {number} bitrate_kbps
+     */
+    stream_displays(displays, max_fps, bitrate_kbps) {
+        const val2 = +max_fps;
+        const val3 = +bitrate_kbps;
+        const ptr0 = passArray8ToWasm0(displays, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.websession_stream_displays(this.__wbg_ptr, ptr0, len0, val2, val3);
+    }
+    /**
      * One notch is 120.
      * @param {number} delta
      * @param {boolean} horizontal

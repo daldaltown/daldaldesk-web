@@ -323,6 +323,7 @@ async function startSession(c) {
     return;
   }
   startDirect(S);
+  if (displays.length) setDisplays(displays, display); // now with the new-tab buttons
   try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
   clearInterval(statsTimer);
   statsTimer = setInterval(showStats, 1000);
@@ -399,6 +400,8 @@ async function measureDirect() {
 }
 
 function endSession(text) {
+  if (!FOLLOWER && tabs.size) tabSend({ t: "ended", text: text || L("첫 탭에서 연결을 끝냈습니다.", "The connection was ended in the first tab.") });
+  tabs.clear();
   stopDirect();
   clearInterval(statsTimer);
   $("stats").textContent = "";
@@ -413,6 +416,7 @@ function endSession(text) {
 }
 
 function leave() {
+  if (FOLLOWER) { closeTab(); return; }
   endSession();
   if (fsElement()) exitFullscreen();
   $("session").hidden = true;
@@ -436,6 +440,7 @@ function showStats() {
 const DEBUG = params.has("debug");
 function onEvent(e) {
   if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
+  if (tabs.size || e.type === "cursorShape") relay(e);
   switch (e.type) {
     case "waiting":
       setStatus(L("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…", "Waiting for the remote computer to allow the connection…"));
@@ -478,8 +483,12 @@ function onEvent(e) {
 
 function setDisplays(list, streaming) {
   displays = list;
-  if (streaming !== display) resetVideo();
-  display = streaming;
+  // With other tabs open, the host's answer names the first of several displays;
+  // this tab keeps the one it chose.
+  if (!tabs.size) {
+    if (streaming !== display) resetVideo();
+    display = streaming;
+  }
   const menu = $("monitor-menu");
   menu.replaceChildren();
   list.forEach((d, i) => {
@@ -491,10 +500,26 @@ function setDisplays(list, streaming) {
     b.querySelector("small").textContent = `${d.width}×${d.height}${d.primary ? L(" · 주 모니터", " · primary") : ""}`;
     b.addEventListener("click", () => {
       menu.hidePopover();
-      const q = QUALITY[store.get("quality", "balanced")];
-      S?.stream(d.id, q.fps, q.kbps);
+      showDisplay(d.id);
     });
-    menu.append(b);
+    const row = document.createElement("div");
+    row.className = "menu-row";
+    row.append(b);
+    if (canOpenTabs()) {
+      const t = document.createElement("button");
+      t.type = "button";
+      t.className = "menu-tab";
+      const label = LF("모니터 {0}을(를) 새 탭에서 보기", "Show monitor {0} in a new tab", [i + 1]);
+      t.setAttribute("aria-label", label);
+      t.title = label;
+      t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+      t.addEventListener("click", () => {
+        menu.hidePopover();
+        openTab(d.id);
+      });
+      row.append(t);
+    }
+    menu.append(row);
   });
   $("tb-monitor").hidden = list.length < 2;
 }
@@ -924,8 +949,7 @@ $("quality-menu").addEventListener("click", (e) => {
   const b = e.target.closest("[data-q]");
   if (!b) return;
   store.set("quality", b.dataset.q);
-  const q = QUALITY[b.dataset.q];
-  S?.stream(display, q.fps, q.kbps);
+  showDisplay(display);
   markQuality();
   $("quality-menu").hidePopover();
 });
@@ -1014,6 +1038,8 @@ $("toolbar").addEventListener("focusin", () => $("toolbar").classList.remove("di
 $("toolbar").addEventListener("pointerdown", () => $("toolbar").classList.remove("dim"));
 
 document.addEventListener("visibilitychange", async () => {
+  if (FOLLOWER) S?.visible(document.visibilityState === "visible");
+  else if (tabs.size) restream();
   if (document.visibilityState === "visible" && S) {
     needKey = true;
     askKeyframe();
@@ -1022,6 +1048,248 @@ document.addEventListener("visibilitychange", async () => {
     S.release_all();
   }
 });
+
+// ---------- Each monitor in its own tab ----------
+// The computer takes one viewer at a time, so the first tab keeps the connection and
+// asks for every monitor that is open in a tab of this browser. It passes each tab its
+// monitor's video and cursor; the other tabs send their mouse and keyboard back
+// through it. Drag a tab out to another monitor to see several remote screens at once.
+const TAB_KEY = params.get("tab") || "";
+const FOLLOWER = /^[0-9a-f-]{8,64}$/.test(TAB_KEY);
+const tabKey = FOLLOWER ? TAB_KEY : (crypto.randomUUID?.() || String(Math.random()).slice(2));
+let channel = null;
+const tabs = new Map(); // follower id -> { display, visible, seen }
+const shapes = new Map(); // cursor shape id -> its event, for tabs that open later
+let lastStats = "";
+
+// (An older cached copy of the connection code has no stream_displays.)
+const canOpenTabs = () => !FOLLOWER && "BroadcastChannel" in window && typeof S?.stream_displays === "function" && !matchMedia("(pointer: coarse)").matches;
+
+function tabChannel() {
+  if (!channel && "BroadcastChannel" in window) {
+    channel = new BroadcastChannel(`daldaldesk-tab-${tabKey}`);
+    channel.onmessage = (m) => (FOLLOWER ? fromLeader(m.data) : fromFollower(m.data));
+  }
+  return channel;
+}
+function tabSend(m) { try { tabChannel()?.postMessage(m); } catch { /* closed */ } }
+
+// Shows display `d` in this tab, keeping the other tabs' displays coming.
+function showDisplay(d) {
+  if (FOLLOWER) {
+    const q = QUALITY[store.get("quality", "balanced")];
+    S?.stream(d, q.fps, q.kbps);
+    return;
+  }
+  if (tabs.size) {
+    if (d !== display) { display = d; resetVideo(); setDisplays(displays, d); }
+    restream();
+    return;
+  }
+  const q = QUALITY[store.get("quality", "balanced")];
+  S?.stream(d, q.fps, q.kbps);
+}
+
+// Asks the computer for this tab's display and those of the visible tabs.
+function restream() {
+  if (!S || FOLLOWER) return;
+  const q = QUALITY[store.get("quality", "balanced")];
+  const want = [];
+  if (document.visibilityState === "visible" || !tabs.size) want.push(display);
+  for (const f of tabs.values()) if (f.visible && !want.includes(f.display)) want.push(f.display);
+  if (!want.length) want.push(display);
+  if (want.length === 1 && want[0] === display) S.stream(display, q.fps, q.kbps);
+  else S.stream_displays(Uint8Array.from(want), q.fps, q.kbps);
+  // One display at a time: several keyframes at once would not fit the direct path's queue.
+  want.forEach((d, i) => (i ? setTimeout(() => S?.request_keyframe(d), i * 150) : S.request_keyframe(d)));
+}
+
+function openTab(d) {
+  if (!S) return;
+  tabChannel();
+  const url = new URL(location.href);
+  url.search = "";
+  url.searchParams.set("tab", tabKey);
+  url.searchParams.set("display", String(d));
+  if (LANG) url.searchParams.set("lang", LANG);
+  if (!window.open(url.href, "_blank")) {
+    toast(L("새 탭을 열지 못했습니다. 브라우저의 팝업 차단을 해제하십시오.", "Could not open a new tab. Allow pop-ups for this site in the browser."));
+  }
+}
+
+// Leader: passes what the computer sends on to the tabs that show it.
+function relay(e) {
+  switch (e.type) {
+    case "frame":
+      if (e.display !== display || document.visibilityState !== "visible") {
+        for (const f of tabs.values()) if (f.visible && f.display === e.display) { tabSend({ t: "ev", e }); break; }
+      }
+      break;
+    case "cursor":
+      tabSend({ t: "ev", e });
+      break;
+    case "cursorShape":
+      shapes.set(e.id, e);
+      if (shapes.size > 64) shapes.delete(shapes.keys().next().value);
+      if (tabs.size) tabSend({ t: "ev", e });
+      break;
+    case "welcome":
+    case "displays":
+      for (const [id, f] of tabs) tabSend({ t: "ev", to: id, e: { type: "displays", displays: e.displays, streaming: f.display } });
+      break;
+    case "ended":
+      tabSend({ t: "ended", text: e.text });
+      break;
+  }
+}
+
+// Leader: what the other tabs ask for.
+const TAB_CALLS = new Set(["mouse_move", "mouse_button", "wheel", "key", "release_all", "clipboard", "sas", "chat"]);
+function fromFollower(m) {
+  if (!m || typeof m.from !== "string") return;
+  const f = tabs.get(m.from);
+  switch (m.t) {
+    case "hello": {
+      if (!S) { tabSend({ t: "ended", to: m.from, text: L("연결이 끝났습니다.", "The connection has ended.") }); return; }
+      tabs.set(m.from, { display: m.display | 0, visible: !!m.visible, seen: Date.now() });
+      tabSend({ t: "ev", to: m.from, e: { type: "welcome", host: document.title, displays, streaming: m.display | 0 } });
+      for (const e of shapes.values()) tabSend({ t: "ev", to: m.from, e });
+      restream();
+      break;
+    }
+    case "ping":
+      if (f) f.seen = Date.now();
+      else tabSend({ t: "reset", to: m.from }); // the first tab was reloaded: join again
+      break;
+    case "want":
+      if (f) { f.display = m.display | 0; restream(); relay({ type: "displays", displays }); }
+      break;
+    case "visible":
+      if (f && f.visible !== !!m.on) { f.visible = !!m.on; restream(); }
+      break;
+    case "key":
+      if (S) S.request_keyframe(m.display | 0);
+      break;
+    case "call":
+      if (f && S && TAB_CALLS.has(m.name) && Array.isArray(m.args)) S[m.name](...m.args);
+      break;
+    case "bye":
+      if (tabs.delete(m.from)) restream();
+      break;
+  }
+}
+
+// Leader: forget tabs that went quiet (closed without saying so).
+setInterval(() => {
+  if (FOLLOWER || !tabs.size) return;
+  const now = Date.now();
+  let gone = false;
+  for (const [id, f] of tabs) if (now - f.seen > 10000) { tabs.delete(id); gone = true; }
+  if (gone) restream();
+  tabSend({ t: "stats", text: $("stats").textContent });
+}, 2000);
+addEventListener("pagehide", () => {
+  if (FOLLOWER) tabSend({ t: "bye", from: tabKey + ":" + myTab });
+  else if (tabs.size) tabSend({ t: "ended", text: L("첫 탭이 닫혀 연결이 끝났습니다.", "The first tab was closed, so the connection ended.") });
+});
+
+// ----- Follower tab -----
+const myTab = crypto.randomUUID?.() || String(Math.random()).slice(2);
+let leaderSeen = 0;
+
+// Stands in for the connection: the calls go to the first tab.
+function tabSession() {
+  const from = tabKey + ":" + myTab;
+  const call = (name) => (...args) => tabSend({ t: "call", from, name, args });
+  return {
+    from,
+    mouse_move: call("mouse_move"),
+    mouse_button: call("mouse_button"),
+    wheel: call("wheel"),
+    key: (code, down) => { tabSend({ t: "call", from, name: "key", args: [code, down] }); return !!code && code !== "Unidentified"; },
+    release_all: call("release_all"),
+    clipboard: call("clipboard"),
+    sas: call("sas"),
+    chat: call("chat"),
+    request_keyframe: (d) => tabSend({ t: "key", from, display: d }),
+    stream: (d) => tabSend({ t: "want", from, display: d }),
+    stream_displays() {},
+    visible: (on) => tabSend({ t: "visible", from, on }),
+    rtt_ms: () => 0,
+    rtc_open() {}, rtc_datagram() {}, rtc_attach() {}, rtc_offer() {},
+    close: () => tabSend({ t: "bye", from }),
+  };
+}
+
+function joinTab() {
+  if (!tabChannel()) { setStatus(L("이 브라우저에서는 모니터를 탭으로 나눠 볼 수 없습니다.", "This browser cannot show monitors in separate tabs."), true); followerButtons(); return; }
+  display = Math.max(0, Math.min(255, Number(params.get("display")) | 0));
+  document.body.classList.add("in-session");
+  $("session").hidden = false;
+  const end = $("tb-end");
+  const label = L("이 탭 닫기", "Close this tab");
+  end.setAttribute("aria-label", label);
+  end.title = label;
+  resetVideo();
+  setStatus(L("첫 탭에서 화면을 받는 중입니다…", "Receiving the screen from the first tab…"));
+  S = tabSession();
+  const hello = () => tabSend({ t: "hello", from: S.from, display, visible: document.visibilityState === "visible" });
+  hello();
+  leaderSeen = Date.now();
+  clearInterval(statsTimer);
+  statsTimer = setInterval(() => {
+    if (!S) return;
+    tabSend({ t: "ping", from: S.from });
+    $("stats").textContent = lastStats.replace(/\d+fps/, `${frames}fps`);
+    frames = 0;
+    if (Date.now() - leaderSeen > 30000) {
+      endSession(L("첫 탭과 연결이 끊어졌습니다. 이 탭을 닫고 첫 탭에서 다시 여십시오.", "Lost the first tab. Close this tab and open it again from the first tab."));
+      followerButtons();
+    }
+  }, 1000);
+  joinTab.hello = hello;
+}
+
+function fromLeader(m) {
+  if (!m || (m.to && m.to !== S?.from)) return;
+  leaderSeen = Date.now();
+  switch (m.t) {
+    case "ev":
+      if (m.e.type === "frame" && m.e.display !== display) return;
+      if (m.e.type === "welcome") {
+        if (m.e.host) document.title = m.e.host;
+        setDisplays(m.e.displays, m.e.streaming);
+        return;
+      }
+      onEvent(m.e);
+      break;
+    case "stats":
+      lastStats = m.text || "";
+      break;
+    case "reset":
+      joinTab.hello?.();
+      break;
+    case "ended":
+      if (!S) return;
+      endSession(m.text || L("연결이 끝났습니다.", "The connection has ended."));
+      followerButtons();
+      break;
+  }
+}
+
+function followerButtons() {
+  $("reconnect").hidden = true;
+  const b = $("to-list");
+  b.textContent = L("이 탭 닫기", "Close this tab");
+}
+
+function closeTab() {
+  try { S?.release_all(); S?.close(); } catch { /* closed */ }
+  S = null;
+  window.close();
+  // Tabs the page did not open itself cannot close themselves.
+  setTimeout(() => { setStatus(L("이 탭을 닫아도 됩니다.", "You can close this tab."), true); $("status-actions").hidden = true; }, 300);
+}
 
 // ---------- Start ----------
 async function main() {
@@ -1032,6 +1300,7 @@ async function main() {
   }
   await init();
   set_language(LANG);
+  if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
   renderList();
   window.peerdesk = { ready: true }; // for tests
