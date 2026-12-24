@@ -399,6 +399,13 @@ export function set_language(code) {
     const len0 = WASM_VECTOR_LEN;
     wasm.set_language(ptr0, len0);
 }
+
+/**
+ * Gives up connecting: the user left. Nothing reaches the computer after this.
+ */
+export function stop_connecting() {
+    wasm.stop_connecting();
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
