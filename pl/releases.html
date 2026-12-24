@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
+<link href="../assets/style.css?v=c021c51364" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -30,8 +30,26 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Naprawiono narastające opóźnienie obrazu, sięgające kilku sekund, przy połączeniu przez serwer przekaźnikowy. Przy wolnym łączu stare obrazy już się nie gromadzą; wysyłany jest tylko najnowszy. Działa po zaktualizowaniu sterowanego komputera.</li>
+<li>Przy sterowaniu przez Internet, gdy oba komputery są za tym samym routerem, a zapora pozostawiała tylko przekaźnik, połączenie bezpośrednie jest teraz próbowane jeszcze jednym sposobem.</li>
+<li>Zamknięcie okna narzędzia pomocy od razu kończy teraz połączenie także na ekranie osoby pomagającej. Okno wyjaśnia też, jak korzystać ze sterowania przez Internet.</li>
+<li>Naprawiono pozostawanie ostatniego obrazu i nazwy komputera zdalnego po zakończeniu sterowania przez Internet.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Instalator 0.9.26</a></p>
+</section>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Aktualizacje mogą teraz pytać przed instalacją. Ustaw Ustawienia → Pomoc → Aktualizacje na „Pytaj przed instalacją": nowa wersja zostanie pobrana i sprawdzona, pojawi się powiadomienie, a instalacja poczeka, aż naciśniesz [Zainstaluj]. Instalacja wymaga potwierdzenia administratora Windows. Domyślnie nadal instaluje się automatycznie.</li>
+<li>Dziennik komputera zdalnego nie zapełnia się już powtarzającymi się wpisami „uwierzytelnianie nie powiodło się" wynikającymi z odpowiedzi serwera przekaźnikowego.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Instalator 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Sterowanie przez przeglądarkę jest znacznie szybsze. Po pierwszym połączeniu przez serwer przekaźnikowy przeglądarka i komputer zdalny łączą się bezpośrednio przez WebRTC, więc obraz i sterowanie nie przechodzą przez przekaźnik. Przy połączeniu bezpośrednim znika też limit jakości i liczby klatek (30 kl./s).</li>
 <li>Wskaźnik stanu sterowania przez przeglądarkę pokazuje, czy połączenie jest „Bezpośrednio”, czy „Przez przekaźnik”. W sieciach blokujących połączenia bezpośrednie pozostaje ono, jak dotąd, przez przekaźnik.</li>

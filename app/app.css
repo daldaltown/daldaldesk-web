@@ -178,3 +178,12 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
 .toast[hidden] { display: none; }
 .toast button { flex: 0 0 auto; border: 0; border-radius: 8px; padding: 6px 10px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
 .tb[hidden] { display: none; }
+/* Full-screen button: corners point out to enter, in to leave. */
+#tb-full .fs-out { display: none; }
+#tb-full.on .fs-in { display: none; }
+#tb-full.on .fs-out { display: inline; }
+/* Monitor menu: each monitor can also open in its own tab. */
+.menu-row { display: flex; align-items: stretch; gap: 2px; }
+.menu-row > button:first-child { flex: 1; }
+.menu .menu-tab { flex: none; width: 40px; display: grid; place-items: center; padding: 0; }
+.menu-tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

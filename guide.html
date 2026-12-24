@@ -10,7 +10,7 @@
 <link href="assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
+<link href="assets/style.css?v=c021c51364" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/><script data-lang-redirect="">(function(){try{var C=["ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt-BR", "it", "ru", "vi", "th", "id", "tr", "pl", "nl"];var s=JSON.parse(localStorage.getItem('peerdesk.lang')||'null');function m(t){t=(t||'').toLowerCase().replace('_','-');var p=t.split('-');if(p[0]==='zh')return /-(hant|tw|hk|mo)/.test(t)?'zh-TW':'zh-CN';if(p[0]==='pt')return 'pt-BR';if(p[0]==='in'||p[0]==='ms')return 'id';return C.indexOf(p[0])>=0?p[0]:null}var l=C.indexOf(s)>=0?s:null;if(!l){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length&&!l;i++)l=m(n[i]);l=l||'en'}if(l!=='ko')location.replace(l+'/'+location.pathname.split('/').pop()+location.search+location.hash)}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -82,9 +82,18 @@
 <li>이후에는 목록에서 컴퓨터를 눌러 바로 연결합니다.</li>
 </ol>
 <p>화면을 한 번 누르면 클릭, 길게 누르거나 두 손가락으로 누르면 오른쪽 클릭, 두 손가락으로 밀면 스크롤, 두 손가락으로 벌리면 확대입니다. 키보드 버튼으로 글자를 입력하고, 아래쪽 키 줄로 Ctrl·Alt·Win·방향키를 보냅니다. 도구 막대의 <b>터치 방식</b>을 바꾸면 노트북 터치패드처럼 커서를 움직일 수 있습니다.</p>
-<p>베타 기능입니다. 파일 복사·소리·여러 모니터 동시 보기는 설치형 앱에서만 지원합니다.</p>
+<p>베타 기능입니다. 파일 복사와 소리는 설치형 앱에서만 지원합니다. 컴퓨터의 브라우저에서는 모니터 메뉴의 ↗ 단추로 각 모니터를 새 탭에 띄워 여러 모니터를 함께 볼 수 있습니다.</p>
 <h2 id="support">6. 지인의 컴퓨터 도와주기</h2>
 <p>도움받을 분이 <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe"><b>달달데스크 지원 도구</b></a>를 내려받아 실행하면, 설치 없이 코드와 일회용 번호가 표시됩니다. 그 코드와 번호를 내 달달데스크의 <b>코드로 연결</b>에 입력하면 연결됩니다. 지원 도구 창을 닫으면 연결과 허용 기록이 모두 사라집니다.</p>
+<h3 id="no-install">양쪽 모두 설치하지 않고 도와주기</h3>
+<ol>
+<li>도움받을 분이 Windows 컴퓨터에서 <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">지원 도구</a>를 내려받아 실행합니다. 설치는 하지 않습니다.</li>
+<li>지원 도구 창의 <b>코드</b>는 메신저로, <b>일회용 번호</b> 6자리는 전화나 메신저로 전달받습니다. 코드는 길기 때문에 복사해서 보내는 편이 좋습니다.</li>
+<li>도와줄 분은 휴대폰이나 컴퓨터의 브라우저에서 <a href="app/">웹으로 제어</a>를 열고, <b>컴퓨터 추가</b>에 코드와 번호를 넣은 뒤 목록에서 눌러 연결합니다.</li>
+<li>끝나면 도움받은 분이 지원 도구 창을 닫습니다. 연결이 끝나고 허용 기록도 지워집니다. 다음에는 새 코드와 번호가 필요합니다.</li>
+</ol>
+<p>속도는 두 컴퓨터의 인터넷 상태에 따라 달라집니다. 화면 위에 <b>중계</b>라고 표시되면 직접 연결되지 않은 것이며, 반응이 눈에 띄게 늦을 수 있습니다.</p>
+<p>웹에서는 파일 복사와 소리를 지원하지 않습니다. 또한 관리자 권한을 묻는 창과 관리자 권한으로 실행된 프로그램은 조작할 수 없으므로, 그때는 도움받는 분이 직접 눌러야 합니다. <b>모르는 사람이 지원 도구를 실행하라고 하면 응하지 마십시오.</b> 코드와 번호를 받은 사람은 내 컴퓨터를 보고 조작할 수 있습니다.</p>
 <h2 id="uninstall">7. 제거</h2>
 <p>설정 → 앱 → 설치된 앱 → <b>달달데스크</b> → 제거를 누릅니다. 제거할 때 현재 컴퓨터의 설정까지 지울지 묻습니다. <b>아니요</b>를 고르면 다시 설치했을 때 그대로 사용할 수 있습니다.</p>
 <h2 id="trouble">8. 연결이 되지 않을 때</h2>

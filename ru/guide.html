@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
+<link href="../assets/style.css?v=c021c51364" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/guide.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/guide.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/guide.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/guide.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/guide.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/guide.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/guide.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/guide.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/guide.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/guide.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/guide.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/guide.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/guide.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/guide.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/guide.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/guide.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/guide.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -82,9 +82,18 @@
 <li>В дальнейшем для подключения достаточно выбрать компьютер в списке.</li>
 </ol>
 <p>Одно касание экрана — щелчок, долгое нажатие или касание двумя пальцами — правый щелчок, движение двумя пальцами — прокрутка, разведение двух пальцев — увеличение. Текст вводится кнопкой клавиатуры, а нижний ряд клавиш отправляет Ctrl, Alt, Win и стрелки. Если сменить <b>Режим касания</b> на панели инструментов, курсором можно управлять, как сенсорной панелью ноутбука.</p>
-<p>Это бета-функция. Копирование файлов, звук и одновременный просмотр нескольких мониторов поддерживаются только в установленном приложении.</p>
+<p>Это бета-функция. Копирование файлов и звук поддерживаются только в установленном приложении. В браузере компьютера кнопка ↗ в меню мониторов открывает каждый монитор в новой вкладке, чтобы видеть несколько мониторов одновременно.</p>
 <h2 id="support">6. Помощь с компьютером знакомого</h2>
 <p>Если человек, которому нужна помощь, скачает и запустит <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe"><b>средство поддержки daldalDesk</b></a>, без установки на экране появятся код и одноразовый номер. Введите их в разделе <b>Подключение по коду</b> своего daldalDesk — и подключение установлено. Когда окно средства поддержки закрывается, подключение и записи о разрешении полностью удаляются.</p>
+<h3 id="no-install">Помощь без установки с обеих сторон</h3>
+<ol>
+<li>Тот, кому нужна помощь, скачивает и запускает на компьютере с Windows <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">средство поддержки</a>. Ничего не устанавливается.</li>
+<li><b>Код</b> из окна средства поддержки передаётся через мессенджер, а 6-значный <b>Одноразовый номер</b> — по телефону или через мессенджер. Код длинный, поэтому лучше скопировать и отправить его.</li>
+<li>Помогающий открывает <a href="../app/?lang=ru">Веб-управление</a> в браузере телефона или компьютера, вводит код и номер в разделе <b>Добавить компьютер</b>, а затем нажимает на компьютер в списке, чтобы подключиться.</li>
+<li>По окончании тот, кому помогали, закрывает окно средства поддержки. Подключение завершается, а выданное разрешение удаляется. В следующий раз понадобятся новый код и номер.</li>
+</ol>
+<p>Скорость зависит от интернет-соединения обоих компьютеров. Если вверху экрана указано <b>Через ретранслятор</b>, напрямую подключиться не удалось, и отклик может быть заметно медленнее.</p>
+<p>В веб-версии копирование файлов и звук не поддерживаются. Кроме того, нельзя управлять окнами запроса прав администратора и программами, запущенными от имени администратора, — в таких случаях нажимать должен сам получающий помощь. <b>Если незнакомый человек просит вас запустить средство поддержки, не делайте этого.</b> Тот, у кого есть код и номер, может видеть ваш компьютер и управлять им.</p>
 <h2 id="uninstall">7. Удаление</h2>
 <p>Выберите «Параметры → Приложения → Установленные приложения → <b>daldalDesk</b> → Удалить». При удалении программа спросит, нужно ли стереть и настройки этого компьютера. Если выбрать <b>Нет</b>, после повторной установки всё можно будет использовать как прежде.</p>
 <h2 id="trouble">8. Если подключиться не удаётся</h2>

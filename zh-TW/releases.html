@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
+<link href="../assets/style.css?v=c021c51364" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -30,8 +30,26 @@
 <main class="wrap doc" id="main">
 <h1>更新記錄檔</h1>
 <p>daldalDesk 各版本的更新記錄檔。已安裝的 daldalDesk 會自動取得新版本（自 0.9.16 起）。所有安裝檔案也可以在 <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub 發佈頁</a>下載。</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>修正了透過中繼伺服器連線時畫面越來越落後、延遲達數秒的問題。網路較慢時不再堆積舊畫面，只傳送最新畫面。更新被控制的電腦後生效。</li>
+<li>使用網頁控制時，如果兩台電腦在同一路由器下卻因防火牆只能透過中繼連線，現在會再用一種方式嘗試直接連線。</li>
+<li>關閉支援工具視窗後，協助者的畫面也會立即結束連線。視窗中還會說明如何使用網頁控制。</li>
+<li>修正了網頁控制結束後仍殘留最後畫面和遠端電腦名稱的問題。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">0.9.26 安裝檔案</a></p>
+</section>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>現在可以讓更新在安裝前先詢問。將 設定 → 支援 → 更新 改為「安裝前詢問」後，會先下載並驗證新版本，顯示通知，並等到你按下 [安裝]。安裝需要 Windows 系統管理員確認。預設仍為自動安裝。</li>
+<li>遠端電腦的記錄檔中不再反覆出現由中繼伺服器回應造成的「驗證失敗」紀錄。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">0.9.25 安裝檔案</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>網頁控制速度大幅提升。先透過中繼伺服器連線後，瀏覽器與遠端電腦會以 WebRTC 直接相連，畫面與輸入不再經過中繼。直接連線時，畫質與每秒影格數限制（30fps）也會取消。</li>
 <li>網頁控制的狀態顯示會標示目前連線是「直接連線」還是「中繼」。在封鎖直接連線的網路中，仍會像以前一樣透過中繼連線。</li>
