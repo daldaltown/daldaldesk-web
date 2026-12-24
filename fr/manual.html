@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manuel d'utilisation — daldalDesk</title>
+<meta content="Présente les écrans et les fonctions de daldalDesk avec de vraies captures d'écran et explique pas à pas l'utilisation selon la situation." name="description"/>
+<link href="https://desk.daldaltown.com/fr/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Menu principal" class="nav">
+<a href="./#features">Fonctionnalités</a>
+<a href="./#security">Sécurité</a>
+<a href="guide.html">Guide d'utilisation</a>
+<a aria-current="page" href="manual.html">Manuel</a>
+<a href="../app/?lang=fr">Contrôle web</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" selected="" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Téléchargement gratuit</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>Manuel d'utilisation</h1>
+<p>Ce manuel présente tous les écrans et toutes les fonctions de daldalDesk avec de vraies captures d'écran. Si vous débutez, commencez par <a href="#start">1. Premiers pas</a> ; si vous savez déjà ce que vous voulez faire, consultez <a href="#scenarios">6. Utilisation selon la situation</a>.</p>
+<p class="note">Les écrans correspondent à Windows 11 et à daldalDesk 0.9.25. Les adresses e-mail ainsi que les noms, ID et codes d'ordinateurs visibles à l'écran sont des exemples.</p>
+<nav aria-label="Sommaire" class="toc">
+<ol>
+<li><a href="#start">Premiers pas</a></li>
+<li><a href="#window">Découvrir la fenêtre daldalDesk</a></li>
+<li><a href="#remote">Utiliser l'écran distant</a></li>
+<li><a href="#settings">Paramètres</a></li>
+<li><a href="#more">Contrôle web et outil d'assistance</a></li>
+<li><a href="#scenarios">Utilisation selon la situation</a></li>
+<li><a href="#trouble">Dépannage</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Premiers pas</h2>
+<h3 id="concept">Comment fonctionne daldalDesk</h3>
+<ul>
+<li>Installez daldalDesk à la fois sur <b>l'ordinateur qui reçoit la connexion</b> et sur <b>l'ordinateur qui se connecte</b>. Une seule installation permet de remplir les deux rôles.</li>
+<li>Une fois installé, daldalDesk est enregistré comme service Windows et se lance automatiquement au démarrage. Tant que l'ordinateur est allumé, il peut accepter des connexions même depuis l'écran précédant l'ouverture de session.</li>
+<li>Les ordinateurs connectés avec le même compte Google s'enregistrent automatiquement entre eux. Aucun serveur dédié ni réglage du routeur n'est nécessaire.</li>
+<li>Les deux ordinateurs se connectent directement dès que possible ; sur les réseaux qui bloquent cette connexion, un relais chiffré est utilisé automatiquement. Le relais passe par des serveurs publics situés à l'étranger et peut donc être plus lent qu'une connexion directe. L'écran et les saisies sont chiffrés de bout en bout.</li>
+</ul>
+<h3 id="install">Installation</h3>
+<ol>
+<li>Lancez le <a href="./#download">programme d'installation</a> (<code>daldalDesk-Setup.exe</code>), puis cliquez sur <b>Oui</b> dans la fenêtre qui demande les droits d'administrateur.</li>
+<li>Si la fenêtre « Windows a protégé votre ordinateur » s'affiche, cliquez sur <b>Informations complémentaires → Exécuter quand même</b>.</li>
+<li>Cliquez sur <b>Suivant → Installer → Terminer</b> : la fenêtre daldalDesk s'ouvre.</li>
+</ol>
+<h3 id="login">Se connecter avec un compte Google</h3>
+<ol>
+<li>Cliquez sur <b>Se connecter avec Google</b> en bas à gauche de la fenêtre : le navigateur s'ouvre.</li>
+<li>Choisissez un compte et accordez les autorisations. Lorsque le navigateur indique que l'opération est terminée, revenez à la fenêtre daldalDesk.</li>
+<li>Installez-le aussi sur les autres ordinateurs à connecter, puis connectez-vous avec le <b>même compte</b>. En moins d'une minute, ils apparaissent dans la liste <b>Mes ordinateurs</b> les uns des autres.</li>
+</ol>
+<p class="note">Votre compte Google est la clé de tous vos ordinateurs. Activez impérativement la validation en deux étapes sur votre compte Google. daldalDesk n'utilise que le dossier d'application masqué de Google Drive ; il ne lit ni ne modifie aucun autre fichier.</p>
+<h2 id="window">2. Découvrir la fenêtre daldalDesk</h2>
+<p>La partie gauche de la fenêtre comporte quatre menus, <b>Mes ordinateurs · Ordinateur actuel · Connexion avec un code · Paramètres</b>, et le compte Google connecté est affiché en bas.</p>
+<h3 id="pcs">Mes ordinateurs</h3>
+<figure class="mshot"><img alt="Écran de la liste Mes ordinateurs" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Mes ordinateurs. Les ordinateurs connectés avec le même compte apparaissent sous forme de cartes.</figcaption></figure>
+<ul>
+<li>Un point vert signifie <b>Allumé</b>, un point gris <b>Éteint</b>. Le nombre d'ordinateurs allumés est indiqué en haut.</li>
+<li><b>Double-cliquez</b> sur une carte ou appuyez sur <b>[Connecter]</b> pour ouvrir l'écran distant.</li>
+<li>Les ordinateurs enregistrés par code, sans compte Google, apparaissent à part dans le groupe <b>Ordinateurs ajoutés par code</b>.</li>
+</ul>
+<figure class="mshot"><img alt="Écran avec le menu … d'une carte ouvert" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … d'une carte : Connecter, Renommer, Supprimer de la liste. Pour un ordinateur éteint, Allumer à distance apparaît également.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td>Connecter</td><td>Ouvre l'écran distant.</td></tr>
+<tr><td>Renommer</td><td>Définit le nom affiché dans la liste. Le nom d'origine de l'ordinateur reste indiqué séparément sous la carte.</td></tr>
+<tr><td>Allumer à distance (Wake-on-LAN)</td><td>Envoie un signal d'allumage à un ordinateur éteint. Consultez <a href="#wol">Utilisation selon la situation</a>.</td></tr>
+<tr><td>Supprimer de la liste…</td><td>Supprime de la liste et du compte un ordinateur que vous n'utilisez plus.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Écran de renommage d'une carte" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Renommer : Entrée pour enregistrer, Échap pour annuler ; si vous laissez le champ vide, le nom d'origine est rétabli.</figcaption></figure>
+<h3 id="this-pc">Ordinateur actuel</h3>
+<figure class="mshot"><img alt="Écran Ordinateur actuel" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Ordinateur actuel : nom, ID, état et connexions récentes de cet ordinateur.</figcaption></figure>
+<ul>
+<li>Si l'état est vert et indique « <b>Cet ordinateur est joignable depuis n'importe où sur Internet</b> », les autres ordinateurs peuvent s'y connecter.</li>
+<li>S'il est gris, la raison est également indiquée. Par exemple, avec « En attente d'une connexion Internet », l'ordinateur accepte automatiquement les connexions dès qu'Internet est disponible.</li>
+<li><b>Connexions récentes</b> regroupe les connexions reçues par cet ordinateur et celles établies depuis cet ordinateur.</li>
+</ul>
+<h3 id="code-page">Connexion avec un code</h3>
+<figure class="mshot"><img alt="Écran Connexion avec un code" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Connexion avec un code : deux ordinateurs se connectent en échangeant des codes, sans compte Google.</figcaption></figure>
+<ul>
+<li><b>Autoriser les connexions vers cet ordinateur</b> : transmettez le code de cet ordinateur à l'autre personne, recevez le sien, puis cliquez sur [Autoriser]. N'autorisez que les codes que vous avez reçus directement.</li>
+<li><b>Obtenir un numéro</b> : créez un numéro à usage unique à 6 chiffres et communiquez-le à l'autre personne ; il lui suffit de le saisir avec le code pour que la connexion soit autorisée. Il peut être saisi jusqu'à 3 fois en 5 minutes.</li>
+<li><b>Se connecter à un autre ordinateur</b> : saisissez le code de l'autre ordinateur (et le numéro à usage unique), puis cliquez sur <b>Ajouter à la liste</b>.</li>
+<li>Le numéro de vérification doit être identique sur les deux écrans. S'il est différent, le code n'a pas été transmis correctement.</li>
+</ul>
+<h3 id="tray">Icône de la zone de notification</h3>
+<figure class="mshot"><img alt="Menu daldalDesk dans la zone de notification" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>Menu de l'icône daldalDesk dans la zone de notification de la barre des tâches.</figcaption></figure>
+<p>Même si vous fermez la fenêtre, daldalDesk reste dans la zone de notification et continue d'accepter les connexions. Cliquez sur l'icône pour rouvrir la fenêtre. Le service continue de fonctionner même si vous fermez votre session Windows ; la réception des connexions n'est donc pas affectée.</p>
+<h2 id="remote">3. Utiliser l'écran distant</h2>
+<figure class="mshot"><img alt="Écran distant et barre d'outils en haut" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Écran distant (mode fenêtre). Toutes les fonctions sont accessibles depuis la barre d'outils en haut au centre.</figcaption></figure>
+<p>L'écran distant s'utilise comme si vous étiez assis devant l'ordinateur distant. La souris et le clavier sont transmis tels quels, y compris les touches coréennes Hangul/anglais et Hanja et les raccourcis. La barre d'outils en haut au centre se déploie au passage de la souris et peut être déplacée ailleurs par glissement.</p>
+<h3 id="toolbar">Menus de la barre d'outils</h3>
+<figure class="mshot"><img alt="Menu Moniteurs" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>Menu Moniteurs.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Éléments</th></tr></thead>
+<tbody>
+<tr><td>Moniteurs</td><td>Choix d'un moniteur ou <b>Tous les écrans ensemble</b> · <b>Adapter automatiquement les moniteurs</b> (adapte l'écran distant à la disposition et à la résolution de vos moniteurs) · <b>Masquer l'écran distant</b> · Échelle du moniteur virtuel</td></tr>
+<tr><td>Qualité</td><td>Vitesse · Équilibré · Qualité, Fréquence d'images maximale</td></tr>
+<tr><td>Saisie</td><td>Envoyer la souris et le clavier à l'ordinateur distant · Lecture seule · Souris de jeu · Partager le presse-papiers · Envoyer Ctrl+Alt+Del · Envoyer un message à la personne devant l'ordinateur distant</td></tr>
+<tr><td>Fichiers</td><td>Envoyer des fichiers depuis cet ordinateur · Recevoir les fichiers copiés sur l'ordinateur distant · Explorateur de fichiers distant · Ouvrir le dossier des fichiers reçus · Signaler un problème</td></tr>
+<tr><td>Affichage</td><td>Plein écran · Taille réelle (1:1) · Afficher les infos de connexion · Son · Envoyer mon microphone</td></tr>
+<tr><td>Sécurité</td><td>Verrouiller l'ordinateur distant à la déconnexion (toujours activé) · Masquer l'écran distant · Déconnecter automatiquement en cas d'inactivité · Redémarrer l'ordinateur distant · Éteindre l'ordinateur distant</td></tr>
+</tbody>
+</table>
+<p>Les boutons à droite de la barre d'outils sont <b>Réduire</b>, <b>Plein écran ↔ fenêtre</b> et <b>Déconnecter</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Menu Qualité" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>Menu Qualité.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Saisie" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>Menu Saisie.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Fichiers" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>Menu Fichiers.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Affichage" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>Menu Affichage.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Sécurité" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>Menu Sécurité.</figcaption></figure>
+</div>
+<h3 id="stats">Infos de connexion</h3>
+<figure class="mshot"><img alt="Écran distant avec les infos de connexion affichées" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Infos de connexion : type de connexion, fréquence d'images, bande passante et temps écoulé entre la saisie et l'affichage.</figcaption></figure>
+<p>Si vous activez <b>Affichage → Afficher les infos de connexion</b>, un coin de l'écran indique le type de connexion (directe ou relayée), le nombre d'images par seconde, la bande passante, la latence <b>saisie→écran</b> (le temps entre un mouvement de la souris et son affichage à l'écran), le temps d'aller-retour, le taux de perte et la durée de connexion. Si la connexion vous semble lente, vérifiez ces valeurs.</p>
+<h3 id="keys">Raccourcis clavier</h3>
+<table>
+<thead><tr><th scope="col">Raccourcis clavier</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Terminer la connexion (l'ordinateur distant se verrouille immédiatement)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Plein écran ↔ mode fenêtre</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Activer ou désactiver l'envoi de la souris et du clavier à l'ordinateur distant (reprendre temporairement votre clavier et votre souris)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Activer ou désactiver la lecture seule</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Activer ou désactiver la souris de jeu (verrouille le pointeur dans la fenêtre)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Envoyer Ctrl+Alt+Del à l'ordinateur distant</td></tr>
+</tbody>
+</table>
+<h3 id="files">Envoyer et recevoir des fichiers</h3>
+<ul>
+<li><b>Envoyer</b> : faites glisser des fichiers de cet ordinateur sur l'écran distant ou choisissez <b>Envoyer des fichiers depuis cet ordinateur</b> dans le menu Fichiers. Vous pouvez aussi les copier dans l'Explorateur de fichiers (Ctrl+C), puis les coller sur l'écran distant (Ctrl+V).</li>
+<li><b>Recevoir</b> : copiez les fichiers sur l'ordinateur distant (Ctrl+C), puis choisissez <b>Recevoir les fichiers copiés sur l'ordinateur distant</b> dans le menu Fichiers ; ils sont placés dans le presse-papiers de cet ordinateur et vous pouvez les coller où vous le souhaitez.</li>
+<li><b>Ouvrir le dossier des fichiers reçus</b> permet de retrouver immédiatement les fichiers reçus.</li>
+</ul>
+<h2 id="settings">4. Paramètres</h2>
+<p>Les paramètres sont les valeurs par défaut utilisées à chaque ouverture d'un écran distant. Pendant une connexion, vous pouvez les modifier directement dans la barre d'outils de l'écran distant.</p>
+<div>
+<figure class="mshot"><img alt="Haut de l'écran Paramètres" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Haut des Paramètres : Général, Affichage.</figcaption></figure>
+<figure class="mshot"><img alt="Milieu de l'écran Paramètres" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Milieu des Paramètres : Son et saisie, Sécurité et confidentialité.</figcaption></figure>
+<figure class="mshot"><img alt="Bas de l'écran Paramètres" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Bas des Paramètres : Assistance.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Groupe</th><th scope="col">Paramètre</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td>Général</td><td>Langue</td><td>Langue de l'interface de daldalDesk. En mode automatique, la langue d'affichage de Windows est utilisée.</td></tr>
+<tr><td rowspan="5">Affichage</td><td>Qualité</td><td>Vitesse offre la latence la plus faible ; Qualité offre le texte le plus net. La valeur par défaut est Équilibré.</td></tr>
+<tr><td>Fréquence d'images maximale</td><td>Limite du nombre d'images par seconde. Ne dépasse jamais la fréquence de rafraîchissement du moniteur de l'ordinateur distant.</td></tr>
+<tr><td>Adapter automatiquement les moniteurs</td><td>Crée des moniteurs virtuels sur l'ordinateur distant et les adapte à la disposition, à la résolution et à l'échelle des moniteurs de cet ordinateur. Pendant la connexion, les moniteurs réels de l'ordinateur distant s'éteignent.</td></tr>
+<tr><td>Tous les écrans ensemble</td><td>En plein écran, affiche un moniteur distant sur chacun de vos moniteurs ; en mode fenêtre, les affiche tous dans une seule fenêtre, disposés comme sur l'ordinateur distant.</td></tr>
+<tr><td>Afficher les infos de connexion</td><td>Affiche la latence, la fréquence d'images, la bande passante et la qualité de connexion dans un coin de l'écran.</td></tr>
+<tr><td rowspan="3">Son et saisie</td><td>Son</td><td>Détermine où lire le son de l'ordinateur distant : sur cet ordinateur, sur les deux ou sur l'ordinateur distant.</td></tr>
+<tr><td>Envoyer le microphone</td><td>Envoie le son du microphone de cet ordinateur à l'ordinateur distant (visioconférences, etc.).</td></tr>
+<tr><td>Partager le presse-papiers</td><td>Le texte, les images et les fichiers copiés sont partagés entre les deux ordinateurs.</td></tr>
+<tr><td rowspan="3">Sécurité et confidentialité</td><td>Masquer l'écran distant</td><td>Pendant la connexion, masque les moniteurs de l'ordinateur distant et bloque son clavier et sa souris.</td></tr>
+<tr><td>Déconnecter si inactif</td><td>Après la durée choisie (15, 30 ou 60 minutes) sans saisie, met fin à la connexion et verrouille l'ordinateur distant.</td></tr>
+<tr><td>Historique des connexions</td><td>Ouvre l'historique complet indiquant quel ordinateur s'est connecté et quand.</td></tr>
+<tr><td rowspan="3">Assistance</td><td>Signaler un problème</td><td>Rassemble les journaux daldalDesk de cet ordinateur dans un seul dossier.</td></tr>
+<tr><td>Mises à jour</td><td><b>Installer automatiquement</b> (par défaut) ou <b>Demander avant d'installer</b>. La modification nécessite une confirmation de l'administrateur.</td></tr>
+<tr><td>Nouvelle version prête</td><td>Bouton [Installer] qui apparaît une fois la nouvelle version téléchargée, si vous avez choisi de demander avant d'installer.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Écran avec un menu de sélection ouvert dans les Paramètres" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Cliquez sur le bouton de valeur à droite pour afficher les valeurs disponibles.</figcaption></figure>
+<h2 id="more">5. Contrôle web et outil d'assistance</h2>
+<h3 id="web">Contrôle depuis un téléphone ou un navigateur</h3>
+<ol>
+<li>Depuis un téléphone ou le navigateur d'un autre ordinateur, ouvrez la page <a href="../app/?lang=fr">Contrôle web</a>.</li>
+<li>La première fois, sur la page <b>Connexion avec un code</b> de l'ordinateur à contrôler, relevez le <b>Code de cet ordinateur</b> et le <b>numéro à usage unique</b>, puis saisissez-les dans <b>Ajouter un ordinateur</b> sur la page web.</li>
+<li>Ensuite, il suffit de toucher l'ordinateur dans la liste pour vous connecter directement. Si l'état indique <b>Directe</b>, vous êtes connecté par le chemin le plus rapide.</li>
+</ol>
+<p>Un appui correspond à un clic ; un appui long ou un appui à deux doigts, à un clic droit ; faire glisser deux doigts permet de défiler et les écarter permet de zoomer. En changeant le <b>Mode tactile</b> dans la barre d'outils, vous pouvez déplacer le curseur comme avec le pavé tactile d'un ordinateur portable. La copie de fichiers et le son ne sont disponibles que dans l'application installée. Dans le navigateur d'un ordinateur, le bouton ↗ du menu des moniteurs ouvre chaque moniteur dans un nouvel onglet.</p>
+<h3 id="support-tool">Outil d'assistance (se faire aider sans rien installer)</h3>
+<p>Lorsque la personne aidée télécharge et lance l'<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">outil d'assistance</a>, un code et un numéro à usage unique s'affichent sans installation. Quand la fenêtre est fermée, la connexion et toutes les autorisations accordées disparaissent.</p>
+<h3 id="no-install">Aider sans rien installer, d'un côté comme de l'autre</h3>
+<ol>
+<li>La personne aidée télécharge et lance l'<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">outil d'assistance</a> sur son ordinateur Windows. Aucune installation n'est effectuée.</li>
+<li>Le <b>Code</b> affiché dans la fenêtre de l'outil d'assistance est transmis par messagerie, et le <b>Numéro à usage unique</b> à 6 chiffres par téléphone ou messagerie. Le code étant long, mieux vaut le copier et l'envoyer.</li>
+<li>La personne qui aide ouvre <a href="../app/?lang=fr">Contrôle web</a> dans le navigateur de son téléphone ou de son ordinateur, saisit le code et le numéro dans <b>Ajouter un ordinateur</b>, puis touche l'ordinateur dans la liste pour se connecter.</li>
+<li>Une fois terminé, la personne aidée ferme la fenêtre de l'outil d'assistance. La connexion prend fin et l'autorisation accordée est effacée. Un nouveau code et un nouveau numéro seront nécessaires la prochaine fois.</li>
+</ol>
+<p>La vitesse dépend de la connexion Internet des deux ordinateurs. Si <b>Relayée</b> s'affiche en haut de l'écran, la connexion directe n'a pas été possible et la réponse peut être sensiblement plus lente.</p>
+<p>La copie de fichiers et le son ne sont pas pris en charge sur le web. De plus, les fenêtres demandant des droits d'administrateur et les programmes exécutés en tant qu'administrateur ne peuvent pas être contrôlés ; la personne aidée doit alors cliquer elle-même. <b>Si un inconnu vous demande de lancer l'outil d'assistance, refusez.</b> Toute personne disposant du code et du numéro peut voir et contrôler votre ordinateur.</p>
+<h2 id="scenarios">6. Utilisation selon la situation</h2>
+<section class="scenario" id="home-to-office">
+<h3>Utiliser l'ordinateur du bureau depuis chez vous</h3>
+<ol>
+<li>Installez daldalDesk sur l'ordinateur du bureau et sur celui de la maison, puis connectez-vous sur les deux avec le même compte Google.</li>
+<li>En quittant le bureau, n'éteignez pas l'ordinateur : laissez-le allumé ou verrouillez-le simplement. La connexion est possible même depuis l'écran précédant l'ouverture de session.</li>
+<li>Chez vous, dans <b>Mes ordinateurs</b> de la fenêtre daldalDesk, double-cliquez sur la carte de l'ordinateur du bureau.</li>
+<li>Une fois terminé, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> ou cliquez sur Déconnecter dans la barre d'outils. L'ordinateur du bureau se verrouille automatiquement.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Empêcher les autres de voir l'écran de l'ordinateur du bureau</h3>
+<ol>
+<li>Laissez <b>Paramètres → Masquer l'écran distant</b> activé (activé par défaut).</li>
+<li>À la connexion, les moniteurs de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Si <b>Adapter automatiquement les moniteurs</b> est activé, les moniteurs réels sont complètement éteints.</li>
+<li>À la fin de la connexion, même en cas de coupure du réseau, l'ordinateur distant est toujours verrouillé.</li>
+<li>En prévision d'une absence prolongée, choisissez 15, 30 ou 60 minutes pour <b>Déconnecter si inactif</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Afficher plusieurs moniteurs de l'ordinateur distant sur vos propres moniteurs</h3>
+<ol>
+<li>Activez <b>Paramètres → Tous les écrans ensemble</b>.</li>
+<li>Une fois connecté, passez en plein écran avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> : un moniteur distant s'affiche sur chacun de vos moniteurs.</li>
+<li>En mode fenêtre, ils s'affichent dans une seule fenêtre selon la disposition des moniteurs de l'ordinateur distant. Pour ne voir qu'un seul moniteur, choisissez-le dans le menu <b>Moniteurs</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Obtenir la bonne résolution même depuis un ordinateur portable</h3>
+<ol>
+<li>Activez <b>Paramètres → Adapter automatiquement les moniteurs</b> (activé par défaut).</li>
+<li>À la connexion, des moniteurs virtuels de même résolution et de même échelle que les moniteurs de l'ordinateur que vous utilisez sont créés sur l'ordinateur distant. Depuis un ordinateur portable, l'affichage s'adapte à son écran ; depuis un ordinateur de bureau, à son moniteur.</li>
+<li>Les moniteurs virtuels mettent quelques secondes à s'allumer (25 secondes au maximum). À la fin de la connexion, l'ordinateur distant retrouve sa configuration de moniteurs d'origine.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Allumer un ordinateur éteint et s'y connecter (Wake-on-LAN)</h3>
+<ol>
+<li>L'ordinateur à allumer doit être relié au réseau par câble et Wake-on-LAN doit être activé dans les réglages de la carte mère (BIOS).</li>
+<li>Le signal d'allumage ne circule qu'au sein d'un même réseau. L'ordinateur que vous utilisez doit se trouver sur le même réseau domestique ou professionnel, ou un autre de vos ordinateurs doit être allumé sur ce réseau (il envoie alors le signal à votre place).</li>
+<li>Dans le menu … de la carte de l'ordinateur éteint, cliquez sur <b>Allumer à distance</b>, puis connectez-vous lorsque le point vert apparaît sur la carte, au bout de 1 à 2 minutes.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Récupérer chez vous des fichiers de l'ordinateur du bureau</h3>
+<ol>
+<li>Une fois connecté, ouvrez <b>Fichiers → Explorateur de fichiers distant</b>.</li>
+<li>Choisissez les fichiers ou dossiers à récupérer, puis cliquez sur Recevoir la sélection. Ils sont enregistrés dans le dossier des fichiers reçus de cet ordinateur.</li>
+<li>Pour envoyer dans l'autre sens, faites glisser vos fichiers sur l'écran distant.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Consulter votre ordinateur en urgence depuis un téléphone</h3>
+<ol>
+<li>Ajoutez une fois l'ordinateur à l'avance dans <a href="#web">Contrôle web</a>.</li>
+<li>Ouvrez <a href="../app/?lang=fr">Contrôle web</a> dans le navigateur du téléphone, puis touchez l'ordinateur.</li>
+<li>Écartez deux doigts sur l'écran pour zoomer et saisissez du texte avec le bouton du clavier.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Connecter deux ordinateurs sans compte Google</h3>
+<ol>
+<li>Sur l'ordinateur qui reçoit la connexion : dans <b>Connexion avec un code</b>, cliquez sur [Copier] pour le <b>Code de cet ordinateur</b>, puis créez un numéro à usage unique avec <b>Obtenir un numéro</b>.</li>
+<li>Transmettez le code et le numéro à l'ordinateur qui se connecte, par messagerie ou autrement.</li>
+<li>Sur l'ordinateur qui se connecte : saisissez le code et le numéro dans <b>Connexion avec un code → Se connecter à un autre ordinateur</b>, puis cliquez sur <b>Ajouter à la liste</b>. Ensuite, connectez-vous par un double-clic dans la liste Mes ordinateurs.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Aider vos parents à distance sur leur ordinateur</h3>
+<ol>
+<li>Envoyez à vos parents le lien de l'<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">outil d'assistance</a> et demandez-leur de le lancer.</li>
+<li>Demandez-leur par téléphone ou messagerie le code et le numéro à usage unique affichés à l'écran.</li>
+<li>Saisissez-les dans <b>Connexion avec un code → Se connecter à un autre ordinateur</b> de votre daldalDesk, puis connectez-vous.</li>
+<li>Si vous devez expliquer quelque chose pendant l'aide, utilisez <b>Saisie → Envoyer un message à la personne devant l'ordinateur distant</b>.</li>
+<li>Une fois terminé, il suffit que vos parents ferment la fenêtre de l'outil d'assistance. Aucune autorisation n'est conservée.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Jouer à distance</h3>
+<ol>
+<li>Réglez <b>Qualité</b> sur <b>Vitesse</b> et choisissez une <b>Fréquence d'images maximale</b> adaptée à la fréquence de rafraîchissement de votre moniteur.</li>
+<li>Pour les jeux où la souris oriente la vue, comme les jeux à la première personne, activez la <b>Souris de jeu</b> avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. Le pointeur est verrouillé dans la fenêtre.</li>
+<li>Si vous laissez <b>Son</b> sur <b>Lire sur cet ordinateur</b> (par défaut), le son du jeu sort de vos haut-parleurs.</li>
+<li>Les manettes ne sont pas encore prises en charge. Utilisez daldalDesk pour les jeux au clavier et à la souris.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Redémarrer l'ordinateur distant</h3>
+<ol>
+<li>Si un redémarrage est nécessaire, par exemple après l'installation d'un programme, cliquez sur <b>Sécurité → Redémarrer l'ordinateur distant</b>.</li>
+<li>Lorsque l'ordinateur distant se rallume, l'écran distant se reconnecte automatiquement (attente de 5 minutes au maximum).</li>
+<li>Attention avec <b>Éteindre l'ordinateur distant</b> : pour vous reconnecter, vous devrez l'allumer sur place ou utiliser <a href="#wol">Allumer à distance</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Autoriser et installer vous-même les mises à jour</h3>
+<ol>
+<li>Réglez <b>Paramètres → Assistance → Mises à jour</b> sur <b>Demander avant d'installer</b>. Cliquez sur <b>Oui</b> dans la fenêtre de confirmation de l'administrateur.</li>
+<li>Lorsqu'une nouvelle version sort, daldalDesk la télécharge, vérifie sa signature et affiche la notification « Nouvelle version de daldalDesk prête » dans la zone de notification.</li>
+<li>Cliquez sur <b>[Installer]</b> dans <b>Paramètres → Assistance → Nouvelle version prête</b>, puis sur <b>Oui</b> dans la fenêtre de confirmation de l'administrateur : l'installation se fait en moins d'une minute. Si une connexion à distance est en cours, l'installation a lieu une fois celle-ci terminée.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Dépannage</h2>
+<table>
+<thead><tr><th scope="col">Symptôme</th><th scope="col">À vérifier</th></tr></thead>
+<tbody>
+<tr><td>Un autre ordinateur n'apparaît pas dans la liste Mes ordinateurs</td><td>Vérifiez que les deux ordinateurs sont connectés avec le même compte Google, puis patientez environ une minute.</td></tr>
+<tr><td>La carte indique Éteint</td><td>Vérifiez que cet ordinateur est allumé et connecté à Internet, et que son état dans <b>Ordinateur actuel</b> est vert.</td></tr>
+<tr><td>La connexion est lente</td><td>Activez <b>Affichage → Afficher les infos de connexion</b> et vérifiez le type de connexion. S'il s'agit d'une connexion relayée, le pare-feu de l'entreprise bloque peut-être la connexion directe. Régler <b>Qualité</b> sur <b>Vitesse</b> réduit la latence.</td></tr>
+<tr><td>L'écran distant est noir</td><td>Les moniteurs virtuels sont peut-être en cours d'allumage. Patientez jusqu'à 25 secondes. Si le problème persiste, désactivez <b>Adapter automatiquement les moniteurs</b> et reconnectez-vous.</td></tr>
+<tr><td>Le clavier et la souris n'agissent pas sur l'ordinateur distant</td><td>Vérifiez que Lecture seule n'est pas activé (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) et que l'envoi des saisies n'est pas désactivé (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Le problème persiste</td><td>Pendant une connexion, cliquez sur <b>Fichiers → Signaler un problème</b> (journaux des deux ordinateurs), sinon sur <b>Paramètres → Signaler un problème</b>, puis écrivez-nous à <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Vous pouvez aussi passer par la page <a href="feedback.html">Commentaires et avis</a>.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Fourni gratuitement.</p>
+<p>Contact : <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu de pied de page">
+<a href="guide.html">Guide d'utilisation</a>
+<a href="manual.html">Manuel d'utilisation</a>
+<a href="releases.html">Notes de version</a>
+<a href="../app/?lang=fr">Contrôle web</a>
+<a href="feedback.html">Commentaires et avis</a>
+<a href="privacy.html">Politique de confidentialité</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

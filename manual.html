@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>사용자 매뉴얼 — 달달데스크</title>
+<meta content="달달데스크의 화면과 기능을 실제 화면과 함께 설명하고, 상황별 사용 방법을 단계별로 안내합니다." name="description"/>
+<link href="https://desk.daldaltown.com/manual.html" rel="canonical"/>
+<link href="assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/><script data-lang-redirect="">(function(){try{var C=["ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt-BR", "it", "ru", "vi", "th", "id", "tr", "pl", "nl"];var s=JSON.parse(localStorage.getItem('peerdesk.lang')||'null');function m(t){t=(t||'').toLowerCase().replace('_','-');var p=t.split('-');if(p[0]==='zh')return /-(hant|tw|hk|mo)/.test(t)?'zh-TW':'zh-CN';if(p[0]==='pt')return 'pt-BR';if(p[0]==='in'||p[0]==='ms')return 'id';return C.indexOf(p[0])>=0?p[0]:null}var l=C.indexOf(s)>=0?s:null;if(!l){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length&&!l;i++)l=m(n[i]);l=l||'en'}if(l!=='ko')location.replace(l+'/'+location.pathname.split('/').pop()+location.search+location.hash)}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="주 메뉴" class="nav">
+<a href="./#features">기능</a>
+<a href="./#security">보안</a>
+<a href="guide.html">사용 안내</a>
+<a aria-current="page" href="manual.html">매뉴얼</a>
+<a href="app/">웹으로 제어</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" selected="" value="manual.html">한국어</option><option data-lang="en" value="en/manual.html">English</option><option data-lang="ja" value="ja/manual.html">日本語</option><option data-lang="zh-CN" value="zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="zh-TW/manual.html">繁體中文</option><option data-lang="es" value="es/manual.html">Español</option><option data-lang="fr" value="fr/manual.html">Français</option><option data-lang="de" value="de/manual.html">Deutsch</option><option data-lang="pt-BR" value="pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="it/manual.html">Italiano</option><option data-lang="ru" value="ru/manual.html">Русский</option><option data-lang="vi" value="vi/manual.html">Tiếng Việt</option><option data-lang="th" value="th/manual.html">ไทย</option><option data-lang="id" value="id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="tr/manual.html">Türkçe</option><option data-lang="pl" value="pl/manual.html">Polski</option><option data-lang="nl" value="nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">무료 다운로드</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>사용자 매뉴얼</h1>
+<p>달달데스크의 모든 화면과 기능을 실제 화면과 함께 설명합니다. 처음 쓰신다면 <a href="#start">1. 시작하기</a>부터, 하고 싶은 일이 정해져 있다면 <a href="#scenarios">6. 상황별 사용 방법</a>을 보십시오.</p>
+<p class="note">화면은 Windows 11, 달달데스크 0.9.25 기준입니다. 화면 속 이메일 주소와 컴퓨터 이름·ID·코드는 예시입니다.</p>
+<nav aria-label="목차" class="toc">
+<ol>
+<li><a href="#start">시작하기</a></li>
+<li><a href="#window">달달데스크 창 둘러보기</a></li>
+<li><a href="#remote">원격 화면 쓰기</a></li>
+<li><a href="#settings">설정</a></li>
+<li><a href="#more">웹 제어와 지원 도구</a></li>
+<li><a href="#scenarios">상황별 사용 방법</a></li>
+<li><a href="#trouble">문제 해결</a></li>
+</ol>
+</nav>
+<h2 id="start">1. 시작하기</h2>
+<h3 id="concept">달달데스크는 이렇게 동작합니다</h3>
+<ul>
+<li><b>연결받는 컴퓨터</b>와 <b>연결하는 컴퓨터</b> 모두에 달달데스크를 설치합니다. 한 번 설치하면 두 역할을 모두 합니다.</li>
+<li>설치하면 Windows 서비스로 등록되어 부팅할 때 자동으로 실행됩니다. 컴퓨터가 켜져 있으면 로그인하기 전 화면에서도 연결을 받을 수 있습니다.</li>
+<li>같은 Google 계정으로 로그인한 컴퓨터끼리는 서로 자동으로 등록됩니다. 별도 서버나 공유기 설정이 필요 없습니다.</li>
+<li>두 컴퓨터는 가능하면 직접 연결하고, 막힌 네트워크에서는 암호화된 중계로 자동 우회합니다. 중계는 해외의 공개 서버를 거치므로 직접 연결보다 느릴 수 있습니다. 화면과 입력은 처음부터 끝까지 암호화됩니다.</li>
+</ul>
+<h3 id="install">설치</h3>
+<ol>
+<li><a href="./#download">설치 파일</a>(<code>daldalDesk-Setup.exe</code>)을 실행하고, 관리자 권한을 묻는 창에서 <b>예</b>를 누릅니다.</li>
+<li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누릅니다.</li>
+<li><b>다음 → 설치 → 마침</b>을 누르면 달달데스크 창이 열립니다.</li>
+</ol>
+<h3 id="login">Google 계정으로 로그인</h3>
+<ol>
+<li>창 왼쪽 아래의 <b>Google 로그인</b>을 누르면 브라우저가 열립니다.</li>
+<li>계정을 고르고 권한을 허용합니다. 브라우저에 완료 안내가 나오면 달달데스크 창으로 돌아옵니다.</li>
+<li>연결할 다른 컴퓨터에도 설치하고 <b>같은 계정</b>으로 로그인합니다. 1분 안에 서로의 <b>내 컴퓨터</b> 목록에 나타납니다.</li>
+</ol>
+<p class="note">Google 계정이 모든 컴퓨터의 열쇠입니다. Google 계정에 2단계 인증을 꼭 켜 두십시오. 달달데스크는 Google 드라이브의 숨은 앱 폴더만 쓰고, 다른 파일은 읽거나 바꾸지 않습니다.</p>
+<h2 id="window">2. 달달데스크 창 둘러보기</h2>
+<p>창 왼쪽에는 <b>내 컴퓨터 · 현재 컴퓨터 · 코드로 연결 · 설정</b> 네 메뉴가 있고, 아래쪽에 로그인한 Google 계정이 표시됩니다.</p>
+<h3 id="pcs">내 컴퓨터</h3>
+<figure class="mshot"><img alt="내 컴퓨터 목록 화면" height="789" loading="lazy" src="assets/manual/ko-01-home-pcs.webp" width="1127"/><figcaption>내 컴퓨터. 같은 계정으로 로그인한 컴퓨터가 카드로 나타납니다.</figcaption></figure>
+<ul>
+<li>초록 점은 <b>켜져 있음</b>, 회색 점은 <b>꺼져 있음</b>입니다. 위쪽에 켜져 있는 대수가 표시됩니다.</li>
+<li>카드를 <b>두 번 클릭</b>하거나 <b>[연결]</b>을 누르면 원격 화면이 열립니다.</li>
+<li>Google 계정 없이 코드로 등록한 컴퓨터는 <b>코드로 등록한 컴퓨터</b> 묶음에 따로 나옵니다.</li>
+</ul>
+<figure class="mshot"><img alt="카드의 … 메뉴를 연 화면" height="789" loading="lazy" src="assets/manual/ko-02-card-menu.webp" width="1127"/><figcaption>카드의 … 메뉴: 연결, 이름 바꾸기, 목록에서 삭제. 꺼진 컴퓨터에서는 원격으로 켜기도 나옵니다.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">메뉴</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><td>연결</td><td>원격 화면을 엽니다.</td></tr>
+<tr><td>이름 바꾸기</td><td>목록에 보일 이름을 정합니다. 컴퓨터의 원래 이름은 카드 아래에 따로 남습니다.</td></tr>
+<tr><td>원격으로 켜기 (Wake-on-LAN)</td><td>꺼진 컴퓨터에 켜기 신호를 보냅니다. <a href="#wol">상황별 사용 방법</a>을 보십시오.</td></tr>
+<tr><td>목록에서 삭제…</td><td>더 쓰지 않는 컴퓨터를 목록과 계정에서 지웁니다.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="카드 이름을 바꾸는 화면" height="789" loading="lazy" src="assets/manual/ko-03-rename.webp" width="1127"/><figcaption>이름 바꾸기: Enter로 저장, Esc로 취소, 비우면 원래 이름으로 돌아갑니다.</figcaption></figure>
+<h3 id="this-pc">현재 컴퓨터</h3>
+<figure class="mshot"><img alt="현재 컴퓨터 화면" height="789" loading="lazy" src="assets/manual/ko-04b-this-pc.webp" width="1127"/><figcaption>현재 컴퓨터: 이 컴퓨터의 이름, ID, 상태와 최근 연결.</figcaption></figure>
+<ul>
+<li>상태가 초록색 "<b>인터넷 어디서든 현재 컴퓨터로 연결할 수 있습니다</b>"이면 다른 컴퓨터에서 연결할 수 있습니다.</li>
+<li>회색이면 이유가 함께 나옵니다. 예를 들어 "인터넷 연결을 기다리는 중"이면 인터넷이 연결되는 즉시 자동으로 연결을 받습니다.</li>
+<li><b>최근 연결</b>에는 이 컴퓨터로 들어온 연결과 이 컴퓨터에서 나간 연결이 함께 나옵니다.</li>
+</ul>
+<h3 id="code-page">코드로 연결</h3>
+<figure class="mshot"><img alt="코드로 연결 화면" height="789" loading="lazy" src="assets/manual/ko-04-code.webp" width="1127"/><figcaption>코드로 연결: Google 계정 없이 두 컴퓨터가 코드를 주고받아 연결합니다.</figcaption></figure>
+<ul>
+<li><b>현재 컴퓨터로의 연결 허용</b>: 이 컴퓨터의 코드를 상대에게 전달하고, 상대의 코드를 받아 [허용]합니다. 직접 받은 코드만 허용하십시오.</li>
+<li><b>일회용 번호</b>: 6자리 번호를 만들어 상대에게 알려 주면, 상대가 코드와 함께 입력하는 것만으로 연결이 허용됩니다. 5분 동안 3번까지 입력할 수 있습니다.</li>
+<li><b>다른 컴퓨터에 연결</b>: 상대 컴퓨터의 코드(와 일회용 번호)를 넣고 <b>목록에 추가</b>를 누릅니다.</li>
+<li>확인 번호는 두 화면에서 같아야 합니다. 다르면 코드가 잘못 전달된 것입니다.</li>
+</ul>
+<h3 id="tray">알림 영역 아이콘</h3>
+<figure class="mshot"><img alt="알림 영역의 달달데스크 메뉴" height="69" loading="lazy" src="assets/manual/ko-10-tray.webp" width="330"/><figcaption>작업 표시줄 알림 영역의 달달데스크 아이콘 메뉴.</figcaption></figure>
+<p>창을 닫아도 달달데스크는 알림 영역에 남아 연결을 계속 받습니다. 아이콘을 누르면 창이 다시 열립니다. Windows에서 로그아웃해도 서비스는 계속 실행되므로 연결받는 데는 영향이 없습니다.</p>
+<h2 id="remote">3. 원격 화면 쓰기</h2>
+<figure class="mshot"><img alt="원격 화면과 위쪽 도구 막대" height="867" loading="lazy" src="assets/manual/ko-11-viewer.webp" width="1484"/><figcaption>원격 화면(창 모드). 위쪽 가운데의 도구 막대로 모든 기능을 씁니다.</figcaption></figure>
+<p>원격 화면은 원격 컴퓨터 앞에 앉은 것처럼 씁니다. 마우스와 키보드, 한/영·한자 키, 단축키까지 그대로 전달됩니다. 위쪽 가운데의 도구 막대는 마우스를 올리면 펼쳐지고, 끌어서 다른 위치로 옮길 수 있습니다.</p>
+<h3 id="toolbar">도구 막대 메뉴</h3>
+<figure class="mshot"><img alt="모니터 메뉴" height="867" loading="lazy" src="assets/manual/ko-12-monitor.webp" width="1484"/><figcaption>모니터 메뉴.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">메뉴</th><th scope="col">항목</th></tr></thead>
+<tbody>
+<tr><td>모니터</td><td>모니터 하나 고르기 또는 <b>모든 모니터 함께 보기</b> · <b>모니터 자동 맞춤</b>(원격 컴퓨터 화면을 내 모니터 구성·해상도에 맞춤) · <b>원격 컴퓨터 화면 가리기</b> · 가상 모니터 배율</td></tr>
+<tr><td>화질</td><td>속도 우선 · 균형 · 화질 우선, 최대 프레임</td></tr>
+<tr><td>입력</td><td>마우스·키보드를 원격 컴퓨터로 보내기 · 보기 전용 · 게임용 마우스 · 클립보드 공유 · Ctrl+Alt+Del 보내기 · 원격 컴퓨터 앞의 사람에게 메시지 보내기</td></tr>
+<tr><td>파일</td><td>현재 컴퓨터의 파일 보내기 · 원격 컴퓨터에서 복사한 파일 받기 · 원격 컴퓨터 파일 탐색기 · 받은 파일 폴더 열기 · 문제 보고</td></tr>
+<tr><td>보기</td><td>전체 화면 · 실제 크기로 보기(1:1) · 연결 정보 표시 · 소리 · 내 마이크 소리 보내기</td></tr>
+<tr><td>보안</td><td>연결을 끊으면 원격 컴퓨터 잠금(항상 켜짐) · 원격 컴퓨터 화면 가리기 · 입력이 없으면 자동으로 연결 종료 · 원격 컴퓨터 다시 시작 · 원격 컴퓨터 끄기</td></tr>
+</tbody>
+</table>
+<p>도구 막대 오른쪽의 버튼은 <b>최소화</b>, <b>전체 화면 ↔ 창 모드</b>, <b>연결 종료</b>입니다.</p>
+<div class="shots">
+<figure class="mshot"><img alt="화질 메뉴" height="867" loading="lazy" src="assets/manual/ko-13-quality.webp" width="1484"/><figcaption>화질 메뉴.</figcaption></figure>
+<figure class="mshot"><img alt="입력 메뉴" height="867" loading="lazy" src="assets/manual/ko-14-input.webp" width="1484"/><figcaption>입력 메뉴.</figcaption></figure>
+<figure class="mshot"><img alt="파일 메뉴" height="867" loading="lazy" src="assets/manual/ko-15-files.webp" width="1484"/><figcaption>파일 메뉴.</figcaption></figure>
+<figure class="mshot"><img alt="보기 메뉴" height="867" loading="lazy" src="assets/manual/ko-16-view.webp" width="1484"/><figcaption>보기 메뉴.</figcaption></figure>
+<figure class="mshot"><img alt="보안 메뉴" height="867" loading="lazy" src="assets/manual/ko-16b-security.webp" width="1484"/><figcaption>보안 메뉴.</figcaption></figure>
+</div>
+<h3 id="stats">연결 정보</h3>
+<figure class="mshot"><img alt="연결 정보를 표시한 원격 화면" height="867" loading="lazy" src="assets/manual/ko-17-stats.webp" width="1484"/><figcaption>연결 정보: 연결 방식, 프레임, 대역폭, 입력부터 화면까지 걸린 시간.</figcaption></figure>
+<p><b>보기 → 연결 정보 표시</b>를 켜면 화면 구석에 연결 방식(직접 연결 또는 중계), 초당 프레임, 대역폭, <b>입력→화면</b> 지연(마우스를 움직인 뒤 화면에 반영되기까지의 시간), 왕복 시간, 손실률, 연결 시간이 나옵니다. 느리다고 느껴지면 이 값을 확인하십시오.</p>
+<h3 id="keys">단축키</h3>
+<table>
+<thead><tr><th scope="col">단축키</th><th scope="col">동작</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>연결 종료(원격 컴퓨터는 즉시 잠김)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>전체 화면 ↔ 창 모드</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>마우스·키보드를 원격 컴퓨터로 보내기 켜기·끄기(내 키보드·마우스를 잠시 되찾기)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>보기 전용 켜기·끄기</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>게임용 마우스(포인터를 창 안에 고정) 켜기·끄기</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>원격 컴퓨터에 Ctrl+Alt+Del 보내기</td></tr>
+</tbody>
+</table>
+<h3 id="files">파일 주고받기</h3>
+<ul>
+<li><b>보내기</b>: 현재 컴퓨터의 파일을 원격 화면에 끌어다 놓거나, 파일 메뉴의 <b>현재 컴퓨터의 파일 보내기</b>를 고릅니다. 탐색기에서 복사(Ctrl+C)한 뒤 원격 화면에서 붙여 넣기(Ctrl+V)해도 됩니다.</li>
+<li><b>받기</b>: 원격 컴퓨터에서 파일을 복사(Ctrl+C)한 뒤 파일 메뉴의 <b>원격 컴퓨터에서 복사한 파일 받기</b>를 고르면, 현재 컴퓨터의 클립보드에 담겨 원하는 곳에 붙여 넣을 수 있습니다.</li>
+<li>받은 파일은 <b>받은 파일 폴더 열기</b>로 바로 찾을 수 있습니다.</li>
+</ul>
+<h2 id="settings">4. 설정</h2>
+<p>설정은 원격 화면을 열 때마다 쓰는 기본값입니다. 연결 중에는 원격 화면의 도구 막대에서 바로 바꿀 수 있습니다.</p>
+<div>
+<figure class="mshot"><img alt="설정 화면 위쪽" height="789" loading="lazy" src="assets/manual/ko-05-settings-top.webp" width="1127"/><figcaption>설정 위쪽: 일반, 화면.</figcaption></figure>
+<figure class="mshot"><img alt="설정 화면 가운데" height="789" loading="lazy" src="assets/manual/ko-06-settings-middle.webp" width="1127"/><figcaption>설정 가운데: 소리·입력, 보안·개인정보.</figcaption></figure>
+<figure class="mshot"><img alt="설정 화면 아래쪽" height="789" loading="lazy" src="assets/manual/ko-07-settings-bottom.webp" width="1127"/><figcaption>설정 아래쪽: 지원.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">묶음</th><th scope="col">설정</th><th scope="col">설명</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td>언어</td><td>달달데스크 화면 언어. 자동이면 Windows 표시 언어를 따릅니다.</td></tr>
+<tr><td rowspan="5">화면</td><td>화질</td><td>속도 우선은 지연이 가장 적고, 화질 우선은 글자가 가장 선명합니다. 기본은 균형입니다.</td></tr>
+<tr><td>최대 프레임</td><td>초당 프레임의 상한. 원격 컴퓨터 모니터의 주사율을 넘지 않습니다.</td></tr>
+<tr><td>모니터 자동 맞춤</td><td>원격 컴퓨터에 가상 모니터를 만들어 현재 컴퓨터의 모니터 배치·해상도·배율에 맞춥니다. 연결 중에는 원격 컴퓨터의 실제 모니터가 꺼집니다.</td></tr>
+<tr><td>모든 모니터 함께 보기</td><td>전체 화면에서는 내 모니터마다 하나씩, 창 모드에서는 한 창에 원격 컴퓨터의 배치대로 보여 줍니다.</td></tr>
+<tr><td>연결 정보 표시</td><td>지연, 프레임, 대역폭과 연결 품질을 화면 구석에 보여 줍니다.</td></tr>
+<tr><td rowspan="3">소리·입력</td><td>소리</td><td>원격 컴퓨터의 소리를 현재 컴퓨터, 양쪽, 원격 컴퓨터 중 어디서 재생할지 정합니다.</td></tr>
+<tr><td>마이크 보내기</td><td>현재 컴퓨터의 마이크 소리를 원격 컴퓨터로 보냅니다(화상 회의 등).</td></tr>
+<tr><td>클립보드 공유</td><td>복사한 글자·그림·파일을 두 컴퓨터가 함께 씁니다.</td></tr>
+<tr><td rowspan="3">보안·개인정보</td><td>원격 화면 가리기</td><td>연결 중 원격 컴퓨터의 모니터를 가리고 그 자리의 키보드·마우스를 막습니다.</td></tr>
+<tr><td>사용하지 않으면 연결 종료</td><td>입력이 없는 채로 정한 시간(15·30·60분)이 지나면 연결을 끝내고 원격 컴퓨터를 잠급니다.</td></tr>
+<tr><td>연결 기록</td><td>언제 어느 컴퓨터가 연결했는지 전체 기록을 엽니다.</td></tr>
+<tr><td rowspan="3">지원</td><td>문제 보고</td><td>현재 컴퓨터의 달달데스크 기록을 한 폴더에 모읍니다.</td></tr>
+<tr><td>업데이트</td><td><b>자동으로 설치</b>(기본) 또는 <b>설치 전에 묻기</b>. 바꿀 때 관리자 확인이 필요합니다.</td></tr>
+<tr><td>새 버전 준비됨</td><td>설치 전에 묻기로 둔 경우, 새 버전을 받아 두면 나타나는 [설치] 버튼입니다.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="설정의 선택 메뉴를 연 화면" height="789" loading="lazy" src="assets/manual/ko-08-choice-menu.webp" width="1127"/><figcaption>오른쪽 값 버튼을 누르면 고를 수 있는 값이 나옵니다.</figcaption></figure>
+<h2 id="more">5. 웹 제어와 지원 도구</h2>
+<h3 id="web">휴대폰·브라우저로 제어</h3>
+<ol>
+<li>휴대폰이나 다른 컴퓨터의 브라우저에서 <a href="app/">웹으로 제어</a> 페이지를 엽니다.</li>
+<li>처음 한 번, 제어할 컴퓨터의 <b>코드로 연결</b> 페이지에서 <b>현재 컴퓨터의 코드</b>와 <b>일회용 번호</b>를 확인해 웹 페이지의 <b>컴퓨터 추가</b>에 입력합니다.</li>
+<li>이후에는 목록에서 컴퓨터를 눌러 바로 연결합니다. 상태 표시에 <b>직접 연결</b>이 나오면 가장 빠른 경로로 연결된 것입니다.</li>
+</ol>
+<p>한 번 누르면 클릭, 길게 누르거나 두 손가락으로 누르면 오른쪽 클릭, 두 손가락으로 밀면 스크롤, 벌리면 확대입니다. 도구 막대의 <b>터치 방식</b>을 바꾸면 노트북 터치패드처럼 커서를 움직일 수 있습니다. 파일 복사와 소리는 설치형 앱에서만 됩니다. 컴퓨터의 브라우저에서는 모니터 메뉴의 ↗ 단추로 각 모니터를 새 탭에 띄울 수 있습니다.</p>
+<h3 id="support-tool">지원 도구 (설치 없이 도움받기)</h3>
+<p>도움받을 분이 <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">지원 도구</a>를 내려받아 실행하면, 설치 없이 코드와 일회용 번호가 나옵니다. 창을 닫으면 연결과 허용 기록이 모두 사라집니다.</p>
+<h3 id="no-install">양쪽 모두 설치하지 않고 도와주기</h3>
+<ol>
+<li>도움받을 분이 Windows 컴퓨터에서 <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">지원 도구</a>를 내려받아 실행합니다. 설치는 하지 않습니다.</li>
+<li>지원 도구 창의 <b>코드</b>는 메신저로, <b>일회용 번호</b> 6자리는 전화나 메신저로 전달받습니다. 코드는 길기 때문에 복사해서 보내는 편이 좋습니다.</li>
+<li>도와줄 분은 휴대폰이나 컴퓨터의 브라우저에서 <a href="app/">웹으로 제어</a>를 열고, <b>컴퓨터 추가</b>에 코드와 번호를 넣은 뒤 목록에서 눌러 연결합니다.</li>
+<li>끝나면 도움받은 분이 지원 도구 창을 닫습니다. 연결이 끝나고 허용 기록도 지워집니다. 다음에는 새 코드와 번호가 필요합니다.</li>
+</ol>
+<p>속도는 두 컴퓨터의 인터넷 상태에 따라 달라집니다. 화면 위에 <b>중계</b>라고 표시되면 직접 연결되지 않은 것이며, 반응이 눈에 띄게 늦을 수 있습니다.</p>
+<p>웹에서는 파일 복사와 소리를 지원하지 않습니다. 또한 관리자 권한을 묻는 창과 관리자 권한으로 실행된 프로그램은 조작할 수 없으므로, 그때는 도움받는 분이 직접 눌러야 합니다. <b>모르는 사람이 지원 도구를 실행하라고 하면 응하지 마십시오.</b> 코드와 번호를 받은 사람은 내 컴퓨터를 보고 조작할 수 있습니다.</p>
+<h2 id="scenarios">6. 상황별 사용 방법</h2>
+<section class="scenario" id="home-to-office">
+<h3>집에서 회사 컴퓨터 쓰기</h3>
+<ol>
+<li>회사 컴퓨터와 집 컴퓨터에 달달데스크를 설치하고, 둘 다 같은 Google 계정으로 로그인합니다.</li>
+<li>회사 컴퓨터는 퇴근할 때 끄지 말고 켜 두거나 잠금만 합니다. 로그인 전 화면에서도 연결됩니다.</li>
+<li>집에서 달달데스크 창의 <b>내 컴퓨터</b>에서 회사 컴퓨터 카드를 두 번 클릭합니다.</li>
+<li>끝나면 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> 또는 도구 막대의 연결 종료를 누릅니다. 회사 컴퓨터는 자동으로 잠깁니다.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>회사 컴퓨터 화면이 남에게 보이지 않게 하기</h3>
+<ol>
+<li><b>설정 → 원격 화면 가리기</b>를 켜 둡니다(기본으로 켜져 있음).</li>
+<li>연결하면 원격 컴퓨터의 모니터가 가려지고, 그 자리의 키보드·마우스가 막힙니다. <b>모니터 자동 맞춤</b>이 켜져 있으면 실제 모니터는 아예 꺼집니다.</li>
+<li>연결을 끊으면, 네트워크가 끊겨도, 원격 컴퓨터는 항상 잠깁니다.</li>
+<li>자리를 오래 비울 때를 대비해 <b>사용하지 않으면 연결 종료</b>를 15·30·60분 중에서 고릅니다.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>원격 컴퓨터의 모니터 여러 대를 내 모니터 여러 대에 띄우기</h3>
+<ol>
+<li><b>설정 → 모든 모니터 함께 보기</b>를 켭니다.</li>
+<li>연결한 뒤 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>로 전체 화면으로 바꾸면, 원격 모니터가 내 모니터마다 하나씩 뜹니다.</li>
+<li>창 모드에서는 한 창 안에 원격 컴퓨터의 모니터 배치대로 보입니다. 모니터 하나만 보려면 <b>모니터</b> 메뉴에서 고릅니다.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>노트북으로 연결해도 해상도가 딱 맞게 하기</h3>
+<ol>
+<li><b>설정 → 모니터 자동 맞춤</b>을 켭니다(기본으로 켜져 있음).</li>
+<li>연결하면 원격 컴퓨터에 지금 쓰는 컴퓨터의 모니터와 같은 해상도·배율의 가상 모니터가 생깁니다. 노트북으로 연결하면 노트북 화면에, 데스크톱으로 연결하면 그 모니터에 맞춰집니다.</li>
+<li>가상 모니터는 켜지는 데 몇 초(최대 25초) 걸립니다. 연결을 끊으면 원격 컴퓨터는 원래 모니터 구성으로 돌아갑니다.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>꺼진 컴퓨터를 켜서 연결하기 (Wake-on-LAN)</h3>
+<ol>
+<li>켜고 싶은 컴퓨터가 유선 랜으로 연결되어 있고, 메인보드(BIOS) 설정에서 Wake-on-LAN이 켜져 있어야 합니다.</li>
+<li>켜기 신호는 같은 네트워크 안에서만 전달됩니다. 지금 쓰는 컴퓨터가 같은 집·사무실 네트워크에 있거나, 그 네트워크에 켜져 있는 다른 내 컴퓨터가 있어야 합니다(그 컴퓨터가 대신 신호를 보냅니다).</li>
+<li>꺼진 컴퓨터 카드의 … 메뉴에서 <b>원격으로 켜기</b>를 누르고, 1~2분 뒤 카드에 초록 점이 생기면 연결합니다.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>회사 컴퓨터의 파일을 집으로 가져오기</h3>
+<ol>
+<li>연결한 뒤 <b>파일 → 원격 컴퓨터 파일 탐색기</b>를 엽니다.</li>
+<li>가져올 파일이나 폴더를 고르고 받기를 누릅니다. 현재 컴퓨터의 받은 파일 폴더에 저장됩니다.</li>
+<li>반대로 보낼 때는 내 파일을 원격 화면 위로 끌어다 놓습니다.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>휴대폰으로 급하게 내 컴퓨터 확인하기</h3>
+<ol>
+<li>미리 한 번 <a href="#web">웹으로 제어</a>에 컴퓨터를 추가해 둡니다.</li>
+<li>휴대폰 브라우저에서 <a href="app/">웹으로 제어</a>를 열고 컴퓨터를 누릅니다.</li>
+<li>화면을 두 손가락으로 벌려 확대하고, 키보드 버튼으로 입력합니다.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Google 계정 없이 두 컴퓨터 연결하기</h3>
+<ol>
+<li>연결받을 컴퓨터: <b>코드로 연결</b>에서 <b>현재 컴퓨터의 코드</b>를 [복사]하고 <b>일회용 번호</b>를 만듭니다.</li>
+<li>코드와 번호를 메신저 등으로 연결할 컴퓨터에 전달합니다.</li>
+<li>연결할 컴퓨터: <b>코드로 연결 → 다른 컴퓨터에 연결</b>에 코드와 번호를 넣고 <b>목록에 추가</b>를 누릅니다. 이후에는 내 컴퓨터 목록에서 두 번 클릭으로 연결합니다.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>부모님 컴퓨터 원격으로 도와드리기</h3>
+<ol>
+<li>부모님께 <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">지원 도구</a> 링크를 보내 실행하시게 합니다.</li>
+<li>화면에 나온 코드와 일회용 번호를 전화나 메신저로 받습니다.</li>
+<li>내 달달데스크의 <b>코드로 연결 → 다른 컴퓨터에 연결</b>에 넣고 연결합니다.</li>
+<li>도와드리는 중에 설명이 필요하면 <b>입력 → 원격 컴퓨터 앞의 사람에게 메시지 보내기</b>를 씁니다.</li>
+<li>끝나면 부모님이 지원 도구 창을 닫으시면 됩니다. 허용 기록이 남지 않습니다.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>원격으로 게임하기</h3>
+<ol>
+<li><b>화질</b>을 <b>속도 우선</b>으로, <b>최대 프레임</b>을 모니터 주사율에 맞게 고릅니다.</li>
+<li>1인칭 게임처럼 마우스로 시점을 돌리는 게임은 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>로 <b>게임용 마우스</b>를 켭니다. 포인터가 창 안에 고정됩니다.</li>
+<li><b>소리</b>를 <b>현재 컴퓨터에서 재생</b>(기본)으로 두면 게임 소리가 내 스피커로 나옵니다.</li>
+<li>게임패드는 아직 지원하지 않습니다. 키보드·마우스 게임에 쓰십시오.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>원격 컴퓨터 다시 시작하기</h3>
+<ol>
+<li>프로그램 설치 등으로 다시 시작이 필요하면 <b>보안 → 원격 컴퓨터 다시 시작</b>을 누릅니다.</li>
+<li>원격 컴퓨터가 다시 켜지면 원격 화면이 자동으로 다시 연결합니다(최대 5분 대기).</li>
+<li><b>원격 컴퓨터 끄기</b>는 그 컴퓨터 앞에서 전원을 켜거나 <a href="#wol">원격으로 켜기</a>를 써야 다시 연결할 수 있으니 주의하십시오.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>업데이트를 직접 허락하고 설치하기</h3>
+<ol>
+<li><b>설정 → 지원 → 업데이트</b>를 <b>설치 전에 묻기</b>로 바꿉니다. 관리자 확인 창에서 <b>예</b>를 누릅니다.</li>
+<li>새 버전이 나오면 달달데스크가 내려받아 서명을 확인해 두고, 알림 영역에 "달달데스크 새 버전 준비됨" 알림을 띄웁니다.</li>
+<li><b>설정 → 지원 → 새 버전 준비됨</b>의 <b>[설치]</b>를 누르고 관리자 확인 창에서 <b>예</b>를 누르면 1분 안에 설치됩니다. 원격 연결 중이면 연결이 끝난 뒤 설치합니다.</li>
+</ol>
+</section>
+<h2 id="trouble">7. 문제 해결</h2>
+<table>
+<thead><tr><th scope="col">증상</th><th scope="col">확인할 것</th></tr></thead>
+<tbody>
+<tr><td>내 컴퓨터 목록에 다른 컴퓨터가 안 보임</td><td>두 컴퓨터가 같은 Google 계정으로 로그인했는지 확인하고 1분쯤 기다리십시오.</td></tr>
+<tr><td>카드가 꺼져 있음으로 나옴</td><td>그 컴퓨터가 켜져 있고 인터넷에 연결되어 있는지, 그 컴퓨터의 <b>현재 컴퓨터</b> 상태가 초록색인지 확인하십시오.</td></tr>
+<tr><td>연결이 느림</td><td><b>보기 → 연결 정보 표시</b>를 켜고 연결 방식을 확인하십시오. 중계 연결이면 회사 방화벽이 직접 연결을 막고 있을 수 있습니다. <b>화질</b>을 <b>속도 우선</b>으로 바꾸면 지연이 줄어듭니다.</td></tr>
+<tr><td>원격 화면이 검게 나옴</td><td>가상 모니터가 켜지는 중일 수 있습니다. 최대 25초 기다리십시오. 계속되면 <b>모니터 자동 맞춤</b>을 끄고 다시 연결해 보십시오.</td></tr>
+<tr><td>키보드·마우스가 원격 컴퓨터로 안 감</td><td>보기 전용이 켜져 있지 않은지(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>), 입력 보내기가 꺼져 있지 않은지(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) 확인하십시오.</td></tr>
+<tr><td>그래도 해결되지 않음</td><td>연결 중이면 <b>파일 → 문제 보고</b>(두 컴퓨터의 기록), 아니면 <b>설정 → 문제 보고</b>를 누른 뒤 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 알려 주십시오. <a href="feedback.html">의견·리뷰</a> 페이지로 보내셔도 됩니다.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="달달타운" height="26" src="assets/daldaltown.png" width="173"/>
+<p>달달데스크 © 2026 달달타운 주식회사. 무료로 제공합니다.</p>
+<p>문의 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="바닥글 메뉴">
+<a href="guide.html">사용 안내</a>
+<a href="manual.html">사용자 매뉴얼</a>
+<a href="releases.html">변경 내역</a>
+<a href="app/">웹으로 제어</a>
+<a href="feedback.html">의견·리뷰</a>
+<a href="privacy.html">개인정보처리방침</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

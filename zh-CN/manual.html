@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>用户手册 — daldalDesk</title>
+<meta content="结合实际画面介绍 daldalDesk 的界面和功能，并按步骤说明不同场景的使用方法。" name="description"/>
+<link href="https://desk.daldaltown.com/zh-CN/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="主菜单" class="nav">
+<a href="./#features">功能</a>
+<a href="./#security">安全</a>
+<a href="guide.html">使用指南</a>
+<a aria-current="page" href="manual.html">手册</a>
+<a href="../app/?lang=zh-CN">网页控制</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" selected="" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">免费下载</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>用户手册</h1>
+<p>本手册结合实际画面介绍 daldalDesk 的所有界面和功能。如果您是首次使用，请从<a href="#start">1. 开始使用</a>读起；如果已有明确的需求，请参阅<a href="#scenarios">6. 不同场景的使用方法</a>。</p>
+<p class="note">画面以 Windows 11 和 daldalDesk 0.9.25 为准。画面中的电子邮件地址以及电脑名称、ID 和代码均为示例。</p>
+<nav aria-label="目录" class="toc">
+<ol>
+<li><a href="#start">开始使用</a></li>
+<li><a href="#window">认识 daldalDesk 窗口</a></li>
+<li><a href="#remote">使用远程屏幕</a></li>
+<li><a href="#settings">设置</a></li>
+<li><a href="#more">网页控制和协助工具</a></li>
+<li><a href="#scenarios">不同场景的使用方法</a></li>
+<li><a href="#trouble">故障排除</a></li>
+</ol>
+</nav>
+<h2 id="start">1. 开始使用</h2>
+<h3 id="concept">daldalDesk 的工作方式</h3>
+<ul>
+<li>请在<b>被连接的电脑</b>和<b>发起连接的电脑</b>上都安装 daldalDesk。只需安装一次，即可兼任两种角色。</li>
+<li>安装后，它会注册为 Windows 服务，并在开机时自动运行。只要电脑处于开机状态，即使在登录之前的界面，也可以接受连接。</li>
+<li>使用同一个 Google 账号登录的电脑会自动相互注册，无需另设服务器或设置路由器。</li>
+<li>两台电脑会尽可能直接连接，在直接连接受阻的网络中则自动切换为加密中继。中继会经过海外的公共服务器，因此可能比直接连接慢。屏幕和输入全程加密。</li>
+</ul>
+<h3 id="install">安装</h3>
+<ol>
+<li>运行<a href="./#download">安装文件</a>（<code>daldalDesk-Setup.exe</code>），并在询问管理员权限的窗口中点击<b>是</b>。</li>
+<li>如果出现“Windows 已保护你的电脑”窗口，请点击<b>更多信息 → 仍要运行</b>。</li>
+<li>依次点击<b>下一步 → 安装 → 完成</b>，daldalDesk 窗口就会打开。</li>
+</ol>
+<h3 id="login">使用 Google 账号登录</h3>
+<ol>
+<li>点击窗口左下角的<b>使用 Google 登录</b>，浏览器就会打开。</li>
+<li>选择账号并允许权限。浏览器显示完成提示后，返回 daldalDesk 窗口。</li>
+<li>在要连接的其他电脑上也进行安装，并使用<b>同一个账号</b>登录。一分钟内，它们就会出现在彼此的<b>我的电脑</b>列表中。</li>
+</ol>
+<p class="note">Google 账号就是所有电脑的钥匙。请务必为您的 Google 账号开启两步验证。daldalDesk 只使用 Google 云端硬盘的隐藏应用文件夹，不会读取或修改其他文件。</p>
+<h2 id="window">2. 认识 daldalDesk 窗口</h2>
+<p>窗口左侧有<b>我的电脑 · 当前电脑 · 通过代码连接 · 设置</b>四个菜单，底部显示已登录的 Google 账号。</p>
+<h3 id="pcs">我的电脑</h3>
+<figure class="mshot"><img alt="我的电脑列表画面" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>我的电脑。使用同一个账号登录的电脑以卡片形式显示。</figcaption></figure>
+<ul>
+<li>绿点表示<b>已开机</b>，灰点表示<b>已关机</b>。上方显示已开机的电脑数量。</li>
+<li><b>双击</b>卡片或点击<b>[连接]</b>，即可打开远程屏幕。</li>
+<li>未使用 Google 账号而通过代码注册的电脑，会单独显示在<b>通过代码添加的电脑</b>分组中。</li>
+</ul>
+<figure class="mshot"><img alt="打开卡片 … 菜单的画面" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>卡片的 … 菜单：连接、重命名、从列表中移除。对于已关机的电脑，还会显示远程开机。</figcaption></figure>
+<table>
+<thead><tr><th scope="col">菜单</th><th scope="col">作用</th></tr></thead>
+<tbody>
+<tr><td>连接</td><td>打开远程屏幕。</td></tr>
+<tr><td>重命名</td><td>设置在列表中显示的名称。电脑的原名称仍会单独保留在卡片下方。</td></tr>
+<tr><td>远程开机 (Wake-on-LAN)</td><td>向已关机的电脑发送开机信号。请参阅<a href="#wol">不同场景的使用方法</a>。</td></tr>
+<tr><td>从列表中移除…</td><td>将不再使用的电脑从列表和账号中移除。</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="重命名卡片的画面" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>重命名：按 Enter 保存，按 Esc 取消，留空则恢复为原名称。</figcaption></figure>
+<h3 id="this-pc">当前电脑</h3>
+<figure class="mshot"><img alt="当前电脑画面" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>当前电脑：本电脑的名称、ID、状态和最近连接。</figcaption></figure>
+<ul>
+<li>如果状态为绿色并显示“<b>可从互联网上的任何地方访问本电脑</b>”，即可从其他电脑连接。</li>
+<li>如果为灰色，则会同时显示原因。例如显示“正在等待连接互联网”时，一旦连上互联网，就会自动开始接受连接。</li>
+<li><b>最近连接</b>中会同时显示连入本电脑的连接和从本电脑发起的连接。</li>
+</ul>
+<h3 id="code-page">通过代码连接</h3>
+<figure class="mshot"><img alt="通过代码连接画面" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>通过代码连接：无需 Google 账号，两台电脑交换代码即可连接。</figcaption></figure>
+<ul>
+<li><b>允许连接到本电脑</b>：将本电脑的代码告知对方，并在收到对方的代码后点击[允许]。请仅允许您直接收到的代码。</li>
+<li><b>获取号码</b>：生成 6 位一次性号码并告知对方，对方只需将其与代码一起输入，即可获准连接。号码可在 5 分钟内输入最多 3 次。</li>
+<li><b>连接到其他电脑</b>：输入对方电脑的代码（和一次性号码），然后点击<b>添加到列表</b>。</li>
+<li>两边屏幕上的确认号码必须一致。如果不同，则说明代码传递有误。</li>
+</ul>
+<h3 id="tray">通知区域图标</h3>
+<figure class="mshot"><img alt="通知区域中的 daldalDesk 菜单" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>任务栏通知区域中 daldalDesk 图标的菜单。</figcaption></figure>
+<p>即使关闭窗口，daldalDesk 仍会留在通知区域并继续接受连接。点击图标即可重新打开窗口。即使注销 Windows，服务也会继续运行，因此不影响接受连接。</p>
+<h2 id="remote">3. 使用远程屏幕</h2>
+<figure class="mshot"><img alt="远程屏幕和顶部的工具栏" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>远程屏幕（窗口模式）。通过顶部中央的工具栏使用所有功能。</figcaption></figure>
+<p>使用远程屏幕就像坐在远程电脑前一样。鼠标和键盘、韩语键盘的韩/英键和汉字键，乃至快捷键，都会原样传送。将鼠标移到顶部中央的工具栏上，它就会展开，您也可以将其拖动到其他位置。</p>
+<h3 id="toolbar">工具栏菜单</h3>
+<figure class="mshot"><img alt="显示器菜单" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>显示器菜单。</figcaption></figure>
+<table>
+<thead><tr><th scope="col">菜单</th><th scope="col">项目</th></tr></thead>
+<tbody>
+<tr><td>显示器</td><td>选择单个显示器或<b>同时显示所有显示器</b> · <b>自动匹配显示器</b>（使远程屏幕适应我的显示器布局和分辨率） · <b>隐藏远程屏幕</b> · 虚拟显示器缩放</td></tr>
+<tr><td>画质</td><td>速度 · 均衡 · 画质，最大帧率</td></tr>
+<tr><td>输入</td><td>将鼠标和键盘发送到远程电脑 · 仅查看 · 游戏鼠标 · 共享剪贴板 · 发送 Ctrl+Alt+Del · 向远程电脑前的人发送消息</td></tr>
+<tr><td>文件</td><td>从本电脑发送文件 · 接收在远程电脑上复制的文件 · 远程文件浏览器 · 打开接收文件文件夹 · 报告问题</td></tr>
+<tr><td>查看</td><td>全屏 · 实际大小（1:1） · 显示连接信息 · 声音 · 发送我的麦克风</td></tr>
+<tr><td>安全</td><td>断开连接时锁定远程电脑（始终开启） · 隐藏远程屏幕 · 空闲时自动断开连接 · 重新启动远程电脑 · 关闭远程电脑</td></tr>
+</tbody>
+</table>
+<p>工具栏右侧的按钮为<b>最小化</b>、<b>全屏 ↔ 窗口</b>和<b>断开连接</b>。</p>
+<div class="shots">
+<figure class="mshot"><img alt="画质菜单" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>画质菜单。</figcaption></figure>
+<figure class="mshot"><img alt="输入菜单" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>输入菜单。</figcaption></figure>
+<figure class="mshot"><img alt="文件菜单" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>文件菜单。</figcaption></figure>
+<figure class="mshot"><img alt="查看菜单" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>查看菜单。</figcaption></figure>
+<figure class="mshot"><img alt="安全菜单" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>安全菜单。</figcaption></figure>
+</div>
+<h3 id="stats">连接信息</h3>
+<figure class="mshot"><img alt="显示连接信息的远程屏幕" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>连接信息：连接方式、帧率、带宽，以及从输入到屏幕所用的时间。</figcaption></figure>
+<p>开启<b>查看 → 显示连接信息</b>后，屏幕一角会显示连接方式（直接连接或中继）、每秒帧数、带宽、<b>输入→屏幕</b>延迟（从移动鼠标到反映在屏幕上的时间）、往返时间、丢包率和连接时长。如果感觉较慢，请查看这些数值。</p>
+<h3 id="keys">快捷键</h3>
+<table>
+<thead><tr><th scope="col">快捷键</th><th scope="col">操作</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>结束连接（远程电脑立即锁定）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>全屏 ↔ 窗口模式</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>开启或关闭将鼠标和键盘发送到远程电脑（暂时夺回我的键盘和鼠标）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>开启或关闭仅查看</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>开启或关闭游戏鼠标（将指针锁定在窗口内）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>向远程电脑发送 Ctrl+Alt+Del</td></tr>
+</tbody>
+</table>
+<h3 id="files">发送和接收文件</h3>
+<ul>
+<li><b>发送</b>：将本电脑上的文件拖放到远程屏幕上，或在文件菜单中选择<b>从本电脑发送文件</b>。也可以在文件资源管理器中复制 (Ctrl+C)，然后在远程屏幕上粘贴 (Ctrl+V)。</li>
+<li><b>接收</b>：在远程电脑上复制文件 (Ctrl+C) 后，在文件菜单中选择<b>接收在远程电脑上复制的文件</b>，文件就会放入本电脑的剪贴板，您可以将其粘贴到任意位置。</li>
+<li>通过<b>打开接收文件文件夹</b>，可以直接找到接收的文件。</li>
+</ul>
+<h2 id="settings">4. 设置</h2>
+<p>设置是每次打开远程屏幕时使用的默认值。连接期间，可以直接在远程屏幕的工具栏中更改。</p>
+<div>
+<figure class="mshot"><img alt="设置画面上部" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>设置上部：常规、显示。</figcaption></figure>
+<figure class="mshot"><img alt="设置画面中部" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>设置中部：声音和输入、安全与隐私。</figcaption></figure>
+<figure class="mshot"><img alt="设置画面下部" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>设置下部：支持。</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">分组</th><th scope="col">设置</th><th scope="col">说明</th></tr></thead>
+<tbody>
+<tr><td>常规</td><td>语言</td><td>daldalDesk 的界面语言。选择“自动”时将跟随 Windows 显示语言。</td></tr>
+<tr><td rowspan="5">显示</td><td>画质</td><td>“速度”延迟最低，“画质”文字最清晰。默认为“均衡”。</td></tr>
+<tr><td>最大帧率</td><td>每秒帧数的上限。不会超过远程电脑显示器的刷新率。</td></tr>
+<tr><td>自动匹配显示器</td><td>在远程电脑上创建虚拟显示器，使其与本电脑的显示器排列、分辨率和缩放相匹配。连接期间，远程电脑的实际显示器会关闭。</td></tr>
+<tr><td>同时显示所有显示器</td><td>全屏时在我的每台显示器上各显示一台；窗口模式下按远程电脑的排列显示在一个窗口中。</td></tr>
+<tr><td>显示连接信息</td><td>在屏幕一角显示延迟、帧率、带宽和连接质量。</td></tr>
+<tr><td rowspan="3">声音和输入</td><td>声音</td><td>选择远程电脑的声音在本电脑、两边还是远程电脑上播放。</td></tr>
+<tr><td>发送麦克风</td><td>将本电脑的麦克风声音发送到远程电脑（用于视频会议等）。</td></tr>
+<tr><td>共享剪贴板</td><td>复制的文字、图片和文件由两台电脑共享。</td></tr>
+<tr><td rowspan="3">安全与隐私</td><td>隐藏远程屏幕</td><td>连接期间，遮盖远程电脑的显示器并阻止其键盘和鼠标。</td></tr>
+<tr><td>空闲时断开连接</td><td>无输入状态达到设定时间（15、30 或 60 分钟）后，断开连接并锁定远程电脑。</td></tr>
+<tr><td>连接记录</td><td>打开完整记录，查看哪台电脑在何时进行过连接。</td></tr>
+<tr><td rowspan="3">支持</td><td>报告问题</td><td>将本电脑的 daldalDesk 日志收集到一个文件夹中。</td></tr>
+<tr><td>更新</td><td><b>自动安装</b>（默认）或<b>安装前询问</b>。更改时需要管理员确认。</td></tr>
+<tr><td>新版本已就绪</td><td>选择“安装前询问”时，新版本下载完成后显示的[安装]按钮。</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="打开设置选项菜单的画面" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>点击右侧的值按钮，即可显示可选择的值。</figcaption></figure>
+<h2 id="more">5. 网页控制和协助工具</h2>
+<h3 id="web">在手机或浏览器中控制</h3>
+<ol>
+<li>在手机或另一台电脑的浏览器中打开<a href="../app/?lang=zh-CN">网页控制</a>页面。</li>
+<li>首次使用时，请在要控制的电脑的<b>通过代码连接</b>页面中查看<b>本电脑的代码</b>和<b>一次性号码</b>，并输入到网页的<b>添加电脑</b>中。</li>
+<li>之后，只需在列表中点击电脑即可直接连接。如果状态显示为<b>直连</b>，则表示已通过最快的路径连接。</li>
+</ol>
+<p>点按一次为单击，长按或双指点按为右击，双指滑动为滚动，张开为放大。切换工具栏中的<b>触控模式</b>，即可像笔记本电脑触摸板一样移动光标。文件复制和声音仅在安装版应用中可用。在电脑浏览器中，可通过显示器菜单中的 ↗ 按钮在新标签页中打开各个显示器。</p>
+<h3 id="support-tool">协助工具（无需安装即可获得帮助）</h3>
+<p>受助方下载并运行<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">协助工具</a>后，无需安装即可显示代码和一次性号码。关闭窗口后，连接和授权记录将全部消失。</p>
+<h3 id="no-install">双方均无需安装即可协助</h3>
+<ol>
+<li>受助方在 Windows 电脑上下载并运行<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">协助工具</a>。无需安装。</li>
+<li>协助工具窗口中的<b>代码</b>通过即时通讯工具接收，6 位<b>一次性号码</b>通过电话或即时通讯工具接收。代码较长，建议复制后发送。</li>
+<li>协助方在手机或电脑的浏览器中打开<a href="../app/?lang=zh-CN">网页控制</a>，在<b>添加电脑</b>中输入代码和号码，然后在列表中点按该电脑进行连接。</li>
+<li>结束后，受助方关闭协助工具窗口。连接随即结束，授权记录也会被清除。下次需要新的代码和号码。</li>
+</ol>
+<p>速度取决于两台计算机的网络状况。如果画面上方显示<b>中继</b>，说明未能直接连接，响应可能会明显变慢。</p>
+<p>网页版不支持文件复制和声音。此外，无法操作请求管理员权限的窗口以及以管理员身份运行的程序，这时需要受助方亲自点按。<b>如果陌生人要求您运行协助工具，请务必拒绝。</b>获得代码和号码的人可以查看并操作您的电脑。</p>
+<h2 id="scenarios">6. 不同场景的使用方法</h2>
+<section class="scenario" id="home-to-office">
+<h3>在家使用公司电脑</h3>
+<ol>
+<li>在公司电脑和家中电脑上安装 daldalDesk，并使用同一个 Google 账号登录两台电脑。</li>
+<li>下班时不要关闭公司电脑，保持开机或仅锁定即可。即使在登录之前的界面，也可以连接。</li>
+<li>回家后，在 daldalDesk 窗口的<b>我的电脑</b>中双击公司电脑的卡片。</li>
+<li>使用完毕后，按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> 或点击工具栏中的断开连接。公司电脑会自动锁定。</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>避免他人看到公司电脑的屏幕</h3>
+<ol>
+<li>保持<b>设置 → 隐藏远程屏幕</b>为开启状态（默认开启）。</li>
+<li>连接后，远程电脑的显示器会被遮盖，其键盘和鼠标也会被阻止。如果已开启<b>自动匹配显示器</b>，实际显示器会完全关闭。</li>
+<li>断开连接时，即使是网络中断，远程电脑也始终会锁定。</li>
+<li>为应对长时间离开的情况，请将<b>空闲时断开连接</b>设为 15、30 或 60 分钟。</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>将远程电脑的多台显示器显示在自己的多台显示器上</h3>
+<ol>
+<li>开启<b>设置 → 同时显示所有显示器</b>。</li>
+<li>连接后，按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> 切换到全屏，远程显示器就会分别显示在您的每台显示器上。</li>
+<li>在窗口模式下，会按远程电脑的显示器排列显示在一个窗口中。如果只想查看一台显示器，请在<b>显示器</b>菜单中选择。</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>用笔记本电脑连接时也让分辨率完全匹配</h3>
+<ol>
+<li>开启<b>设置 → 自动匹配显示器</b>（默认开启）。</li>
+<li>连接后，远程电脑上会创建与您当前所用电脑的显示器分辨率和缩放相同的虚拟显示器。用笔记本电脑连接时匹配笔记本电脑的屏幕，用台式电脑连接时匹配其显示器。</li>
+<li>虚拟显示器启动需要几秒钟（最长 25 秒）。断开连接后，远程电脑会恢复原来的显示器配置。</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>开启已关机的电脑并连接 (Wake-on-LAN)</h3>
+<ol>
+<li>要开启的电脑必须通过有线网络连接，并且已在主板 (BIOS) 设置中启用 Wake-on-LAN。</li>
+<li>开机信号只能在同一网络内传送。您当前使用的电脑必须位于同一家庭或办公室网络中，或者该网络中必须有您的另一台已开机的电脑（由那台电脑代为发送信号）。</li>
+<li>在已关机电脑的卡片的 … 菜单中点击<b>远程开机</b>，1～2 分钟后卡片上出现绿点时即可连接。</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>将公司电脑中的文件取回家中</h3>
+<ol>
+<li>连接后，打开<b>文件 → 远程文件浏览器</b>。</li>
+<li>选择要取回的文件或文件夹，然后点击接收所选项目。文件会保存到本电脑的接收文件文件夹中。</li>
+<li>反过来要发送文件时，将您的文件拖放到远程屏幕上即可。</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>用手机紧急查看自己的电脑</h3>
+<ol>
+<li>请事先在<a href="#web">网页控制</a>中添加一次该电脑。</li>
+<li>在手机浏览器中打开<a href="../app/?lang=zh-CN">网页控制</a>，然后点按电脑。</li>
+<li>用双指在屏幕上张开以放大，并使用键盘按钮输入。</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>不使用 Google 账号连接两台电脑</h3>
+<ol>
+<li>被连接的电脑：在<b>通过代码连接</b>中[复制]<b>本电脑的代码</b>，然后点击<b>获取号码</b>生成一次性号码。</li>
+<li>通过即时通讯工具等将代码和号码发送给发起连接的电脑。</li>
+<li>发起连接的电脑：在<b>通过代码连接 → 连接到其他电脑</b>中输入代码和号码，然后点击<b>添加到列表</b>。之后在我的电脑列表中双击即可连接。</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>远程帮助父母处理电脑</h3>
+<ol>
+<li>将<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">协助工具</a>的链接发送给父母，并请他们运行。</li>
+<li>通过电话或即时通讯工具接收屏幕上显示的代码和一次性号码。</li>
+<li>在您的 daldalDesk 的<b>通过代码连接 → 连接到其他电脑</b>中输入并连接。</li>
+<li>协助过程中如需说明，请使用<b>输入 → 向远程电脑前的人发送消息</b>。</li>
+<li>结束后，请父母关闭协助工具窗口即可。不会留下授权记录。</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>远程玩游戏</h3>
+<ol>
+<li>将<b>画质</b>设为<b>速度</b>，并根据显示器的刷新率选择<b>最大帧率</b>。</li>
+<li>对于第一人称游戏等用鼠标转动视角的游戏，请按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> 开启<b>游戏鼠标</b>。指针会锁定在窗口内。</li>
+<li>将<b>声音</b>保持为<b>在此电脑上播放</b>（默认），游戏声音就会从您的扬声器中播放。</li>
+<li>目前尚不支持游戏手柄。请用于键盘和鼠标操作的游戏。</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>重新启动远程电脑</h3>
+<ol>
+<li>因安装程序等需要重新启动时，请点击<b>安全 → 重新启动远程电脑</b>。</li>
+<li>远程电脑重新开机后，远程屏幕会自动重新连接（最多等待 5 分钟）。</li>
+<li>请谨慎使用<b>关闭远程电脑</b>：之后必须在那台电脑前打开电源，或使用<a href="#wol">远程开机</a>，才能再次连接。</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>亲自批准并安装更新</h3>
+<ol>
+<li>将<b>设置 → 支持 → 更新</b>改为<b>安装前询问</b>。在管理员确认窗口中点击<b>是</b>。</li>
+<li>有新版本时，daldalDesk 会下载并验证签名，然后在通知区域显示“daldalDesk（新版本）已就绪”通知。</li>
+<li>点击<b>设置 → 支持 → 新版本已就绪</b>中的<b>[安装]</b>，并在管理员确认窗口中点击<b>是</b>，一分钟内即可完成安装。如果正在进行远程连接，则会在连接结束后安装。</li>
+</ol>
+</section>
+<h2 id="trouble">7. 故障排除</h2>
+<table>
+<thead><tr><th scope="col">症状</th><th scope="col">检查事项</th></tr></thead>
+<tbody>
+<tr><td>我的电脑列表中看不到其他电脑</td><td>请确认两台电脑使用的是同一个 Google 账号登录，并等待约一分钟。</td></tr>
+<tr><td>卡片显示为已关机</td><td>请确认该电脑已开机并已连接互联网，且该电脑上<b>当前电脑</b>的状态为绿色。</td></tr>
+<tr><td>连接缓慢</td><td>请开启<b>查看 → 显示连接信息</b>并确认连接方式。如果是中继连接，可能是公司防火墙阻止了直接连接。将<b>画质</b>改为<b>速度</b>可降低延迟。</td></tr>
+<tr><td>远程屏幕显示为黑屏</td><td>可能是虚拟显示器正在启动。请等待最长 25 秒。如果仍然如此，请关闭<b>自动匹配显示器</b>后重新连接。</td></tr>
+<tr><td>键盘和鼠标操作无法传送到远程电脑</td><td>请确认仅查看未开启（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>），且输入发送未关闭（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）。</td></tr>
+<tr><td>仍未解决</td><td>如果正在连接，请点击<b>文件 → 报告问题</b>（两台电脑的日志），否则请点击<b>设置 → 报告问题</b>，然后发送邮件至 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 告知我们。您也可以通过<a href="feedback.html">意见与评价</a>页面发送。</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. 免费提供。</p>
+<p>联系我们 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="页脚菜单">
+<a href="guide.html">使用指南</a>
+<a href="manual.html">用户手册</a>
+<a href="releases.html">更新日志</a>
+<a href="../app/?lang=zh-CN">网页控制</a>
+<a href="feedback.html">意见与评价</a>
+<a href="privacy.html">隐私政策</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

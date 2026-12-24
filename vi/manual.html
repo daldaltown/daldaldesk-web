@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hướng dẫn sử dụng — daldalDesk</title>
+<meta content="Giải thích các màn hình và tính năng của daldalDesk kèm ảnh chụp thực tế, đồng thời hướng dẫn từng bước cách dùng theo tình huống." name="description"/>
+<link href="https://desk.daldaltown.com/vi/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Menu chính" class="nav">
+<a href="./#features">Tính năng</a>
+<a href="./#security">Bảo mật</a>
+<a href="guide.html">Hướng dẫn</a>
+<a aria-current="page" href="manual.html">Hướng dẫn sử dụng</a>
+<a href="../app/?lang=vi">Điều khiển qua web</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" selected="" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Tải xuống miễn phí</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>Hướng dẫn sử dụng</h1>
+<p>Tài liệu này giải thích mọi màn hình và tính năng của daldalDesk kèm ảnh chụp thực tế. Nếu bạn dùng lần đầu, hãy bắt đầu từ <a href="#start">1. Bắt đầu</a>. Nếu đã biết mình muốn làm gì, hãy xem <a href="#scenarios">6. Cách dùng theo tình huống</a>.</p>
+<p class="note">Ảnh chụp màn hình dựa trên Windows 11 và daldalDesk 0.9.25. Địa chỉ email, tên máy tính, ID và mã trong ảnh chỉ là ví dụ.</p>
+<nav aria-label="Mục lục" class="toc">
+<ol>
+<li><a href="#start">Bắt đầu</a></li>
+<li><a href="#window">Tìm hiểu cửa sổ daldalDesk</a></li>
+<li><a href="#remote">Sử dụng màn hình từ xa</a></li>
+<li><a href="#settings">Cài đặt</a></li>
+<li><a href="#more">Điều khiển qua web và công cụ hỗ trợ</a></li>
+<li><a href="#scenarios">Cách dùng theo tình huống</a></li>
+<li><a href="#trouble">Khắc phục sự cố</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Bắt đầu</h2>
+<h3 id="concept">daldalDesk hoạt động như thế nào</h3>
+<ul>
+<li>Cài đặt daldalDesk trên cả <b>máy tính nhận kết nối</b> và <b>máy tính thực hiện kết nối</b>. Chỉ cần cài một lần là máy đảm nhận được cả hai vai trò.</li>
+<li>Sau khi cài đặt, daldalDesk được đăng ký làm dịch vụ Windows và tự động chạy khi khởi động. Chỉ cần máy tính đang bật, bạn có thể nhận kết nối ngay cả ở màn hình trước khi đăng nhập.</li>
+<li>Các máy tính đăng nhập cùng một tài khoản Google sẽ tự động được đăng ký với nhau. Không cần máy chủ riêng hay thiết lập bộ định tuyến.</li>
+<li>Hai máy tính sẽ kết nối trực tiếp nếu có thể, còn trong mạng bị chặn thì tự động chuyển sang máy chủ chuyển tiếp được mã hóa. Đường chuyển tiếp đi qua máy chủ công cộng ở nước ngoài nên có thể chậm hơn kết nối trực tiếp. Màn hình và thao tác nhập liệu được mã hóa từ đầu đến cuối.</li>
+</ul>
+<h3 id="install">Cài đặt</h3>
+<ol>
+<li>Chạy <a href="./#download">tệp cài đặt</a> (<code>daldalDesk-Setup.exe</code>) và nhấn <b>Có</b> trong cửa sổ yêu cầu quyền quản trị.</li>
+<li>Nếu cửa sổ "Windows đã bảo vệ PC của bạn" xuất hiện, hãy nhấn <b>Thông tin khác → Vẫn chạy</b>.</li>
+<li>Nhấn <b>Tiếp theo → Cài đặt → Hoàn tất</b> và cửa sổ daldalDesk sẽ mở ra.</li>
+</ol>
+<h3 id="login">Đăng nhập bằng tài khoản Google</h3>
+<ol>
+<li>Nhấn <b>Đăng nhập bằng Google</b> ở góc dưới bên trái cửa sổ và trình duyệt sẽ mở ra.</li>
+<li>Chọn tài khoản và cho phép các quyền. Khi trình duyệt báo đã hoàn tất, hãy quay lại cửa sổ daldalDesk.</li>
+<li>Cài đặt trên các máy tính khác cần kết nối và đăng nhập bằng <b>cùng một tài khoản</b>. Trong vòng một phút, chúng sẽ xuất hiện trong danh sách <b>Máy tính của tôi</b> của nhau.</li>
+</ol>
+<p class="note">Tài khoản Google là chìa khóa của mọi máy tính. Hãy nhớ bật xác minh 2 bước cho tài khoản Google. daldalDesk chỉ sử dụng thư mục ứng dụng ẩn trên Google Drive, không đọc hay thay đổi các tệp khác.</p>
+<h2 id="window">2. Tìm hiểu cửa sổ daldalDesk</h2>
+<p>Bên trái cửa sổ có bốn menu <b>Máy tính của tôi · Máy tính hiện tại · Kết nối bằng mã · Cài đặt</b>, còn phía dưới hiển thị tài khoản Google đã đăng nhập.</p>
+<h3 id="pcs">Máy tính của tôi</h3>
+<figure class="mshot"><img alt="Màn hình danh sách Máy tính của tôi" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Máy tính của tôi. Các máy tính đăng nhập cùng tài khoản hiển thị dưới dạng thẻ.</figcaption></figure>
+<ul>
+<li>Chấm xanh lá là <b>Đang bật</b>, chấm xám là <b>Đã tắt</b>. Số máy đang bật được hiển thị ở phía trên.</li>
+<li><b>Nhấp đúp</b> vào thẻ hoặc nhấn <b>[Kết nối]</b> để mở màn hình từ xa.</li>
+<li>Các máy tính được đăng ký bằng mã mà không dùng tài khoản Google sẽ hiển thị riêng trong nhóm <b>Máy tính được thêm bằng mã</b>.</li>
+</ul>
+<figure class="mshot"><img alt="Màn hình khi mở menu … của thẻ" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … của thẻ: Kết nối, Đổi tên, Xóa khỏi danh sách. Với máy tính đang tắt còn có mục Bật từ xa.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Chức năng</th></tr></thead>
+<tbody>
+<tr><td>Kết nối</td><td>Mở màn hình từ xa.</td></tr>
+<tr><td>Đổi tên</td><td>Đặt tên hiển thị trong danh sách. Tên gốc của máy tính vẫn được ghi riêng ở phía dưới thẻ.</td></tr>
+<tr><td>Bật từ xa (Wake-on-LAN)</td><td>Gửi tín hiệu bật tới máy tính đang tắt. Xem <a href="#wol">Cách dùng theo tình huống</a>.</td></tr>
+<tr><td>Xóa khỏi danh sách…</td><td>Xóa máy tính không còn dùng khỏi danh sách và tài khoản.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Màn hình đổi tên thẻ" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Đổi tên: nhấn Enter để lưu, Esc để hủy, để trống thì trở về tên gốc.</figcaption></figure>
+<h3 id="this-pc">Máy tính hiện tại</h3>
+<figure class="mshot"><img alt="Màn hình Máy tính hiện tại" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Máy tính hiện tại: tên, ID, trạng thái và các kết nối gần đây của máy tính này.</figcaption></figure>
+<ul>
+<li>Nếu trạng thái có màu xanh lá và ghi "<b>Có thể kết nối tới máy tính này từ bất kỳ đâu trên Internet</b>" thì các máy tính khác có thể kết nối tới.</li>
+<li>Nếu có màu xám, lý do sẽ được hiển thị kèm theo. Ví dụ, nếu ghi "Đang chờ kết nối Internet" thì máy sẽ tự động nhận kết nối ngay khi có Internet.</li>
+<li><b>Kết nối gần đây</b> hiển thị cả các kết nối tới máy tính này và các kết nối từ máy tính này.</li>
+</ul>
+<h3 id="code-page">Kết nối bằng mã</h3>
+<figure class="mshot"><img alt="Màn hình Kết nối bằng mã" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Kết nối bằng mã: hai máy tính trao đổi mã để kết nối mà không cần tài khoản Google.</figcaption></figure>
+<ul>
+<li><b>Cho phép kết nối tới máy tính này</b>: gửi mã của máy tính này cho người kia, rồi nhận mã của họ và nhấn [Cho phép]. Chỉ cho phép những mã bạn trực tiếp nhận được.</li>
+<li><b>Số dùng một lần</b>: tạo một số gồm 6 chữ số và báo cho người kia. Họ chỉ cần nhập số này cùng với mã là kết nối được cho phép. Có thể nhập tối đa 3 lần trong vòng 5 phút.</li>
+<li><b>Kết nối tới máy tính khác</b>: nhập mã (và số dùng một lần) của máy tính kia rồi nhấn <b>Thêm vào danh sách</b>.</li>
+<li>Số xác nhận trên hai màn hình phải giống nhau. Nếu khác nhau, mã đã được chuyển sai.</li>
+</ul>
+<h3 id="tray">Biểu tượng ở khu vực thông báo</h3>
+<figure class="mshot"><img alt="Menu daldalDesk ở khu vực thông báo" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>Menu của biểu tượng daldalDesk ở khu vực thông báo trên thanh tác vụ.</figcaption></figure>
+<p>Dù bạn đóng cửa sổ, daldalDesk vẫn ở trong khu vực thông báo và tiếp tục nhận kết nối. Nhấn vào biểu tượng để mở lại cửa sổ. Dịch vụ vẫn chạy ngay cả khi bạn đăng xuất khỏi Windows nên việc nhận kết nối không bị ảnh hưởng.</p>
+<h2 id="remote">3. Sử dụng màn hình từ xa</h2>
+<figure class="mshot"><img alt="Màn hình từ xa và thanh công cụ phía trên" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Màn hình từ xa (chế độ cửa sổ). Mọi tính năng đều dùng được từ thanh công cụ ở giữa phía trên.</figcaption></figure>
+<p>Bạn dùng màn hình từ xa như đang ngồi trước máy tính từ xa. Chuột, bàn phím, phím chuyển Hàn/Anh, phím Hanja và cả phím tắt đều được truyền nguyên vẹn. Thanh công cụ ở giữa phía trên mở ra khi bạn di chuột lên và có thể kéo tới vị trí khác.</p>
+<h3 id="toolbar">Các menu trên thanh công cụ</h3>
+<figure class="mshot"><img alt="Menu Màn hình" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>Menu Màn hình.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Mục</th></tr></thead>
+<tbody>
+<tr><td>Màn hình</td><td>Chọn một màn hình hoặc <b>Hiển thị tất cả màn hình cùng lúc</b> · <b>Tự động khớp màn hình</b> (điều chỉnh màn hình từ xa khớp với bố cục và độ phân giải màn hình của tôi) · <b>Ẩn màn hình từ xa</b> · Tỷ lệ màn hình ảo</td></tr>
+<tr><td>Chất lượng</td><td>Tốc độ · Cân bằng · Chất lượng, tốc độ khung hình tối đa</td></tr>
+<tr><td>Nhập liệu</td><td>Gửi chuột và bàn phím tới máy tính từ xa · Chỉ xem · Chuột chơi game · Chia sẻ bảng nhớ tạm · Gửi Ctrl+Alt+Del · Gửi tin nhắn tới người ở máy tính từ xa</td></tr>
+<tr><td>Tệp</td><td>Gửi tệp từ máy tính này · Nhận các tệp đã sao chép trên máy tính từ xa · Trình duyệt tệp từ xa · Mở thư mục tệp đã nhận · Báo cáo sự cố</td></tr>
+<tr><td>Xem</td><td>Toàn màn hình · Kích thước thực (1:1) · Hiện thông tin kết nối · Âm thanh · Gửi micrô của tôi</td></tr>
+<tr><td>Bảo mật</td><td>Khóa máy tính từ xa khi ngắt kết nối (luôn bật) · Ẩn màn hình từ xa · Tự động ngắt kết nối khi không hoạt động · Khởi động lại máy tính từ xa · Tắt máy tính từ xa</td></tr>
+</tbody>
+</table>
+<p>Các nút bên phải thanh công cụ là <b>Thu nhỏ</b>, <b>Toàn màn hình ↔ cửa sổ</b> và <b>Ngắt kết nối</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Menu Chất lượng" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>Menu Chất lượng.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Nhập liệu" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>Menu Nhập liệu.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Tệp" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>Menu Tệp.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Xem" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>Menu Xem.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Bảo mật" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>Menu Bảo mật.</figcaption></figure>
+</div>
+<h3 id="stats">Thông tin kết nối</h3>
+<figure class="mshot"><img alt="Màn hình từ xa có hiện thông tin kết nối" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Thông tin kết nối: tuyến kết nối, tốc độ khung hình, băng thông và thời gian từ khi nhập liệu đến khi hiện trên màn hình.</figcaption></figure>
+<p>Khi bật <b>Xem → Hiện thông tin kết nối</b>, một góc màn hình sẽ hiển thị tuyến kết nối (trực tiếp hoặc chuyển tiếp), số khung hình mỗi giây, băng thông, độ trễ <b>nhập→màn hình</b> (thời gian từ khi di chuyển chuột đến khi thấy trên màn hình), thời gian khứ hồi, tỷ lệ mất gói và thời gian đã kết nối. Nếu thấy chậm, hãy kiểm tra các giá trị này.</p>
+<h3 id="keys">Phím tắt</h3>
+<table>
+<thead><tr><th scope="col">Phím tắt</th><th scope="col">Thao tác</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Ngắt kết nối (máy tính từ xa bị khóa ngay)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Toàn màn hình ↔ chế độ cửa sổ</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Bật/tắt gửi chuột và bàn phím tới máy tính từ xa (tạm lấy lại bàn phím và chuột của bạn)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Bật/tắt chế độ chỉ xem</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Bật/tắt chuột chơi game (khóa con trỏ trong cửa sổ)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Gửi Ctrl+Alt+Del tới máy tính từ xa</td></tr>
+</tbody>
+</table>
+<h3 id="files">Gửi và nhận tệp</h3>
+<ul>
+<li><b>Gửi</b>: kéo tệp từ máy tính này thả vào màn hình từ xa, hoặc chọn <b>Gửi tệp từ máy tính này</b> trong menu Tệp. Bạn cũng có thể sao chép (Ctrl+C) trong File Explorer rồi dán (Ctrl+V) trên màn hình từ xa.</li>
+<li><b>Nhận</b>: sao chép tệp (Ctrl+C) trên máy tính từ xa rồi chọn <b>Nhận các tệp đã sao chép trên máy tính từ xa</b> trong menu Tệp. Tệp sẽ được đưa vào bảng nhớ tạm của máy tính này để bạn dán vào nơi mong muốn.</li>
+<li>Bạn có thể tìm ngay các tệp đã nhận bằng <b>Mở thư mục tệp đã nhận</b>.</li>
+</ul>
+<h2 id="settings">4. Cài đặt</h2>
+<p>Cài đặt là các giá trị mặc định được dùng mỗi khi mở màn hình từ xa. Trong khi kết nối, bạn có thể thay đổi ngay trên thanh công cụ của màn hình từ xa.</p>
+<div>
+<figure class="mshot"><img alt="Phần trên của màn hình Cài đặt" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Phần trên của Cài đặt: Chung, Màn hình.</figcaption></figure>
+<figure class="mshot"><img alt="Phần giữa của màn hình Cài đặt" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Phần giữa của Cài đặt: Âm thanh &amp; nhập liệu, Bảo mật &amp; quyền riêng tư.</figcaption></figure>
+<figure class="mshot"><img alt="Phần dưới của màn hình Cài đặt" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Phần dưới của Cài đặt: Hỗ trợ.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Nhóm</th><th scope="col">Cài đặt</th><th scope="col">Mô tả</th></tr></thead>
+<tbody>
+<tr><td>Chung</td><td>Ngôn ngữ</td><td>Ngôn ngữ hiển thị của daldalDesk. Nếu chọn tự động, ứng dụng sẽ theo ngôn ngữ hiển thị của Windows.</td></tr>
+<tr><td rowspan="5">Màn hình</td><td>Chất lượng</td><td>Tốc độ cho độ trễ thấp nhất, còn Chất lượng cho văn bản sắc nét nhất. Mặc định là Cân bằng.</td></tr>
+<tr><td>Tốc độ khung hình tối đa</td><td>Giới hạn trên của số khung hình mỗi giây. Không vượt quá tần số quét của màn hình máy tính từ xa.</td></tr>
+<tr><td>Tự động khớp màn hình</td><td>Tạo màn hình ảo trên máy tính từ xa khớp với bố cục, độ phân giải và tỷ lệ màn hình của máy tính này. Trong khi kết nối, màn hình thực của máy tính từ xa sẽ tắt.</td></tr>
+<tr><td>Hiển thị tất cả màn hình cùng lúc</td><td>Ở toàn màn hình, mỗi màn hình của tôi hiển thị một màn hình. Ở chế độ cửa sổ, tất cả hiển thị trong một cửa sổ, sắp xếp như trên máy tính từ xa.</td></tr>
+<tr><td>Hiện thông tin kết nối</td><td>Hiển thị độ trễ, tốc độ khung hình, băng thông và chất lượng kết nối ở một góc màn hình.</td></tr>
+<tr><td rowspan="3">Âm thanh &amp; nhập liệu</td><td>Âm thanh</td><td>Chọn phát âm thanh của máy tính từ xa trên máy tính này, trên cả hai hay trên máy tính từ xa.</td></tr>
+<tr><td>Gửi micrô</td><td>Gửi âm thanh micrô của máy tính này tới máy tính từ xa (ví dụ khi họp trực tuyến).</td></tr>
+<tr><td>Chia sẻ bảng nhớ tạm</td><td>Văn bản, hình ảnh và tệp đã sao chép được dùng chung giữa hai máy tính.</td></tr>
+<tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó.</td></tr>
+<tr><td>Ngắt kết nối khi không hoạt động</td><td>Khi không có thao tác nào trong khoảng thời gian đã chọn (15, 30 hoặc 60 phút), kết nối sẽ kết thúc và máy tính từ xa bị khóa.</td></tr>
+<tr><td>Lịch sử kết nối</td><td>Mở toàn bộ lịch sử cho biết máy tính nào đã kết nối và khi nào.</td></tr>
+<tr><td rowspan="3">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục.</td></tr>
+<tr><td>Cập nhật</td><td><b>Tự động cài</b> (mặc định) hoặc <b>Hỏi trước khi cài</b>. Khi thay đổi cần có xác nhận của quản trị viên.</td></tr>
+<tr><td>Đã có phiên bản mới</td><td>Nút [Cài] xuất hiện khi phiên bản mới đã được tải về, nếu bạn chọn Hỏi trước khi cài.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Màn hình khi mở menu lựa chọn trong Cài đặt" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Nhấn nút giá trị ở bên phải để hiện các giá trị có thể chọn.</figcaption></figure>
+<h2 id="more">5. Điều khiển qua web và công cụ hỗ trợ</h2>
+<h3 id="web">Điều khiển từ điện thoại hoặc trình duyệt</h3>
+<ol>
+<li>Mở trang <a href="../app/?lang=vi">Điều khiển qua web</a> trong trình duyệt trên điện thoại hoặc máy tính khác.</li>
+<li>Lần đầu tiên, trên trang <b>Kết nối bằng mã</b> của máy tính cần điều khiển, hãy xem <b>Mã của máy tính này</b> và <b>Số dùng một lần</b>, rồi nhập vào <b>Thêm máy tính</b> trên trang web.</li>
+<li>Từ lần sau, chỉ cần chạm vào máy tính trong danh sách để kết nối ngay. Nếu trạng thái hiển thị <b>Trực tiếp</b> thì bạn đang kết nối theo tuyến nhanh nhất.</li>
+</ol>
+<p>Chạm một lần để nhấp, nhấn giữ hoặc chạm bằng hai ngón tay để nhấp chuột phải, vuốt bằng hai ngón tay để cuộn, và mở hai ngón tay ra để phóng to. Nếu đổi <b>Chế độ cảm ứng</b> trên thanh công cụ, bạn có thể di chuyển con trỏ giống như bàn di chuột của máy tính xách tay. Sao chép tệp và âm thanh chỉ dùng được trong ứng dụng cài đặt. Trên trình duyệt máy tính, bạn có thể mở từng màn hình trong tab mới bằng nút ↗ trong menu màn hình.</p>
+<h3 id="support-tool">Công cụ hỗ trợ (nhận trợ giúp không cần cài đặt)</h3>
+<p>Khi người được hỗ trợ tải về và chạy <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">công cụ hỗ trợ</a>, mã và số dùng một lần sẽ hiển thị mà không cần cài đặt. Khi đóng cửa sổ, kết nối và mọi bản ghi cho phép đều biến mất.</p>
+<h3 id="no-install">Hỗ trợ mà cả hai bên đều không cần cài đặt</h3>
+<ol>
+<li>Người được hỗ trợ tải về và chạy <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">công cụ hỗ trợ</a> trên máy tính Windows. Không cần cài đặt.</li>
+<li><b>Mã</b> trong cửa sổ công cụ hỗ trợ được gửi qua ứng dụng nhắn tin, còn <b>Số dùng một lần</b> gồm 6 chữ số được báo qua điện thoại hoặc tin nhắn. Mã khá dài nên tốt nhất là sao chép rồi gửi.</li>
+<li>Người hỗ trợ mở <a href="../app/?lang=vi">Điều khiển qua web</a> trên trình duyệt của điện thoại hoặc máy tính, nhập mã và số vào <b>Thêm máy tính</b>, rồi chạm vào máy tính trong danh sách để kết nối.</li>
+<li>Khi xong, người được hỗ trợ đóng cửa sổ công cụ hỗ trợ. Kết nối kết thúc và quyền truy cập đã cấp cũng bị xóa. Lần sau cần mã và số mới.</li>
+</ol>
+<p>Tốc độ phụ thuộc vào kết nối Internet của cả hai máy tính. Nếu phía trên màn hình hiển thị <b>Chuyển tiếp</b> thì hai máy không kết nối trực tiếp được và phản hồi có thể chậm hơn rõ rệt.</p>
+<p>Trên web không hỗ trợ sao chép tệp và âm thanh. Ngoài ra, không thể thao tác cửa sổ yêu cầu quyền quản trị và các chương trình chạy bằng quyền quản trị, khi đó người được hỗ trợ phải tự bấm. <b>Nếu người lạ yêu cầu bạn chạy công cụ hỗ trợ, tuyệt đối đừng làm theo.</b> Người có mã và số có thể xem và điều khiển máy tính của bạn.</p>
+<h2 id="scenarios">6. Cách dùng theo tình huống</h2>
+<section class="scenario" id="home-to-office">
+<h3>Dùng máy tính công ty từ nhà</h3>
+<ol>
+<li>Cài đặt daldalDesk trên máy tính công ty và máy tính ở nhà, rồi đăng nhập cả hai bằng cùng một tài khoản Google.</li>
+<li>Khi tan làm, đừng tắt máy tính công ty mà hãy để máy bật hoặc chỉ khóa máy. Bạn vẫn kết nối được ở màn hình trước khi đăng nhập.</li>
+<li>Ở nhà, trong <b>Máy tính của tôi</b> của cửa sổ daldalDesk, nhấp đúp vào thẻ máy tính công ty.</li>
+<li>Khi xong, nhấn <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> hoặc nút Ngắt kết nối trên thanh công cụ. Máy tính công ty sẽ tự động khóa.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Không để người khác nhìn thấy màn hình máy tính công ty</h3>
+<ol>
+<li>Bật <b>Cài đặt → Ẩn màn hình từ xa</b> (mặc định đang bật).</li>
+<li>Khi kết nối, màn hình của máy tính từ xa được che lại, bàn phím và chuột tại đó bị chặn. Nếu bật <b>Tự động khớp màn hình</b>, màn hình thực sẽ tắt hẳn.</li>
+<li>Khi bạn ngắt kết nối, hay cả khi mạng bị ngắt, máy tính từ xa luôn được khóa.</li>
+<li>Để phòng khi bạn rời máy lâu, hãy đặt <b>Ngắt kết nối khi không hoạt động</b> là 15, 30 hoặc 60 phút.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Hiển thị nhiều màn hình của máy tính từ xa trên nhiều màn hình của bạn</h3>
+<ol>
+<li>Bật <b>Cài đặt → Hiển thị tất cả màn hình cùng lúc</b>.</li>
+<li>Sau khi kết nối, chuyển sang toàn màn hình bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>. Mỗi màn hình từ xa sẽ hiện trên một màn hình của bạn.</li>
+<li>Ở chế độ cửa sổ, tất cả hiển thị trong một cửa sổ theo bố cục màn hình của máy tính từ xa. Để chỉ xem một màn hình, hãy chọn trong menu <b>Màn hình</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Giữ độ phân giải vừa khít ngay cả khi kết nối từ máy tính xách tay</h3>
+<ol>
+<li>Bật <b>Cài đặt → Tự động khớp màn hình</b> (mặc định đang bật).</li>
+<li>Khi kết nối, máy tính từ xa sẽ tạo màn hình ảo có cùng độ phân giải và tỷ lệ với màn hình của máy tính bạn đang dùng. Nếu kết nối từ máy tính xách tay thì khớp với màn hình máy tính xách tay, nếu kết nối từ máy tính để bàn thì khớp với màn hình của máy đó.</li>
+<li>Màn hình ảo mất vài giây (tối đa 25 giây) để bật. Khi ngắt kết nối, máy tính từ xa trở về cấu hình màn hình ban đầu.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Bật máy tính đang tắt rồi kết nối (Wake-on-LAN)</h3>
+<ol>
+<li>Máy tính cần bật phải được nối mạng LAN có dây và phải bật Wake-on-LAN trong cài đặt bo mạch chủ (BIOS).</li>
+<li>Tín hiệu bật chỉ truyền được trong cùng một mạng. Máy tính bạn đang dùng phải ở cùng mạng tại nhà hoặc văn phòng đó, hoặc trong mạng đó phải có một máy tính khác của bạn đang bật (máy đó sẽ gửi tín hiệu thay).</li>
+<li>Trong menu … trên thẻ của máy tính đang tắt, nhấn <b>Bật từ xa</b>, rồi kết nối khi chấm xanh lá xuất hiện trên thẻ sau 1–2 phút.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Mang tệp từ máy tính công ty về nhà</h3>
+<ol>
+<li>Sau khi kết nối, mở <b>Tệp → Trình duyệt tệp từ xa</b>.</li>
+<li>Chọn tệp hoặc thư mục cần lấy rồi nhấn nhận. Chúng được lưu vào thư mục tệp đã nhận của máy tính này.</li>
+<li>Để gửi theo chiều ngược lại, hãy kéo tệp của bạn thả vào màn hình từ xa.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Kiểm tra nhanh máy tính của bạn bằng điện thoại</h3>
+<ol>
+<li>Thêm sẵn máy tính vào <a href="#web">Điều khiển qua web</a> một lần từ trước.</li>
+<li>Mở <a href="../app/?lang=vi">Điều khiển qua web</a> trong trình duyệt điện thoại rồi chạm vào máy tính.</li>
+<li>Mở hai ngón tay trên màn hình để phóng to và nhập liệu bằng nút bàn phím.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Kết nối hai máy tính không cần tài khoản Google</h3>
+<ol>
+<li>Máy tính nhận kết nối: trong <b>Kết nối bằng mã</b>, nhấn [Sao chép] <b>Mã của máy tính này</b> và tạo <b>Số dùng một lần</b>.</li>
+<li>Gửi mã và số tới máy tính cần kết nối qua ứng dụng nhắn tin hoặc cách tương tự.</li>
+<li>Máy tính thực hiện kết nối: nhập mã và số vào <b>Kết nối bằng mã → Kết nối tới máy tính khác</b> rồi nhấn <b>Thêm vào danh sách</b>. Từ lần sau, chỉ cần nhấp đúp trong danh sách Máy tính của tôi để kết nối.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Hỗ trợ máy tính của bố mẹ từ xa</h3>
+<ol>
+<li>Gửi liên kết <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">công cụ hỗ trợ</a> cho bố mẹ và nhờ bố mẹ chạy.</li>
+<li>Nhận mã và số dùng một lần hiển thị trên màn hình qua điện thoại hoặc tin nhắn.</li>
+<li>Nhập vào <b>Kết nối bằng mã → Kết nối tới máy tính khác</b> trong daldalDesk của bạn rồi kết nối.</li>
+<li>Nếu cần giải thích trong lúc hỗ trợ, hãy dùng <b>Nhập liệu → Gửi tin nhắn tới người ở máy tính từ xa</b>.</li>
+<li>Khi xong, bố mẹ chỉ cần đóng cửa sổ công cụ hỗ trợ. Không còn lại bản ghi cho phép nào.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Chơi game từ xa</h3>
+<ol>
+<li>Đặt <b>Chất lượng</b> là <b>Tốc độ</b> và chọn <b>Tốc độ khung hình tối đa</b> phù hợp với tần số quét của màn hình.</li>
+<li>Với các game xoay góc nhìn bằng chuột như game góc nhìn thứ nhất, hãy bật <b>Chuột chơi game</b> bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. Con trỏ sẽ được khóa trong cửa sổ.</li>
+<li>Nếu để <b>Âm thanh</b> là <b>Phát trên máy tính này</b> (mặc định), âm thanh game sẽ phát ra loa của bạn.</li>
+<li>Tay cầm chơi game chưa được hỗ trợ. Hãy dùng với các game chơi bằng bàn phím và chuột.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Khởi động lại máy tính từ xa</h3>
+<ol>
+<li>Nếu cần khởi động lại, chẳng hạn sau khi cài chương trình, hãy nhấn <b>Bảo mật → Khởi động lại máy tính từ xa</b>.</li>
+<li>Khi máy tính từ xa bật lại, màn hình từ xa sẽ tự động kết nối lại (chờ tối đa 5 phút).</li>
+<li>Hãy cẩn thận với <b>Tắt máy tính từ xa</b>, vì bạn chỉ kết nối lại được khi bật nguồn trực tiếp tại máy đó hoặc dùng <a href="#wol">Bật từ xa</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Tự cho phép rồi mới cài bản cập nhật</h3>
+<ol>
+<li>Đổi <b>Cài đặt → Hỗ trợ → Cập nhật</b> thành <b>Hỏi trước khi cài</b>. Nhấn <b>Có</b> trong cửa sổ xác nhận của quản trị viên.</li>
+<li>Khi có phiên bản mới, daldalDesk sẽ tải về, xác minh chữ ký rồi hiện thông báo ở khu vực thông báo cho biết phiên bản daldalDesk mới "đã sẵn sàng".</li>
+<li>Nhấn <b>[Cài]</b> tại <b>Cài đặt → Hỗ trợ → Đã có phiên bản mới</b>, rồi nhấn <b>Có</b> trong cửa sổ xác nhận của quản trị viên. Bản mới sẽ được cài trong vòng 1 phút. Nếu đang có kết nối từ xa, việc cài đặt diễn ra sau khi kết nối kết thúc.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Khắc phục sự cố</h2>
+<table>
+<thead><tr><th scope="col">Triệu chứng</th><th scope="col">Cần kiểm tra</th></tr></thead>
+<tbody>
+<tr><td>Không thấy máy tính khác trong danh sách Máy tính của tôi</td><td>Hãy kiểm tra cả hai máy tính đã đăng nhập cùng một tài khoản Google rồi đợi khoảng một phút.</td></tr>
+<tr><td>Thẻ hiển thị là Đã tắt</td><td>Hãy kiểm tra máy tính đó đã bật và đã kết nối Internet, và trạng thái <b>Máy tính hiện tại</b> trên máy đó có màu xanh lá hay không.</td></tr>
+<tr><td>Kết nối chậm</td><td>Bật <b>Xem → Hiện thông tin kết nối</b> và kiểm tra tuyến kết nối. Nếu là kết nối chuyển tiếp, có thể tường lửa công ty đang chặn kết nối trực tiếp. Đổi <b>Chất lượng</b> thành <b>Tốc độ</b> sẽ giảm độ trễ.</td></tr>
+<tr><td>Màn hình từ xa bị đen</td><td>Có thể màn hình ảo đang được bật. Hãy đợi tối đa 25 giây. Nếu vẫn vậy, hãy tắt <b>Tự động khớp màn hình</b> rồi kết nối lại.</td></tr>
+<tr><td>Bàn phím và chuột không truyền tới máy tính từ xa</td><td>Hãy kiểm tra xem chế độ chỉ xem có đang bật không (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) và việc gửi chuột và bàn phím có đang tắt không (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Vẫn chưa khắc phục được</td><td>Nếu đang kết nối, hãy nhấn <b>Tệp → Báo cáo sự cố</b> (nhật ký của cả hai máy tính), nếu không thì nhấn <b>Cài đặt → Báo cáo sự cố</b>, rồi thông báo cho chúng tôi tại <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Bạn cũng có thể gửi qua trang <a href="feedback.html">Góp ý &amp; đánh giá</a>.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Cung cấp miễn phí.</p>
+<p>Liên hệ <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu chân trang">
+<a href="guide.html">Hướng dẫn</a>
+<a href="manual.html">Hướng dẫn sử dụng</a>
+<a href="releases.html">Nhật ký thay đổi</a>
+<a href="../app/?lang=vi">Điều khiển qua web</a>
+<a href="feedback.html">Góp ý &amp; đánh giá</a>
+<a href="privacy.html">Chính sách quyền riêng tư</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
