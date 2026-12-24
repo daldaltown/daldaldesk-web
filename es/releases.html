@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Novedades de cada versión</h1>
 <p>Novedades de cada versión de daldalDesk. El daldalDesk instalado recibe automáticamente las versiones nuevas (a partir de la 0.9.16). También puede descargar todos los instaladores en <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Última</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Se ha corregido que la imagen se retrasara cada vez más, hasta varios segundos, al conectarse a través de un servidor de retransmisión. Con una conexión lenta ya no se acumulan imágenes antiguas; solo se envía la más reciente. Se aplica al actualizar el equipo controlado.</li>
+<li>En el control web, cuando ambos equipos están en el mismo router pero un firewall solo permitía la retransmisión, ahora se intenta la conexión directa de una forma más.</li>
+<li>Al cerrar la ventana de la herramienta de asistencia, la conexión termina de inmediato también en la pantalla de quien ayuda. La ventana explica además cómo usar el control web.</li>
+<li>Se ha corregido que la última imagen y el nombre del equipo remoto permanecieran tras finalizar el control web.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Instalador de la 0.9.26</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Última</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Ahora las actualizaciones pueden preguntar antes de instalarse. Cambie Configuración → Soporte → Actualizaciones a «Preguntar antes de instalar»: la versión nueva se descarga y se comprueba, aparece un aviso y espera hasta que pulse [Instalar]. Instalar requiere la confirmación de administrador de Windows. De forma predeterminada se sigue instalando automáticamente.</li>
 <li>El registro del equipo remoto ya no se llena de líneas repetidas de "autenticación fallida" causadas por respuestas del servidor de retransmisión.</li>

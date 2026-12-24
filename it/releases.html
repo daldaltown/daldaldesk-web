@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Ultima</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Corretto il ritardo crescente dell'immagine, fino a diversi secondi, durante la connessione tramite un server relay. Con una connessione lenta le vecchie immagini non si accumulano più: viene inviata solo la più recente. Ha effetto dopo l'aggiornamento del computer controllato.</li>
+<li>Nel controllo web, quando i due computer sono sullo stesso router ma un firewall lasciava solo il relay, ora la connessione diretta viene tentata in un modo in più.</li>
+<li>La chiusura della finestra dello strumento di assistenza ora termina subito la connessione anche sullo schermo di chi aiuta. La finestra spiega inoltre come usare il controllo web.</li>
+<li>Corretta l'ultima immagine e il nome del computer remoto che restavano visibili dopo la fine del controllo web.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Programma di installazione 0.9.26</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Ultima</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Ora gli aggiornamenti possono chiedere prima di installarsi. Imposta Impostazioni → Assistenza → Aggiornamenti su «Chiedi prima di installare»: la nuova versione viene scaricata e verificata, compare un avviso e si attende finché non premi [Installa]. L'installazione richiede la conferma da amministratore di Windows. L'impostazione predefinita resta l'installazione automatica.</li>
 <li>Il registro del computer remoto non si riempie più di righe ripetute di "autenticazione non riuscita" dovute alle risposte del server di inoltro.</li>

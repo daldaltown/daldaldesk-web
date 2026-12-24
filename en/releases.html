@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Latest</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Fixed the picture falling further and further behind, by several seconds, when connected through a relay server. On a slow connection, old pictures no longer pile up; only the newest is sent. This takes effect once the controlled computer is updated.</li>
+<li>For web control, when both computers are on the same router but a firewall left only the relay, a direct connection is now tried in one more way.</li>
+<li>Closing the support tool's window now ends the connection on the helper's screen right away. The window also explains how to use web control.</li>
+<li>Fixed the last picture and the remote computer name staying on screen after web control ended.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">0.9.26 installer</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Latest</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>You can now have updates ask before installing. Set Settings → Support → Updates to "Ask before installing": the new version is downloaded and checked, a notice appears, and it waits until you press [Install]. Installing needs Windows administrator approval. The default is still to install automatically.</li>
 <li>The remote computer's log no longer fills with repeated "authentication failed" lines caused by replies from the relay server.</li>

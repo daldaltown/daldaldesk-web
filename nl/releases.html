@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Wijzigingslogboek</h1>
 <p>Wijzigingen per daldalDesk-versie. Geïnstalleerde daldalDesk-versies ontvangen nieuwe versies automatisch (vanaf 0.9.16). Alle installatiebestanden zijn ook beschikbaar op <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Nieuwste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Opgelost: bij een verbinding via een relayserver raakte het beeld steeds verder achter, tot meerdere seconden. Bij een trage verbinding stapelen oude beelden zich niet meer op; alleen het nieuwste wordt verzonden. Dit geldt zodra de bestuurde computer is bijgewerkt.</li>
+<li>Bij webbediening wordt nu op een extra manier een directe verbinding geprobeerd als beide computers op dezelfde router zitten, maar een firewall alleen de relay overliet.</li>
+<li>Als het venster van het ondersteuningsprogramma wordt gesloten, eindigt de verbinding nu ook meteen op het scherm van de helper. Het venster legt ook uit hoe webbediening werkt.</li>
+<li>Opgelost: het laatste beeld en de naam van de externe computer bleven staan nadat de webbediening was beëindigd.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Installatiebestand 0.9.26</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Nieuwste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Updates kunnen nu vragen voordat ze installeren. Zet Instellingen → Ondersteuning → Updates op "Vragen voor installeren": de nieuwe versie wordt gedownload en gecontroleerd, er verschijnt een melding en er wordt gewacht tot u op [Installeren] drukt. Installeren vraagt om Windows-beheerdersbevestiging. Standaard blijft automatisch installeren.</li>
 <li>Het logbestand van de externe computer loopt niet meer vol met herhaalde regels "authenticatie mislukt" door antwoorden van de relayserver.</li>

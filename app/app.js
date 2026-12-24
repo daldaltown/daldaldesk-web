@@ -399,6 +399,7 @@ async function measureDirect() {
   } catch { /* closed */ }
 }
 
+const PAGE_TITLE = document.title;
 function endSession(text) {
   if (!FOLLOWER && tabs.size) tabSend({ t: "ended", text: text || L("첫 탭에서 연결을 끝냈습니다.", "The connection was ended in the first tab.") });
   tabs.clear();
@@ -412,6 +413,10 @@ function endSession(text) {
   wakeLock = null;
   closeDecoder();
   hideKeyboard();
+  // Nothing of the remote screen stays behind the message, on the next try or in the title.
+  ctx.clearRect(0, 0, screen.width, screen.height);
+  $("cursor").hidden = true;
+  document.title = PAGE_TITLE;
   if (text) setStatus(text, true);
 }
 

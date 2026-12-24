@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Naprawiono narastające opóźnienie obrazu, sięgające kilku sekund, przy połączeniu przez serwer przekaźnikowy. Przy wolnym łączu stare obrazy już się nie gromadzą; wysyłany jest tylko najnowszy. Działa po zaktualizowaniu sterowanego komputera.</li>
+<li>Przy sterowaniu przez Internet, gdy oba komputery są za tym samym routerem, a zapora pozostawiała tylko przekaźnik, połączenie bezpośrednie jest teraz próbowane jeszcze jednym sposobem.</li>
+<li>Zamknięcie okna narzędzia pomocy od razu kończy teraz połączenie także na ekranie osoby pomagającej. Okno wyjaśnia też, jak korzystać ze sterowania przez Internet.</li>
+<li>Naprawiono pozostawanie ostatniego obrazu i nazwy komputera zdalnego po zakończeniu sterowania przez Internet.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Instalator 0.9.26</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Aktualizacje mogą teraz pytać przed instalacją. Ustaw Ustawienia → Pomoc → Aktualizacje na „Pytaj przed instalacją": nowa wersja zostanie pobrana i sprawdzona, pojawi się powiadomienie, a instalacja poczeka, aż naciśniesz [Zainstaluj]. Instalacja wymaga potwierdzenia administratora Windows. Domyślnie nadal instaluje się automatycznie.</li>
 <li>Dziennik komputera zdalnego nie zapełnia się już powtarzającymi się wpisami „uwierzytelnianie nie powiodło się" wynikającymi z odpowiedzi serwera przekaźnikowego.</li>

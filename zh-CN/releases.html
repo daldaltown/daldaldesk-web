@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>更新日志</h1>
 <p>daldalDesk 各版本的更新日志。已安装的 daldalDesk 会自动获取新版本（自 0.9.16 起）。所有安装文件也可以在 <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub 发布页</a>下载。</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>修复了通过中继服务器连接时画面越来越滞后、延迟达数秒的问题。网络较慢时不再堆积旧画面，只发送最新画面。更新被控制的计算机后生效。</li>
+<li>使用网页控制时，如果两台计算机在同一路由器下却因防火墙只能通过中继连接，现在会再用一种方式尝试直接连接。</li>
+<li>关闭支持工具窗口后，协助者的画面也会立即结束连接。窗口中还会说明如何使用网页控制。</li>
+<li>修复了网页控制结束后仍残留最后画面和远程计算机名称的问题。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">0.9.26 安装文件</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>现在可以让更新在安装前先询问。将 设置 → 支持 → 更新 改为“安装前询问”后，会先下载并校验新版本，显示通知，并等到你点击 [安装]。安装需要 Windows 管理员确认。默认仍为自动安装。</li>
 <li>远程电脑的日志中不再反复出现由中继服务器的响应造成的“认证失败”记录。</li>

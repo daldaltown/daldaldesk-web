@@ -30,8 +30,18 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.26">
+<h2>0.9.26 <span class="tag">Neueste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Behoben: Bei einer Verbindung über einen Relaisserver geriet das Bild immer weiter in Verzug, um mehrere Sekunden. Bei langsamer Verbindung stauen sich alte Bilder nicht mehr, nur das neueste wird gesendet. Dies gilt, sobald der gesteuerte Computer aktualisiert ist.</li>
+<li>Bei der Websteuerung wird eine direkte Verbindung nun auf einem weiteren Weg versucht, wenn beide Computer am selben Router hängen, wegen einer Firewall aber nur das Relais blieb.</li>
+<li>Wird das Fenster des Support-Tools geschlossen, endet die Verbindung nun auch auf dem Bildschirm der helfenden Person sofort. Das Fenster erklärt außerdem die Websteuerung.</li>
+<li>Behoben: Nach dem Ende der Websteuerung blieben das letzte Bild und der Name des entfernten Computers stehen.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.26">Installationsdatei 0.9.26</a></p>
+</section>
 <section class="release" id="v0.9.25">
-<h2>0.9.25 <span class="tag">Neueste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.25 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Updates können jetzt vor der Installation fragen. Stellen Sie Einstellungen → Support → Updates auf „Vor der Installation fragen": Die neue Version wird geladen und geprüft, ein Hinweis erscheint, und es wird gewartet, bis Sie [Installieren] drücken. Die Installation erfordert eine Windows-Administratorbestätigung. Standard ist weiterhin die automatische Installation.</li>
 <li>Die Protokolldatei des Remotecomputers füllt sich nicht mehr mit wiederholten „Authentifizierung fehlgeschlagen"-Zeilen, die von Antworten des Relay-Servers stammten.</li>
