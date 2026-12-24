@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=af160c6d18";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=6235084f07";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -1364,7 +1364,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=af160c6d18", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=6235084f07", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
