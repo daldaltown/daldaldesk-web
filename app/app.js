@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, set_language } from "./pkg/peerdesk_web.js";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=f06962f37b";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -305,19 +305,30 @@ function toast(text, action, onAction, ms = 4000) {
   toast.timer = setTimeout(() => (t.hidden = true), ms);
 }
 
+// Counts session starts and ends, so a connection that opens after leaving is not used.
+let sessionNo = 0;
+let sessionSince = 0;
+let comebacks = 0; // reconnections by ourselves that did not last
+
 async function startSession(c) {
   if (!("VideoDecoder" in window)) {
     alert(L("이 브라우저는 원격 화면 재생(WebCodecs)을 지원하지 않습니다.\n최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen (WebCodecs).\nUse a recent Chrome, Edge or Safari (16.4 or later)."));
     return;
   }
+  const no = ++sessionNo;
+  stop_connecting();
   target = c;
   document.body.classList.add("in-session");
   $("session").hidden = false;
   resetVideo();
   setStatus(LF("'{0}'에 연결하는 중입니다…", "Connecting to '{0}'…", [c.name]));
   try {
-    S = await connect(secret(), c.id, myName(), RELAY, onEvent);
+    const s = await connect(secret(), c.id, myName(), RELAY, (e) => no === sessionNo && onEvent(e));
+    if (no !== sessionNo) { s.close(); return; }
+    S = s;
+    sessionSince = Date.now();
   } catch (x) {
+    if (no !== sessionNo) return;
     S = null;
     setStatus(String(x), true);
     return;
@@ -433,6 +444,8 @@ async function measureDirect() {
 
 const PAGE_TITLE = document.title;
 function endSession(text) {
+  sessionNo++;
+  if (!FOLLOWER) stop_connecting();
   if (!FOLLOWER && tabs.size) tabSend({ t: "ended", text: text || L("첫 탭에서 연결을 끝냈습니다.", "The connection was ended in the first tab.") });
   tabs.clear();
   stopDirect();
@@ -463,7 +476,7 @@ function leave() {
 
 $("tb-end").addEventListener("click", leave);
 $("to-list").addEventListener("click", leave);
-$("reconnect").addEventListener("click", () => target && startSession(target));
+$("reconnect").addEventListener("click", () => { comebacks = 0; if (target) startSession(target); });
 
 function showStats() {
   if (!S) return;
@@ -512,9 +525,15 @@ function onEvent(e) {
     case "chat":
       toast(LF("메시지: {0}", "Message: {0}", [e.text]), null, null, 8000);
       break;
-    case "ended":
+    case "ended": {
+      // The computer restarted its side (sign-in, lock) or the network dropped: come back
+      // by ourselves, as the app does, unless that keeps happening.
+      if (Date.now() - sessionSince > 60000) comebacks = 0;
+      const back = e.lost && target && comebacks < 3;
       endSession(e.text);
+      if (back) { comebacks++; startSession(target); }
       break;
+    }
   }
 }
 
@@ -1335,7 +1354,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init();
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=f06962f37b", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
