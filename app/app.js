@@ -194,7 +194,7 @@ $("add-form").addEventListener("submit", async (e) => {
   err.textContent = "";
   const t = parse_code($("add-code").value);
   if (!t) {
-    err.textContent = L("코드 형식이 올바르지 않습니다. 원격 컴퓨터의 PeerDesk에서 [복사]한 코드를 그대로 붙여 넣으십시오.", "The code is not valid. Paste the code exactly as copied with [Copy] in PeerDesk on the remote computer.");
+    err.textContent = L("코드 형식이 올바르지 않습니다. 원격 컴퓨터의 달달데스크에서 [복사]한 코드를 그대로 붙여 넣으십시오.", "The code is not valid. Paste the code exactly as copied with [Copy] in daldalDesk on the remote computer.");
     $("add-code").focus();
     return;
   }
@@ -367,7 +367,7 @@ function onEvent(e) {
       setStatus(L("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…", "Waiting for the remote computer to allow the connection…"));
       break;
     case "welcome":
-      document.title = `${e.host || target.name} — PeerDesk`;
+      document.title = `${e.host || target.name} — ${L("달달데스크", "daldalDesk")}`;
       setDisplays(e.displays, e.streaming);
       setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
       break;
@@ -924,6 +924,6 @@ async function main() {
 }
 main().catch((x) => {
   const n = $("unsupported");
-  n.textContent = LF("PeerDesk를 불러오지 못했습니다: {0}", "Could not load PeerDesk: {0}", [x]);
+  n.textContent = LF("달달데스크를 불러오지 못했습니다: {0}", "Could not load daldalDesk: {0}", [x]);
   n.hidden = false;
 });
