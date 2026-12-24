@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ユーザー マニュアル — daldalDesk</title>
+<meta content="daldalDesk の画面と機能を実際の画面とともに説明し、状況別の使い方を手順ごとにご案内します。" name="description"/>
+<link href="https://desk.daldaltown.com/ja/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="メイン メニュー" class="nav">
+<a href="./#features">機能</a>
+<a href="./#security">セキュリティ</a>
+<a href="guide.html">使い方ガイド</a>
+<a aria-current="page" href="manual.html">マニュアル</a>
+<a href="../app/?lang=ja">Web コントロール</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" selected="" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">無料ダウンロード</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>ユーザー マニュアル</h1>
+<p>daldalDesk のすべての画面と機能を、実際の画面とともに説明します。初めてお使いの方は<a href="#start">1. はじめに</a>から、やりたいことが決まっている方は<a href="#scenarios">6. 状況別の使い方</a>をご覧ください。</p>
+<p class="note">画面は Windows 11、daldalDesk 0.9.25 のものです。画面内のメール アドレスとコンピューターの名前・ID・コードは例です。</p>
+<nav aria-label="目次" class="toc">
+<ol>
+<li><a href="#start">はじめに</a></li>
+<li><a href="#window">daldalDesk ウィンドウの紹介</a></li>
+<li><a href="#remote">リモート画面を使う</a></li>
+<li><a href="#settings">設定</a></li>
+<li><a href="#more">Web コントロールとサポート ツール</a></li>
+<li><a href="#scenarios">状況別の使い方</a></li>
+<li><a href="#trouble">トラブルシューティング</a></li>
+</ol>
+</nav>
+<h2 id="start">1. はじめに</h2>
+<h3 id="concept">daldalDesk の仕組み</h3>
+<ul>
+<li><b>接続を受けるコンピューター</b>と<b>接続元のコンピューター</b>の両方に daldalDesk をインストールします。一度インストールすれば、どちらの役割も果たします。</li>
+<li>インストールすると Windows サービスとして登録され、起動時に自動で実行されます。コンピューターの電源が入っていれば、サインイン前の画面でも接続を受け付けられます。</li>
+<li>同じ Google アカウントでサインインしたコンピューター同士は、互いに自動で登録されます。専用のサーバーやルーターの設定は必要ありません。</li>
+<li>2 台のコンピューターは可能な限り直接接続し、直接接続がブロックされるネットワークでは暗号化された中継に自動で切り替わります。中継は海外の公開サーバーを経由するため、直接接続より遅くなることがあります。画面と入力は最初から最後まで暗号化されます。</li>
+</ul>
+<h3 id="install">インストール</h3>
+<ol>
+<li><a href="./#download">インストーラー</a> (<code>daldalDesk-Setup.exe</code>) を実行し、管理者権限の確認ウィンドウで<b>はい</b>をクリックします。</li>
+<li>「Windows によって PC が保護されました」というウィンドウが表示されたら、<b>詳細情報 → 実行</b>をクリックします。</li>
+<li><b>次へ → インストール → 完了</b>をクリックすると、daldalDesk のウィンドウが開きます。</li>
+</ol>
+<h3 id="login">Google アカウントでサインイン</h3>
+<ol>
+<li>ウィンドウ左下の<b>Google でサインイン</b>をクリックすると、ブラウザーが開きます。</li>
+<li>アカウントを選択して、アクセス許可を承認します。ブラウザーに完了の案内が表示されたら、daldalDesk のウィンドウに戻ります。</li>
+<li>接続したい他のコンピューターにもインストールし、<b>同じアカウント</b>でサインインします。1 分以内に、お互いの<b>マイコンピューター</b>の一覧に表示されます。</li>
+</ol>
+<p class="note">Google アカウントはすべてのコンピューターの鍵になります。Google アカウントで必ず 2 段階認証プロセスを有効にしてください。daldalDesk が使用するのは Google ドライブの非表示のアプリ フォルダーのみで、その他のファイルを読み取ったり変更したりすることはありません。</p>
+<h2 id="window">2. daldalDesk ウィンドウの紹介</h2>
+<p>ウィンドウの左側には<b>マイコンピューター · このコンピューター · コードで接続 · 設定</b>の 4 つのメニューがあり、下部にサインイン中の Google アカウントが表示されます。</p>
+<h3 id="pcs">マイコンピューター</h3>
+<figure class="mshot"><img alt="マイコンピューターの一覧画面" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>マイコンピューター。同じアカウントでサインインしたコンピューターがカードで表示されます。</figcaption></figure>
+<ul>
+<li>緑の点は<b>電源オン</b>、灰色の点は<b>電源オフ</b>です。上部に、電源が入っているコンピューターの台数が表示されます。</li>
+<li>カードを<b>ダブルクリック</b>するか、<b>[接続]</b>を押すと、リモート画面が開きます。</li>
+<li>Google アカウントなしでコードで登録したコンピューターは、<b>コードで登録したコンピューター</b>のグループに分けて表示されます。</li>
+</ul>
+<figure class="mshot"><img alt="カードの … メニューを開いた画面" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>カードの … メニュー: 接続、名前の変更、一覧から削除。電源が切れているコンピューターには「リモートで電源を入れる」も表示されます。</figcaption></figure>
+<table>
+<thead><tr><th scope="col">メニュー</th><th scope="col">できること</th></tr></thead>
+<tbody>
+<tr><td>接続</td><td>リモート画面を開きます。</td></tr>
+<tr><td>名前の変更</td><td>一覧に表示する名前を決めます。コンピューターの元の名前は、カードの下部に別途残ります。</td></tr>
+<tr><td>リモートで電源を入れる (Wake-on-LAN)</td><td>電源が切れているコンピューターに起動信号を送ります。<a href="#wol">状況別の使い方</a>をご覧ください。</td></tr>
+<tr><td>一覧から削除…</td><td>使わなくなったコンピューターを一覧とアカウントから削除します。</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="カードの名前を変更する画面" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>名前の変更: Enter で保存、Esc でキャンセルします。空欄にすると元の名前に戻ります。</figcaption></figure>
+<h3 id="this-pc">このコンピューター</h3>
+<figure class="mshot"><img alt="「このコンピューター」の画面" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>このコンピューター: このコンピューターの名前、ID、状態と最近の接続。</figcaption></figure>
+<ul>
+<li>状態が緑色で「<b>このコンピューターはインターネット上のどこからでも接続できます</b>」と表示されていれば、他のコンピューターから接続できます。</li>
+<li>灰色の場合は、理由も一緒に表示されます。たとえば「インターネット接続を待っています」と表示されている場合は、インターネットに接続され次第、自動で接続を受け付けます。</li>
+<li><b>最近の接続</b>には、このコンピューターへの接続と、このコンピューターからの接続の両方が表示されます。</li>
+</ul>
+<h3 id="code-page">コードで接続</h3>
+<figure class="mshot"><img alt="「コードで接続」の画面" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>コードで接続: Google アカウントなしで、2 台のコンピューターがコードを交換して接続します。</figcaption></figure>
+<ul>
+<li><b>このコンピューターへの接続を許可</b>: このコンピューターのコードを相手に伝え、相手のコードを受け取って [許可] します。直接受け取ったコードだけを許可してください。</li>
+<li><b>ワンタイム番号を取得</b>: 6 桁の番号を作成して相手に伝えると、相手がコードと一緒に入力するだけで接続が許可されます。番号は 5 分以内に最大 3 回まで入力できます。</li>
+<li><b>他のコンピューターに接続</b>: 相手のコンピューターのコード (とワンタイム番号) を入力し、<b>一覧に追加</b>をクリックします。</li>
+<li>確認番号は両方の画面で一致している必要があります。異なる場合は、コードが正しく伝わっていません。</li>
+</ul>
+<h3 id="tray">通知領域のアイコン</h3>
+<figure class="mshot"><img alt="通知領域の daldalDesk メニュー" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>タスク バーの通知領域にある daldalDesk アイコンのメニュー。</figcaption></figure>
+<p>ウィンドウを閉じても、daldalDesk は通知領域に残り、接続を受け付け続けます。アイコンをクリックすると、ウィンドウがもう一度開きます。Windows からサインアウトしてもサービスは実行され続けるため、接続の受け付けに影響はありません。</p>
+<h2 id="remote">3. リモート画面を使う</h2>
+<figure class="mshot"><img alt="リモート画面と上部のツール バー" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>リモート画面 (ウィンドウ モード)。上部中央のツール バーからすべての機能を使えます。</figcaption></figure>
+<p>リモート画面は、リモートコンピューターの前に座っているかのように使えます。マウスとキーボード、韓国語キーボードの韓/英キーと漢字キー、ショートカットまでそのまま送信されます。上部中央のツール バーはマウスを合わせると開き、ドラッグして別の位置に移動できます。</p>
+<h3 id="toolbar">ツール バーのメニュー</h3>
+<figure class="mshot"><img alt="モニター メニュー" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>モニター メニュー。</figcaption></figure>
+<table>
+<thead><tr><th scope="col">メニュー</th><th scope="col">項目</th></tr></thead>
+<tbody>
+<tr><td>モニター</td><td>モニターを 1 台選択、または<b>すべてのモニターをまとめて表示</b> · <b>モニターを自動調整</b> (リモート画面を自分のモニター構成と解像度に合わせる) · <b>リモート画面を非表示</b> · 仮想モニターの拡大率</td></tr>
+<tr><td>画質</td><td>速度優先 · バランス · 画質優先、最大フレーム レート</td></tr>
+<tr><td>入力</td><td>マウスとキーボードをリモートコンピューターに送信 · 表示のみ · ゲーム用マウス · クリップボードを共有 · Ctrl+Alt+Del を送信 · リモートコンピューターの前にいる人にメッセージを送信</td></tr>
+<tr><td>ファイル</td><td>このコンピューターからファイルを送信 · リモートコンピューターでコピーしたファイルを受信 · リモート ファイル ブラウザー · 受信ファイル フォルダーを開く · 問題を報告</td></tr>
+<tr><td>表示</td><td>全画面 · 実寸表示 (1:1) · 接続情報を表示 · サウンド · 自分のマイクを送信</td></tr>
+<tr><td>セキュリティ</td><td>切断時にリモートコンピューターをロック (常にオン) · リモート画面を非表示 · 操作がないときは自動的に切断 · リモートコンピューターを再起動 · リモートコンピューターをシャットダウン</td></tr>
+</tbody>
+</table>
+<p>ツール バー右側のボタンは、<b>最小化</b>、<b>全画面 ↔ ウィンドウ</b>、<b>切断</b>です。</p>
+<div class="shots">
+<figure class="mshot"><img alt="画質メニュー" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>画質メニュー。</figcaption></figure>
+<figure class="mshot"><img alt="入力メニュー" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>入力メニュー。</figcaption></figure>
+<figure class="mshot"><img alt="ファイル メニュー" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>ファイル メニュー。</figcaption></figure>
+<figure class="mshot"><img alt="表示メニュー" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>表示メニュー。</figcaption></figure>
+<figure class="mshot"><img alt="セキュリティ メニュー" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>セキュリティ メニュー。</figcaption></figure>
+</div>
+<h3 id="stats">接続情報</h3>
+<figure class="mshot"><img alt="接続情報を表示したリモート画面" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>接続情報: 接続方式、フレーム レート、帯域幅、入力から画面までにかかった時間。</figcaption></figure>
+<p><b>表示 → 接続情報を表示</b>をオンにすると、画面の隅に接続方式 (直接接続または中継)、1 秒あたりのフレーム数、帯域幅、<b>入力→画面</b>の遅延 (マウスを動かしてから画面に反映されるまでの時間)、往復時間、損失率、接続時間が表示されます。遅いと感じたら、これらの値を確認してください。</p>
+<h3 id="keys">ショートカット</h3>
+<table>
+<thead><tr><th scope="col">ショートカット</th><th scope="col">動作</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>切断 (リモートコンピューターは直ちにロックされます)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>全画面 ↔ ウィンドウ モード</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>「マウスとキーボードをリモートコンピューターに送信」のオン・オフ (手元のキーボードとマウスを一時的に取り戻す)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>表示のみのオン・オフ</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>ゲーム用マウス (ポインターをウィンドウ内に固定) のオン・オフ</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>リモートコンピューターに Ctrl+Alt+Del を送信</td></tr>
+</tbody>
+</table>
+<h3 id="files">ファイルの送受信</h3>
+<ul>
+<li><b>送信</b>: このコンピューターのファイルをリモート画面にドラッグ アンド ドロップするか、ファイル メニューの<b>このコンピューターからファイルを送信</b>を選びます。エクスプローラーでコピー (Ctrl+C) してから、リモート画面で貼り付け (Ctrl+V) することもできます。</li>
+<li><b>受信</b>: リモートコンピューターでファイルをコピー (Ctrl+C) してから、ファイル メニューの<b>リモートコンピューターでコピーしたファイルを受信</b>を選ぶと、このコンピューターのクリップボードに格納され、好きな場所に貼り付けられます。</li>
+<li>受信したファイルは、<b>受信ファイル フォルダーを開く</b>ですぐに見つけられます。</li>
+</ul>
+<h2 id="settings">4. 設定</h2>
+<p>設定は、リモート画面を開くたびに使われる既定値です。接続中は、リモート画面のツール バーからすぐに変更できます。</p>
+<div>
+<figure class="mshot"><img alt="設定画面の上部" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>設定の上部: 全般、画面。</figcaption></figure>
+<figure class="mshot"><img alt="設定画面の中央" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>設定の中央: サウンドと入力、セキュリティとプライバシー。</figcaption></figure>
+<figure class="mshot"><img alt="設定画面の下部" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>設定の下部: サポート。</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">グループ</th><th scope="col">設定</th><th scope="col">説明</th></tr></thead>
+<tbody>
+<tr><td>全般</td><td>言語</td><td>daldalDesk の表示言語。「自動」では Windows の表示言語に従います。</td></tr>
+<tr><td rowspan="5">画面</td><td>画質</td><td>「速度優先」は遅延が最も少なく、「画質優先」は文字が最も鮮明になります。既定は「バランス」です。</td></tr>
+<tr><td>最大フレーム レート</td><td>1 秒あたりのフレーム数の上限。リモートコンピューターのモニターのリフレッシュ レートを超えることはありません。</td></tr>
+<tr><td>モニターを自動調整</td><td>リモートコンピューターに仮想モニターを作成し、このコンピューターのモニターの配置・解像度・拡大率に合わせます。接続中は、リモートコンピューターの実際のモニターがオフになります。</td></tr>
+<tr><td>すべてのモニターをまとめて表示</td><td>全画面では自分のモニターごとに 1 台ずつ、ウィンドウ モードではリモートコンピューターと同じ配置で 1 つのウィンドウに表示します。</td></tr>
+<tr><td>接続情報を表示</td><td>遅延、フレーム レート、帯域幅、接続品質を画面の隅に表示します。</td></tr>
+<tr><td rowspan="3">サウンドと入力</td><td>サウンド</td><td>リモートコンピューターの音声を、このコンピューター、両方、リモートコンピューターのどこで再生するかを選択します。</td></tr>
+<tr><td>マイクを送信</td><td>このコンピューターのマイクの音声をリモートコンピューターに送信します (ビデオ会議など)。</td></tr>
+<tr><td>クリップボードを共有</td><td>コピーしたテキスト・画像・ファイルを両方のコンピューターで共有します。</td></tr>
+<tr><td rowspan="3">セキュリティとプライバシー</td><td>リモート画面を非表示</td><td>接続中は、リモートコンピューターのモニターを覆い、そのキーボードとマウスをブロックします。</td></tr>
+<tr><td>操作がないときに切断</td><td>操作がないまま設定した時間 (15・30・60 分) が過ぎると、接続を切断してリモートコンピューターをロックします。</td></tr>
+<tr><td>接続履歴</td><td>いつどのコンピューターが接続したかの全履歴を開きます。</td></tr>
+<tr><td rowspan="3">サポート</td><td>問題を報告</td><td>このコンピューターの daldalDesk のログを 1 つのフォルダーにまとめます。</td></tr>
+<tr><td>アップデート</td><td><b>自動でインストール</b> (既定) または<b>インストール前に確認</b>。変更するには管理者の確認が必要です。</td></tr>
+<tr><td>新しいバージョンの準備完了</td><td>「インストール前に確認」にしている場合に、新しいバージョンがダウンロードされると表示される [インストール] ボタンです。</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="設定の選択メニューを開いた画面" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>右側の値のボタンをクリックすると、選択できる値が表示されます。</figcaption></figure>
+<h2 id="more">5. Web コントロールとサポート ツール</h2>
+<h3 id="web">スマートフォンやブラウザーから操作</h3>
+<ol>
+<li>スマートフォンや他のコンピューターのブラウザーで、<a href="../app/?lang=ja">Web コントロール</a>ページを開きます。</li>
+<li>最初の 1 回だけ、操作したいコンピューターの<b>コードで接続</b>ページで<b>このコンピューターのコード</b>と<b>ワンタイム番号</b>を確認し、Web ページの<b>コンピューターを追加</b>に入力します。</li>
+<li>次回からは、一覧のコンピューターをタップするだけですぐに接続できます。状態表示に<b>直接接続</b>と表示されれば、最も速い経路で接続されています。</li>
+</ol>
+<p>1 回タップするとクリック、長押しまたは 2 本指でタップすると右クリック、2 本指でスライドするとスクロール、広げるとズームです。ツール バーの<b>タッチ方式</b>を切り替えると、ノートパソコンのタッチパッドのようにカーソルを動かせます。ファイルのコピーとサウンドは、インストール版アプリでのみ使えます。コンピューターのブラウザーでは、モニター メニューの ↗ ボタンで各モニターを新しいタブに表示できます。</p>
+<h3 id="support-tool">サポート ツール (インストールなしでサポートを受ける)</h3>
+<p>サポートを受ける方が<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">サポート ツール</a>をダウンロードして実行すると、インストールなしでコードとワンタイム番号が表示されます。ウィンドウを閉じると、接続と許可の記録はすべて消去されます。</p>
+<h3 id="no-install">双方ともインストールせずにサポートする</h3>
+<ol>
+<li>サポートを受ける方が、Windows コンピューターで<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">サポート ツール</a>をダウンロードして実行します。インストールは行いません。</li>
+<li>サポート ツールの画面に表示される<b>コード</b>はメッセンジャーで、6 桁の<b>ワンタイム番号</b>は電話またはメッセンジャーで受け取ります。コードは長いため、コピーして送るのがおすすめです。</li>
+<li>サポートする方は、スマートフォンまたはコンピューターのブラウザーで<a href="../app/?lang=ja">Web コントロール</a>を開き、<b>コンピューターを追加</b>にコードと番号を入力してから、一覧でタップして接続します。</li>
+<li>終わったら、サポートを受けた方がサポート ツールの画面を閉じます。接続が終了し、許可の記録も消去されます。次回は新しいコードと番号が必要です。</li>
+</ol>
+<p>速度は両方のコンピューターのインターネット接続によって変わります。画面の上に <b>中継</b> と表示されている場合は直接接続できていないため、反応が目に見えて遅くなることがあります。</p>
+<p>Web ではファイルのコピーとサウンドには対応していません。また、管理者権限を求める画面や管理者として実行されたプログラムは操作できないため、その場合はサポートを受ける方がご自身で操作する必要があります。<b>知らない人からサポート ツールの実行を求められても、絶対に応じないでください。</b>コードと番号を受け取った人は、あなたのコンピューターを見て操作できます。</p>
+<h2 id="scenarios">6. 状況別の使い方</h2>
+<section class="scenario" id="home-to-office">
+<h3>自宅から会社のコンピューターを使う</h3>
+<ol>
+<li>会社と自宅のコンピューターに daldalDesk をインストールし、両方とも同じ Google アカウントでサインインします。</li>
+<li>退社するときは、会社のコンピューターの電源を切らず、つけたままにするかロックだけします。サインイン前の画面でも接続できます。</li>
+<li>自宅で、daldalDesk ウィンドウの<b>マイコンピューター</b>から会社のコンピューターのカードをダブルクリックします。</li>
+<li>終わったら、<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> またはツール バーの「切断」を押します。会社のコンピューターは自動でロックされます。</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>会社のコンピューターの画面を他の人に見られないようにする</h3>
+<ol>
+<li><b>設定 → リモート画面を非表示</b>をオンにしておきます (既定でオン)。</li>
+<li>接続すると、リモートコンピューターのモニターが覆われ、そのキーボードとマウスがブロックされます。<b>モニターを自動調整</b>がオンの場合、実際のモニターは完全にオフになります。</li>
+<li>接続を切断したときも、ネットワークが切れたときも、リモートコンピューターは必ずロックされます。</li>
+<li>長時間席を外すときに備えて、<b>操作がないときに切断</b>を 15・30・60 分の中から選びます。</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>リモートコンピューターの複数のモニターを自分の複数のモニターに表示する</h3>
+<ol>
+<li><b>設定 → すべてのモニターをまとめて表示</b>をオンにします。</li>
+<li>接続後に <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> で全画面に切り替えると、リモートのモニターが自分のモニターに 1 台ずつ表示されます。</li>
+<li>ウィンドウ モードでは、1 つのウィンドウの中にリモートコンピューターのモニターの配置どおりに表示されます。1 台のモニターだけを見るには、<b>モニター</b> メニューで選びます。</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>ノートパソコンから接続しても解像度をぴったり合わせる</h3>
+<ol>
+<li><b>設定 → モニターを自動調整</b>をオンにします (既定でオン)。</li>
+<li>接続すると、いま使っているコンピューターのモニターと同じ解像度・拡大率の仮想モニターがリモートコンピューターに作成されます。ノートパソコンから接続するとノートパソコンの画面に、デスクトップから接続するとそのモニターに合わせられます。</li>
+<li>仮想モニターの起動には数秒 (最大 25 秒) かかります。接続を切断すると、リモートコンピューターは元のモニター構成に戻ります。</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>電源が切れているコンピューターを起動して接続する (Wake-on-LAN)</h3>
+<ol>
+<li>起動したいコンピューターが有線 LAN で接続されていて、マザーボード (BIOS) の設定で Wake-on-LAN が有効になっている必要があります。</li>
+<li>起動信号は同じネットワークの中でしか届きません。いま使っているコンピューターが同じ自宅・オフィスのネットワークにあるか、そのネットワークに電源の入っている別の自分のコンピューターが必要です (そのコンピューターが代わりに信号を送ります)。</li>
+<li>電源が切れているコンピューターのカードの … メニューで<b>リモートで電源を入れる</b>をクリックし、1～2 分後にカードに緑の点が表示されたら接続します。</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>会社のコンピューターのファイルを自宅に取り込む</h3>
+<ol>
+<li>接続後、<b>ファイル → リモート ファイル ブラウザー</b>を開きます。</li>
+<li>取り込みたいファイルやフォルダーを選び、「選択した項目を受信」をクリックします。このコンピューターの受信ファイル フォルダーに保存されます。</li>
+<li>反対に送るときは、自分のファイルをリモート画面の上にドラッグ アンド ドロップします。</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>スマートフォンで急いで自分のコンピューターを確認する</h3>
+<ol>
+<li>あらかじめ一度、<a href="#web">Web コントロール</a>にコンピューターを追加しておきます。</li>
+<li>スマートフォンのブラウザーで<a href="../app/?lang=ja">Web コントロール</a>を開き、コンピューターをタップします。</li>
+<li>画面を 2 本指で広げて拡大し、キーボード ボタンで入力します。</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Google アカウントなしで 2 台のコンピューターを接続する</h3>
+<ol>
+<li>接続を受けるコンピューター: <b>コードで接続</b>で<b>このコンピューターのコード</b>を [コピー] し、<b>ワンタイム番号を取得</b>をクリックして番号を作成します。</li>
+<li>コードと番号を、メッセンジャーなどで接続元のコンピューターに伝えます。</li>
+<li>接続元のコンピューター: <b>コードで接続 → 他のコンピューターに接続</b>にコードと番号を入力し、<b>一覧に追加</b>をクリックします。次回からは、マイコンピューターの一覧でダブルクリックして接続します。</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>ご両親のコンピューターをリモートでサポートする</h3>
+<ol>
+<li>ご両親に<a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">サポート ツール</a>のリンクを送り、実行してもらいます。</li>
+<li>画面に表示されたコードとワンタイム番号を、電話またはメッセンジャーで受け取ります。</li>
+<li>ご自身の daldalDesk の<b>コードで接続 → 他のコンピューターに接続</b>に入力して接続します。</li>
+<li>サポート中に説明が必要なときは、<b>入力 → リモートコンピューターの前にいる人にメッセージを送信</b>を使います。</li>
+<li>終わったら、ご両親にサポート ツールのウィンドウを閉じてもらうだけです。許可の記録は残りません。</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>リモートでゲームをする</h3>
+<ol>
+<li><b>画質</b>を<b>速度優先</b>にし、<b>最大フレーム レート</b>をモニターのリフレッシュ レートに合わせて選びます。</li>
+<li>一人称視点のゲームのようにマウスで視点を動かすゲームでは、<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> で<b>ゲーム用マウス</b>をオンにします。ポインターがウィンドウ内に固定されます。</li>
+<li><b>サウンド</b>を<b>このコンピューターで再生</b> (既定) にしておくと、ゲームの音が手元のスピーカーから出ます。</li>
+<li>ゲームパッドにはまだ対応していません。キーボードとマウスで遊ぶゲームにお使いください。</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>リモートコンピューターを再起動する</h3>
+<ol>
+<li>プログラムのインストールなどで再起動が必要な場合は、<b>セキュリティ → リモートコンピューターを再起動</b>をクリックします。</li>
+<li>リモートコンピューターが再び起動すると、リモート画面は自動で再接続します (最大 5 分間待機)。</li>
+<li><b>リモートコンピューターをシャットダウン</b>を使うと、そのコンピューターの前で電源を入れるか、<a href="#wol">リモートで電源を入れる</a>を使わない限り再び接続できないため、ご注意ください。</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>アップデートを自分で許可してインストールする</h3>
+<ol>
+<li><b>設定 → サポート → アップデート</b>を<b>インストール前に確認</b>に変更します。管理者の確認ウィンドウで<b>はい</b>をクリックします。</li>
+<li>新しいバージョンが出ると、daldalDesk がダウンロードして署名を確認し、通知領域に「daldalDesk (新しいバージョン) の準備ができました」という通知を表示します。</li>
+<li><b>設定 → サポート → 新しいバージョンの準備完了</b>の<b>[インストール]</b>をクリックし、管理者の確認ウィンドウで<b>はい</b>をクリックすると、1 分以内にインストールされます。リモート接続中の場合は、接続が終わってからインストールします。</li>
+</ol>
+</section>
+<h2 id="trouble">7. トラブルシューティング</h2>
+<table>
+<thead><tr><th scope="col">症状</th><th scope="col">確認すること</th></tr></thead>
+<tbody>
+<tr><td>マイコンピューターの一覧に他のコンピューターが表示されない</td><td>2 台のコンピューターが同じ Google アカウントでサインインしているかを確認し、1 分ほどお待ちください。</td></tr>
+<tr><td>カードが「電源オフ」と表示される</td><td>そのコンピューターの電源が入ってインターネットに接続されていること、そのコンピューターの<b>このコンピューター</b>の状態が緑色であることを確認してください。</td></tr>
+<tr><td>接続が遅い</td><td><b>表示 → 接続情報を表示</b>をオンにして、接続方式を確認してください。中継接続の場合は、会社のファイアウォールが直接接続をブロックしている可能性があります。<b>画質</b>を<b>速度優先</b>に変更すると、遅延が減ります。</td></tr>
+<tr><td>リモート画面が真っ暗になる</td><td>仮想モニターの起動中の可能性があります。最大 25 秒お待ちください。続く場合は、<b>モニターを自動調整</b>をオフにして、もう一度接続してみてください。</td></tr>
+<tr><td>キーボードとマウスの操作がリモートコンピューターに届かない</td><td>「表示のみ」がオンになっていないか (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>)、入力の送信がオフになっていないか (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) を確認してください。</td></tr>
+<tr><td>それでも解決しない</td><td>接続中の場合は<b>ファイル → 問題を報告</b> (両方のコンピューターのログ)、そうでない場合は<b>設定 → 問題を報告</b>を押してから、<a href="mailto:info@daldaltown.com">info@daldaltown.com</a> までご連絡ください。<a href="feedback.html">ご意見・レビュー</a>ページからお送りいただいてもかまいません。</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. 無料で提供しています。</p>
+<p>お問い合わせ <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="フッター メニュー">
+<a href="guide.html">使い方ガイド</a>
+<a href="manual.html">ユーザー マニュアル</a>
+<a href="releases.html">更新履歴</a>
+<a href="../app/?lang=ja">Web コントロール</a>
+<a href="feedback.html">ご意見・レビュー</a>
+<a href="privacy.html">プライバシー ポリシー</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User manual — daldalDesk</title>
+<meta content="Explains the screens and features of daldalDesk with actual screenshots, and gives step-by-step instructions for each situation." name="description"/>
+<link href="https://desk.daldaltown.com/en/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Main menu" class="nav">
+<a href="./#features">Features</a>
+<a href="./#security">Security</a>
+<a href="guide.html">Guide</a>
+<a aria-current="page" href="manual.html">Manual</a>
+<a href="../app/?lang=en">Web control</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" selected="" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Free download</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>User manual</h1>
+<p>This manual explains every screen and feature of daldalDesk with actual screenshots. If this is your first time, begin with <a href="#start">1. Getting started</a>. If you already know what you want to do, see <a href="#scenarios">6. How to use it in each situation</a>.</p>
+<p class="note">The screenshots are based on Windows 11 and daldalDesk 0.9.25. The email addresses, computer names, IDs and codes in them are examples.</p>
+<nav aria-label="Contents" class="toc">
+<ol>
+<li><a href="#start">Getting started</a></li>
+<li><a href="#window">A tour of the daldalDesk window</a></li>
+<li><a href="#remote">Using the remote screen</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#more">Web control and the support tool</a></li>
+<li><a href="#scenarios">How to use it in each situation</a></li>
+<li><a href="#trouble">Troubleshooting</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Getting started</h2>
+<h3 id="concept">How daldalDesk works</h3>
+<ul>
+<li>Install daldalDesk on both <b>the computer that receives connections</b> and <b>the computer you connect from</b>. A single installation covers both roles.</li>
+<li>Once installed, it is registered as a Windows service and starts automatically when the computer boots. As long as the computer is on, it can accept connections even at the screen before sign-in.</li>
+<li>Computers signed in with the same Google account are registered with each other automatically. No separate server or router setup is needed.</li>
+<li>The two computers connect directly whenever possible, and on networks that block this they automatically switch to an encrypted relay. The relay goes through public servers overseas, so it can be slower than a direct connection. The screen and input are encrypted from end to end.</li>
+</ul>
+<h3 id="install">Install</h3>
+<ol>
+<li>Run the <a href="./#download">installer</a> (<code>daldalDesk-Setup.exe</code>), and click <b>Yes</b> in the window that asks for administrator permission.</li>
+<li>If the "Windows protected your PC" window appears, click <b>More info → Run anyway</b>.</li>
+<li>Click <b>Next → Install → Finish</b> and the daldalDesk window opens.</li>
+</ol>
+<h3 id="login">Sign in with your Google account</h3>
+<ol>
+<li>Click <b>Sign in with Google</b> at the bottom left of the window, and your browser opens.</li>
+<li>Choose your account and grant the permissions. When the browser shows that sign-in is complete, return to the daldalDesk window.</li>
+<li>Install it on the other computers you want to connect as well, and sign in with the <b>same account</b>. Within a minute they appear in each other's <b>My computers</b> list.</li>
+</ol>
+<p class="note">Your Google account is the key to all of your computers. Be sure to turn on 2-step verification for it. daldalDesk uses only the hidden app folder in Google Drive and does not read or change any other files.</p>
+<h2 id="window">2. A tour of the daldalDesk window</h2>
+<p>The left side of the window has four menus, <b>My computers · Current computer · Connect with code · Settings</b>, and the Google account you are signed in with is shown at the bottom.</p>
+<h3 id="pcs">My computers</h3>
+<figure class="mshot"><img alt="My computers list screen" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>My computers. Computers signed in with the same account appear as cards.</figcaption></figure>
+<ul>
+<li>A green dot means <b>On</b> and a gray dot means <b>Off</b>. The number of computers that are on is shown at the top.</li>
+<li><b>Double-click</b> a card or press <b>[Connect]</b> to open the remote screen.</li>
+<li>Computers registered by code without a Google account appear separately in the <b>Computers added by code</b> group.</li>
+</ul>
+<figure class="mshot"><img alt="Screen with the … menu of a card open" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>The … menu on a card: Connect, Rename, Remove from list. For a computer that is off, Turn on remotely also appears.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td>Connect</td><td>Opens the remote screen.</td></tr>
+<tr><td>Rename</td><td>Sets the name shown in the list. The computer's original name remains separately at the bottom of the card.</td></tr>
+<tr><td>Turn on remotely (Wake-on-LAN)</td><td>Sends a power-on signal to a computer that is off. See <a href="#wol">How to use it in each situation</a>.</td></tr>
+<tr><td>Remove from list…</td><td>Removes a computer you no longer use from the list and from your account.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Screen for renaming a card" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Rename: press Enter to save or Esc to cancel. Leave it empty to go back to the original name.</figcaption></figure>
+<h3 id="this-pc">Current computer</h3>
+<figure class="mshot"><img alt="Current computer screen" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Current computer: this computer's name, ID, status and recent connections.</figcaption></figure>
+<ul>
+<li>If the status is green and says "<b>This computer can be reached from anywhere on the internet</b>", other computers can connect to it.</li>
+<li>If it is gray, the reason is shown with it. For example, if it says "Waiting for an internet connection", the computer starts accepting connections automatically as soon as it is online.</li>
+<li><b>Recent connections</b> shows both the connections made to this computer and the connections made from it.</li>
+</ul>
+<h3 id="code-page">Connect with code</h3>
+<figure class="mshot"><img alt="Connect with code screen" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Connect with code: two computers exchange codes and connect without a Google account.</figcaption></figure>
+<ul>
+<li><b>Allow connections to this computer</b>: give this computer's code to the other person, then take their code and press [Allow]. Allow only codes you received directly.</li>
+<li><b>Get number</b>: create a 6-digit one-time number and tell it to the other person. The connection is allowed as soon as they enter it together with the code. It can be entered up to 3 times within 5 minutes.</li>
+<li><b>Connect to another computer</b>: enter the other computer's code (and one-time number) and click <b>Add to list</b>.</li>
+<li>The check number must be the same on both screens. If it differs, the code was not passed on correctly.</li>
+</ul>
+<h3 id="tray">Notification area icon</h3>
+<figure class="mshot"><img alt="daldalDesk menu in the notification area" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>The menu of the daldalDesk icon in the taskbar notification area.</figcaption></figure>
+<p>Even if you close the window, daldalDesk stays in the notification area and keeps accepting connections. Click the icon to open the window again. The service keeps running even if you sign out of Windows, so accepting connections is not affected.</p>
+<h2 id="remote">3. Using the remote screen</h2>
+<figure class="mshot"><img alt="The remote screen and the toolbar at the top" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>The remote screen (window mode). Every feature is available from the toolbar at the top center.</figcaption></figure>
+<p>Use the remote screen as if you were sitting in front of the remote computer. The mouse, the keyboard, the Korean/English and Hanja keys, and even shortcuts are all passed through as they are. The toolbar at the top center expands when you hover over it, and you can drag it to another position.</p>
+<h3 id="toolbar">Toolbar menus</h3>
+<figure class="mshot"><img alt="Monitors menu" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>The Monitors menu.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Items</th></tr></thead>
+<tbody>
+<tr><td>Monitors</td><td>Pick a single monitor or <b>All monitors together</b> · <b>Match monitors automatically</b> (fits the remote screen to my monitor layout and resolution) · <b>Hide remote screen</b> · Virtual monitor scale</td></tr>
+<tr><td>Quality</td><td>Speed · Balanced · Quality, maximum frame rate</td></tr>
+<tr><td>Input</td><td>Send mouse and keyboard to the remote computer · View only · Game mouse · Share clipboard · Send Ctrl+Alt+Del · Send a message to the person at the remote computer</td></tr>
+<tr><td>Files</td><td>Send files from this computer · Receive files copied on the remote computer · Remote file browser · Open received files folder · Report a problem</td></tr>
+<tr><td>View</td><td>Full screen · Actual size (1:1) · Show connection info · Sound · Send my microphone</td></tr>
+<tr><td>Security</td><td>Lock the remote computer on disconnect (always on) · Hide remote screen · Disconnect automatically when idle · Restart remote computer · Shut down remote computer</td></tr>
+</tbody>
+</table>
+<p>The buttons on the right of the toolbar are <b>Minimize</b>, <b>Full screen ↔ window</b> and <b>Disconnect</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Quality menu" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>The Quality menu.</figcaption></figure>
+<figure class="mshot"><img alt="Input menu" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>The Input menu.</figcaption></figure>
+<figure class="mshot"><img alt="Files menu" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>The Files menu.</figcaption></figure>
+<figure class="mshot"><img alt="View menu" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>The View menu.</figcaption></figure>
+<figure class="mshot"><img alt="Security menu" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>The Security menu.</figcaption></figure>
+</div>
+<h3 id="stats">Connection info</h3>
+<figure class="mshot"><img alt="Remote screen showing connection info" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Connection info: connection type, frame rate, bandwidth, and the time from input to screen.</figcaption></figure>
+<p>Turn on <b>View → Show connection info</b> to see, in a corner of the screen, the connection type (direct connection or relay), frames per second, bandwidth, <b>input→screen</b> latency (the time from moving the mouse until it shows on the screen), round trip time, loss rate and time connected. If the connection feels slow, check these values.</p>
+<h3 id="keys">Shortcuts</h3>
+<table>
+<thead><tr><th scope="col">Shortcuts</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Disconnect (the remote computer locks immediately)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Full screen ↔ window mode</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Turn Send mouse and keyboard to the remote computer on or off (take back your keyboard and mouse for a moment)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Turn view only on or off</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Turn Game mouse (lock pointer inside the window) on or off</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Send Ctrl+Alt+Del to the remote computer</td></tr>
+</tbody>
+</table>
+<h3 id="files">Sending and receiving files</h3>
+<ul>
+<li><b>Sending</b>: drag files from this computer onto the remote screen, or choose <b>Send files from this computer</b> in the Files menu. You can also copy them in File Explorer (Ctrl+C) and paste them on the remote screen (Ctrl+V).</li>
+<li><b>Receiving</b>: copy files on the remote computer (Ctrl+C), then choose <b>Receive files copied on the remote computer</b> in the Files menu. They are put on this computer's clipboard, and you can paste them wherever you like.</li>
+<li>You can find received files right away with <b>Open received files folder</b>.</li>
+</ul>
+<h2 id="settings">4. Settings</h2>
+<p>Settings are the defaults used each time you open a remote screen. While connected, you can change them right from the toolbar on the remote screen.</p>
+<div>
+<figure class="mshot"><img alt="Top of the Settings screen" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Top of Settings: General, Display.</figcaption></figure>
+<figure class="mshot"><img alt="Middle of the Settings screen" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Middle of Settings: Sound &amp; input, Security &amp; privacy.</figcaption></figure>
+<figure class="mshot"><img alt="Bottom of the Settings screen" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Bottom of Settings: Support.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Group</th><th scope="col">Settings</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td>General</td><td>Language</td><td>The display language of daldalDesk. Automatic follows the Windows display language.</td></tr>
+<tr><td rowspan="5">Display</td><td>Quality</td><td>Speed gives the lowest latency; Quality gives the sharpest text. The default is Balanced.</td></tr>
+<tr><td>Maximum frame rate</td><td>The upper limit on frames per second. It never exceeds the refresh rate of the remote computer's monitor.</td></tr>
+<tr><td>Match monitors automatically</td><td>Creates virtual monitors on the remote computer that match this computer's monitor layout, resolution and scale. While connected, the remote computer's physical monitors turn off.</td></tr>
+<tr><td>All monitors together</td><td>In full screen, shows one on each of my monitors. In window mode, shows them all in one window, arranged as on the remote computer.</td></tr>
+<tr><td>Show connection info</td><td>Shows latency, frame rate, bandwidth and connection quality in a corner of the screen.</td></tr>
+<tr><td rowspan="3">Sound &amp; input</td><td>Sound</td><td>Chooses where the remote computer's sound plays: this computer, both, or the remote computer.</td></tr>
+<tr><td>Send microphone</td><td>Sends this computer's microphone to the remote computer (for video meetings and so on).</td></tr>
+<tr><td>Share clipboard</td><td>Copied text, images and files are shared by both computers.</td></tr>
+<tr><td rowspan="3">Security &amp; privacy</td><td>Hide remote screen</td><td>While connected, covers the remote computer's monitors and blocks its keyboard and mouse.</td></tr>
+<tr><td>Disconnect when idle</td><td>When the set time (15, 30 or 60 minutes) passes without any input, ends the connection and locks the remote computer.</td></tr>
+<tr><td>Connection history</td><td>Opens the full record of which computer connected and when.</td></tr>
+<tr><td rowspan="3">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder.</td></tr>
+<tr><td>Updates</td><td><b>Install automatically</b> (default) or <b>Ask before installing</b>. Changing it needs administrator approval.</td></tr>
+<tr><td>New version ready</td><td>The [Install] button that appears once a new version has been downloaded, if you chose Ask before installing.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Screen with a selection menu open in Settings" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Click the value button on the right to see the values you can choose.</figcaption></figure>
+<h2 id="more">5. Web control and the support tool</h2>
+<h3 id="web">Control from your phone or browser</h3>
+<ol>
+<li>On your phone, or in the browser of another computer, open the <a href="../app/?lang=en">Web control</a> page.</li>
+<li>The first time, on the <b>Connect with code</b> page of the computer you want to control, check <b>This computer's code</b> and the <b>One-time number</b>, and enter them under <b>Add computer</b> on the web page.</li>
+<li>After that, just tap the computer in the list to connect right away. If the status shows <b>Direct</b>, you are connected over the fastest path.</li>
+</ol>
+<p>Tap once to click, long-press or tap with two fingers to right-click, slide with two fingers to scroll, and spread two fingers to zoom. Change the <b>Touch mode</b> in the toolbar to move the cursor like a laptop touchpad. File copying and sound work only in the installed app. In a computer's browser, you can open each monitor in a new tab with the ↗ button in the monitor menu.</p>
+<h3 id="support-tool">Support tool (get help without installing)</h3>
+<p>When the person receiving help downloads and runs the <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">support tool</a>, a code and a one-time number appear without any installation. When the window is closed, the connection and the permission record are both erased.</p>
+<h3 id="no-install">Helping without installing anything on either side</h3>
+<ol>
+<li>The person receiving help downloads and runs the <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">support tool</a> on their Windows computer. Nothing is installed.</li>
+<li>The helper receives the <b>Code</b> shown in the support tool window by messenger, and the 6-digit <b>One-time number</b> by phone or messenger. The code is long, so it is best to copy and send it.</li>
+<li>The helper opens <a href="../app/?lang=en">Web control</a> in a browser on a phone or computer, enters the code and number in <b>Add computer</b>, then taps the computer in the list to connect.</li>
+<li>When finished, the person who received help closes the support tool window. The connection ends and the access permission is erased. A new code and number are needed next time.</li>
+</ol>
+<p>The speed depends on the internet connection of both computers. If the top of the screen shows <b>Relayed</b>, the two could not connect directly, and the response can be noticeably slower.</p>
+<p>File copying and sound are not supported on the web. Windows asking for administrator permission and programs running as administrator also cannot be controlled, so the person receiving help must click those themselves. <b>If a stranger asks you to run the support tool, do not do it.</b> Anyone who has the code and number can see and control your computer.</p>
+<h2 id="scenarios">6. How to use it in each situation</h2>
+<section class="scenario" id="home-to-office">
+<h3>Using your work computer from home</h3>
+<ol>
+<li>Install daldalDesk on your work computer and your home computer, and sign in to both with the same Google account.</li>
+<li>When you leave work, do not turn the work computer off. Leave it on or just lock it. You can connect even at the screen before sign-in.</li>
+<li>At home, double-click the card of your work computer in <b>My computers</b> in the daldalDesk window.</li>
+<li>When you finish, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> or Disconnect on the toolbar. The work computer locks automatically.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Keeping others from seeing your work computer's screen</h3>
+<ol>
+<li>Keep <b>Settings → Hide remote screen</b> on (it is on by default).</li>
+<li>When you connect, the remote computer's monitors are covered and its keyboard and mouse are blocked. If <b>Match monitors automatically</b> is on, the physical monitors turn off completely.</li>
+<li>When you disconnect, or even if the network drops, the remote computer always locks.</li>
+<li>In case you are away for a long time, choose 15, 30 or 60 minutes for <b>Disconnect when idle</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Showing the remote computer's multiple monitors on your own multiple monitors</h3>
+<ol>
+<li>Turn on <b>Settings → All monitors together</b>.</li>
+<li>After connecting, switch to full screen with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, and one remote monitor appears on each of your monitors.</li>
+<li>In window mode, they appear in a single window, arranged like the remote computer's monitors. To see only one monitor, pick it in the <b>Monitors</b> menu.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Getting a perfect resolution even when connecting from a laptop</h3>
+<ol>
+<li>Turn on <b>Settings → Match monitors automatically</b> (it is on by default).</li>
+<li>When you connect, virtual monitors with the same resolution and scale as the monitors of the computer you are using are created on the remote computer. They match your laptop's screen when you connect from a laptop, and your desktop's monitors when you connect from a desktop.</li>
+<li>Virtual monitors take a few seconds (up to 25 seconds) to turn on. When you disconnect, the remote computer returns to its original monitor setup.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Turning on a computer that is off and connecting to it (Wake-on-LAN)</h3>
+<ol>
+<li>The computer you want to turn on must be connected by wired LAN, and Wake-on-LAN must be enabled in its motherboard (BIOS) settings.</li>
+<li>The power-on signal travels only within the same network. The computer you are using must be on the same home or office network, or another of your computers must be on in that network (that computer sends the signal for you).</li>
+<li>In the … menu on the card of the computer that is off, click <b>Turn on remotely</b>. Connect when a green dot appears on the card 1 to 2 minutes later.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Bringing files from your work computer home</h3>
+<ol>
+<li>After connecting, open <b>Files → Remote file browser</b>.</li>
+<li>Select the files or folders you want and click Receive selected. They are saved in the received files folder on this computer.</li>
+<li>To send files the other way, drag your files onto the remote screen.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Checking your computer from your phone in a hurry</h3>
+<ol>
+<li>Add the computer to <a href="#web">Web control</a> once in advance.</li>
+<li>Open <a href="../app/?lang=en">Web control</a> in your phone's browser and tap the computer.</li>
+<li>Spread two fingers on the screen to zoom in, and type with the keyboard button.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Connecting two computers without a Google account</h3>
+<ol>
+<li>On the computer that will receive the connection: in <b>Connect with code</b>, [Copy] <b>This computer's code</b>, then click <b>Get number</b> to create a one-time number.</li>
+<li>Pass the code and number to the computer you will connect from, by messenger or similar.</li>
+<li>On the computer you will connect from: enter the code and number in <b>Connect with code → Connect to another computer</b> and click <b>Add to list</b>. From then on, connect with a double-click in the My computers list.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Helping your parents with their computer remotely</h3>
+<ol>
+<li>Send your parents the link to the <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">support tool</a> and have them run it.</li>
+<li>Get the code and one-time number shown on their screen by phone or messenger.</li>
+<li>Enter them in <b>Connect with code → Connect to another computer</b> in your own daldalDesk and connect.</li>
+<li>If you need to explain something while helping, use <b>Input → Send a message to the person at the remote computer</b>.</li>
+<li>When finished, your parents just close the support tool window. No permission record remains.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Playing games remotely</h3>
+<ol>
+<li>Set <b>Quality</b> to <b>Speed</b>, and choose a <b>Maximum frame rate</b> that matches your monitor's refresh rate.</li>
+<li>For games where you turn the view with the mouse, such as first-person games, turn on <b>Game mouse</b> with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. The pointer is locked inside the window.</li>
+<li>Leave <b>Sound</b> set to <b>Play on this computer</b> (default), and the game sound comes out of your own speakers.</li>
+<li>Gamepads are not supported yet. Use it for keyboard and mouse games.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Restarting the remote computer</h3>
+<ol>
+<li>If a restart is needed, for example after installing a program, click <b>Security → Restart remote computer</b>.</li>
+<li>When the remote computer is back on, the remote screen reconnects automatically (it waits up to 5 minutes).</li>
+<li>Be careful with <b>Shut down remote computer</b>: to connect again, you have to turn the power on at that computer or use <a href="#wol">Turn on remotely</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Approving and installing updates yourself</h3>
+<ol>
+<li>Change <b>Settings → Support → Updates</b> to <b>Ask before installing</b>. Click <b>Yes</b> in the administrator approval window.</li>
+<li>When a new version comes out, daldalDesk downloads it, verifies its signature, and shows a "daldalDesk (new version) is ready" notification in the notification area.</li>
+<li>Click <b>[Install]</b> under <b>Settings → Support → New version ready</b>, then <b>Yes</b> in the administrator approval window, and it is installed within a minute. If a remote connection is in progress, it is installed after the connection ends.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Troubleshooting</h2>
+<table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">What to check</th></tr></thead>
+<tbody>
+<tr><td>Another computer does not appear in the My computers list</td><td>Check that both computers are signed in with the same Google account, and wait about a minute.</td></tr>
+<tr><td>The card shows Off</td><td>Check that the computer is on and connected to the internet, and that its <b>Current computer</b> status is green.</td></tr>
+<tr><td>The connection is slow</td><td>Turn on <b>View → Show connection info</b> and check the connection type. If it is a relayed connection, a company firewall may be blocking direct connections. Changing <b>Quality</b> to <b>Speed</b> reduces latency.</td></tr>
+<tr><td>The remote screen is black</td><td>The virtual monitors may still be turning on. Wait up to 25 seconds. If it continues, turn off <b>Match monitors automatically</b> and connect again.</td></tr>
+<tr><td>The keyboard and mouse do not reach the remote computer</td><td>Check that View only is not on (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) and that sending input is not off (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>It still does not work</td><td>If you are connected, press <b>Files → Report a problem</b> (logs of both computers); otherwise press <b>Settings → Report a problem</b>. Then let us know at <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. You can also send it through the <a href="feedback.html">Feedback &amp; reviews</a> page.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Provided free of charge.</p>
+<p>Contact <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Footer menu">
+<a href="guide.html">Guide</a>
+<a href="manual.html">User manual</a>
+<a href="releases.html">Release notes</a>
+<a href="../app/?lang=en">Web control</a>
+<a href="feedback.html">Feedback &amp; reviews</a>
+<a href="privacy.html">Privacy policy</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

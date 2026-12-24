@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instrukcja obsługi — daldalDesk</title>
+<meta content="Opis ekranów i funkcji daldalDesk na prawdziwych zrzutach ekranu oraz instrukcje krok po kroku dla różnych sytuacji." name="description"/>
+<link href="https://desk.daldaltown.com/pl/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Menu główne" class="nav">
+<a href="./#features">Funkcje</a>
+<a href="./#security">Bezpieczeństwo</a>
+<a href="guide.html">Przewodnik</a>
+<a aria-current="page" href="manual.html">Instrukcja</a>
+<a href="../app/?lang=pl">Sterowanie przez Internet</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" selected="" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Pobierz za darmo</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>Instrukcja obsługi</h1>
+<p>Ta instrukcja opisuje wszystkie ekrany i funkcje daldalDesk na prawdziwych zrzutach ekranu. Jeśli korzystasz z programu po raz pierwszy, zacznij od rozdziału <a href="#start">1. Pierwsze kroki</a>, a jeśli wiesz już, co chcesz zrobić, przejdź do rozdziału <a href="#scenarios">6. Co zrobić w konkretnej sytuacji</a>.</p>
+<p class="note">Zrzuty ekranu pochodzą z systemu Windows 11 i daldalDesk 0.9.25. Widoczne na nich adresy e-mail oraz nazwy, ID i kody komputerów są przykładowe.</p>
+<nav aria-label="Spis treści" class="toc">
+<ol>
+<li><a href="#start">Pierwsze kroki</a></li>
+<li><a href="#window">Poznaj okno daldalDesk</a></li>
+<li><a href="#remote">Korzystanie z ekranu zdalnego</a></li>
+<li><a href="#settings">Ustawienia</a></li>
+<li><a href="#more">Sterowanie przez Internet i narzędzie pomocy</a></li>
+<li><a href="#scenarios">Co zrobić w konkretnej sytuacji</a></li>
+<li><a href="#trouble">Rozwiązywanie problemów</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Pierwsze kroki</h2>
+<h3 id="concept">Jak działa daldalDesk</h3>
+<ul>
+<li>Zainstaluj daldalDesk zarówno na <b>komputerze przyjmującym połączenie</b>, jak i na <b>komputerze, z którego się łączysz</b>. Jedna instalacja obsługuje obie role.</li>
+<li>Po instalacji program rejestruje się jako usługa systemu Windows i uruchamia się automatycznie przy starcie systemu. Gdy komputer jest włączony, może przyjmować połączenia nawet na ekranie przed zalogowaniem.</li>
+<li>Komputery zalogowane na to samo konto Google automatycznie rejestrują się nawzajem. Nie potrzeba osobnego serwera ani konfiguracji routera.</li>
+<li>Oba komputery w miarę możliwości łączą się bezpośrednio, a w sieciach z blokadami automatycznie przełączają się na szyfrowany przekaźnik. Przekaźnik działa przez publiczne serwery za granicą, więc może być wolniejszy niż połączenie bezpośrednie. Obraz i wprowadzane dane są szyfrowane na całej drodze.</li>
+</ul>
+<h3 id="install">Instalacja</h3>
+<ol>
+<li>Uruchom <a href="./#download">instalator</a> (<code>daldalDesk-Setup.exe</code>) i w oknie z pytaniem o uprawnienia administratora kliknij <b>Tak</b>.</li>
+<li>Jeśli pojawi się okno „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</li>
+<li>Kliknij <b>Dalej → Instaluj → Zakończ</b>, a otworzy się okno daldalDesk.</li>
+</ol>
+<h3 id="login">Logowanie na konto Google</h3>
+<ol>
+<li>Kliknij <b>Zaloguj się przez Google</b> w lewym dolnym rogu okna, a otworzy się przeglądarka.</li>
+<li>Wybierz konto i udziel uprawnień. Gdy w przeglądarce pojawi się informacja o zakończeniu, wróć do okna daldalDesk.</li>
+<li>Zainstaluj program także na drugim komputerze, z którym chcesz się łączyć, i zaloguj się na <b>to samo konto</b>. W ciągu minuty komputery pojawią się nawzajem na swoich listach <b>Moje komputery</b>.</li>
+</ol>
+<p class="note">Konto Google jest kluczem do wszystkich Twoich komputerów. Koniecznie włącz na nim weryfikację dwuetapową. daldalDesk korzysta wyłącznie z ukrytego folderu aplikacji na Dysku Google i nie odczytuje ani nie zmienia innych plików.</p>
+<h2 id="window">2. Poznaj okno daldalDesk</h2>
+<p>Po lewej stronie okna znajdują się cztery menu: <b>Moje komputery · Ten komputer · Połącz za pomocą kodu · Ustawienia</b>, a na dole widać zalogowane konto Google.</p>
+<h3 id="pcs">Moje komputery</h3>
+<figure class="mshot"><img alt="Ekran z listą Moje komputery" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Moje komputery. Komputery zalogowane na to samo konto są widoczne jako karty.</figcaption></figure>
+<ul>
+<li>Zielona kropka oznacza komputer <b>włączony</b>, a szara — <b>wyłączony</b>. U góry widać liczbę włączonych komputerów.</li>
+<li><b>Kliknij dwukrotnie</b> kartę lub kliknij <b>[Połącz]</b>, aby otworzyć ekran zdalny.</li>
+<li>Komputery zarejestrowane kodem, bez konta Google, są widoczne osobno w grupie <b>Komputery dodane za pomocą kodu</b>.</li>
+</ul>
+<figure class="mshot"><img alt="Ekran z otwartym menu … karty" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … karty: Połącz, Zmień nazwę, Usuń z listy. Przy wyłączonym komputerze widać też Włącz zdalnie.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Co robi</th></tr></thead>
+<tbody>
+<tr><td>Połącz</td><td>Otwiera ekran zdalny.</td></tr>
+<tr><td>Zmień nazwę</td><td>Ustala nazwę widoczną na liście. Oryginalna nazwa komputera pozostaje osobno u dołu karty.</td></tr>
+<tr><td>Włącz zdalnie (Wake-on-LAN)</td><td>Wysyła sygnał włączenia do wyłączonego komputera. Zobacz <a href="#wol">Co zrobić w konkretnej sytuacji</a>.</td></tr>
+<tr><td>Usuń z listy…</td><td>Usuwa z listy i z konta komputer, którego już nie używasz.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Ekran zmiany nazwy karty" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Zmiana nazwy: Enter zapisuje, Esc anuluje, a puste pole przywraca oryginalną nazwę.</figcaption></figure>
+<h3 id="this-pc">Ten komputer</h3>
+<figure class="mshot"><img alt="Ekran Ten komputer" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Ten komputer: nazwa, ID, stan i ostatnie połączenia tego komputera.</figcaption></figure>
+<ul>
+<li>Jeśli stan jest zielony i widać „<b>Z tym komputerem można połączyć się z dowolnego miejsca w internecie</b>”, możesz łączyć się z nim z innych komputerów.</li>
+<li>Jeśli stan jest szary, obok podana jest przyczyna. Na przykład przy komunikacie „Oczekiwanie na połączenie z internetem” komputer zacznie automatycznie przyjmować połączenia, gdy tylko internet będzie dostępny.</li>
+<li>W sekcji <b>Ostatnie połączenia</b> widać razem połączenia przychodzące do tego komputera i wychodzące z niego.</li>
+</ul>
+<h3 id="code-page">Połącz za pomocą kodu</h3>
+<figure class="mshot"><img alt="Ekran Połącz za pomocą kodu" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Połącz za pomocą kodu: dwa komputery wymieniają się kodami i łączą się bez konta Google.</figcaption></figure>
+<ul>
+<li><b>Zezwalaj na połączenia z tym komputerem</b>: przekaż kod tego komputera drugiej osobie, odbierz jej kod i kliknij [Zezwól]. Zezwalaj tylko na kody otrzymane bezpośrednio.</li>
+<li><b>Numer jednorazowy</b>: utwórz 6-cyfrowy numer i podaj go drugiej osobie. Wystarczy, że wpisze go razem z kodem, a połączenie zostanie dozwolone. Numer można wpisać do 3 razy w ciągu 5 minut.</li>
+<li><b>Połącz z innym komputerem</b>: wpisz kod drugiego komputera (i numer jednorazowy), a następnie kliknij <b>Dodaj do listy</b>.</li>
+<li>Numer kontrolny musi być taki sam na obu ekranach. Jeśli się różni, kod został przekazany błędnie.</li>
+</ul>
+<h3 id="tray">Ikona w obszarze powiadomień</h3>
+<figure class="mshot"><img alt="Menu daldalDesk w obszarze powiadomień" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>Menu ikony daldalDesk w obszarze powiadomień paska zadań.</figcaption></figure>
+<p>Nawet po zamknięciu okna daldalDesk pozostaje w obszarze powiadomień i nadal przyjmuje połączenia. Kliknij ikonę, aby ponownie otworzyć okno. Usługa działa także po wylogowaniu z systemu Windows, więc nie ma to wpływu na przyjmowanie połączeń.</p>
+<h2 id="remote">3. Korzystanie z ekranu zdalnego</h2>
+<figure class="mshot"><img alt="Ekran zdalny z paskiem narzędzi u góry" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Ekran zdalny (tryb okna). Wszystkie funkcje są dostępne na pasku narzędzi pośrodku u góry.</figcaption></figure>
+<p>Z ekranu zdalnego korzystasz tak samo jak bezpośrednio przy komputerze zdalnym. Mysz, klawiatura, klawisze hangul/angielski i hanja oraz skróty są przekazywane bez zmian. Pasek narzędzi pośrodku u góry rozwija się po najechaniu wskaźnikiem i można go przeciągnąć w inne miejsce.</p>
+<h3 id="toolbar">Menu paska narzędzi</h3>
+<figure class="mshot"><img alt="Menu Monitory" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>Menu Monitory.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Pozycje</th></tr></thead>
+<tbody>
+<tr><td>Monitory</td><td>Wybór jednego monitora lub <b>Wszystkie monitory razem</b> · <b>Dopasowuj monitory automatycznie</b> (dopasowuje ekran komputera zdalnego do układu i rozdzielczości Twoich monitorów) · <b>Ukryj ekran zdalny</b> · Skala monitora wirtualnego</td></tr>
+<tr><td>Jakość</td><td>Szybkość · Zrównoważony · Jakość, Maksymalna liczba klatek na sekundę</td></tr>
+<tr><td>Wprowadzanie</td><td>Wysyłaj mysz i klawiaturę na komputer zdalny · Tylko podgląd · Mysz do gier · Udostępnij schowek · Wyślij Ctrl+Alt+Del · Wyślij wiadomość do osoby przy komputerze zdalnym</td></tr>
+<tr><td>Pliki</td><td>Wyślij pliki z tego komputera · Odbierz pliki skopiowane na komputerze zdalnym · Eksplorator plików komputera zdalnego · Otwórz folder odebranych plików · Zgłoś problem</td></tr>
+<tr><td>Widok</td><td>Pełny ekran · Rzeczywisty rozmiar (1:1) · Pokaż informacje o połączeniu · Dźwięk · Wysyłaj dźwięk z mojego mikrofonu</td></tr>
+<tr><td>Bezpieczeństwo</td><td>Blokuj komputer zdalny po rozłączeniu (zawsze włączone) · Ukryj ekran zdalny · Rozłączaj automatycznie przy bezczynności · Uruchom ponownie komputer zdalny · Wyłącz komputer zdalny</td></tr>
+</tbody>
+</table>
+<p>Przyciski po prawej stronie paska narzędzi to <b>Minimalizuj</b>, <b>Pełny ekran ↔ tryb okna</b> i <b>Rozłącz</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Menu Jakość" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>Menu Jakość.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Wprowadzanie" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>Menu Wprowadzanie.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Pliki" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>Menu Pliki.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Widok" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>Menu Widok.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Bezpieczeństwo" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>Menu Bezpieczeństwo.</figcaption></figure>
+</div>
+<h3 id="stats">Informacje o połączeniu</h3>
+<figure class="mshot"><img alt="Ekran zdalny z informacjami o połączeniu" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Informacje o połączeniu: rodzaj połączenia, liczba klatek, przepustowość i czas od wprowadzenia do wyświetlenia na ekranie.</figcaption></figure>
+<p>Po włączeniu opcji <b>Widok → Pokaż informacje o połączeniu</b> w rogu ekranu widać rodzaj połączenia (bezpośrednie lub przez przekaźnik), liczbę klatek na sekundę, przepustowość, opóźnienie <b>wejście→ekran</b> (czas od poruszenia myszą do pokazania ruchu na ekranie), czas podróży w obie strony, wskaźnik utraty i czas połączenia. Jeśli połączenie wydaje się wolne, sprawdź te wartości.</p>
+<h3 id="keys">Skróty</h3>
+<table>
+<thead><tr><th scope="col">Skróty</th><th scope="col">Działanie</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Rozłącz (komputer zdalny jest natychmiast blokowany)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Pełny ekran ↔ tryb okna</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Włącz lub wyłącz wysyłanie myszy i klawiatury na komputer zdalny (tymczasowe odzyskanie własnej klawiatury i myszy)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Włącz lub wyłącz tryb „tylko podgląd”</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Włącz lub wyłącz mysz do gier (blokada wskaźnika w oknie)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Wyślij Ctrl+Alt+Del na komputer zdalny</td></tr>
+</tbody>
+</table>
+<h3 id="files">Przesyłanie plików</h3>
+<ul>
+<li><b>Wysyłanie</b>: przeciągnij pliki z tego komputera na ekran zdalny lub wybierz w menu Pliki opcję <b>Wyślij pliki z tego komputera</b>. Możesz też skopiować pliki w Eksploratorze plików (Ctrl+C) i wkleić je na ekranie zdalnym (Ctrl+V).</li>
+<li><b>Odbieranie</b>: skopiuj pliki na komputerze zdalnym (Ctrl+C), a następnie wybierz w menu Pliki opcję <b>Odbierz pliki skopiowane na komputerze zdalnym</b>. Trafią one do schowka tego komputera i możesz je wkleić w dowolnym miejscu.</li>
+<li>Odebrane pliki szybko znajdziesz za pomocą opcji <b>Otwórz folder odebranych plików</b>.</li>
+</ul>
+<h2 id="settings">4. Ustawienia</h2>
+<p>Ustawienia to wartości domyślne używane przy każdym otwarciu ekranu zdalnego. Podczas połączenia możesz je zmienić bezpośrednio na pasku narzędzi ekranu zdalnego.</p>
+<div>
+<figure class="mshot"><img alt="Górna część ekranu ustawień" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Górna część ustawień: Ogólne, Ekran.</figcaption></figure>
+<figure class="mshot"><img alt="Środkowa część ekranu ustawień" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Środkowa część ustawień: Dźwięk i wprowadzanie, Zabezpieczenia i prywatność.</figcaption></figure>
+<figure class="mshot"><img alt="Dolna część ekranu ustawień" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Dolna część ustawień: Pomoc.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Grupa</th><th scope="col">Ustawienie</th><th scope="col">Opis</th></tr></thead>
+<tbody>
+<tr><td>Ogólne</td><td>Język</td><td>Język interfejsu daldalDesk. Ustawienie „Automatycznie” używa języka wyświetlania systemu Windows.</td></tr>
+<tr><td rowspan="5">Ekran</td><td>Jakość</td><td>„Szybkość” zapewnia najmniejsze opóźnienie, a „Jakość” najostrzejszy tekst. Domyślnie wybrane jest „Zrównoważony”.</td></tr>
+<tr><td>Maksymalna liczba klatek na sekundę</td><td>Górny limit klatek na sekundę. Nie przekracza częstotliwości odświeżania monitora komputera zdalnego.</td></tr>
+<tr><td>Dopasowuj monitory automatycznie</td><td>Tworzy na komputerze zdalnym monitory wirtualne odpowiadające układowi, rozdzielczości i skali monitorów tego komputera. Podczas połączenia fizyczne monitory komputera zdalnego są wyłączone.</td></tr>
+<tr><td>Wszystkie monitory razem</td><td>Na pełnym ekranie po jednym na każdym z Twoich monitorów, a w trybie okna wszystkie w jednym oknie, ułożone jak na komputerze zdalnym.</td></tr>
+<tr><td>Pokaż informacje o połączeniu</td><td>Pokazuje opóźnienie, liczbę klatek, przepustowość i jakość połączenia w rogu ekranu.</td></tr>
+<tr><td rowspan="3">Dźwięk i wprowadzanie</td><td>Dźwięk</td><td>Określa, gdzie odtwarzać dźwięk komputera zdalnego: na tym komputerze, na obu czy na komputerze zdalnym.</td></tr>
+<tr><td>Wysyłaj mikrofon</td><td>Wysyła dźwięk z mikrofonu tego komputera na komputer zdalny (np. podczas wideokonferencji).</td></tr>
+<tr><td>Udostępnij schowek</td><td>Oba komputery wspólnie korzystają ze skopiowanego tekstu, obrazów i plików.</td></tr>
+<tr><td rowspan="3">Zabezpieczenia i prywatność</td><td>Ukryj ekran zdalny</td><td>Podczas połączenia zasłania monitory komputera zdalnego i blokuje jego klawiaturę oraz mysz.</td></tr>
+<tr><td>Rozłącz przy bezczynności</td><td>Po upływie ustawionego czasu (15, 30 lub 60 minut) bez żadnego wprowadzania kończy połączenie i blokuje komputer zdalny.</td></tr>
+<tr><td>Historia połączeń</td><td>Otwiera pełną historię: kiedy i który komputer się łączył.</td></tr>
+<tr><td rowspan="3">Pomoc</td><td>Zgłoś problem</td><td>Zbiera dzienniki daldalDesk z tego komputera w jednym folderze.</td></tr>
+<tr><td>Aktualizacje</td><td><b>Instaluj automatycznie</b> (domyślnie) lub <b>Pytaj przed instalacją</b>. Zmiana wymaga potwierdzenia administratora.</td></tr>
+<tr><td>Nowa wersja gotowa</td><td>Przycisk [Zainstaluj], który pojawia się po pobraniu nowej wersji, jeśli wybrano „Pytaj przed instalacją”.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Ekran ustawień z otwartym menu wyboru" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Kliknij przycisk z wartością po prawej stronie, aby zobaczyć dostępne wartości.</figcaption></figure>
+<h2 id="more">5. Sterowanie przez Internet i narzędzie pomocy</h2>
+<h3 id="web">Sterowanie z telefonu i przeglądarki</h3>
+<ol>
+<li>W przeglądarce na telefonie lub innym komputerze otwórz stronę <a href="../app/?lang=pl">sterowania przez Internet</a>.</li>
+<li>Za pierwszym razem na stronie <b>Połącz za pomocą kodu</b> sterowanego komputera sprawdź <b>Kod tego komputera</b> i <b>Numer jednorazowy</b>, a następnie wpisz je w sekcji <b>Dodaj komputer</b> na stronie internetowej.</li>
+<li>Potem wystarczy wybrać komputer z listy, aby się połączyć. Jeśli wskaźnik stanu pokazuje <b>Połączenie bezpośrednie</b>, używana jest najszybsza droga.</li>
+</ol>
+<p>Jedno dotknięcie to kliknięcie, długie dotknięcie lub dotknięcie dwoma palcami to kliknięcie prawym przyciskiem, przesunięcie dwoma palcami to przewijanie, a rozsunięcie palców to powiększenie. Po zmianie opcji <b>Tryb dotyku</b> na pasku narzędzi możesz poruszać kursorem jak na touchpadzie laptopa. Kopiowanie plików i dźwięk działają tylko w zainstalowanej aplikacji. W przeglądarce na komputerze przycisk ↗ w menu monitorów otwiera każdy monitor w nowej karcie.</p>
+<h3 id="support-tool">Narzędzie pomocy (pomoc bez instalacji)</h3>
+<p>Gdy osoba, która potrzebuje pomocy, pobierze i uruchomi <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">narzędzie pomocy</a>, bez instalacji pojawią się kod i numer jednorazowy. Po zamknięciu okna połączenie i wpisy o zezwoleniu znikają całkowicie.</p>
+<h3 id="no-install">Pomoc bez instalacji po obu stronach</h3>
+<ol>
+<li>Osoba, która potrzebuje pomocy, pobiera i uruchamia <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">narzędzie pomocy</a> na komputerze z Windows. Nic nie jest instalowane.</li>
+<li><b>Kod</b> z okna narzędzia pomocy przekazuje się komunikatorem, a 6-cyfrowy <b>Numer jednorazowy</b> – telefonicznie lub komunikatorem. Kod jest długi, dlatego najlepiej go skopiować i wysłać.</li>
+<li>Pomagający otwiera <a href="../app/?lang=pl">Sterowanie przez Internet</a> w przeglądarce telefonu lub komputera, wpisuje kod i numer w <b>Dodaj komputer</b>, a potem stuka komputer na liście, aby się połączyć.</li>
+<li>Po zakończeniu osoba, której pomagano, zamyka okno narzędzia pomocy. Połączenie się kończy, a udzielona zgoda zostaje usunięta. Następnym razem potrzebny będzie nowy kod i numer.</li>
+</ol>
+<p>Szybkość zależy od połączenia internetowego obu komputerów. Jeśli u góry ekranu widać <b>Przez przekaźnik</b>, bezpośrednie połączenie się nie udało, a reakcja może być zauważalnie wolniejsza.</p>
+<p>W wersji internetowej kopiowanie plików i dźwięk nie są obsługiwane. Nie można też obsługiwać okien z prośbą o uprawnienia administratora ani programów uruchomionych jako administrator – wtedy osoba, której pomagasz, musi kliknąć sama. <b>Jeśli nieznajomy prosi Cię o uruchomienie narzędzia pomocy, nie rób tego.</b> Każdy, kto ma kod i numer, może widzieć Twój komputer i nim sterować.</p>
+<h2 id="scenarios">6. Co zrobić w konkretnej sytuacji</h2>
+<section class="scenario" id="home-to-office">
+<h3>Korzystanie w domu z komputera w pracy</h3>
+<ol>
+<li>Zainstaluj daldalDesk na komputerze w pracy i w domu i zaloguj się na obu na to samo konto Google.</li>
+<li>Wychodząc z pracy, nie wyłączaj komputera: zostaw go włączonego lub tylko zablokuj. Połączenie działa nawet na ekranie przed zalogowaniem.</li>
+<li>W domu otwórz w oknie daldalDesk listę <b>Moje komputery</b> i kliknij dwukrotnie kartę komputera w pracy.</li>
+<li>Po zakończeniu naciśnij <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> lub kliknij Rozłącz na pasku narzędzi. Komputer w pracy zostanie automatycznie zablokowany.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Ukrywanie ekranu komputera w pracy przed innymi</h3>
+<ol>
+<li>Pozostaw włączoną opcję <b>Ustawienia → Ukryj ekran zdalny</b> (domyślnie włączona).</li>
+<li>Po połączeniu monitory komputera zdalnego są zasłaniane, a jego klawiatura i mysz blokowane. Jeśli włączona jest opcja <b>Dopasowuj monitory automatycznie</b>, fizyczne monitory są całkowicie wyłączane.</li>
+<li>Po rozłączeniu, nawet z powodu utraty sieci, komputer zdalny zawsze jest blokowany.</li>
+<li>Na wypadek dłuższej nieobecności ustaw opcję <b>Rozłącz przy bezczynności</b> na 15, 30 lub 60 minut.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Wyświetlanie kilku monitorów komputera zdalnego na kilku własnych monitorach</h3>
+<ol>
+<li>Włącz opcję <b>Ustawienia → Wszystkie monitory razem</b>.</li>
+<li>Po połączeniu przejdź na pełny ekran skrótem <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, a na każdym z Twoich monitorów pojawi się jeden monitor zdalny.</li>
+<li>W trybie okna widać je w jednym oknie, ułożone jak monitory komputera zdalnego. Aby zobaczyć tylko jeden monitor, wybierz go w menu <b>Monitory</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Właściwa rozdzielczość także przy łączeniu z laptopa</h3>
+<ol>
+<li>Włącz opcję <b>Ustawienia → Dopasowuj monitory automatycznie</b> (domyślnie włączona).</li>
+<li>Po połączeniu na komputerze zdalnym powstają monitory wirtualne o takiej samej rozdzielczości i skali jak monitory komputera, którego teraz używasz. Przy łączeniu z laptopa obraz dopasowuje się do ekranu laptopa, a z komputera stacjonarnego — do jego monitorów.</li>
+<li>Włączenie monitorów wirtualnych trwa kilka sekund (do 25 sekund). Po rozłączeniu komputer zdalny wraca do pierwotnego układu monitorów.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Włączanie wyłączonego komputera i łączenie się z nim (Wake-on-LAN)</h3>
+<ol>
+<li>Komputer, który chcesz włączyć, musi być podłączony do sieci kablem, a w ustawieniach płyty głównej (BIOS) musi być włączona funkcja Wake-on-LAN.</li>
+<li>Sygnał włączenia działa tylko w obrębie tej samej sieci. Komputer, którego teraz używasz, musi być w tej samej sieci domowej lub biurowej albo w tej sieci musi być włączony inny Twój komputer (to on wyśle wtedy sygnał).</li>
+<li>W menu … na karcie wyłączonego komputera kliknij <b>Włącz zdalnie</b> i połącz się, gdy po 1–2 minutach na karcie pojawi się zielona kropka.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Przenoszenie plików z komputera w pracy do domu</h3>
+<ol>
+<li>Po połączeniu otwórz <b>Pliki → Eksplorator plików komputera zdalnego</b>.</li>
+<li>Wybierz pliki lub foldery i kliknij Odbierz wybrane. Zostaną zapisane w folderze odebranych plików tego komputera.</li>
+<li>Aby wysłać pliki w drugą stronę, przeciągnij je na ekran zdalny.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Szybkie sprawdzenie komputera z telefonu</h3>
+<ol>
+<li>Wcześniej jednorazowo dodaj komputer do <a href="#web">Sterowania przez Internet</a>.</li>
+<li>Otwórz <a href="../app/?lang=pl">Sterowanie przez Internet</a> w przeglądarce telefonu i stuknij komputer.</li>
+<li>Rozsuń dwa palce na ekranie, aby powiększyć obraz, a tekst wpisuj za pomocą przycisku klawiatury.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Łączenie dwóch komputerów bez konta Google</h3>
+<ol>
+<li>Na komputerze przyjmującym połączenie: w sekcji <b>Połącz za pomocą kodu</b> kliknij [Kopiuj] przy <b>Kod tego komputera</b> i utwórz <b>Numer jednorazowy</b>.</li>
+<li>Przekaż kod i numer na komputer, z którego będziesz się łączyć, na przykład komunikatorem.</li>
+<li>Na komputerze, z którego się łączysz: w sekcji <b>Połącz za pomocą kodu → Połącz z innym komputerem</b> wpisz kod i numer i kliknij <b>Dodaj do listy</b>. Potem łączysz się dwukrotnym kliknięciem na liście Moje komputery.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Zdalna pomoc rodzicom przy komputerze</h3>
+<ol>
+<li>Wyślij rodzicom link do <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">narzędzia pomocy</a> i poproś o jego uruchomienie.</li>
+<li>Poproś o podanie kodu i numeru jednorazowego z ekranu przez telefon lub komunikator.</li>
+<li>Wpisz je w swoim daldalDesk w sekcji <b>Połącz za pomocą kodu → Połącz z innym komputerem</b> i połącz się.</li>
+<li>Jeśli podczas pomocy trzeba coś wyjaśnić, użyj opcji <b>Wprowadzanie → Wyślij wiadomość do osoby przy komputerze zdalnym</b>.</li>
+<li>Po zakończeniu wystarczy, że rodzice zamkną okno narzędzia pomocy. Wpisy o zezwoleniu nie są zachowywane.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Granie na odległość</h3>
+<ol>
+<li>Ustaw opcję <b>Jakość</b> na <b>Szybkość</b>, a opcję <b>Maksymalna liczba klatek na sekundę</b> dopasuj do częstotliwości odświeżania monitora.</li>
+<li>W grach, w których myszą obraca się widok, np. pierwszoosobowych, włącz opcję <b>Mysz do gier</b> skrótem <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. Wskaźnik zostanie zablokowany w oknie.</li>
+<li>Jeśli opcja <b>Dźwięk</b> jest ustawiona na <b>Odtwarzaj na tym komputerze</b> (domyślnie), dźwięk gry słychać z Twoich głośników.</li>
+<li>Gamepady nie są jeszcze obsługiwane. Korzystaj z gier na klawiaturę i mysz.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Ponowne uruchamianie komputera zdalnego</h3>
+<ol>
+<li>Jeśli potrzebne jest ponowne uruchomienie, np. po instalacji programu, kliknij <b>Bezpieczeństwo → Uruchom ponownie komputer zdalny</b>.</li>
+<li>Gdy komputer zdalny znów się włączy, ekran zdalny połączy się automatycznie (czeka do 5 minut).</li>
+<li>Uważaj na opcję <b>Wyłącz komputer zdalny</b>: aby połączyć się ponownie, trzeba włączyć ten komputer na miejscu lub użyć opcji <a href="#wol">Włącz zdalnie</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Samodzielne zatwierdzanie i instalowanie aktualizacji</h3>
+<ol>
+<li>Zmień <b>Ustawienia → Pomoc → Aktualizacje</b> na <b>Pytaj przed instalacją</b>. W oknie potwierdzenia administratora kliknij <b>Tak</b>.</li>
+<li>Gdy ukaże się nowa wersja, daldalDesk pobierze ją, sprawdzi podpis i wyświetli w obszarze powiadomień informację, że nowa wersja daldalDesk jest gotowa.</li>
+<li>Kliknij <b>[Zainstaluj]</b> w sekcji <b>Ustawienia → Pomoc → Nowa wersja gotowa</b>, a w oknie potwierdzenia administratora kliknij <b>Tak</b>. Instalacja zakończy się w ciągu minuty. Jeśli trwa połączenie zdalne, instalacja nastąpi po jego zakończeniu.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Rozwiązywanie problemów</h2>
+<table>
+<thead><tr><th scope="col">Objaw</th><th scope="col">Co sprawdzić</th></tr></thead>
+<tbody>
+<tr><td>Na liście Moje komputery nie widać innego komputera</td><td>Sprawdź, czy oba komputery są zalogowane na to samo konto Google, i zaczekaj około minuty.</td></tr>
+<tr><td>Karta pokazuje, że komputer jest wyłączony</td><td>Sprawdź, czy ten komputer jest włączony i połączony z internetem oraz czy jego stan w sekcji <b>Ten komputer</b> jest zielony.</td></tr>
+<tr><td>Połączenie jest wolne</td><td>Włącz opcję <b>Widok → Pokaż informacje o połączeniu</b> i sprawdź rodzaj połączenia. Jeśli jest to połączenie przez przekaźnik, firmowa zapora może blokować połączenie bezpośrednie. Zmiana opcji <b>Jakość</b> na <b>Szybkość</b> zmniejsza opóźnienie.</td></tr>
+<tr><td>Ekran zdalny jest czarny</td><td>Możliwe, że monitory wirtualne dopiero się włączają. Zaczekaj do 25 sekund. Jeśli problem nie ustąpi, wyłącz opcję <b>Dopasowuj monitory automatycznie</b> i połącz się ponownie.</td></tr>
+<tr><td>Klawiatura i mysz nie działają na komputerze zdalnym</td><td>Sprawdź, czy nie jest włączony tryb „tylko podgląd” (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) i czy nie jest wyłączone wysyłanie wprowadzania (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Problem nadal występuje</td><td>Podczas połączenia kliknij <b>Pliki → Zgłoś problem</b> (dzienniki z obu komputerów), a w innym przypadku <b>Ustawienia → Zgłoś problem</b>, po czym napisz do nas na adres <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Możesz też skorzystać ze strony <a href="feedback.html">Uwagi i opinie</a>.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Udostępniany bezpłatnie.</p>
+<p>Kontakt: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu stopki">
+<a href="guide.html">Przewodnik</a>
+<a href="manual.html">Instrukcja obsługi</a>
+<a href="releases.html">Lista zmian</a>
+<a href="../app/?lang=pl">Sterowanie przez Internet</a>
+<a href="feedback.html">Uwagi i opinie</a>
+<a href="privacy.html">Polityka prywatności</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

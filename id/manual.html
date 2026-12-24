@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manual pengguna — daldalDesk</title>
+<meta content="Menjelaskan layar dan fitur daldalDesk dengan tangkapan layar asli, serta memandu cara pakai menurut situasi langkah demi langkah." name="description"/>
+<link href="https://desk.daldaltown.com/id/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Menu utama" class="nav">
+<a href="./#features">Fitur</a>
+<a href="./#security">Keamanan</a>
+<a href="guide.html">Panduan</a>
+<a aria-current="page" href="manual.html">Manual</a>
+<a href="../app/?lang=id">Kontrol via web</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" selected="" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Unduh gratis</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>Manual pengguna</h1>
+<p>Manual ini menjelaskan semua layar dan fitur daldalDesk dengan tangkapan layar asli. Jika baru pertama kali memakainya, mulailah dari <a href="#start">1. Memulai</a>. Jika sudah tahu apa yang ingin dilakukan, lihat <a href="#scenarios">6. Cara pakai menurut situasi</a>.</p>
+<p class="note">Tangkapan layar dibuat di Windows 11 dengan daldalDesk 0.9.25. Alamat email serta nama komputer, ID, dan kode di dalamnya hanya contoh.</p>
+<nav aria-label="Daftar isi" class="toc">
+<ol>
+<li><a href="#start">Memulai</a></li>
+<li><a href="#window">Mengenal jendela daldalDesk</a></li>
+<li><a href="#remote">Menggunakan layar jarak jauh</a></li>
+<li><a href="#settings">Pengaturan</a></li>
+<li><a href="#more">Kontrol via web dan alat bantuan</a></li>
+<li><a href="#scenarios">Cara pakai menurut situasi</a></li>
+<li><a href="#trouble">Mengatasi masalah</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Memulai</h2>
+<h3 id="concept">Cara kerja daldalDesk</h3>
+<ul>
+<li>Pasang daldalDesk di <b>komputer yang menerima koneksi</b> dan <b>komputer yang akan terhubung</b>. Sekali dipasang, komputer dapat menjalankan kedua peran.</li>
+<li>Setelah terpasang, daldalDesk terdaftar sebagai layanan Windows dan berjalan otomatis saat komputer dinyalakan. Selama komputer menyala, koneksi dapat diterima bahkan di layar sebelum masuk.</li>
+<li>Komputer yang masuk dengan akun Google yang sama saling terdaftar secara otomatis. Tidak perlu server terpisah atau pengaturan router.</li>
+<li>Kedua komputer terhubung langsung jika memungkinkan, dan di jaringan yang diblokir otomatis beralih ke relay terenkripsi. Relay melewati server publik di luar negeri sehingga mungkin lebih lambat daripada koneksi langsung. Layar dan input dienkripsi sepenuhnya dari ujung ke ujung.</li>
+</ul>
+<h3 id="install">Pemasangan</h3>
+<ol>
+<li>Jalankan <a href="./#download">file instalasi</a> (<code>daldalDesk-Setup.exe</code>), lalu klik <b>Ya</b> di jendela yang meminta izin administrator.</li>
+<li>Jika jendela "Windows melindungi PC Anda" muncul, klik <b>Informasi selengkapnya → Tetap jalankan</b>.</li>
+<li>Klik <b>Berikutnya → Instal → Selesai</b>, dan jendela daldalDesk terbuka.</li>
+</ol>
+<h3 id="login">Masuk dengan akun Google</h3>
+<ol>
+<li>Klik <b>Masuk dengan Google</b> di kiri bawah jendela, dan browser terbuka.</li>
+<li>Pilih akun Anda dan izinkan akses. Setelah browser menampilkan pemberitahuan selesai, kembali ke jendela daldalDesk.</li>
+<li>Pasang juga di komputer lain yang ingin dihubungkan, lalu masuk dengan <b>akun yang sama</b>. Dalam 1 menit, komputer tersebut muncul di daftar <b>Komputer saya</b> satu sama lain.</li>
+</ol>
+<p class="note">Akun Google adalah kunci bagi semua komputer Anda. Pastikan Anda mengaktifkan verifikasi 2 langkah pada akun Google Anda. daldalDesk hanya menggunakan folder aplikasi tersembunyi di Google Drive dan tidak membaca atau mengubah file lain.</p>
+<h2 id="window">2. Mengenal jendela daldalDesk</h2>
+<p>Di sisi kiri jendela terdapat empat menu, <b>Komputer saya · Komputer saat ini · Hubungkan dengan kode · Pengaturan</b>, dan di bagian bawah ditampilkan akun Google yang sedang masuk.</p>
+<h3 id="pcs">Komputer saya</h3>
+<figure class="mshot"><img alt="Layar daftar Komputer saya" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Komputer saya. Komputer yang masuk dengan akun yang sama muncul sebagai kartu.</figcaption></figure>
+<ul>
+<li>Titik hijau berarti <b>Menyala</b>, titik abu-abu berarti <b>Mati</b>. Jumlah komputer yang menyala ditampilkan di bagian atas.</li>
+<li><b>Klik dua kali</b> kartu atau tekan <b>[Hubungkan]</b> untuk membuka layar jarak jauh.</li>
+<li>Komputer yang didaftarkan dengan kode tanpa akun Google muncul terpisah dalam grup <b>Komputer yang ditambahkan dengan kode</b>.</li>
+</ul>
+<figure class="mshot"><img alt="Layar dengan menu … pada kartu terbuka" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … pada kartu: Hubungkan, Ganti nama, Hapus dari daftar. Pada komputer yang mati juga muncul Nyalakan dari jarak jauh.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Fungsi</th></tr></thead>
+<tbody>
+<tr><td>Hubungkan</td><td>Membuka layar jarak jauh.</td></tr>
+<tr><td>Ganti nama</td><td>Menentukan nama yang tampil di daftar. Nama asli komputer tetap tertera terpisah di bagian bawah kartu.</td></tr>
+<tr><td>Nyalakan dari jarak jauh (Wake-on-LAN)</td><td>Mengirim sinyal nyala ke komputer yang mati. Lihat <a href="#wol">Cara pakai menurut situasi</a>.</td></tr>
+<tr><td>Hapus dari daftar…</td><td>Menghapus komputer yang tidak lagi digunakan dari daftar dan akun.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Layar penggantian nama kartu" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Ganti nama: tekan Enter untuk menyimpan, Esc untuk membatalkan. Jika dikosongkan, nama kembali ke nama asli.</figcaption></figure>
+<h3 id="this-pc">Komputer saat ini</h3>
+<figure class="mshot"><img alt="Layar Komputer saat ini" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Komputer saat ini: nama, ID, status, dan koneksi terbaru komputer ini.</figcaption></figure>
+<ul>
+<li>Jika status berwarna hijau dengan tulisan "<b>Komputer ini dapat dijangkau dari mana saja di internet</b>", komputer lain dapat terhubung ke komputer ini.</li>
+<li>Jika berwarna abu-abu, alasannya ikut ditampilkan. Misalnya, jika tertulis "Menunggu koneksi internet", komputer otomatis menerima koneksi begitu internet tersambung.</li>
+<li><b>Koneksi terbaru</b> menampilkan koneksi yang masuk ke komputer ini sekaligus koneksi yang keluar dari komputer ini.</li>
+</ul>
+<h3 id="code-page">Hubungkan dengan kode</h3>
+<figure class="mshot"><img alt="Layar Hubungkan dengan kode" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Hubungkan dengan kode: dua komputer terhubung dengan bertukar kode, tanpa akun Google.</figcaption></figure>
+<ul>
+<li><b>Izinkan koneksi ke komputer ini</b>: kirimkan kode komputer ini kepada pihak lain, lalu terima kode mereka dan klik [Izinkan]. Izinkan hanya kode yang Anda terima secara langsung.</li>
+<li><b>Nomor sekali pakai</b>: buat nomor 6 digit dan beritahukan kepada pihak lain. Koneksi diizinkan cukup dengan mereka memasukkannya bersama kode. Nomor dapat dimasukkan hingga 3 kali dalam 5 menit.</li>
+<li><b>Hubungkan ke komputer lain</b>: masukkan kode (dan nomor sekali pakai) komputer lain, lalu klik <b>Tambahkan ke daftar</b>.</li>
+<li>Nomor pemeriksa harus sama di kedua layar. Jika berbeda, kode tidak tersampaikan dengan benar.</li>
+</ul>
+<h3 id="tray">Ikon area notifikasi</h3>
+<figure class="mshot"><img alt="Menu daldalDesk di area notifikasi" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>Menu ikon daldalDesk di area notifikasi bilah tugas.</figcaption></figure>
+<p>Meskipun jendela ditutup, daldalDesk tetap berada di area notifikasi dan terus menerima koneksi. Klik ikonnya untuk membuka jendela kembali. Layanan tetap berjalan meskipun Anda keluar dari Windows, sehingga penerimaan koneksi tidak terpengaruh.</p>
+<h2 id="remote">3. Menggunakan layar jarak jauh</h2>
+<figure class="mshot"><img alt="Layar jarak jauh dan toolbar di bagian atas" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Layar jarak jauh (mode jendela). Semua fitur digunakan melalui toolbar di tengah atas.</figcaption></figure>
+<p>Layar jarak jauh digunakan seolah-olah Anda duduk di depan komputer jarak jauh. Mouse, keyboard, tombol Korea/Inggris dan Hanja, hingga pintasan diteruskan apa adanya. Toolbar di tengah atas terbuka saat mouse diarahkan ke sana dan dapat diseret ke posisi lain.</p>
+<h3 id="toolbar">Menu toolbar</h3>
+<figure class="mshot"><img alt="Menu Monitor" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>Menu Monitor.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Item</th></tr></thead>
+<tbody>
+<tr><td>Monitor</td><td>Pilih satu monitor atau <b>Semua monitor sekaligus</b> · <b>Cocokkan monitor secara otomatis</b> (sesuaikan layar jarak jauh dengan tata letak dan resolusi monitor saya) · <b>Sembunyikan layar jarak jauh</b> · Skala monitor virtual</td></tr>
+<tr><td>Kualitas</td><td>Kecepatan · Seimbang · Kualitas, frame rate maksimum</td></tr>
+<tr><td>Input</td><td>Kirim mouse dan keyboard ke komputer jarak jauh · Hanya lihat · Mouse game · Bagikan clipboard · Kirim Ctrl+Alt+Del · Kirim pesan ke orang di komputer jarak jauh</td></tr>
+<tr><td>File</td><td>Kirim file dari komputer ini · Terima file yang disalin di komputer jarak jauh · Penjelajah file jarak jauh · Buka folder file yang diterima · Laporkan masalah</td></tr>
+<tr><td>Tampilan</td><td>Layar penuh · Ukuran asli (1:1) · Tampilkan info koneksi · Suara · Kirim mikrofon saya</td></tr>
+<tr><td>Keamanan</td><td>Kunci komputer jarak jauh saat terputus (selalu aktif) · Sembunyikan layar jarak jauh · Putuskan otomatis saat tidak aktif · Mulai ulang komputer jarak jauh · Matikan komputer jarak jauh</td></tr>
+</tbody>
+</table>
+<p>Tombol di sisi kanan toolbar adalah <b>Minimalkan</b>, <b>Layar penuh ↔ jendela</b>, dan <b>Putuskan</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Menu Kualitas" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>Menu Kualitas.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Input" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>Menu Input.</figcaption></figure>
+<figure class="mshot"><img alt="Menu File" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>Menu File.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Tampilan" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>Menu Tampilan.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Keamanan" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>Menu Keamanan.</figcaption></figure>
+</div>
+<h3 id="stats">Info koneksi</h3>
+<figure class="mshot"><img alt="Layar jarak jauh dengan info koneksi ditampilkan" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Info koneksi: rute koneksi, frame rate, bandwidth, dan waktu dari input hingga tampil di layar.</figcaption></figure>
+<p>Jika <b>Tampilan → Tampilkan info koneksi</b> diaktifkan, sudut layar menampilkan rute koneksi (langsung atau melalui relai), frame per detik, bandwidth, latensi <b>input→layar</b> (waktu sejak mouse digerakkan hingga terlihat di layar), waktu bolak-balik, tingkat kehilangan, dan waktu terhubung. Jika terasa lambat, periksa nilai-nilai ini.</p>
+<h3 id="keys">Pintasan</h3>
+<table>
+<thead><tr><th scope="col">Pintasan</th><th scope="col">Tindakan</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Akhiri koneksi (komputer jarak jauh langsung terkunci)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Layar penuh ↔ mode jendela</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Aktifkan atau nonaktifkan pengiriman mouse dan keyboard ke komputer jarak jauh (ambil kembali keyboard dan mouse Anda untuk sementara)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Aktifkan atau nonaktifkan mode hanya lihat</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Aktifkan atau nonaktifkan mouse game (kunci penunjuk di dalam jendela)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Kirim Ctrl+Alt+Del ke komputer jarak jauh</td></tr>
+</tbody>
+</table>
+<h3 id="files">Mengirim dan menerima file</h3>
+<ul>
+<li><b>Kirim</b>: seret file dari komputer ini ke layar jarak jauh, atau pilih <b>Kirim file dari komputer ini</b> di menu File. Anda juga dapat menyalin (Ctrl+C) di File Explorer lalu menempel (Ctrl+V) di layar jarak jauh.</li>
+<li><b>Terima</b>: salin file (Ctrl+C) di komputer jarak jauh, lalu pilih <b>Terima file yang disalin di komputer jarak jauh</b> di menu File. File masuk ke clipboard komputer ini dan dapat ditempel di mana pun Anda inginkan.</li>
+<li>File yang diterima dapat langsung ditemukan dengan <b>Buka folder file yang diterima</b>.</li>
+</ul>
+<h2 id="settings">4. Pengaturan</h2>
+<p>Pengaturan adalah nilai bawaan yang dipakai setiap kali layar jarak jauh dibuka. Selama terhubung, Anda dapat langsung mengubahnya di toolbar layar jarak jauh.</p>
+<div>
+<figure class="mshot"><img alt="Bagian atas layar Pengaturan" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Bagian atas Pengaturan: Umum, Tampilan.</figcaption></figure>
+<figure class="mshot"><img alt="Bagian tengah layar Pengaturan" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Bagian tengah Pengaturan: Suara &amp; input, Keamanan &amp; privasi.</figcaption></figure>
+<figure class="mshot"><img alt="Bagian bawah layar Pengaturan" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Bagian bawah Pengaturan: Dukungan.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Grup</th><th scope="col">Pengaturan</th><th scope="col">Penjelasan</th></tr></thead>
+<tbody>
+<tr><td>Umum</td><td>Bahasa</td><td>Bahasa tampilan daldalDesk. Jika otomatis, bahasa mengikuti bahasa tampilan Windows.</td></tr>
+<tr><td rowspan="5">Tampilan</td><td>Kualitas</td><td>Kecepatan memberikan latensi terendah, sedangkan Kualitas memberikan teks tertajam. Nilai bawaannya Seimbang.</td></tr>
+<tr><td>Frame rate maksimum</td><td>Batas atas jumlah frame per detik. Tidak pernah melebihi refresh rate monitor komputer jarak jauh.</td></tr>
+<tr><td>Cocokkan monitor secara otomatis</td><td>Membuat monitor virtual di komputer jarak jauh yang sesuai dengan tata letak, resolusi, dan skala monitor komputer ini. Selama terhubung, monitor fisik komputer jarak jauh dimatikan.</td></tr>
+<tr><td>Semua monitor sekaligus</td><td>Dalam layar penuh, satu di setiap monitor saya. Dalam mode jendela, semua ditampilkan dalam satu jendela dan diatur seperti di komputer jarak jauh.</td></tr>
+<tr><td>Tampilkan info koneksi</td><td>Menampilkan latensi, frame rate, bandwidth, dan kualitas koneksi di sudut layar.</td></tr>
+<tr><td rowspan="3">Suara &amp; input</td><td>Suara</td><td>Menentukan apakah suara komputer jarak jauh diputar di komputer ini, di keduanya, atau di komputer jarak jauh.</td></tr>
+<tr><td>Kirim mikrofon</td><td>Mengirim suara mikrofon komputer ini ke komputer jarak jauh (misalnya untuk rapat video).</td></tr>
+<tr><td>Bagikan clipboard</td><td>Teks, gambar, dan file yang disalin dibagikan di kedua komputer.</td></tr>
+<tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya.</td></tr>
+<tr><td>Putuskan saat tidak aktif</td><td>Jika tidak ada input selama waktu yang ditentukan (15, 30, atau 60 menit), koneksi diakhiri dan komputer jarak jauh dikunci.</td></tr>
+<tr><td>Riwayat koneksi</td><td>Membuka seluruh riwayat tentang komputer mana yang terhubung dan kapan.</td></tr>
+<tr><td rowspan="3">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder.</td></tr>
+<tr><td>Pembaruan</td><td><b>Pasang otomatis</b> (bawaan) atau <b>Tanya sebelum memasang</b>. Mengubahnya memerlukan konfirmasi administrator.</td></tr>
+<tr><td>Versi baru siap</td><td>Jika Tanya sebelum memasang dipilih, tombol [Pasang] ini muncul setelah versi baru diunduh.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Layar dengan menu pilihan di Pengaturan terbuka" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Klik tombol nilai di sebelah kanan untuk menampilkan nilai yang dapat dipilih.</figcaption></figure>
+<h2 id="more">5. Kontrol via web dan alat bantuan</h2>
+<h3 id="web">Mengendalikan dari ponsel atau browser</h3>
+<ol>
+<li>Buka halaman <a href="../app/?lang=id">Kontrol via web</a> di browser ponsel atau komputer lain.</li>
+<li>Cukup sekali di awal, periksa <b>Kode komputer ini</b> dan <b>Nomor sekali pakai</b> di halaman <b>Hubungkan dengan kode</b> pada komputer yang akan dikendalikan, lalu masukkan di <b>Tambah komputer</b> pada halaman web.</li>
+<li>Setelah itu, ketuk komputer di daftar untuk langsung terhubung. Jika status menampilkan <b>Langsung</b>, Anda terhubung melalui rute tercepat.</li>
+</ol>
+<p>Ketuk sekali untuk mengklik, tekan lama atau ketuk dengan dua jari untuk klik kanan, geser dengan dua jari untuk menggulir, dan rentangkan jari untuk memperbesar. Jika Anda mengubah <b>Mode sentuh</b> di toolbar, kursor dapat digerakkan seperti pada touchpad laptop. Penyalinan file dan suara hanya berfungsi di aplikasi yang dipasang. Di browser komputer, Anda dapat membuka setiap monitor di tab baru dengan tombol ↗ di menu monitor.</p>
+<h3 id="support-tool">Alat bantuan (menerima bantuan tanpa memasang apa pun)</h3>
+<p>Saat orang yang dibantu mengunduh dan menjalankan <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">alat bantuan</a>, kode dan nomor sekali pakai ditampilkan tanpa instalasi. Saat jendelanya ditutup, koneksi dan seluruh catatan izin dihapus.</p>
+<h3 id="no-install">Membantu tanpa memasang apa pun di kedua sisi</h3>
+<ol>
+<li>Orang yang dibantu mengunduh dan menjalankan <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">alat bantuan</a> di komputer Windows. Tidak ada yang dipasang.</li>
+<li><b>Kode</b> di jendela alat bantuan dikirim melalui aplikasi pesan, sedangkan <b>Nomor sekali pakai</b> 6 digit melalui telepon atau aplikasi pesan. Karena kodenya panjang, sebaiknya salin lalu kirim.</li>
+<li>Pihak yang membantu membuka <a href="../app/?lang=id">Kontrol via web</a> di browser ponsel atau komputer, memasukkan kode dan nomor di <b>Tambah komputer</b>, lalu mengetuk komputer di daftar untuk terhubung.</li>
+<li>Setelah selesai, orang yang dibantu menutup jendela alat bantuan. Koneksi berakhir dan izin yang diberikan juga dihapus. Lain kali diperlukan kode dan nomor baru.</li>
+</ol>
+<p>Kecepatan bergantung pada koneksi internet kedua komputer. Jika di bagian atas layar tertulis <b>Melalui relai</b>, keduanya tidak dapat terhubung langsung dan responsnya bisa terasa lebih lambat.</p>
+<p>Di web, penyalinan file dan suara tidak didukung. Selain itu, jendela yang meminta izin administrator dan program yang berjalan sebagai administrator tidak dapat dikendalikan, sehingga orang yang dibantu harus mengekliknya sendiri. <b>Jika orang yang tidak dikenal meminta Anda menjalankan alat bantuan, jangan lakukan.</b> Siapa pun yang memegang kode dan nomor dapat melihat dan mengendalikan komputer Anda.</p>
+<h2 id="scenarios">6. Cara pakai menurut situasi</h2>
+<section class="scenario" id="home-to-office">
+<h3>Menggunakan komputer kantor dari rumah</h3>
+<ol>
+<li>Pasang daldalDesk di komputer kantor dan komputer rumah, lalu masuk di keduanya dengan akun Google yang sama.</li>
+<li>Saat pulang kerja, jangan matikan komputer kantor. Biarkan menyala atau cukup dikunci. Koneksi tetap bisa dilakukan di layar sebelum masuk.</li>
+<li>Di rumah, buka <b>Komputer saya</b> di jendela daldalDesk, lalu klik dua kali kartu komputer kantor.</li>
+<li>Setelah selesai, tekan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> atau tombol Putuskan di toolbar. Komputer kantor terkunci secara otomatis.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Agar layar komputer kantor tidak terlihat orang lain</h3>
+<ol>
+<li>Biarkan <b>Pengaturan → Sembunyikan layar jarak jauh</b> aktif (aktif secara bawaan).</li>
+<li>Saat terhubung, monitor komputer jarak jauh ditutupi, dan keyboard serta mouse di sana diblokir. Jika <b>Cocokkan monitor secara otomatis</b> aktif, monitor fisiknya dimatikan sepenuhnya.</li>
+<li>Saat koneksi diputus, bahkan ketika jaringan terputus, komputer jarak jauh selalu terkunci.</li>
+<li>Untuk berjaga-jaga jika Anda lama meninggalkan tempat, atur <b>Putuskan saat tidak aktif</b> ke 15, 30, atau 60 menit.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Menampilkan beberapa monitor komputer jarak jauh di beberapa monitor Anda</h3>
+<ol>
+<li>Aktifkan <b>Pengaturan → Semua monitor sekaligus</b>.</li>
+<li>Setelah terhubung, beralihlah ke layar penuh dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>. Setiap monitor jarak jauh tampil di masing-masing monitor Anda.</li>
+<li>Dalam mode jendela, semuanya tampil dalam satu jendela sesuai tata letak monitor komputer jarak jauh. Untuk melihat satu monitor saja, pilih di menu <b>Monitor</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Agar resolusi tetap pas meskipun terhubung dari laptop</h3>
+<ol>
+<li>Aktifkan <b>Pengaturan → Cocokkan monitor secara otomatis</b> (aktif secara bawaan).</li>
+<li>Saat terhubung, di komputer jarak jauh dibuat monitor virtual dengan resolusi dan skala yang sama dengan monitor komputer yang sedang Anda pakai. Jika terhubung dari laptop, tampilan menyesuaikan layar laptop. Jika dari desktop, tampilan menyesuaikan monitor desktop tersebut.</li>
+<li>Monitor virtual memerlukan beberapa detik (hingga 25 detik) untuk menyala. Saat koneksi diputus, komputer jarak jauh kembali ke susunan monitor semula.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Menyalakan komputer yang mati lalu terhubung (Wake-on-LAN)</h3>
+<ol>
+<li>Komputer yang ingin dinyalakan harus terhubung dengan kabel LAN, dan Wake-on-LAN harus aktif di pengaturan motherboard (BIOS).</li>
+<li>Sinyal nyala hanya diteruskan di dalam jaringan yang sama. Komputer yang sedang Anda pakai harus berada di jaringan rumah atau kantor yang sama, atau harus ada komputer lain milik Anda yang menyala di jaringan itu (komputer tersebut yang mengirim sinyalnya).</li>
+<li>Di menu … pada kartu komputer yang mati, klik <b>Nyalakan dari jarak jauh</b>. Sambungkan setelah titik hijau muncul di kartu, sekitar 1–2 menit kemudian.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Mengambil file dari komputer kantor ke rumah</h3>
+<ol>
+<li>Setelah terhubung, buka <b>File → Penjelajah file jarak jauh</b>.</li>
+<li>Pilih file atau folder yang ingin diambil, lalu klik terima. File disimpan di folder file yang diterima pada komputer ini.</li>
+<li>Untuk mengirim ke arah sebaliknya, seret file Anda ke layar jarak jauh.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Memeriksa komputer Anda dengan cepat dari ponsel</h3>
+<ol>
+<li>Tambahkan komputer ke <a href="#web">Kontrol via web</a> sekali sebelumnya.</li>
+<li>Buka <a href="../app/?lang=id">Kontrol via web</a> di browser ponsel, lalu ketuk komputernya.</li>
+<li>Rentangkan dua jari di layar untuk memperbesar, dan mengetiklah dengan tombol keyboard.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Menghubungkan dua komputer tanpa akun Google</h3>
+<ol>
+<li>Komputer yang menerima koneksi: di <b>Hubungkan dengan kode</b>, [Salin] <b>Kode komputer ini</b> dan buat <b>Nomor sekali pakai</b>.</li>
+<li>Kirimkan kode dan nomor ke komputer yang akan terhubung melalui aplikasi pesan atau sejenisnya.</li>
+<li>Komputer yang akan terhubung: masukkan kode dan nomor di <b>Hubungkan dengan kode → Hubungkan ke komputer lain</b>, lalu klik <b>Tambahkan ke daftar</b>. Setelah itu, cukup klik dua kali di daftar Komputer saya untuk terhubung.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Membantu komputer orang tua dari jarak jauh</h3>
+<ol>
+<li>Kirimkan tautan <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">alat bantuan</a> kepada orang tua Anda dan minta mereka menjalankannya.</li>
+<li>Terima kode dan nomor sekali pakai yang tampil di layar mereka melalui telepon atau aplikasi pesan.</li>
+<li>Masukkan di <b>Hubungkan dengan kode → Hubungkan ke komputer lain</b> pada daldalDesk Anda, lalu hubungkan.</li>
+<li>Jika perlu memberi penjelasan saat membantu, gunakan <b>Input → Kirim pesan ke orang di komputer jarak jauh</b>.</li>
+<li>Setelah selesai, orang tua Anda cukup menutup jendela alat bantuan. Tidak ada catatan izin yang tertinggal.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Bermain game dari jarak jauh</h3>
+<ol>
+<li>Atur <b>Kualitas</b> ke <b>Kecepatan</b>, dan pilih <b>Frame rate maksimum</b> sesuai refresh rate monitor.</li>
+<li>Untuk game yang arah pandangnya diputar dengan mouse, seperti game orang pertama, aktifkan <b>Mouse game</b> dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. Penunjuk akan terkunci di dalam jendela.</li>
+<li>Jika <b>Suara</b> diatur ke <b>Putar di komputer ini</b> (bawaan), suara game keluar dari speaker Anda.</li>
+<li>Gamepad belum didukung. Gunakan untuk game dengan keyboard dan mouse.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Memulai ulang komputer jarak jauh</h3>
+<ol>
+<li>Jika perlu memulai ulang, misalnya setelah memasang program, klik <b>Keamanan → Mulai ulang komputer jarak jauh</b>.</li>
+<li>Setelah komputer jarak jauh menyala lagi, layar jarak jauh terhubung kembali secara otomatis (menunggu hingga 5 menit).</li>
+<li>Berhati-hatilah dengan <b>Matikan komputer jarak jauh</b>, karena Anda baru dapat terhubung lagi setelah menyalakannya langsung di komputer tersebut atau dengan <a href="#wol">Nyalakan dari jarak jauh</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Menyetujui sendiri pembaruan sebelum dipasang</h3>
+<ol>
+<li>Ubah <b>Pengaturan → Dukungan → Pembaruan</b> menjadi <b>Tanya sebelum memasang</b>. Klik <b>Ya</b> di jendela konfirmasi administrator.</li>
+<li>Saat versi baru tersedia, daldalDesk mengunduhnya dan memverifikasi tanda tangannya, lalu menampilkan notifikasi di area notifikasi bahwa versi baru daldalDesk "siap".</li>
+<li>Klik <b>[Pasang]</b> di <b>Pengaturan → Dukungan → Versi baru siap</b>, lalu klik <b>Ya</b> di jendela konfirmasi administrator. Versi baru terpasang dalam 1 menit. Jika koneksi jarak jauh sedang berlangsung, pemasangan dilakukan setelah koneksi berakhir.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Mengatasi masalah</h2>
+<table>
+<thead><tr><th scope="col">Gejala</th><th scope="col">Yang perlu diperiksa</th></tr></thead>
+<tbody>
+<tr><td>Komputer lain tidak terlihat di daftar Komputer saya</td><td>Pastikan kedua komputer masuk dengan akun Google yang sama, lalu tunggu sekitar 1 menit.</td></tr>
+<tr><td>Kartu ditampilkan sebagai Mati</td><td>Pastikan komputer itu menyala dan terhubung ke internet, serta status <b>Komputer saat ini</b> di komputer tersebut berwarna hijau.</td></tr>
+<tr><td>Koneksi lambat</td><td>Aktifkan <b>Tampilan → Tampilkan info koneksi</b> dan periksa rute koneksinya. Jika melalui relai, firewall kantor mungkin memblokir koneksi langsung. Mengubah <b>Kualitas</b> ke <b>Kecepatan</b> akan mengurangi latensi.</td></tr>
+<tr><td>Layar jarak jauh tampil hitam</td><td>Monitor virtual mungkin sedang dinyalakan. Tunggu hingga 25 detik. Jika terus terjadi, nonaktifkan <b>Cocokkan monitor secara otomatis</b>, lalu coba hubungkan lagi.</td></tr>
+<tr><td>Keyboard dan mouse tidak diteruskan ke komputer jarak jauh</td><td>Pastikan mode hanya lihat tidak aktif (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) dan pengiriman mouse serta keyboard tidak dinonaktifkan (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Masih belum teratasi</td><td>Jika sedang terhubung, klik <b>File → Laporkan masalah</b> (log dari kedua komputer). Jika tidak, klik <b>Pengaturan → Laporkan masalah</b>. Lalu beri tahu kami di <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Anda juga dapat mengirimkannya melalui halaman <a href="feedback.html">Masukan &amp; ulasan</a>.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Disediakan secara gratis.</p>
+<p>Kontak <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu footer">
+<a href="guide.html">Panduan</a>
+<a href="manual.html">Manual pengguna</a>
+<a href="releases.html">Catatan perubahan</a>
+<a href="../app/?lang=id">Kontrol via web</a>
+<a href="feedback.html">Masukan &amp; ulasan</a>
+<a href="privacy.html">Kebijakan privasi</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

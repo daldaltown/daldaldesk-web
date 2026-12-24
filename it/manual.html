@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manuale utente — daldalDesk</title>
+<meta content="Illustra le schermate e le funzioni di daldalDesk con immagini reali e guida passo passo all'uso nelle varie situazioni." name="description"/>
+<link href="https://desk.daldaltown.com/it/manual.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="Menu principale" class="nav">
+<a href="./#features">Funzioni</a>
+<a href="./#security">Sicurezza</a>
+<a href="guide.html">Guida all'uso</a>
+<a aria-current="page" href="manual.html">Manuale</a>
+<a href="../app/?lang=it">Controllo web</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" selected="" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">Download gratuito</a>
+</div>
+</header>
+<main class="wrap doc manual" id="main">
+<h1>Manuale utente</h1>
+<p>Questo manuale illustra tutte le schermate e le funzioni di daldalDesk con immagini reali. Se è la prima volta che lo usi, parti da <a href="#start">1. Per iniziare</a>; se sai già cosa vuoi fare, consulta <a href="#scenarios">6. Guida per situazione</a>.</p>
+<p class="note">Le schermate si riferiscono a Windows 11 e daldalDesk 0.9.25. Gli indirizzi e-mail e i nomi, gli ID e i codici dei computer mostrati sono esempi.</p>
+<nav aria-label="Indice" class="toc">
+<ol>
+<li><a href="#start">Per iniziare</a></li>
+<li><a href="#window">Panoramica della finestra di daldalDesk</a></li>
+<li><a href="#remote">Usare lo schermo remoto</a></li>
+<li><a href="#settings">Impostazioni</a></li>
+<li><a href="#more">Controllo web e strumento di assistenza</a></li>
+<li><a href="#scenarios">Guida per situazione</a></li>
+<li><a href="#trouble">Risoluzione dei problemi</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Per iniziare</h2>
+<h3 id="concept">Come funziona daldalDesk</h3>
+<ul>
+<li>Installa daldalDesk sia sul <b>computer che riceve la connessione</b> sia sul <b>computer che si connette</b>. Con una sola installazione ogni computer può svolgere entrambi i ruoli.</li>
+<li>Una volta installato, daldalDesk viene registrato come servizio di Windows e si avvia automaticamente all'accensione. Finché il computer è acceso, può accettare connessioni anche dalla schermata che precede l'accesso.</li>
+<li>I computer con lo stesso account Google si registrano automaticamente tra loro. Non servono server dedicati né configurazioni del router.</li>
+<li>I due computer si connettono direttamente quando possibile; nelle reti che lo impediscono si passa automaticamente a un relay cifrato. Il relay passa per server pubblici all'estero, quindi può essere più lento della connessione diretta. Schermo e input sono cifrati end-to-end.</li>
+</ul>
+<h3 id="install">Installazione</h3>
+<ol>
+<li>Avvia il <a href="./#download">programma di installazione</a> (<code>daldalDesk-Setup.exe</code>) e fai clic su <b>Sì</b> nella finestra che richiede i privilegi di amministratore.</li>
+<li>Se compare la finestra «Windows ha protetto il PC», fai clic su <b>Ulteriori informazioni → Esegui comunque</b>.</li>
+<li>Fai clic su <b>Avanti → Installa → Fine</b> e si apre la finestra di daldalDesk.</li>
+</ol>
+<h3 id="login">Accedere con l'account Google</h3>
+<ol>
+<li>Fai clic su <b>Accedi con Google</b> in basso a sinistra nella finestra: si apre il browser.</li>
+<li>Scegli l'account e concedi le autorizzazioni. Quando il browser segnala il completamento, torna alla finestra di daldalDesk.</li>
+<li>Installa daldalDesk anche sugli altri computer da collegare e accedi con lo <b>stesso account</b>. Entro un minuto compariranno nell'elenco <b>I miei computer</b> l'uno dell'altro.</li>
+</ol>
+<p class="note">L'account Google è la chiave di tutti i tuoi computer. Attiva sempre la verifica in due passaggi sul tuo account Google. daldalDesk usa solo la cartella nascosta dell'app in Google Drive e non legge né modifica altri file.</p>
+<h2 id="window">2. Panoramica della finestra di daldalDesk</h2>
+<p>A sinistra della finestra ci sono quattro menu, <b>I miei computer · Computer attuale · Connessione con codice · Impostazioni</b>, e in basso è indicato l'account Google con cui hai eseguito l'accesso.</p>
+<h3 id="pcs">I miei computer</h3>
+<figure class="mshot"><img alt="Schermata dell'elenco I miei computer" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>I miei computer. I computer con lo stesso account compaiono come schede.</figcaption></figure>
+<ul>
+<li>Il punto verde significa <b>Acceso</b>, quello grigio <b>Spento</b>. In alto è indicato il numero di computer accesi.</li>
+<li>Fai <b>doppio clic</b> su una scheda o premi <b>[Connetti]</b> per aprire lo schermo remoto.</li>
+<li>I computer registrati con un codice, senza account Google, compaiono a parte nel gruppo <b>Computer aggiunti tramite codice</b>.</li>
+</ul>
+<figure class="mshot"><img alt="Schermata con il menu … di una scheda aperto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … della scheda: Connetti, Rinomina, Rimuovi dall'elenco. Per i computer spenti compare anche Accendi da remoto.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Cosa fa</th></tr></thead>
+<tbody>
+<tr><td>Connetti</td><td>Apre lo schermo remoto.</td></tr>
+<tr><td>Rinomina</td><td>Imposta il nome mostrato nell'elenco. Il nome originale del computer resta indicato a parte in fondo alla scheda.</td></tr>
+<tr><td>Accendi da remoto (Wake-on-LAN)</td><td>Invia un segnale di accensione a un computer spento. Consulta <a href="#wol">Guida per situazione</a>.</td></tr>
+<tr><td>Rimuovi dall'elenco…</td><td>Elimina dall'elenco e dall'account un computer che non usi più.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Schermata di modifica del nome di una scheda" height="789" loading="lazy" src="../assets/manual/en-03-rename.webp" width="1127"/><figcaption>Rinomina: Invio per salvare, Esc per annullare; se lasci vuoto il campo, torna il nome originale.</figcaption></figure>
+<h3 id="this-pc">Computer attuale</h3>
+<figure class="mshot"><img alt="Schermata Computer attuale" height="789" loading="lazy" src="../assets/manual/en-04b-this-pc.webp" width="1127"/><figcaption>Computer attuale: nome, ID, stato e connessioni recenti di questo computer.</figcaption></figure>
+<ul>
+<li>Se lo stato è verde e indica «<b>Questo computer è raggiungibile da qualsiasi punto di Internet</b>», gli altri computer possono connettersi.</li>
+<li>Se è grigio, viene indicato anche il motivo. Ad esempio, con «In attesa di una connessione Internet» il computer inizia ad accettare connessioni automaticamente appena Internet è disponibile.</li>
+<li>In <b>Connessioni recenti</b> compaiono insieme le connessioni ricevute da questo computer e quelle effettuate da questo computer.</li>
+</ul>
+<h3 id="code-page">Connessione con codice</h3>
+<figure class="mshot"><img alt="Schermata Connessione con codice" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Connessione con codice: due computer si connettono scambiandosi i codici, senza account Google.</figcaption></figure>
+<ul>
+<li><b>Consenti le connessioni a questo computer</b>: invia il codice di questo computer all'altra persona, ricevi il suo e premi [Consenti]. Consenti solo i codici ricevuti direttamente.</li>
+<li><b>Ottieni numero</b>: crea un numero monouso di 6 cifre e comunicalo all'altra persona; le basterà inserirlo insieme al codice perché la connessione sia consentita. Può essere inserito fino a 3 volte entro 5 minuti.</li>
+<li><b>Connetti a un altro computer</b>: inserisci il codice dell'altro computer (e il numero monouso) e fai clic su <b>Aggiungi all'elenco</b>.</li>
+<li>Il numero di verifica deve essere uguale sui due schermi. Se è diverso, il codice non è stato trasmesso correttamente.</li>
+</ul>
+<h3 id="tray">Icona dell'area di notifica</h3>
+<figure class="mshot"><img alt="Menu daldalDesk nell'area di notifica" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="330"/><figcaption>Menu dell'icona di daldalDesk nell'area di notifica della barra delle applicazioni.</figcaption></figure>
+<p>Anche se chiudi la finestra, daldalDesk resta nell'area di notifica e continua ad accettare connessioni. Fai clic sull'icona per riaprire la finestra. Il servizio resta in esecuzione anche se esci da Windows, quindi la ricezione delle connessioni non ne risente.</p>
+<h2 id="remote">3. Usare lo schermo remoto</h2>
+<figure class="mshot"><img alt="Schermo remoto e barra degli strumenti in alto" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Schermo remoto (modalità finestra). Tutte le funzioni si usano dalla barra degli strumenti in alto al centro.</figcaption></figure>
+<p>Lo schermo remoto si usa come se fossi seduto davanti al computer remoto. Mouse e tastiera vengono trasmessi così come sono, compresi i tasti coreani Hangul/inglese e Hanja e le scorciatoie. La barra degli strumenti in alto al centro si apre al passaggio del mouse e si può trascinare in un'altra posizione.</p>
+<h3 id="toolbar">Menu della barra degli strumenti</h3>
+<figure class="mshot"><img alt="Menu Monitor" height="867" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="1484"/><figcaption>Menu Monitor.</figcaption></figure>
+<table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Voci</th></tr></thead>
+<tbody>
+<tr><td>Monitor</td><td>Scelta di un monitor o <b>Tutti i monitor insieme</b> · <b>Adatta i monitor automaticamente</b> (adatta lo schermo remoto alla disposizione e alla risoluzione dei tuoi monitor) · <b>Nascondi schermo remoto</b> · Scala del monitor virtuale</td></tr>
+<tr><td>Qualità</td><td>Velocità · Bilanciata · Qualità, Frequenza fotogrammi massima</td></tr>
+<tr><td>Input</td><td>Invia mouse e tastiera al computer remoto · Sola visualizzazione · Mouse da gioco · Condividi appunti · Invia Ctrl+Alt+Del · Invia un messaggio alla persona davanti al computer remoto</td></tr>
+<tr><td>File</td><td>Invia file da questo computer · Ricevi i file copiati sul computer remoto · Esplora file remoto · Apri la cartella dei file ricevuti · Segnala un problema</td></tr>
+<tr><td>Visualizza</td><td>Schermo intero · Dimensioni reali (1:1) · Mostra info connessione · Audio · Invia il mio microfono</td></tr>
+<tr><td>Sicurezza</td><td>Blocca il computer remoto alla disconnessione (sempre attivo) · Nascondi schermo remoto · Disconnetti automaticamente se inattivo · Riavvia computer remoto · Spegni computer remoto</td></tr>
+</tbody>
+</table>
+<p>I pulsanti a destra della barra degli strumenti sono <b>Riduci a icona</b>, <b>Schermo intero ↔ finestra</b> e <b>Disconnetti</b>.</p>
+<div class="shots">
+<figure class="mshot"><img alt="Menu Qualità" height="867" loading="lazy" src="../assets/manual/en-13-quality.webp" width="1484"/><figcaption>Menu Qualità.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Input" height="867" loading="lazy" src="../assets/manual/en-14-input.webp" width="1484"/><figcaption>Menu Input.</figcaption></figure>
+<figure class="mshot"><img alt="Menu File" height="867" loading="lazy" src="../assets/manual/en-15-files.webp" width="1484"/><figcaption>Menu File.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Visualizza" height="867" loading="lazy" src="../assets/manual/en-16-view.webp" width="1484"/><figcaption>Menu Visualizza.</figcaption></figure>
+<figure class="mshot"><img alt="Menu Sicurezza" height="867" loading="lazy" src="../assets/manual/en-16b-security.webp" width="1484"/><figcaption>Menu Sicurezza.</figcaption></figure>
+</div>
+<h3 id="stats">Info connessione</h3>
+<figure class="mshot"><img alt="Schermo remoto con le info connessione visualizzate" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Info connessione: tipo di connessione, fotogrammi, larghezza di banda e tempo dall'input allo schermo.</figcaption></figure>
+<p>Se attivi <b>Visualizza → Mostra info connessione</b>, in un angolo dello schermo compaiono il tipo di connessione (diretta o tramite relay), i fotogrammi al secondo, la larghezza di banda, la latenza <b>input→schermo</b> (il tempo che passa da quando muovi il mouse a quando il movimento appare sullo schermo), il tempo di andata e ritorno, il tasso di perdita e la durata della connessione. Se la connessione ti sembra lenta, controlla questi valori.</p>
+<h3 id="keys">Scorciatoie</h3>
+<table>
+<thead><tr><th scope="col">Scorciatoie</th><th scope="col">Azione</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Termina la connessione (il computer remoto si blocca subito)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Schermo intero ↔ modalità finestra</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Attiva o disattiva l'invio di mouse e tastiera al computer remoto (per riprendere temporaneamente la tua tastiera e il tuo mouse)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Attiva o disattiva la sola visualizzazione</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Attiva o disattiva il mouse da gioco (blocca il puntatore nella finestra)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Invia Ctrl+Alt+Del al computer remoto</td></tr>
+</tbody>
+</table>
+<h3 id="files">Inviare e ricevere file</h3>
+<ul>
+<li><b>Inviare</b>: trascina i file di questo computer sullo schermo remoto oppure scegli <b>Invia file da questo computer</b> nel menu File. Puoi anche copiarli in Esplora file (Ctrl+C) e incollarli nello schermo remoto (Ctrl+V).</li>
+<li><b>Ricevere</b>: copia i file sul computer remoto (Ctrl+C), poi scegli <b>Ricevi i file copiati sul computer remoto</b> nel menu File; vengono messi negli appunti di questo computer e puoi incollarli dove vuoi.</li>
+<li>Puoi trovare subito i file ricevuti con <b>Apri la cartella dei file ricevuti</b>.</li>
+</ul>
+<h2 id="settings">4. Impostazioni</h2>
+<p>Le impostazioni sono i valori predefiniti usati ogni volta che apri uno schermo remoto. Durante la connessione puoi modificarli subito dalla barra degli strumenti dello schermo remoto.</p>
+<div>
+<figure class="mshot"><img alt="Parte superiore della schermata Impostazioni" height="789" loading="lazy" src="../assets/manual/en-05-settings-top.webp" width="1127"/><figcaption>Parte superiore delle Impostazioni: Generale, Schermo.</figcaption></figure>
+<figure class="mshot"><img alt="Parte centrale della schermata Impostazioni" height="789" loading="lazy" src="../assets/manual/en-06-settings-middle.webp" width="1127"/><figcaption>Parte centrale delle Impostazioni: Audio e input, Sicurezza e privacy.</figcaption></figure>
+<figure class="mshot"><img alt="Parte inferiore della schermata Impostazioni" height="789" loading="lazy" src="../assets/manual/en-07-settings-bottom.webp" width="1127"/><figcaption>Parte inferiore delle Impostazioni: Assistenza.</figcaption></figure>
+</div>
+<table>
+<thead><tr><th scope="col">Gruppo</th><th scope="col">Impostazione</th><th scope="col">Descrizione</th></tr></thead>
+<tbody>
+<tr><td>Generale</td><td>Lingua</td><td>Lingua dell'interfaccia di daldalDesk. Con «Automatica» viene usata la lingua di visualizzazione di Windows.</td></tr>
+<tr><td rowspan="5">Schermo</td><td>Qualità</td><td>Velocità offre la latenza più bassa; Qualità offre il testo più nitido. Il valore predefinito è Bilanciata.</td></tr>
+<tr><td>Frequenza fotogrammi massima</td><td>Limite massimo di fotogrammi al secondo. Non supera mai la frequenza di aggiornamento del monitor del computer remoto.</td></tr>
+<tr><td>Adatta i monitor automaticamente</td><td>Crea monitor virtuali sul computer remoto e li adatta alla disposizione, alla risoluzione e alla scala dei monitor di questo computer. Durante la connessione i monitor reali del computer remoto si spengono.</td></tr>
+<tr><td>Tutti i monitor insieme</td><td>A schermo intero ne mostra uno su ciascuno dei tuoi monitor; in modalità finestra li mostra tutti in un'unica finestra, disposti come sul computer remoto.</td></tr>
+<tr><td>Mostra info connessione</td><td>Mostra latenza, fotogrammi, larghezza di banda e qualità della connessione in un angolo dello schermo.</td></tr>
+<tr><td rowspan="3">Audio e input</td><td>Audio</td><td>Stabilisce dove riprodurre l'audio del computer remoto: su questo computer, su entrambi o sul computer remoto.</td></tr>
+<tr><td>Invia microfono</td><td>Invia l'audio del microfono di questo computer al computer remoto (ad esempio per le videoconferenze).</td></tr>
+<tr><td>Condividi appunti</td><td>Testo, immagini e file copiati sono condivisi da entrambi i computer.</td></tr>
+<tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse.</td></tr>
+<tr><td>Disconnetti se inattivo</td><td>Dopo il tempo scelto (15, 30 o 60 minuti) senza input, termina la connessione e blocca il computer remoto.</td></tr>
+<tr><td>Cronologia connessioni</td><td>Apre la cronologia completa che indica quale computer si è connesso e quando.</td></tr>
+<tr><td rowspan="3">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella.</td></tr>
+<tr><td>Aggiornamenti</td><td><b>Installa automaticamente</b> (predefinito) o <b>Chiedi prima di installare</b>. Per cambiarlo serve la conferma dell'amministratore.</td></tr>
+<tr><td>Nuova versione pronta</td><td>Pulsante [Installa] che compare quando una nuova versione è stata scaricata, se hai scelto di chiedere prima di installare.</td></tr>
+</tbody>
+</table>
+<figure class="mshot"><img alt="Schermata con un menu di selezione aperto nelle Impostazioni" height="789" loading="lazy" src="../assets/manual/en-08-choice-menu.webp" width="1127"/><figcaption>Fai clic sul pulsante del valore a destra per vedere i valori disponibili.</figcaption></figure>
+<h2 id="more">5. Controllo web e strumento di assistenza</h2>
+<h3 id="web">Controllo da smartphone o browser</h3>
+<ol>
+<li>Da uno smartphone o dal browser di un altro computer, apri la pagina <a href="../app/?lang=it">Controllo web</a>.</li>
+<li>La prima volta, nella pagina <b>Connessione con codice</b> del computer da controllare, controlla il <b>Codice di questo computer</b> e il <b>numero monouso</b> e inseriscili in <b>Aggiungi computer</b> nella pagina web.</li>
+<li>In seguito ti basta toccare il computer nell'elenco per connetterti subito. Se lo stato indica <b>Diretta</b>, sei connesso tramite il percorso più veloce.</li>
+</ol>
+<p>Un tocco equivale a un clic; un tocco prolungato o con due dita equivale al clic destro; far scorrere due dita permette di scorrere e allontanarle permette di ingrandire. Cambiando la <b>Modalità tocco</b> nella barra degli strumenti puoi muovere il cursore come sul touchpad di un notebook. La copia di file e l'audio funzionano solo nell'app installata. Nel browser di un computer, con il pulsante ↗ del menu dei monitor puoi aprire ciascun monitor in una nuova scheda.</p>
+<h3 id="support-tool">Strumento di assistenza (ricevere aiuto senza installare nulla)</h3>
+<p>Quando chi riceve aiuto scarica e avvia lo <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">strumento di assistenza</a>, compaiono un codice e un numero monouso, senza installazione. Alla chiusura della finestra, la connessione e tutte le autorizzazioni concesse scompaiono.</p>
+<h3 id="no-install">Aiutare senza installare nulla da entrambe le parti</h3>
+<ol>
+<li>Chi riceve aiuto scarica e avvia lo <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">strumento di assistenza</a> sul proprio computer Windows. Non viene installato nulla.</li>
+<li>Il <b>Codice</b> mostrato nella finestra dello strumento di assistenza si riceve via messenger, il <b>Numero monouso</b> di 6 cifre per telefono o via messenger. Il codice è lungo, quindi conviene copiarlo e inviarlo.</li>
+<li>Chi aiuta apre <a href="../app/?lang=it">Controllo web</a> nel browser del telefono o del computer, inserisce codice e numero in <b>Aggiungi computer</b> e poi tocca il computer nell'elenco per connettersi.</li>
+<li>Al termine, chi ha ricevuto aiuto chiude la finestra dello strumento di assistenza. La connessione termina e l'autorizzazione concessa viene cancellata. La volta successiva serviranno un nuovo codice e un nuovo numero.</li>
+</ol>
+<p>La velocità dipende dalla connessione a Internet dei due computer. Se nella parte superiore dello schermo compare <b>Inoltrata</b>, non è stato possibile connettersi direttamente e la risposta può essere sensibilmente più lenta.</p>
+<p>Sul web la copia di file e l'audio non sono supportati. Inoltre non è possibile agire sulle finestre che chiedono i permessi di amministratore né sui programmi eseguiti come amministratore: in questi casi deve cliccare direttamente chi riceve aiuto. <b>Se uno sconosciuto ti chiede di avviare lo strumento di assistenza, non farlo.</b> Chi ha il codice e il numero può vedere e controllare il tuo computer.</p>
+<h2 id="scenarios">6. Guida per situazione</h2>
+<section class="scenario" id="home-to-office">
+<h3>Usare da casa il computer dell'ufficio</h3>
+<ol>
+<li>Installa daldalDesk sul computer dell'ufficio e su quello di casa e accedi su entrambi con lo stesso account Google.</li>
+<li>Quando esci dall'ufficio non spegnere il computer: lascialo acceso o bloccalo soltanto. Puoi connetterti anche alla schermata che precede l'accesso.</li>
+<li>Da casa, in <b>I miei computer</b> nella finestra di daldalDesk, fai doppio clic sulla scheda del computer dell'ufficio.</li>
+<li>Al termine premi <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> o fai clic su Disconnetti nella barra degli strumenti. Il computer dell'ufficio si blocca automaticamente.</li>
+</ol>
+</section>
+<section class="scenario" id="private">
+<h3>Impedire che altri vedano lo schermo del computer dell'ufficio</h3>
+<ol>
+<li>Lascia attivo <b>Impostazioni → Nascondi schermo remoto</b> (attivo per impostazione predefinita).</li>
+<li>Quando ti connetti, i monitor del computer remoto vengono coperti e la sua tastiera e il suo mouse vengono bloccati. Se <b>Adatta i monitor automaticamente</b> è attivo, i monitor reali si spengono del tutto.</li>
+<li>Al termine della connessione, anche se cade la rete, il computer remoto si blocca sempre.</li>
+<li>Se prevedi di allontanarti a lungo, scegli 15, 30 o 60 minuti in <b>Disconnetti se inattivo</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="multi-monitor">
+<h3>Mostrare più monitor del computer remoto su più monitor propri</h3>
+<ol>
+<li>Attiva <b>Impostazioni → Tutti i monitor insieme</b>.</li>
+<li>Dopo la connessione, passa a schermo intero con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>: su ciascuno dei tuoi monitor compare un monitor remoto.</li>
+<li>In modalità finestra compaiono in un'unica finestra, disposti come i monitor del computer remoto. Per vedere un solo monitor, sceglilo nel menu <b>Monitor</b>.</li>
+</ol>
+</section>
+<section class="scenario" id="match">
+<h3>Avere la risoluzione giusta anche connettendosi da un notebook</h3>
+<ol>
+<li>Attiva <b>Impostazioni → Adatta i monitor automaticamente</b> (attivo per impostazione predefinita).</li>
+<li>Quando ti connetti, sul computer remoto vengono creati monitor virtuali con la stessa risoluzione e la stessa scala dei monitor del computer che stai usando. Se ti connetti da un notebook, si adatta allo schermo del notebook; se ti connetti da un computer desktop, al suo monitor.</li>
+<li>I monitor virtuali impiegano alcuni secondi ad accendersi (al massimo 25). Al termine della connessione il computer remoto torna alla configurazione originale dei monitor.</li>
+</ol>
+</section>
+<section class="scenario" id="wol">
+<h3>Accendere un computer spento e connettersi (Wake-on-LAN)</h3>
+<ol>
+<li>Il computer da accendere deve essere collegato alla rete via cavo e avere Wake-on-LAN attivo nelle impostazioni della scheda madre (BIOS).</li>
+<li>Il segnale di accensione viene trasmesso solo all'interno della stessa rete. Il computer che stai usando deve trovarsi nella stessa rete di casa o dell'ufficio, oppure in quella rete deve esserci un altro tuo computer acceso (che invia il segnale al suo posto).</li>
+<li>Nel menu … della scheda del computer spento fai clic su <b>Accendi da remoto</b> e connettiti quando, dopo 1-2 minuti, sulla scheda compare il punto verde.</li>
+</ol>
+</section>
+<section class="scenario" id="files-scenario">
+<h3>Portare a casa i file del computer dell'ufficio</h3>
+<ol>
+<li>Dopo la connessione, apri <b>File → Esplora file remoto</b>.</li>
+<li>Scegli i file o le cartelle da prendere e fai clic su Ricevi selezionati. Vengono salvati nella cartella dei file ricevuti di questo computer.</li>
+<li>Per inviare nella direzione opposta, trascina i tuoi file sullo schermo remoto.</li>
+</ol>
+</section>
+<section class="scenario" id="phone">
+<h3>Controllare con urgenza il proprio computer dallo smartphone</h3>
+<ol>
+<li>Aggiungi in anticipo, una sola volta, il computer in <a href="#web">Controllo web</a>.</li>
+<li>Apri <a href="../app/?lang=it">Controllo web</a> nel browser dello smartphone e tocca il computer.</li>
+<li>Allontana due dita sullo schermo per ingrandire e digita con il pulsante della tastiera.</li>
+</ol>
+</section>
+<section class="scenario" id="no-account">
+<h3>Collegare due computer senza account Google</h3>
+<ol>
+<li>Sul computer che riceve la connessione: in <b>Connessione con codice</b>, fai clic su [Copia] per il <b>Codice di questo computer</b> e crea un numero monouso con <b>Ottieni numero</b>.</li>
+<li>Invia il codice e il numero al computer che si connette, via messenger o in altro modo.</li>
+<li>Sul computer che si connette: inserisci il codice e il numero in <b>Connessione con codice → Connetti a un altro computer</b> e fai clic su <b>Aggiungi all'elenco</b>. In seguito connettiti con un doppio clic dall'elenco I miei computer.</li>
+</ol>
+</section>
+<section class="scenario" id="help-parents">
+<h3>Aiutare i genitori con il computer a distanza</h3>
+<ol>
+<li>Invia ai tuoi genitori il link dello <a href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Support.exe">strumento di assistenza</a> e chiedi loro di avviarlo.</li>
+<li>Fatti dare per telefono o via messenger il codice e il numero monouso mostrati sullo schermo.</li>
+<li>Inseriscili in <b>Connessione con codice → Connetti a un altro computer</b> nel tuo daldalDesk e connettiti.</li>
+<li>Se mentre li aiuti devi spiegare qualcosa, usa <b>Input → Invia un messaggio alla persona davanti al computer remoto</b>.</li>
+<li>Al termine basta che i tuoi genitori chiudano la finestra dello strumento di assistenza. Non resta alcuna autorizzazione.</li>
+</ol>
+</section>
+<section class="scenario" id="game">
+<h3>Giocare da remoto</h3>
+<ol>
+<li>Imposta <b>Qualità</b> su <b>Velocità</b> e scegli una <b>Frequenza fotogrammi massima</b> adatta alla frequenza di aggiornamento del tuo monitor.</li>
+<li>Nei giochi in cui la visuale si ruota con il mouse, come quelli in prima persona, attiva il <b>Mouse da gioco</b> con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. Il puntatore resta bloccato nella finestra.</li>
+<li>Se lasci <b>Audio</b> su <b>Riproduci su questo computer</b> (predefinito), l'audio del gioco esce dai tuoi altoparlanti.</li>
+<li>I gamepad non sono ancora supportati. Usa daldalDesk per i giochi con tastiera e mouse.</li>
+</ol>
+</section>
+<section class="scenario" id="restart">
+<h3>Riavviare il computer remoto</h3>
+<ol>
+<li>Se serve un riavvio, ad esempio dopo l'installazione di un programma, fai clic su <b>Sicurezza → Riavvia computer remoto</b>.</li>
+<li>Quando il computer remoto si riaccende, lo schermo remoto si riconnette automaticamente (attesa massima 5 minuti).</li>
+<li>Fai attenzione con <b>Spegni computer remoto</b>: per riconnetterti dovrai accenderlo sul posto o usare <a href="#wol">Accendi da remoto</a>.</li>
+</ol>
+</section>
+<section class="scenario" id="update">
+<h3>Autorizzare e installare personalmente gli aggiornamenti</h3>
+<ol>
+<li>Imposta <b>Impostazioni → Assistenza → Aggiornamenti</b> su <b>Chiedi prima di installare</b>. Fai clic su <b>Sì</b> nella finestra di conferma dell'amministratore.</li>
+<li>Quando esce una nuova versione, daldalDesk la scarica, ne verifica la firma e mostra nell'area di notifica l'avviso «Nuova versione di daldalDesk pronta».</li>
+<li>Fai clic su <b>[Installa]</b> in <b>Impostazioni → Assistenza → Nuova versione pronta</b> e su <b>Sì</b> nella finestra di conferma dell'amministratore: l'installazione avviene entro un minuto. Se è in corso una connessione remota, l'installazione avviene al suo termine.</li>
+</ol>
+</section>
+<h2 id="trouble">7. Risoluzione dei problemi</h2>
+<table>
+<thead><tr><th scope="col">Sintomo</th><th scope="col">Cosa controllare</th></tr></thead>
+<tbody>
+<tr><td>Un altro computer non compare nell'elenco I miei computer</td><td>Verifica che i due computer abbiano eseguito l'accesso con lo stesso account Google e attendi circa un minuto.</td></tr>
+<tr><td>La scheda risulta Spento</td><td>Verifica che quel computer sia acceso e connesso a Internet e che il suo stato in <b>Computer attuale</b> sia verde.</td></tr>
+<tr><td>La connessione è lenta</td><td>Attiva <b>Visualizza → Mostra info connessione</b> e controlla il tipo di connessione. Se è una connessione tramite relay, il firewall aziendale potrebbe bloccare la connessione diretta. Impostando <b>Qualità</b> su <b>Velocità</b> la latenza si riduce.</td></tr>
+<tr><td>Lo schermo remoto è nero</td><td>I monitor virtuali potrebbero essere in fase di accensione. Attendi fino a 25 secondi. Se il problema continua, disattiva <b>Adatta i monitor automaticamente</b> e riprova a connetterti.</td></tr>
+<tr><td>Tastiera e mouse non arrivano al computer remoto</td><td>Verifica che Sola visualizzazione non sia attiva (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) e che l'invio dell'input non sia disattivato (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Il problema persiste</td><td>Se sei connesso, fai clic su <b>File → Segnala un problema</b> (registri di entrambi i computer), altrimenti su <b>Impostazioni → Segnala un problema</b>, poi scrivi a <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Puoi anche usare la pagina <a href="feedback.html">Feedback e recensioni</a>.</td></tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. Offerto gratuitamente.</p>
+<p>Contatti: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="Menu a piè di pagina">
+<a href="guide.html">Guida all'uso</a>
+<a href="manual.html">Manuale utente</a>
+<a href="releases.html">Note di rilascio</a>
+<a href="../app/?lang=it">Controllo web</a>
+<a href="feedback.html">Feedback e recensioni</a>
+<a href="privacy.html">Informativa sulla privacy</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

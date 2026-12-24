@@ -396,3 +396,5 @@ input[type="range"].rating {
 }
 @media (max-width: 400px) { .brand img.wordmark { display: none; } }
 .compare td:nth-child(7) { min-width: 150px; }
+.manual table td:first-child, .manual table th:first-child { min-width: 6.4em; }
+.manual kbd { white-space: nowrap; }
