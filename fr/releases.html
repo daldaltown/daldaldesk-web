@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Passer au contenu</a>
@@ -30,8 +30,17 @@
 <main class="wrap doc" id="main">
 <h1>Notes de version</h1>
 <p>Historique des modifications de chaque version de daldalDesk. daldalDesk installé récupère automatiquement les nouvelles versions (à partir de la 0.9.16). Tous les programmes d'installation sont également disponibles dans les <a href="https://github.com/daldaltown/daldaldesk-web/releases">versions GitHub</a>.</p>
+<section class="release" id="v0.9.24">
+<h2>0.9.24 <span class="tag">Dernière</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Le contrôle web est beaucoup plus rapide. Après une première connexion via un serveur relais, le navigateur et l'ordinateur distant sont reliés directement par WebRTC : l'écran et les saisies circulent sans passer par le relais. En connexion directe, la limite de qualité et d'images par seconde (30 i/s) est aussi levée.</li>
+<li>L'indicateur d'état du contrôle web montre si la connexion est « Directe » ou « Relayée ». Sur les réseaux qui bloquent les connexions directes, elle reste relayée comme avant.</li>
+<li>Le fichier journal de l'ordinateur distant indique désormais d'où venaient les tentatives de connexion échouées.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.24">Programme d'installation 0.9.24</a></p>
+</section>
 <section class="release" id="v0.9.23">
-<h2>0.9.23 <span class="tag">Dernière</span> <time datetime="2026-12-23">2026-12-23</time></h2>
+<h2>0.9.23 <time datetime="2026-12-23">2026-12-23</time></h2>
 <ul>
 <li>Pendant la connexion avec Google, le bouton devient « Annuler la connexion » : vous pouvez arrêter tout de suite si le navigateur a bloqué la connexion.</li>
 <li>Le produit s'appelle désormais daldalDesk. L'application et le site arborent le nouveau logo, et le site se trouve à l'adresse desk.daldaltown.com.</li>
@@ -197,6 +206,7 @@
 <a href="guide.html">Guide d'utilisation</a>
 <a href="releases.html">Notes de version</a>
 <a href="../app/?lang=fr">Contrôle web</a>
+<a href="feedback.html">Commentaires et avis</a>
 <a href="privacy.html">Politique de confidentialité</a>
 </nav>
 </div>

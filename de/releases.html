@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -30,8 +30,17 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.24">
+<h2>0.9.24 <span class="tag">Neueste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Die Websteuerung ist deutlich schneller. Nach der ersten Verbindung über einen Relay-Server werden Browser und Remote-Computer per WebRTC direkt verbunden, sodass Bild und Eingaben ohne Relais übertragen werden. Bei direkter Verbindung entfällt auch die Begrenzung von Qualität und Bildrate (30 fps).</li>
+<li>Die Statusanzeige der Websteuerung zeigt, ob die Verbindung „Direkt“ oder „Über Relais“ läuft. In Netzwerken, die direkte Verbindungen blockieren, bleibt sie wie bisher über das Relais.</li>
+<li>Die Protokolldatei des Remote-Computers verzeichnet jetzt, woher fehlgeschlagene Verbindungsversuche kamen.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.24">Installationsdatei 0.9.24</a></p>
+</section>
 <section class="release" id="v0.9.23">
-<h2>0.9.23 <span class="tag">Neueste</span> <time datetime="2026-12-23">2026-12-23</time></h2>
+<h2>0.9.23 <time datetime="2026-12-23">2026-12-23</time></h2>
 <ul>
 <li>Während der Google-Anmeldung wird die Schaltfläche zu „Anmeldung abbrechen“, sodass Sie sofort abbrechen können, wenn der Browser die Anmeldung blockiert hat.</li>
 <li>Das Produkt heißt jetzt daldalDesk. App und Website tragen das neue Logo, die Website ist unter desk.daldaltown.com erreichbar.</li>
@@ -197,6 +206,7 @@
 <a href="guide.html">Anleitung</a>
 <a href="releases.html">Änderungsprotokoll</a>
 <a href="../app/?lang=de">Websteuerung</a>
+<a href="feedback.html">Feedback &amp; Bewertungen</a>
 <a href="privacy.html">Datenschutzerklärung</a>
 </nav>
 </div>

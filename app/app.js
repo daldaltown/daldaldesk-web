@@ -322,12 +322,84 @@ async function startSession(c) {
     setStatus(String(x), true);
     return;
   }
+  startDirect(S);
   try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
   clearInterval(statsTimer);
   statsTimer = setInterval(showStats, 1000);
 }
 
+// The direct path. A browser cannot reach the computer the way the app does, so
+// the session starts through a relay server; over that authenticated connection it
+// then sets up WebRTC, and video and input go straight between the two from then
+// on. Without a direct path (blocked network, older computer) the relay stays.
+let pc = null;
+let direct = false;
+let directRtt = 0;
+const ICE = RELAY ? [] : [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }];
+
+async function startDirect(s) {
+  if (!("RTCPeerConnection" in window)) return;
+  try {
+    const p = new RTCPeerConnection({ iceServers: ICE });
+    pc = p;
+    // Unordered and never resent, like the app's own datagrams: a late frame is useless.
+    const ch = p.createDataChannel("d", { ordered: false, maxRetransmits: 0 });
+    ch.binaryType = "arraybuffer";
+    ch.onopen = () => {
+      if (S !== s) return;
+      direct = true;
+      s.rtc_open(true);
+    };
+    ch.onclose = () => {
+      if (S !== s || !direct) return;
+      direct = false;
+      s.rtc_open(false);
+    };
+    ch.onmessage = (m) => S === s && s.rtc_datagram(new Uint8Array(m.data));
+    s.rtc_attach((b) => {
+      // More than this waiting is only delay: drop, the way a full network would.
+      if (ch.readyState === "open" && ch.bufferedAmount < 256 * 1024) ch.send(b);
+    });
+    await p.setLocalDescription(await p.createOffer());
+    await gathered(p, 1500);
+    if (S !== s) return p.close();
+    s.rtc_offer(p.localDescription.sdp);
+  } catch (x) {
+    if (DEBUG) console.log("webrtc", x);
+  }
+}
+
+// Waits until the browser has found its addresses (or `ms` passed).
+function gathered(p, ms) {
+  return new Promise((done) => {
+    if (p.iceGatheringState === "complete") return done();
+    const t = setTimeout(done, ms);
+    p.addEventListener("icegatheringstatechange", () => {
+      if (p.iceGatheringState === "complete") { clearTimeout(t); done(); }
+    });
+  });
+}
+
+function stopDirect() {
+  try { pc?.close(); } catch { /* closed */ }
+  pc = null;
+  direct = false;
+  directRtt = 0;
+}
+
+async function measureDirect() {
+  if (!pc || !direct) return;
+  try {
+    for (const r of (await pc.getStats()).values()) {
+      if (r.type === "candidate-pair" && r.nominated && r.currentRoundTripTime !== undefined) {
+        directRtt = r.currentRoundTripTime * 1000;
+      }
+    }
+  } catch { /* closed */ }
+}
+
 function endSession(text) {
+  stopDirect();
   clearInterval(statsTimer);
   $("stats").textContent = "";
   try { S?.release_all(); } catch { /* closed */ }
@@ -354,8 +426,10 @@ $("reconnect").addEventListener("click", () => target && startSession(target));
 
 function showStats() {
   if (!S) return;
-  const rtt = Math.round(S.rtt_ms());
-  $("stats").textContent = `${rtt}ms · ${frames}fps`;
+  measureDirect();
+  const rtt = Math.round(direct && directRtt ? directRtt : S.rtt_ms());
+  const path = direct ? L("직접 연결", "Direct") : L("중계", "Relayed");
+  $("stats").textContent = `${rtt}ms · ${frames}fps · ${path}`;
   frames = 0;
 }
 
@@ -389,6 +463,9 @@ function onEvent(e) {
       break;
     case "notice":
       toast(e.text);
+      break;
+    case "rtcAnswer":
+      pc?.setRemoteDescription({ type: "answer", sdp: e.sdp }).catch((x) => DEBUG && console.log("webrtc", x));
       break;
     case "chat":
       toast(LF("메시지: {0}", "Message: {0}", [e.text]), null, null, 8000);

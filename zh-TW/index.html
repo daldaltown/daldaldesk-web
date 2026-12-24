@@ -15,7 +15,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=f928a723b2" rel="stylesheet"/>
+<link href="../assets/style.css?v=0e7ac17d37" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -210,6 +210,24 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="reviews" class="soft" data-reviews-home="" hidden="">
+<div class="wrap">
+<div class="section-head"><h2 id="reviews">使用者評價</h2>
+<p>以下是使用過 daldalDesk 的使用者留下的評價。</p></div>
+<div class="reviews" data-limit="3" data-reviews="">
+<p class="reviews-empty" hidden="">目前還沒有已發布的評價。歡迎留下第一則評價。</p>
+</div>
+<div class="review-actions">
+<a class="btn btn-primary" href="feedback.html#write-review">撰寫評價</a>
+<a class="btn btn-ghost" href="feedback.html#send-feedback">傳送意見</a>
+</div>
+<div class="fb-text" hidden="">
+<p data-msg="anon">匿名</p>
+<p data-msg="summary">{n} 則評價 · 平均 {avg} 分</p>
+<p data-msg="reply">daldalDesk 回覆</p>
+</div>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -222,10 +240,12 @@
 <a href="guide.html">使用指南</a>
 <a href="releases.html">更新記錄檔</a>
 <a href="../app/?lang=zh-TW">網頁控制</a>
+<a href="feedback.html">意見與評價</a>
 <a href="privacy.html">隱私政策</a>
 </nav>
 </div>
 </footer>
+<script defer="" src="../assets/feedback.js?v=36dc5edebc"></script>
 <script>
 // The version shown follows the latest release; the number above is the fallback.
 fetch("https://api.github.com/repos/daldaltown/daldaldesk-web/releases/latest")
