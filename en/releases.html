@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Latest</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>You can now have updates ask before installing. Set Settings → Support → Updates to "Ask before installing": the new version is downloaded and checked, a notice appears, and it waits until you press [Install]. Installing needs Windows administrator approval. The default is still to install automatically.</li>
+<li>The remote computer's log no longer fills with repeated "authentication failed" lines caused by replies from the relay server.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">0.9.25 installer</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Latest</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Web control is much faster. After connecting through a relay server first, the browser and the remote computer are linked directly with WebRTC, so the screen and input travel without the relay. On a direct connection the quality and frame rate limit (30 fps) is lifted too.</li>
 <li>The status display in Web control shows whether the connection is "Direct" or "Relayed". On networks that block direct connections it stays relayed, as before.</li>

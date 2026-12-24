@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>更新記錄檔</h1>
 <p>daldalDesk 各版本的更新記錄檔。已安裝的 daldalDesk 會自動取得新版本（自 0.9.16 起）。所有安裝檔案也可以在 <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub 發佈頁</a>下載。</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>現在可以讓更新在安裝前先詢問。將 設定 → 支援 → 更新 改為「安裝前詢問」後，會先下載並驗證新版本，顯示通知，並等到你按下 [安裝]。安裝需要 Windows 系統管理員確認。預設仍為自動安裝。</li>
+<li>遠端電腦的記錄檔中不再反覆出現由中繼伺服器回應造成的「驗證失敗」紀錄。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">0.9.25 安裝檔案</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>網頁控制速度大幅提升。先透過中繼伺服器連線後，瀏覽器與遠端電腦會以 WebRTC 直接相連，畫面與輸入不再經過中繼。直接連線時，畫質與每秒影格數限制（30fps）也會取消。</li>
 <li>網頁控制的狀態顯示會標示目前連線是「直接連線」還是「中繼」。在封鎖直接連線的網路中，仍會像以前一樣透過中繼連線。</li>

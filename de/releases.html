@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Neueste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Updates können jetzt vor der Installation fragen. Stellen Sie Einstellungen → Support → Updates auf „Vor der Installation fragen": Die neue Version wird geladen und geprüft, ein Hinweis erscheint, und es wird gewartet, bis Sie [Installieren] drücken. Die Installation erfordert eine Windows-Administratorbestätigung. Standard ist weiterhin die automatische Installation.</li>
+<li>Die Protokolldatei des Remotecomputers füllt sich nicht mehr mit wiederholten „Authentifizierung fehlgeschlagen"-Zeilen, die von Antworten des Relay-Servers stammten.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Installationsdatei 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Neueste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Die Websteuerung ist deutlich schneller. Nach der ersten Verbindung über einen Relay-Server werden Browser und Remote-Computer per WebRTC direkt verbunden, sodass Bild und Eingaben ohne Relais übertragen werden. Bei direkter Verbindung entfällt auch die Begrenzung von Qualität und Bildrate (30 fps).</li>
 <li>Die Statusanzeige der Websteuerung zeigt, ob die Verbindung „Direkt“ oder „Über Relais“ läuft. In Netzwerken, die direkte Verbindungen blockieren, bleibt sie wie bisher über das Relais.</li>

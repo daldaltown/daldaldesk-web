@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Notes de version</h1>
 <p>Historique des modifications de chaque version de daldalDesk. daldalDesk installé récupère automatiquement les nouvelles versions (à partir de la 0.9.16). Tous les programmes d'installation sont également disponibles dans les <a href="https://github.com/daldaltown/daldaldesk-web/releases">versions GitHub</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Dernière</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Les mises à jour peuvent désormais demander avant de s'installer. Réglez Paramètres → Assistance → Mises à jour sur « Demander avant d'installer » : la nouvelle version est téléchargée et vérifiée, une notification apparaît, et l'installation attend que vous appuyiez sur [Installer]. L'installation demande une confirmation administrateur Windows. Par défaut, l'installation reste automatique.</li>
+<li>Le journal de l'ordinateur distant ne se remplit plus de lignes « échec d'authentification » répétées, dues aux réponses du serveur relais.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Programme d'installation 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Dernière</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Le contrôle web est beaucoup plus rapide. Après une première connexion via un serveur relais, le navigateur et l'ordinateur distant sont reliés directement par WebRTC : l'écran et les saisies circulent sans passer par le relais. En connexion directe, la limite de qualité et d'images par seconde (30 i/s) est aussi levée.</li>
 <li>L'indicateur d'état du contrôle web montre si la connexion est « Directe » ou « Relayée ». Sur les réseaux qui bloquent les connexions directes, elle reste relayée comme avant.</li>

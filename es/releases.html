@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Novedades de cada versión</h1>
 <p>Novedades de cada versión de daldalDesk. El daldalDesk instalado recibe automáticamente las versiones nuevas (a partir de la 0.9.16). También puede descargar todos los instaladores en <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Última</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Ahora las actualizaciones pueden preguntar antes de instalarse. Cambie Configuración → Soporte → Actualizaciones a «Preguntar antes de instalar»: la versión nueva se descarga y se comprueba, aparece un aviso y espera hasta que pulse [Instalar]. Instalar requiere la confirmación de administrador de Windows. De forma predeterminada se sigue instalando automáticamente.</li>
+<li>El registro del equipo remoto ya no se llena de líneas repetidas de "autenticación fallida" causadas por respuestas del servidor de retransmisión.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Instalador de la 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Última</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>El control web es mucho más rápido. Tras conectarse primero a través de un servidor de retransmisión, el navegador y el equipo remoto se enlazan directamente con WebRTC, de modo que la pantalla y la entrada viajan sin pasar por el servidor. En una conexión directa también desaparece el límite de calidad y de fotogramas (30 fps).</li>
 <li>La indicación de estado del control web muestra si la conexión es "Directa" o "Retransmitida". En redes que bloquean las conexiones directas sigue retransmitida, como antes.</li>

@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Ultima</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Ora gli aggiornamenti possono chiedere prima di installarsi. Imposta Impostazioni → Assistenza → Aggiornamenti su «Chiedi prima di installare»: la nuova versione viene scaricata e verificata, compare un avviso e si attende finché non premi [Installa]. L'installazione richiede la conferma da amministratore di Windows. L'impostazione predefinita resta l'installazione automatica.</li>
+<li>Il registro del computer remoto non si riempie più di righe ripetute di "autenticazione non riuscita" dovute alle risposte del server di inoltro.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Programma di installazione 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Ultima</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Il controllo web è molto più veloce. Dopo una prima connessione tramite un server di inoltro, il browser e il computer remoto vengono collegati direttamente con WebRTC, così schermo e input viaggiano senza inoltro. Con la connessione diretta viene eliminato anche il limite di qualità e di fotogrammi (30 fps).</li>
 <li>L'indicatore di stato del controllo web mostra se la connessione è "Diretta" o "Inoltrata". Sulle reti che bloccano le connessioni dirette resta inoltrata, come prima.</li>

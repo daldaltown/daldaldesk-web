@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Sürüm notları</h1>
 <p>daldalDesk'in sürümlere göre değişiklik notları. Kurulu daldalDesk yeni sürümleri otomatik alır (0.9.16'dan itibaren). Tüm kurulum dosyalarını <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub sürümlerinden</a> de indirebilirsiniz.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">En son</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Güncellemeler artık yüklenmeden önce sorabilir. Ayarlar → Destek → Güncellemeler seçeneğini "Yüklemeden önce sor" yapın: yeni sürüm indirilip denetlenir, bir bildirim görünür ve siz [Yükle] düğmesine basana kadar beklenir. Yükleme için Windows yönetici onayı gerekir. Varsayılan hâlâ otomatik yüklemedir.</li>
+<li>Uzak bilgisayarın günlüğü, aktarma sunucusunun yanıtlarından kaynaklanan tekrarlanan "kimlik doğrulama başarısız" satırlarıyla artık dolmuyor.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">0.9.25 kurulum dosyası</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">En son</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Web kontrolü çok daha hızlı. Önce bir aktarma sunucusu üzerinden bağlandıktan sonra tarayıcı ile uzak bilgisayar WebRTC ile doğrudan birbirine bağlanır; ekran ve girişler aktarma sunucusuna uğramadan iletilir. Doğrudan bağlantıda kalite ve kare hızı sınırı (30 fps) da kalkar.</li>
 <li>Web kontrolünün durum göstergesi, bağlantının "Doğrudan" mı yoksa "Aktarmalı" mı olduğunu gösterir. Doğrudan bağlantıları engelleyen ağlarda bağlantı eskisi gibi aktarmalı kalır.</li>

@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Aktualizacje mogą teraz pytać przed instalacją. Ustaw Ustawienia → Pomoc → Aktualizacje na „Pytaj przed instalacją": nowa wersja zostanie pobrana i sprawdzona, pojawi się powiadomienie, a instalacja poczeka, aż naciśniesz [Zainstaluj]. Instalacja wymaga potwierdzenia administratora Windows. Domyślnie nadal instaluje się automatycznie.</li>
+<li>Dziennik komputera zdalnego nie zapełnia się już powtarzającymi się wpisami „uwierzytelnianie nie powiodło się" wynikającymi z odpowiedzi serwera przekaźnikowego.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Instalator 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Najnowsza</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Sterowanie przez przeglądarkę jest znacznie szybsze. Po pierwszym połączeniu przez serwer przekaźnikowy przeglądarka i komputer zdalny łączą się bezpośrednio przez WebRTC, więc obraz i sterowanie nie przechodzą przez przekaźnik. Przy połączeniu bezpośrednim znika też limit jakości i liczby klatek (30 kl./s).</li>
 <li>Wskaźnik stanu sterowania przez przeglądarkę pokazuje, czy połączenie jest „Bezpośrednio”, czy „Przez przekaźnik”. W sieciach blokujących połączenia bezpośrednie pozostaje ono, jak dotąd, przez przekaźnik.</li>

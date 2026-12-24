@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>更新履歴</h1>
 <p>daldalDesk のバージョンごとの更新履歴です。インストール済みの daldalDesk は、新しいバージョンを自動で受け取ります (0.9.16 以降)。すべてのインストーラーは <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub のリリース</a>からも入手できます。</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>アップデートをインストール前に確認できるようになりました。設定 → サポート → アップデート を「インストール前に確認」にすると、新しいバージョンをダウンロードして確認したあと通知を表示し、[インストール] を押すまで待ちます。インストールには Windows の管理者確認が必要です。既定は従来どおり自動インストールです。</li>
+<li>中継サーバーからの応答がリモートコンピューターのログに「認証失敗」として繰り返し記録されていた問題を整理しました。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">0.9.25 インストーラー</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">最新</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Web コントロールが大幅に速くなりました。まず中継サーバー経由で接続した後、ブラウザーとリモートコンピューターを WebRTC で直接つなぎ、画面と入力が中継なしでやり取りされます。直接接続では画質とフレームレートの制限 (30fps) もなくなります。</li>
 <li>Web コントロールの状態表示に、現在の接続が「直接接続」か「中継」かが表示されます。直接接続がブロックされるネットワークでは、これまでどおり中継で接続されます。</li>

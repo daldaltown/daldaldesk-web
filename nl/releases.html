@@ -30,8 +30,16 @@
 <main class="wrap doc" id="main">
 <h1>Wijzigingslogboek</h1>
 <p>Wijzigingen per daldalDesk-versie. Geïnstalleerde daldalDesk-versies ontvangen nieuwe versies automatisch (vanaf 0.9.16). Alle installatiebestanden zijn ook beschikbaar op <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.25">
+<h2>0.9.25 <span class="tag">Nieuwste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<ul>
+<li>Updates kunnen nu vragen voordat ze installeren. Zet Instellingen → Ondersteuning → Updates op "Vragen voor installeren": de nieuwe versie wordt gedownload en gecontroleerd, er verschijnt een melding en er wordt gewacht tot u op [Installeren] drukt. Installeren vraagt om Windows-beheerdersbevestiging. Standaard blijft automatisch installeren.</li>
+<li>Het logbestand van de externe computer loopt niet meer vol met herhaalde regels "authenticatie mislukt" door antwoorden van de relayserver.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.25">Installatiebestand 0.9.25</a></p>
+</section>
 <section class="release" id="v0.9.24">
-<h2>0.9.24 <span class="tag">Nieuwste</span> <time datetime="2026-12-24">2026-12-24</time></h2>
+<h2>0.9.24 <time datetime="2026-12-24">2026-12-24</time></h2>
 <ul>
 <li>Bediening via het web is veel sneller. Na een eerste verbinding via een relayserver worden de browser en de externe computer rechtstreeks met WebRTC verbonden, zodat beeld en invoer niet meer via de relay gaan. Bij een directe verbinding vervalt ook de limiet voor kwaliteit en framerate (30 fps).</li>
 <li>De statusweergave van bediening via het web toont of de verbinding "Direct" is of "Via relay" loopt. Op netwerken die directe verbindingen blokkeren, blijft de verbinding zoals voorheen via de relay lopen.</li>
