@@ -265,6 +265,10 @@ const QUALITY = {
   quality: { fps: 60, kbps: 20000 },
 };
 
+// The chosen quality. Until one is chosen the smoothest: the computer lowers it by itself
+// on a slow path.
+const quality = () => QUALITY[store.get("quality", "quality")] || QUALITY.quality;
+
 let S = null; // the open WebSession
 let target = null; // the computer being shown
 let display = 0; // the host display being shown
@@ -327,6 +331,7 @@ async function startSession(c) {
     if (no !== sessionNo) { s.close(); return; }
     S = s;
     sessionSince = Date.now();
+    showDisplay(display); // with the chosen quality
   } catch (x) {
     if (no !== sessionNo) return;
     S = null;
@@ -514,7 +519,7 @@ function onEvent(e) {
       addCursorShape(e);
       break;
     case "clipboard":
-      toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("이 기기에 복사", "Copy to this device"), () => navigator.clipboard?.writeText(e.text));
+      toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("현재 기기에 복사", "Copy to this device"), () => navigator.clipboard?.writeText(e.text));
       break;
     case "notice":
       toast(e.text);
@@ -1010,7 +1015,7 @@ $("quality-menu").addEventListener("click", (e) => {
   $("quality-menu").hidePopover();
 });
 function markQuality() {
-  const cur = store.get("quality", "");
+  const cur = store.get("quality", "quality");
   document.querySelectorAll("#quality-menu [data-q]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.q === cur)));
 }
 markQuality();
@@ -1133,7 +1138,7 @@ function tabSend(m) { try { tabChannel()?.postMessage(m); } catch { /* closed */
 // Shows display `d` in this tab, keeping the other tabs' displays coming.
 function showDisplay(d) {
   if (FOLLOWER) {
-    const q = QUALITY[store.get("quality", "balanced")];
+    const q = quality();
     S?.stream(d, q.fps, q.kbps);
     return;
   }
@@ -1142,14 +1147,14 @@ function showDisplay(d) {
     restream();
     return;
   }
-  const q = QUALITY[store.get("quality", "balanced")];
+  const q = quality();
   S?.stream(d, q.fps, q.kbps);
 }
 
 // Asks the computer for this tab's display and those of the visible tabs.
 function restream() {
   if (!S || FOLLOWER) return;
-  const q = QUALITY[store.get("quality", "balanced")];
+  const q = quality();
   const want = [];
   if (document.visibilityState === "visible" || !tabs.size) want.push(display);
   for (const f of tabs.values()) if (f.visible && !want.includes(f.display)) want.push(f.display);
