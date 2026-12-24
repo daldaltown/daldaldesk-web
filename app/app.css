@@ -178,3 +178,7 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
 .toast[hidden] { display: none; }
 .toast button { flex: 0 0 auto; border: 0; border-radius: 8px; padding: 6px 10px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
 .tb[hidden] { display: none; }
+/* Full-screen button: corners point out to enter, in to leave. */
+#tb-full .fs-out { display: none; }
+#tb-full.on .fs-in { display: none; }
+#tb-full.on .fs-out { display: inline; }

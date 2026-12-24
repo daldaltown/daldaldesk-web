@@ -414,7 +414,7 @@ function endSession(text) {
 
 function leave() {
   endSession();
-  if (document.fullscreenElement) document.exitFullscreen?.();
+  if (fsElement()) exitFullscreen();
   $("session").hidden = true;
   document.body.classList.remove("in-session");
   setStatus("");
@@ -940,13 +940,6 @@ $("more-menu").addEventListener("click", async (e) => {
   if (!b) return;
   $("more-menu").hidePopover();
   switch (b.dataset.act) {
-    case "fullscreen":
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else {
-        await $("session").requestFullscreen?.().catch(() => {});
-        navigator.keyboard?.lock?.().catch(() => {});
-      }
-      break;
     case "sas":
       S?.sas();
       break;
@@ -965,6 +958,50 @@ $("more-menu").addEventListener("click", async (e) => {
       break;
   }
 });
+
+// ---------- Full screen (toolbar button) ----------
+// iPhone Safari cannot put a page element in full screen: the button is hidden there.
+const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+const fsSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const coarse = matchMedia("(pointer: coarse)").matches;
+async function enterFullscreen() {
+  const el = $("session");
+  try {
+    if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: "hide" });
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else throw new Error("unsupported");
+  } catch {
+    toast(L("이 브라우저에서는 전체 화면으로 바꿀 수 없습니다.", "This browser cannot switch to full screen."));
+    return;
+  }
+  // Keeps Esc, Alt+Tab and the like for the remote computer where the browser allows it.
+  navigator.keyboard?.lock?.().catch(() => {});
+  toast(coarse
+    ? L("전체 화면입니다. 도구 막대의 단추로 나갑니다.", "Full screen. Use the toolbar button to leave.")
+    : L("전체 화면입니다. Esc 키를 길게 누르거나 도구 막대의 단추로 나갑니다.", "Full screen. Hold Esc or use the toolbar button to leave."));
+  clearTimeout(dimTimer);
+  dimTimer = setTimeout(() => $("toolbar").classList.add("dim"), 2500);
+}
+async function exitFullscreen() {
+  navigator.keyboard?.unlock?.();
+  try {
+    if (document.exitFullscreen) await document.exitFullscreen();
+    else document.webkitExitFullscreen?.();
+  } catch { /* already left */ }
+}
+function markFullscreen() {
+  const on = !!fsElement();
+  const b = $("tb-full");
+  b.setAttribute("aria-pressed", String(on));
+  const label = on ? L("전체 화면 끝내기", "Exit full screen") : L("전체 화면", "Full screen");
+  b.setAttribute("aria-label", label);
+  b.title = label;
+  b.classList.toggle("on", on);
+}
+$("tb-full").hidden = !fsSupported();
+$("tb-full").addEventListener("click", () => (fsElement() ? exitFullscreen() : enterFullscreen()));
+document.addEventListener("fullscreenchange", markFullscreen);
+document.addEventListener("webkitfullscreenchange", markFullscreen);
 
 // Fade the toolbar while the screen is used, so it covers less.
 let dimTimer = 0;

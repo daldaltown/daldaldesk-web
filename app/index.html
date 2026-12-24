@@ -127,6 +127,7 @@
     <button type="button" class="tb" id="tb-mode" aria-label="터치 방식" data-en-label="Touch mode" title="터치 방식"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.8a5 5 0 0 1-3.9-1.9L4 15.5a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg></button>
     <button type="button" class="tb" id="tb-monitor" aria-label="모니터" data-en-label="Monitors" title="모니터" popovertarget="monitor-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></button>
     <button type="button" class="tb" id="tb-quality" aria-label="화질" data-en-label="Quality" title="화질" popovertarget="quality-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button type="button" class="tb" id="tb-full" aria-label="전체 화면" data-en-label="Full screen" title="전체 화면" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
     <button type="button" class="tb" id="tb-more" aria-label="더 보기" data-en-label="More" title="더 보기" popovertarget="more-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg></button>
     <span class="tb-stats" id="stats" aria-live="off"></span>
     <button type="button" class="tb tb-end" id="tb-end" aria-label="연결 종료" data-en-label="Disconnect" title="연결 종료"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -139,7 +140,6 @@
     <button type="button" data-q="quality" data-en="Quality&lt;small&gt;Sharp on fast Wi-Fi&lt;/small&gt;">화질 우선<small>빠른 Wi-Fi에서 선명합니다</small></button>
   </div>
   <div popover id="more-menu" class="menu" aria-label="더 보기" data-en-label="More">
-    <button type="button" data-act="fullscreen" data-en="Full screen">전체 화면</button>
     <button type="button" data-act="sas" data-en="Send Ctrl+Alt+Del">Ctrl+Alt+Del 보내기</button>
     <button type="button" data-act="paste" data-en="Send clipboard&lt;small&gt;Text copied on this device, to the remote computer&lt;/small&gt;">클립보드 보내기<small>이 기기에서 복사한 글자를 원격 컴퓨터로</small></button>
     <button type="button" data-act="fit" data-en="Fit to screen">화면 맞춤</button>
