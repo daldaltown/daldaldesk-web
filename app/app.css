@@ -147,7 +147,9 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
 }
 .menu button small { display: block; color: #aab4c8; font-size: .78rem; margin-top: 2px; }
 .menu button:hover, .menu button:focus-visible { background: rgba(255,255,255,.1); outline: none; }
-.menu button[aria-checked="true"]::after { content: "✓"; float: right; color: #8fb0ff; }
+/* Centred on the right, whether the entry has one line or two. */
+.menu button[aria-checked] { position: relative; padding-right: 34px; }
+.menu button[aria-checked="true"]::after { content: "✓"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #8fb0ff; }
 
 .keys {
   position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; overflow-x: auto;
