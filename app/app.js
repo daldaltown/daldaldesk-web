@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=93e496ef60";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=84f387fd45";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -498,6 +498,10 @@ function showStats() {
 const DEBUG = params.has("debug");
 function onEvent(e) {
   if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
+  if (performance.now() < quietUntil && (e.type === "notice" || (e.type === "filesSaved" && !e.count))) {
+    quietUntil = 0;
+    return;
+  }
   if (tabs.size || e.type === "cursorShape") relay(e);
   switch (e.type) {
     case "waiting":
@@ -527,11 +531,23 @@ function onEvent(e) {
     case "clipboard":
       remoteCopied({ text: e.text });
       break;
+    case "clipboardImage":
+      remoteCopied({ png: e.png });
+      break;
+    case "clipboardFiles":
+      remoteFiles(e);
+      break;
+    case "filesSaved":
+      filesSaved(e);
+      break;
     case "done":
       pasteDone(e.token);
       break;
     case "notice":
-      toast(e.text);
+      noticeAt = performance.now();
+      // (Such as: no files are copied there.)
+      if (fetching?.empty) fetching.stop = true, S.stop_fetching?.();
+      toast(e.text, null, null, 6000);
       break;
     case "rtcAnswer":
       pc?.setRemoteDescription({ type: "answer", sdp: e.sdp }).catch((x) => DEBUG && console.log("webrtc", x));
@@ -1189,31 +1205,39 @@ function pumpKeys() {
 
 /** Puts `q.load` on the remote clipboard; `q`'s keys follow when it is there. */
 function putRemote(q) {
-  const { text } = q.load;
-  const size = bytes(text);
+  const { text, png } = q.load;
+  const size = png ? png.length : bytes(text);
   q.load = null;
-  if (size > MAX_TEXT) {
+  if (!png && size > MAX_TEXT) {
     q.keys = [];
     toast(L("글자가 너무 많아 붙여 넣지 못했습니다. 1MB까지 보낼 수 있습니다.", "The text is too long to paste. Up to 1 MB can be sent."));
     pumpKeys();
     return;
   }
   q.token = 1 + Math.floor(Math.random() * 0xfffffffe);
-  S.clipboard_then(text, q.token, hostText === text);
-  hostText = text;
+  if (png) S.clipboard_image_then(png, q.token);
+  else {
+    S.clipboard_then(text, q.token, hostText === text);
+    hostText = text;
+  }
   sentAt = performance.now();
-  remote = { text, fresh: false, changed: false };
+  remote = { ...NOTHING, text: text ?? null };
+  const drop = () => {
+    // Pasting now would paste something else.
+    clearTimeout(q.timer);
+    q.token = 0;
+    q.keys = [];
+    hostText = lastPasted = null;
+    remote = NOTHING;
+    pumpKeys();
+  };
   q.timer = setTimeout(() => {
-    toast(L("붙여 넣는 중입니다…", "Pasting…"));
+    toast(L("붙여 넣는 중입니다…", "Pasting…"), L("취소", "Cancel"), () => q.token && drop(), 60000);
+    q.slow = true;
     q.timer = setTimeout(() => {
-      // Pasting now would paste something else.
-      q.token = 0;
-      q.keys = [];
-      hostText = null;
-      remote = NOTHING;
+      drop();
       toast(L("원격 컴퓨터가 응답하지 않아 붙여 넣지 못했습니다. 다시 시도하십시오.", "The remote computer did not respond, so nothing was pasted. Please try again."));
-      pumpKeys();
-    }, 6000 + size / 50);
+    }, 6000 + size / 200);
   }, 1000);
 }
 
@@ -1222,24 +1246,42 @@ function pasteDone(token) {
   if (!token || q?.token !== token) return;
   clearTimeout(q.timer);
   q.token = 0;
+  if (q.slow) $("toast").hidden = true;
   pumpKeys();
 }
 
 // The remote clipboard as far as this page knows. This device's clipboard does not
 // have what is there: `fresh`, it changed while this page was in use; `changed`, it did
 // since our last paste.
-const NOTHING = { text: null, fresh: false, changed: false };
+// It is a `text`, `files` we sent (their key), or something else.
+const NOTHING = { text: null, files: null, fresh: false, changed: false };
 let remote = NOTHING;
 let hostText = null; // the last text either side sent: the computer skips it if sent again
 let sentAt = -1e9;
-let lastPasted = null; // this device's clipboard at the last paste
+let lastPasted = null; // this device's clipboard at the last paste (its key)
 let copiedAt = -1e9; // when Ctrl+C was last pressed in the remote screen
 
-/** Whether pasting should take this device's text, or what the remote computer has. */
-function localIsNewer(text) {
-  if (remote.text !== null && plain(text) === plain(remote.text)) return false; // the same: keeps its formatting
+/** This device's clipboard, from a paste event: { text }, { image } or { files }, and a
+ *  `key` to know it by; or null. */
+function pastedHere(d) {
+  const text = d?.getData("text/plain") || "";
+  const files = [...(d?.files || [])];
+  // A copied picture comes as a file the browser just made up. Office programs add one to
+  // their text; Finder adds the names as text to files.
+  const picture = files.length === 1 && /^image\//.test(files[0].type) && /^image\.\w+$/.test(files[0].name)
+    && Math.abs(Date.now() - files[0].lastModified) < 10000;
+  if (files.length && !picture) return { files, key: `files ${files.map((f) => [f.name, f.size, f.lastModified]).join("|")}` };
+  if (text) return { text, key: `text ${text}` };
+  if (picture) return { image: files[0], key: `image ${files[0].type} ${files[0].size}` };
+  return null;
+}
+
+/** Whether pasting should take this device's clipboard, or what the remote computer has. */
+function localIsNewer(c) {
+  if (c.text && remote.text !== null && plain(c.text) === plain(remote.text)) return false; // the same: keeps its formatting
+  if (c.files && remote.files === c.key) return false;
   if (remote.fresh || performance.now() - copiedAt < 1500 + 2 * roundTrip()) return false;
-  return !(remote.changed && text === lastPasted);
+  return !(remote.changed && c.key === lastPasted);
 }
 
 let refocus = null; // puts the focus back after the paste event
@@ -1265,22 +1307,73 @@ addEventListener("paste", (e) => {
   if (!S || $("session").hidden) return;
   e.preventDefault();
   refocus?.();
-  const text = e.clipboardData?.getData("text/plain") || "";
-  const q = keyQueue.find((x) => x.waiting);
+  const c = pastedHere(e.clipboardData);
+  let q = keyQueue.find((x) => x.waiting && x.timer);
   if (!q) {
     // The browser's own Paste (its menu, a long press). Not a paste event that comes after
     // the keys went without it.
-    if (text && performance.now() - missedAt > 3000) queuePaste(CTRL_V, { text });
-    return;
-  }
-  clearTimeout(q.timer);
-  q.waiting = false;
-  if (text && localIsNewer(text)) {
-    q.load = { text };
-    lastPasted = text;
-  }
-  pumpKeys();
+    if (!c || performance.now() - missedAt < 3000) return;
+    q = queuePaste(CTRL_V, null, true);
+  } else if (c && !localIsNewer(c)) return pasteLocal(q, null);
+  if (c?.files) c.dropped = dropped(e.clipboardData); // only readable during the event
+  pasteLocal(q, c);
 });
+
+/** Pastes this device's `c` (see pastedHere) in the place of `q`; null: only the keys. */
+async function pasteLocal(q, c) {
+  clearTimeout(q.timer);
+  q.timer = 0;
+  if (c) lastPasted = c.key;
+  if (c?.files) {
+    // The computer presses Ctrl+V itself when the files are there.
+    q.keys = [];
+    sendDropped(c.dropped, PASTE, c.key);
+  } else if (c?.image) {
+    const png = await asPng(c.image).catch(() => null);
+    if (png && png.length <= MAX_PNG && pngPixels(png) <= MAX_PIXELS) q.load = { png };
+    else {
+      q.keys = [];
+      if (png) {
+        toast(LF("그림이 너무 커서 바로 붙여 넣을 수 없습니다. {0}까지 붙여 넣을 수 있습니다.", "The picture is too large to paste directly. Pictures of up to {0} can be pasted.", [sizeText(MAX_PNG)]),
+          L("파일로 보내기", "Send as a file"), () => sendFiles([{ file: new Blob([png], { type: "image/png" }), path: "image.png" }], 0), 10000);
+      } else toast(L("그림을 읽지 못해 붙여 넣지 못했습니다.", "The picture could not be read, so it was not pasted."));
+    }
+  } else if (c) q.load = { text: c.text };
+  q.waiting = false;
+  pumpKeys();
+}
+
+/** This device's clipboard for the menu's Paste: it asks for permission where needed. */
+async function readClipboard() {
+  if (!navigator.clipboard.read) {
+    const text = await navigator.clipboard.readText();
+    return text ? { text, key: `text ${text}` } : null;
+  }
+  const items = await navigator.clipboard.read();
+  for (const type of ["text/plain", "image/png"]) {
+    const item = items.find((i) => i.types.includes(type));
+    if (!item) continue;
+    const b = await item.getType(type);
+    if (type === "image/png") return { image: b, key: `image ${type} ${b.size}` };
+    const text = await b.text();
+    if (text) return { text, key: `text ${text}` };
+  }
+  return null;
+}
+
+const MAX_PNG = 8 * 1024 * 1024; // messages to the computer wait behind it
+const MAX_PIXELS = 33177600; // the computer ignores more
+const pngPixels = (b) => { const v = new DataView(b.buffer, b.byteOffset); return v.getUint32(16) * v.getUint32(20); };
+async function asPng(blob) {
+  if (blob.type !== "image/png") {
+    const b = await createImageBitmap(blob);
+    const c = document.createElement("canvas");
+    c.width = b.width; c.height = b.height;
+    c.getContext("2d").drawImage(b, 0, 0);
+    blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
+  }
+  return new Uint8Array(await blob.arrayBuffer());
+}
 
 // Ctrl+C in the remote screen: what it copied comes a moment later. Browsers without a
 // permission for it (Safari, Firefox) let a page write to the clipboard only right after a
@@ -1314,16 +1407,18 @@ let offered = null; // shown with a button, as the page was not in use when it c
 /** Something was copied on the remote computer: put it on this device's clipboard too. */
 async function remoteCopied(c) {
   // The computer may tell us of the text we just gave it.
-  if (performance.now() - sentAt < 3000 && (c.text === " " || (remote.text !== null && plain(c.text) === plain(remote.text)))) return;
+  if (c.text !== undefined && performance.now() - sentAt < 3000 && (c.text === " " || (remote.text !== null && plain(c.text) === plain(remote.text)))) return;
   const inUse = document.hasFocus() && document.visibilityState === "visible";
-  remote = { text: c.text, fresh: inUse, changed: true };
-  hostText = c.text;
+  remote = { ...NOTHING, text: c.text ?? null, fresh: inUse, changed: true };
+  if (c.png) c.png = new Blob([c.png], { type: "image/png" });
+  else hostText = c.text;
   copiedAt = -1e9;
   owed = null;
   offered = c;
   // Only while the remote screen is in use: this device's clipboard may have moved on.
   if (!inUse) return offerCopy();
   try {
+    if (c.png) promised?.drop();
     await (promised ? promised.fill(c.text) : writeLocal(c));
     wrote(c);
   } catch {
@@ -1333,19 +1428,25 @@ async function remoteCopied(c) {
   }
 }
 
-const writeLocal = async (c) => navigator.clipboard.writeText(c.text);
+const writeLocal = async (c) => c.png
+  ? navigator.clipboard.write([new ClipboardItem({ "image/png": c.png })])
+  : navigator.clipboard.writeText(c.text);
 
 function wrote(c) {
   if (offered !== c) return;
   owed = offered = null;
   remote.fresh = remote.changed = false; // both have it: another text here is newer
-  toast(L("원격 컴퓨터에서 복사한 글자를 현재 기기에도 복사했습니다.", "The text copied on the remote computer is now on this device too."), null, null, 1800);
+  toast(c.png
+    ? L("원격 컴퓨터에서 복사한 그림을 현재 기기에도 복사했습니다.", "The picture copied on the remote computer is now on this device too.")
+    : L("원격 컴퓨터에서 복사한 글자를 현재 기기에도 복사했습니다.", "The text copied on the remote computer is now on this device too."), null, null, 1800);
 }
 
 function offerCopy() {
   const c = offered;
   if (!c) return;
-  toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("현재 기기에 복사", "Copy to this device"), () => writeLocal(c).then(() => wrote(c), copyFailed), 8000);
+  toast(c.png
+    ? L("원격 컴퓨터에서 그림을 복사했습니다.", "A picture was copied on the remote computer.")
+    : L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("현재 기기에 복사", "Copy to this device"), () => writeLocal(c).then(() => wrote(c), copyFailed), 8000);
 }
 function copyFailed() {
   toast(L("현재 기기의 클립보드에 넣지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not write to this device's clipboard. Allow clipboard access in the browser."));
@@ -1370,7 +1471,354 @@ function forgetClipboard() {
   owed = offered = hostText = lastPasted = null;
   remote = NOTHING;
   command = null;
+  for (const t of transfers) t.stop = true;
+  transfers.length = 0;
+  fetching = null;
+  showTransfers([]);
+  $("drop-hint").hidden = true;
 }
+
+// ----- Files -----
+// To the remote computer: dropped on its screen or pasted (the computer pastes them there
+// when they have come), or picked in the menu (they go to its folder of received files).
+// From it: a browser cannot put files on the clipboard for other programs, so files copied
+// there are downloaded. They go piece by piece over the connection, never whole in memory.
+const PASTE = 0x80000000, DROP = 0x40000000, SETTLED = 0x10000000; // as in peerdesk_core::file_clip
+const MB = 1024 * 1024;
+const MAX_SEND = 4096 * MB, MAX_SEND_FILES = 5000;
+const MAX_FETCH = (matchMedia("(pointer: coarse)").matches ? 300 : 1024) * MB; // kept by the browser until saved
+const PIECE = MB / 4;
+
+let noticeAt = -1e9; // when the computer last told something
+let quietUntil = 0; // sending was cancelled: that the computer got no files is no news
+const transfers = []; // under way, one each way: { id, title, done, total, stop, saved }
+let fetching = null;
+let nextTransfer = 1 + Math.floor(Math.random() * 0xffffff);
+
+function sizeText(n) {
+  const units = ["B", "KB", "MB", "GB"];
+  let i = 0;
+  while (n >= 1000 && i < 3) { n /= 1024; i++; }
+  return `${n < 10 && i ? n.toFixed(1).replace(/\.0$/, "") : Math.round(n)} ${units[i]}`;
+}
+
+/** A message for the user, in whichever tab of ours they are. */
+function say(text, ms = 8000) {
+  toast(text, null, null, ms);
+  if (tabs.size) tabSend({ t: "say", text, ms });
+}
+
+/** What a drop or paste carries, to be called during its event: folders are read later. */
+function dropped(d) {
+  const out = [];
+  for (const i of d?.items || []) {
+    if (i.kind !== "file") continue;
+    const entry = i.webkitGetAsEntry?.();
+    out.push(entry?.isDirectory ? { entry } : { file: i.getAsFile() });
+  }
+  return out;
+}
+
+async function walk(entry, path, out) {
+  if (out.length > MAX_SEND_FILES) return;
+  if (entry.isFile) {
+    out.push({ file: await new Promise((ok, no) => entry.file(ok, no)), path });
+    return;
+  }
+  const reader = entry.createReader();
+  for (;;) {
+    // (Browsers hand out a folder 100 entries at a time.)
+    const some = await new Promise((ok, no) => reader.readEntries(ok, no));
+    if (!some.length) return;
+    for (const e of some) await walk(e, `${path}/${e.name}`, out);
+  }
+}
+
+async function sendDropped(list, kind, key) {
+  const files = [];
+  try {
+    for (const d of list) {
+      if (d.entry) await walk(d.entry, d.entry.name, files);
+      else if (d.file) files.push({ file: d.file, path: d.file.name });
+    }
+  } catch {
+    toast(L("폴더를 읽지 못해 보내지 않았습니다.", "The folder could not be read, so nothing was sent."));
+    return;
+  }
+  sendFiles(files, kind, key);
+}
+
+async function sendFiles(files, kind, key = null) {
+  if (!S) return;
+  if (!files.length) return toast(L("보낼 파일이 없습니다.", "There are no files to send."));
+  const total = files.reduce((n, f) => n + f.file.size, 0);
+  if (total > MAX_SEND || files.length > MAX_SEND_FILES) {
+    return toast(LF("한 번에 {0}, 파일 {1}개까지 보낼 수 있습니다.", "Up to {0} and {1} files can be sent at once.", [sizeText(MAX_SEND), MAX_SEND_FILES]), null, null, 8000);
+  }
+  if (FOLLOWER) return tabSend({ t: "files", from: S.from, files, kind });
+  if (transfers.some((t) => t.up)) return say(L("다른 파일을 보내는 중입니다. 끝난 뒤 다시 보내 주십시오.", "Other files are being sent. Send these when they are done."));
+  const s = S;
+  // The top bits say what the files are for.
+  const id = ((nextTransfer++ & 0x0fffffff) | SETTLED | kind) >>> 0;
+  const title = files.length === 1
+    ? LF("'{0}' 보내는 중", "Sending '{0}'", [files[0].path])
+    : LF("파일 {0}개 보내는 중", "Sending {0} files", [files.length]);
+  const t = { id, up: true, title, done: 0, total, stop: false, count: files.length };
+  transfers.push(t);
+  drawTransfers(true);
+  const started = performance.now();
+  let out = null, why = "", now = "";
+  try {
+    for (let i = 0; i < files.length && !t.stop; i++) {
+      const { file, path } = files[i];
+      now = path;
+      out = await s.send_file(id, i, files.length, path.normalize("NFC"), file.size);
+      for (let at = 0; at < file.size && !t.stop; at += PIECE) {
+        let piece;
+        try { piece = new Uint8Array(await file.slice(at, at + PIECE).arrayBuffer()); } catch { why = "read"; throw new Error("read"); }
+        if (t.stop) break;
+        await out.write(piece);
+        t.done += piece.length;
+        drawTransfers();
+      }
+      if (t.stop) break;
+      if (!(await out.finish())) { why = "refused"; throw new Error("refused"); }
+      out.free();
+      out = null;
+    }
+  } catch (x) {
+    if (DEBUG) console.log("send", x);
+    why ||= "refused";
+  }
+  if (out) { try { out.cancel(); out.free(); } catch { /* closed */ } }
+  const cancelled = t.stop;
+  endTransfer(t);
+  if (S !== s) return; // the end of the session is shown
+  if (cancelled) return say(L("파일 보내기를 취소했습니다.", "Sending was cancelled."), 4000);
+  if (why === "read") return say(LF("'{0}'을(를) 읽지 못해 보내기를 중단했습니다.", "'{0}' could not be read, so sending stopped.", [now]));
+  if (why) {
+    // The computer usually says why itself.
+    setTimeout(() => {
+      if (noticeAt < started) say(LF("원격 컴퓨터가 '{0}'을(를) 저장하지 못했습니다. 디스크 공간과 로그인 상태를 확인하십시오.", "The remote computer could not save '{0}'. Check its disk space and that someone is signed in.", [now]));
+    }, 1000);
+    return;
+  }
+  // Pasting the same again needs no second transfer.
+  if (kind) remote = { ...NOTHING, files: key };
+}
+
+function filesSaved(e) {
+  say(e.count
+    ? LF("파일 {0}개를 원격 컴퓨터에 저장했습니다.\n{1}", "Files saved on the remote computer: {0}\n{1}", [e.count, e.folder])
+    : L("원격 컴퓨터가 파일을 저장하지 못했습니다.", "The remote computer could not save the files."), 10000);
+}
+
+// Files copied on the remote computer.
+function remoteFiles(e) {
+  remote = { ...NOTHING, fresh: document.hasFocus(), changed: true };
+  copiedAt = -1e9;
+  owed = offered = null;
+  promised?.drop();
+  if (e.bytes > MAX_FETCH) {
+    toast(LF("원격 컴퓨터에서 복사한 파일이 {0}입니다. 웹에서는 {1}까지 내려받을 수 있으므로 달달데스크 앱을 사용하십시오.", "The files copied on the remote computer are {0}. Web control can download up to {1}; use the daldalDesk app for these.", [sizeText(e.bytes), sizeText(MAX_FETCH)]), null, null, 10000);
+    return;
+  }
+  toast(LF("원격 컴퓨터에서 파일 {0}개({1})를 복사했습니다. 브라우저는 파일을 현재 기기의 클립보드에 넣을 수 없어 내려받기로 가져옵니다.", "Files copied on the remote computer: {0} ({1}). A browser cannot put files on this device's clipboard, so they are downloaded instead.", [e.count, sizeText(e.bytes)]),
+    L("내려받기", "Download"), () => fetchFiles(), 15000);
+}
+
+/** Downloads the files copied on the remote computer; for the tab `to`, or this one. */
+async function fetchFiles(to = null) {
+  if (!S) return;
+  if (FOLLOWER) return tabSend({ t: "fetch", from: S.from });
+  if (fetching) return say(L("파일을 이미 받는 중입니다.", "Files are already being received."), 4000);
+  const s = S;
+  const t = fetching = { id: 0, title: L("원격 컴퓨터의 파일을 받는 중", "Receiving files from the remote computer"), done: 0, total: 0, stop: false, empty: true };
+  transfers.push(t);
+  drawTransfers(true);
+  // Ends the wait for a file that does not come.
+  let timer = 0;
+  const waitFor = (ms) => { clearTimeout(timer); timer = setTimeout(() => s.stop_fetching(), ms); };
+  const got = [];
+  let count = 0, transfer = null, why = "", files = null;
+  try {
+    files = await s.fetch_copied_files();
+    waitFor(30000);
+    for (let f; (f = await files.next());) {
+      clearTimeout(timer);
+      try {
+        if (t.stop) break;
+        transfer ??= f.transfer();
+        if (f.transfer() !== transfer) continue;
+        t.empty = false;
+        count = f.count();
+        t.total += f.size();
+        if (t.total > MAX_FETCH) { why = "size"; break; }
+        t.title = count === 1 ? LF("'{0}' 받는 중", "Receiving '{0}'", [f.path()]) : LF("파일 받는 중 ({0}/{1})", "Receiving files ({0} of {1})", [f.index() + 1, count]);
+        drawTransfers();
+        const file = { path: f.path(), size: f.size(), crc: 0xffffffff, parts: [] };
+        let held = [], heldSize = 0;
+        for (let piece; !t.stop && (piece = await f.read());) {
+          if (count > 1) file.crc = crc32(file.crc, piece);
+          held.push(piece);
+          heldSize += piece.length;
+          // The browser may keep a Blob on the disk.
+          if (heldSize >= 8 * MB) { file.parts.push(new Blob(held)); held = []; heldSize = 0; }
+          t.done += piece.length;
+          drawTransfers();
+        }
+        if (t.stop) break;
+        file.parts.push(...held);
+        got.push(file);
+        if (f.index() + 1 >= count) break;
+      } finally {
+        f.free();
+      }
+      waitFor(15000);
+    }
+  } catch (x) {
+    if (DEBUG) console.log("receive", x);
+    why ||= "broken";
+  }
+  clearTimeout(timer);
+  try { s.stop_fetching(); files?.free(); } catch { /* closed */ }
+  const { stop, empty } = t;
+  if (fetching === t) fetching = null;
+  endTransfer(t);
+  if (S !== s) return;
+  if (stop) return empty ? undefined : say(L("파일 받기를 취소했습니다.", "Receiving was cancelled."), 4000);
+  if (why === "size") return say(LF("파일이 {0}보다 커서 받지 않았습니다. 달달데스크 앱을 사용하십시오.", "The files are larger than {0}, so they were not received. Use the daldalDesk app.", [sizeText(MAX_FETCH)]));
+  if (why || !got.length) return say(L("원격 컴퓨터에서 파일을 받지 못했습니다. 다시 시도하십시오.", "The files could not be received from the remote computer. Please try again."));
+  const one = count === 1;
+  const blob = one ? new Blob(got[0].parts) : zip(got);
+  const name = one ? got[0].path.split("/").pop() : `daldalDesk ${new Date().toLocaleString("sv").replace(/:/g, "-")}.zip`;
+  if (to) tabSend({ t: "save", to, blob, name });
+  else saveBlob(blob, name);
+  const missing = count - got.length;
+  say(missing > 0
+    ? LF("'{0}'(으)로 내려받았습니다. 파일 {1}개는 원격 컴퓨터에서 읽지 못했습니다.", "Downloaded as '{0}'. Files that could not be read on the remote computer: {1}", [name, missing])
+    : LF("'{0}'(으)로 내려받았습니다. 브라우저의 다운로드 폴더에서 확인하십시오.", "Downloaded as '{0}'. Look in the browser's downloads folder.", [name]));
+}
+
+function saveBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n;
+});
+function crc32(c, b) {
+  for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return c;
+}
+
+/** Several files as one ZIP, not compressed: { path, size, crc, parts } each. */
+function zip(files) {
+  const d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const out = [], list = [];
+  let at = 0, listSize = 0;
+  for (const f of files) {
+    const name = new TextEncoder().encode(f.path);
+    // From "version needed" to "extra length": the same in both headers. 0x800: UTF-8 name.
+    const common = [[20, 2], [0x800, 2], [0, 2], [time, 2], [date, 2], [~f.crc >>> 0, 4], [f.size, 4], [f.size, 4], [name.length, 2], [0, 2]];
+    out.push(record([[0x04034b50, 4], ...common]), name, ...f.parts);
+    list.push(record([[0x02014b50, 4], [20, 2], ...common, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]]), name);
+    at += 30 + name.length + f.size;
+    listSize += 46 + name.length;
+  }
+  const end = record([[0x06054b50, 4], [0, 4], [files.length, 2], [files.length, 2], [listSize, 4], [at, 4], [0, 2]]);
+  return new Blob([...out, ...list, end], { type: "application/zip" });
+}
+function record(fields) {
+  const v = new DataView(new ArrayBuffer(fields.reduce((n, [, size]) => n + size, 0)));
+  let at = 0;
+  for (const [x, size] of fields) {
+    size === 2 ? v.setUint16(at, x, true) : v.setUint32(at, x, true);
+    at += size;
+  }
+  return v;
+}
+
+// What is under way, above the toast; the same in every tab of the session.
+let drawnAt = 0;
+function drawTransfers(now = false) {
+  if (!now && performance.now() - drawnAt < 200) return;
+  drawnAt = performance.now();
+  const rows = transfers.map(({ id, title, done, total }) => ({ id, title, done, total }));
+  showTransfers(rows);
+  if (tabs.size) tabSend({ t: "transfers", rows });
+}
+function endTransfer(t) {
+  const i = transfers.indexOf(t);
+  if (i >= 0) transfers.splice(i, 1);
+  drawTransfers(true);
+}
+function cancelTransfer(id) {
+  if (FOLLOWER) return tabSend({ t: "cancel", from: S?.from, id });
+  const t = transfers.find((x) => x.id === id);
+  if (!t) return;
+  t.stop = true;
+  if (t === fetching) S?.stop_fetching();
+  else quietUntil = performance.now() + 5000;
+}
+function showTransfers(rows) {
+  const box = $("transfers");
+  box.hidden = !rows.length;
+  rows.forEach((r, i) => {
+    let el = box.children[i];
+    if (!el) {
+      el = document.createElement("div");
+      el.innerHTML = '<label></label><progress max="1"></progress><small></small><button type="button"></button>';
+      el.querySelector("label").htmlFor = el.querySelector("progress").id = `transfer-${i}`;
+      const b = el.querySelector("button");
+      b.textContent = L("취소", "Cancel");
+      b.addEventListener("click", () => cancelTransfer(el.transfer));
+      box.append(el);
+    }
+    el.transfer = r.id;
+    el.querySelector("label").textContent = r.title;
+    const p = el.querySelector("progress");
+    if (r.total) p.value = r.done / r.total;
+    else p.removeAttribute("value");
+    el.querySelector("small").textContent = r.total ? `${sizeText(r.done)} / ${sizeText(r.total)}` : "";
+  });
+  while (box.children.length > rows.length) box.lastChild.remove();
+}
+
+// Dropping on the remote screen. Files dropped beside it must not open in the page's place.
+const hasFiles = (e) => !$("session").hidden && !!e.dataTransfer?.types?.includes("Files");
+addEventListener("dragover", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = S ? "copy" : "none";
+  if (!S) return;
+  $("drop-hint").hidden = false;
+  queueMove(toRemote(e.clientX, e.clientY)); // they go into the folder window under the mouse
+});
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("drop-hint").hidden = true; });
+addEventListener("drop", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  $("drop-hint").hidden = true;
+  if (!S) return;
+  sendMove(toRemote(e.clientX, e.clientY));
+  sendDropped(dropped(e.dataTransfer), PASTE | DROP);
+});
+
+$("file-input").addEventListener("change", (e) => {
+  const files = [...e.target.files].map((file) => ({ file, path: file.name }));
+  e.target.value = "";
+  if (files.length) sendFiles(files, 0);
+});
 
 $("keys").addEventListener("pointerdown", (e) => e.preventDefault()); // keep the phone keyboard open
 $("keys").addEventListener("click", (e) => {
@@ -1410,12 +1858,19 @@ $("more-menu").addEventListener("click", async (e) => {
       break;
     case "paste":
       try {
-        const t = await navigator.clipboard.readText();
-        if (t && S) queuePaste(CTRL_V, { text: t });
-        else if (S) toast(L("현재 기기에서 복사한 것 중 붙여 넣을 내용이 없습니다.", "Nothing to paste was copied on this device."));
+        const c = await readClipboard();
+        if (!S) break;
+        if (c) pasteLocal(queuePaste(CTRL_V, null, true), c);
+        else toast(L("현재 기기에서 복사한 것 중 붙여 넣을 내용이 없습니다.", "Nothing to paste was copied on this device."));
       } catch {
         toast(L("클립보드를 읽지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not read the clipboard. Allow clipboard access in the browser."));
       }
+      break;
+    case "send":
+      $("file-input").click();
+      break;
+    case "fetch":
+      fetchFiles();
       break;
     case "fit":
       view.zoom = 1;
@@ -1568,6 +2023,9 @@ function relay(e) {
       break;
     case "cursor":
     case "clipboard":
+    case "clipboardImage":
+    case "clipboardFiles":
+    case "notice":
     case "done":
       tabSend({ t: "ev", e });
       break;
@@ -1587,7 +2045,7 @@ function relay(e) {
 }
 
 // Leader: what the other tabs ask for.
-const TAB_CALLS = new Set(["mouse_move", "mouse_button", "wheel", "key", "release_all", "clipboard_then", "sas", "chat"]);
+const TAB_CALLS = new Set(["mouse_move", "mouse_button", "wheel", "key", "release_all", "clipboard_then", "clipboard_image_then", "sas", "chat"]);
 function fromFollower(m) {
   if (!m || typeof m.from !== "string") return;
   const f = tabs.get(m.from);
@@ -1618,9 +2076,18 @@ function fromFollower(m) {
       if (m.name === "clipboard_then") {
         m.args[2] = hostText === m.args[0]; // this tab knows what the others sent
         hostText = m.args[0];
-        remote = { text: hostText, fresh: false, changed: false };
-      }
+        remote = { ...NOTHING, text: hostText };
+      } else if (m.name === "clipboard_image_then") remote = NOTHING;
       S[m.name](...m.args);
+      break;
+    case "files":
+      if (f && S && Array.isArray(m.files)) sendFiles(m.files.filter((x) => x?.file instanceof Blob && typeof x.path === "string"), m.kind >>> 0);
+      break;
+    case "fetch":
+      if (f && S) fetchFiles(m.from);
+      break;
+    case "cancel":
+      if (f) cancelTransfer(m.id);
       break;
     case "bye":
       if (tabs.delete(m.from)) restream();
@@ -1658,6 +2125,7 @@ function tabSession() {
     key: (code, down) => { tabSend({ t: "call", from, name: "key", args: [code, down] }); return !!code && code !== "Unidentified"; },
     release_all: call("release_all"),
     clipboard_then: call("clipboard_then"),
+    clipboard_image_then: call("clipboard_image_then"),
     sas: call("sas"),
     chat: call("chat"),
     request_keyframe: (d) => tabSend({ t: "key", from, display: d }),
@@ -1716,6 +2184,15 @@ function fromLeader(m) {
     case "stats":
       lastStats = m.text || "";
       break;
+    case "transfers":
+      showTransfers(m.rows);
+      break;
+    case "say":
+      toast(m.text, null, null, m.ms);
+      break;
+    case "save":
+      saveBlob(m.blob, m.name);
+      break;
     case "reset":
       // The first tab is connected again; a tab of another computer stays as it is.
       if (m.host && m.host !== joinTab.host) break;
@@ -1751,7 +2228,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=93e496ef60", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=84f387fd45", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();

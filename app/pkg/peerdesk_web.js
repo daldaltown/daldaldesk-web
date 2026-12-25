@@ -110,6 +110,155 @@ export class IntoUnderlyingSource {
 if (Symbol.dispose) IntoUnderlyingSource.prototype[Symbol.dispose] = IntoUnderlyingSource.prototype.free;
 
 /**
+ * A file from the computer. Freeing it before its end refuses the rest of it.
+ */
+export class WebFileIn {
+    static __wrap(ptr) {
+        const obj = Object.create(WebFileIn.prototype);
+        obj.__wbg_ptr = ptr;
+        WebFileInFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WebFileInFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_webfilein_free(ptr, 0);
+    }
+    /**
+     * @returns {number}
+     */
+    count() {
+        const ret = wasm.webfilein_count(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * @returns {number}
+     */
+    index() {
+        const ret = wasm.webfilein_index(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * @returns {string}
+     */
+    path() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.webfilein_path(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * The next piece, or undefined at the end.
+     * @returns {Promise<Uint8Array | undefined>}
+     */
+    read() {
+        const ret = wasm.webfilein_read(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    size() {
+        const ret = wasm.webfilein_size(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    transfer() {
+        const ret = wasm.webfilein_transfer(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+}
+if (Symbol.dispose) WebFileIn.prototype[Symbol.dispose] = WebFileIn.prototype.free;
+
+/**
+ * A file on its way to the computer.
+ */
+export class WebFileOut {
+    static __wrap(ptr) {
+        const obj = Object.create(WebFileOut.prototype);
+        obj.__wbg_ptr = ptr;
+        WebFileOutFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WebFileOutFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_webfileout_free(ptr, 0);
+    }
+    cancel() {
+        wasm.webfileout_cancel(this.__wbg_ptr);
+    }
+    /**
+     * Resolves once the computer has read it all; false if it gave up on the file.
+     * @returns {Promise<boolean>}
+     */
+    finish() {
+        const ret = wasm.webfileout_finish(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @param {Uint8Array | number[]} data
+     * @returns {Promise<void>}
+     */
+    write(data) {
+        const ptr0 = passArray8ToWasm0(data, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.webfileout_write(this.__wbg_ptr, ptr0, len0);
+        return ret;
+    }
+}
+if (Symbol.dispose) WebFileOut.prototype[Symbol.dispose] = WebFileOut.prototype.free;
+
+/**
+ * The files the computer is sending. Freeing it refuses the rest.
+ */
+export class WebFiles {
+    static __wrap(ptr) {
+        const obj = Object.create(WebFiles.prototype);
+        obj.__wbg_ptr = ptr;
+        WebFilesFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        WebFilesFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_webfiles_free(ptr, 0);
+    }
+    /**
+     * The next file, or undefined when the connection ended.
+     * @returns {Promise<WebFileIn | undefined>}
+     */
+    next() {
+        const ret = wasm.webfiles_next(this.__wbg_ptr);
+        return ret;
+    }
+}
+if (Symbol.dispose) WebFiles.prototype[Symbol.dispose] = WebFiles.prototype.free;
+
+/**
  * An open connection, as the page holds it.
  */
 export class WebSession {
@@ -147,6 +296,17 @@ export class WebSession {
         wasm.websession_clipboard(this.__wbg_ptr, ptr0, len0);
     }
     /**
+     * The same with a picture (PNG).
+     * @param {Uint8Array | number[]} png
+     * @param {number} token
+     */
+    clipboard_image_then(png, token) {
+        const val2 = +token;
+        const ptr0 = passArray8ToWasm0(png, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.websession_clipboard_image_then(this.__wbg_ptr, ptr0, len0, val2);
+    }
+    /**
      * Puts text on the computer's clipboard; the event `done` with `token` says that it
      * is there. With `again`, also when the computer thinks it has this text already: it
      * skips a text it was sent last, even if files or a picture were copied since.
@@ -163,6 +323,14 @@ export class WebSession {
     }
     close() {
         wasm.websession_close(this.__wbg_ptr);
+    }
+    /**
+     * Asks for the files copied (Ctrl+C) on the computer.
+     * @returns {Promise<WebFiles>}
+     */
+    fetch_copied_files() {
+        const ret = wasm.websession_fetch_copied_files(this.__wbg_ptr);
+        return ret;
     }
     /**
      * `code` is KeyboardEvent.code. Returns false for a key daldalDesk cannot send.
@@ -248,6 +416,32 @@ export class WebSession {
      */
     sas() {
         wasm.websession_sas(this.__wbg_ptr);
+    }
+    /**
+     * Starts sending file `index` of the `count` of `transfer`, whose top bits say what
+     * for (see `peerdesk_core::file_clip`).
+     * @param {number} transfer
+     * @param {number} index
+     * @param {number} count
+     * @param {string} path
+     * @param {number} size
+     * @returns {Promise<WebFileOut>}
+     */
+    send_file(transfer, index, count, path, size) {
+        const val2 = +transfer;
+        const val3 = +index;
+        const val4 = +count;
+        const val5 = +size;
+        const ptr0 = passStringToWasm0(path, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.websession_send_file(this.__wbg_ptr, val2, val3, val4, ptr0, len0, val5);
+        return ret;
+    }
+    /**
+     * No more of them: a waiting `next` resolves to undefined.
+     */
+    stop_fetching() {
+        wasm.websession_stop_fetching(this.__wbg_ptr);
     }
     /**
      * Shows this display, at most this frame rate and bit rate.
@@ -935,47 +1129,59 @@ function __wbg_get_imports() {
             const ret = arg0.wasClean;
             return ret;
         },
+        __wbg_webfilein_new: function(arg0) {
+            const ret = WebFileIn.__wrap(arg0);
+            return ret;
+        },
+        __wbg_webfileout_new: function(arg0) {
+            const ret = WebFileOut.__wrap(arg0);
+            return ret;
+        },
+        __wbg_webfiles_new: function(arg0) {
+            const ret = WebFiles.__wrap(arg0);
+            return ret;
+        },
         __wbg_websession_new: function(arg0) {
             const ret = WebSession.__wrap(arg0);
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1965, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2037, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke___wasm_bindgen_b24a03359e675b8a___JsValue______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3553, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3625, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke___wasm_bindgen_b24a03359e675b8a___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_b24a03359e675b8a___JsError___true_);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("CloseEvent")], shim_idx: 625, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("CloseEvent")], shim_idx: 697, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke___web_sys_c976f84c86a3982b___features__gen_CloseEvent__CloseEvent______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MessageEvent")], shim_idx: 2476, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MessageEvent")], shim_idx: 2548, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke___web_sys_c976f84c86a3982b___features__gen_MessageEvent__MessageEvent______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000005: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 1924, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 1996, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke_______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000006: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 2126, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 2198, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke_______true__1_);
             return ret;
         },
         __wbindgen_generic_0000000000000007: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 2128, ret: Unit, inner_ret: Some(Unit) }, mutable: false }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 2200, ret: Unit, inner_ret: Some(Unit) }, mutable: false }) -> Externref`.
             const ret = makeClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke_______true__2_);
             return ret;
         },
         __wbindgen_generic_0000000000000008: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 3537, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 3609, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke_______true__3_);
             return ret;
         },
@@ -1074,6 +1280,15 @@ const IntoUnderlyingSinkFinalization = (typeof FinalizationRegistry === 'undefin
 const IntoUnderlyingSourceFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_intounderlyingsource_free(ptr, 1));
+const WebFileInFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_webfilein_free(ptr, 1));
+const WebFileOutFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_webfileout_free(ptr, 1));
+const WebFilesFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_webfiles_free(ptr, 1));
 const WebSessionFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_websession_free(ptr, 1));
