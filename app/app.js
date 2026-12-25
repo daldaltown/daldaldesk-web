@@ -718,6 +718,7 @@ let theirs = true; // the remote mouse is not where ours put it (or ours was not
 let lastSent = null; // where our input last put the remote mouse, 0..1
 let ours = { x: -1, y: -1, t: 0, held: false }; // our mouse on this page
 let shapeCss = "default"; // kept until the next shape is ready, so nothing flickers
+let lastShape; // the same for the drawn one: shapes may come later than positions wearing them
 
 // The remote program hides its mouse (while typing, in a video): a dot, so ours is not lost.
 const DOT = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><circle cx="4.5" cy="4.5" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>')}") 4 4, default`;
@@ -799,7 +800,7 @@ function resetPointer() {
   theirs = true;
   lastSent = null;
   cursor = NO_CURSOR;
-  $("cursor").shape = undefined;
+  $("cursor").shape = lastShape = undefined;
   shapeCss = "default";
   $("cursor").hidden = true;
   stage.want = stage.style.cursor = "";
@@ -807,7 +808,7 @@ function resetPointer() {
 
 function drawCursor() {
   const el = $("cursor");
-  const shape = cursors.get(cursor.shape);
+  const shape = lastShape = cursors.get(cursor.shape) || lastShape;
   const here = cursor.display === display && !!frameW;
   const drawable = here && cursor.visible && !!shape && !shape.blank;
   if (drawable && mode === "touchpad") { pad.x = cursor.x / 65535; pad.y = cursor.y / 65535; }
@@ -820,10 +821,10 @@ function drawCursor() {
 
   el.hidden = !drawn;
   if (!drawn) return;
-  if (el.shape !== cursor.shape) {
+  if (el.shape !== shape) {
     el.width = shape.width; el.height = shape.height;
     el.getContext("2d").drawImage(shape, 0, 0);
-    el.shape = cursor.shape;
+    el.shape = shape;
   }
   const x = (cursor.x / 65535) * frameW - shape.hotX;
   const y = (cursor.y / 65535) * frameH - shape.hotY;
