@@ -76,7 +76,7 @@
 <li class="feature">
 <div class="ico"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="8" fill="none" r="4" stroke="currentColor" stroke-width="2"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></div>
 <h3>Google 계정으로 자동 등록</h3>
-<p>같은 계정으로 로그인한 컴퓨터는 서로를 자동으로 등록합니다. 주소나 접속 코드를 외울 필요가 없습니다.</p>
+<p>같은 계정으로 로그인한 컴퓨터는 서로를 자동으로 등록합니다. 주소나 연결 코드를 외울 필요가 없습니다.</p>
 </li>
 <li class="feature">
 <div class="ico"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="2"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"></path></svg></div>
@@ -157,7 +157,7 @@
 <div class="dl main">
 <span class="tag">권장</span>
 <h3>Windows</h3>
-<p>Windows 10(2004 이상)·11, 64비트. 설치 프로그램 하나로 원격 제어와 원격 접속을 모두 지원합니다.</p>
+<p>Windows 10(2004 이상)·11, 64비트. 설치 프로그램 하나로 원격 제어와 원격 연결을 모두 지원합니다.</p>
 <a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/latest/download/daldalDesk-Setup.exe">설치 파일 받기</a>
 <p class="ver">버전 <span id="latest-version">0.9.23</span> · <a href="releases.html">변경 내역</a></p>
 </div>
@@ -194,18 +194,40 @@
 <table class="compare">
 <thead><tr><th scope="col">서비스</th><th scope="col">개인 사용</th><th scope="col">업무 사용</th><th scope="col">원격으로 받는 쪽</th><th scope="col">외부에서 연결</th><th scope="col">로그인</th><th scope="col">중계 서버</th><th scope="col">특징</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>달달데스크</b></th><td>무료</td><td>무료</td><td>Windows 10·11<br/>(Mac 준비 중)</td><td>포트 설정 없이 연결</td><td>Google 계정 또는 코드</td><td>직접 연결 우선, 막히면 해외 공개 중계(국내 전용 중계는 문의)</td><td>내 컴퓨터끼리 무료로, 연결이 끝나면 자동 잠금·원격 화면 가리기·접속하는 쪽 해상도에 맞춘 가상 모니터</td></tr>
+<tr class="ours"><th scope="row"><b>달달데스크</b></th><td>무료</td><td>무료</td><td>Windows 10·11<br/>(Mac 준비 중)</td><td>포트 설정 없이 연결</td><td>Google 계정 또는 코드</td><td>직접 연결 우선, 막히면 해외 공개 중계(국내 전용 중계는 문의)</td><td>내 컴퓨터끼리 무료로, 연결이 끝나면 자동 잠금·원격 화면 가리기·연결하는 쪽 해상도에 맞춘 가상 모니터</td></tr>
 <tr><th scope="row">Windows 원격 데스크톱</th><td>Windows에 포함</td><td>Windows에 포함</td><td>Windows Pro·Enterprise·Education</td><td>VPN이나 포트 포워딩 필요</td><td>Windows 계정</td><td>없음(직접 연결)</td><td>Windows 기본 기능, 같은 네트워크에서 쓰기 좋음</td></tr>
 <tr><th scope="row">Chrome 원격 데스크톱</th><td>무료</td><td>무료</td><td>Windows·Mac·Linux</td><td>포트 설정 없이 연결</td><td>Google 계정</td><td>직접 연결 우선, 막히면 Google 중계</td><td>설치가 간단하고 브라우저로 사용</td></tr>
 <tr><th scope="row">TeamViewer</th><td>비상업적 용도 무료</td><td>유료 구독</td><td>Windows·Mac·Linux</td><td>포트 설정 없이 연결</td><td>TeamViewer ID 또는 계정</td><td>직접 연결 우선, 막히면 자사 중계</td><td>기업 원격 지원·관리 기능이 풍부함</td></tr>
 <tr><th scope="row">AnyDesk</th><td>비상업적 용도 무료</td><td>유료 구독</td><td>Windows·Mac·Linux</td><td>포트 설정 없이 연결</td><td>AnyDesk ID</td><td>직접 연결 우선, 막히면 자사 중계</td><td>여러 기기를 지원하는 원격 지원</td></tr>
 <tr><th scope="row">RustDesk</th><td>무료(오픈 소스)</td><td>직접 운영하는 서버는 무료, 관리 기능은 유료</td><td>Windows·Mac·Linux</td><td>포트 설정 없이 연결</td><td>RustDesk ID</td><td>직접 연결 우선, 막히면 공개 서버나 직접 운영하는 서버</td><td>직접 서버를 운영해 데이터를 통제할 수 있음</td></tr>
-<tr><th scope="row">Parsec</th><td>비상업적 용도 무료</td><td>유료 구독</td><td>Windows·Mac</td><td>포트 설정 없이 연결</td><td>Parsec 계정</td><td>직접 연결 우선, 중계 서버는 Enterprise 요금제에서 제공</td><td>게임과 그래픽 작업에 맞춘 낮은 지연</td></tr>
-<tr><th scope="row">Splashtop</th><td>비상업적 용도, 같은 네트워크에서만 무료</td><td>유료 구독</td><td>Windows·Mac·Linux</td><td>유료 구독 필요</td><td>Splashtop 계정</td><td>공개 자료로 확인하지 못함</td><td>기업 원격 접속·지원</td></tr>
+<tr><th scope="row">Parsec</th><td>비상업적 용도 무료</td><td>유료 구독</td><td>Windows·Mac</td><td>대부분 포트 설정 없이 연결, 실패하면 공유기 설정 필요</td><td>Parsec 계정</td><td>직접 연결 우선, 중계 서버는 Enterprise 요금제에서 제공</td><td>게임과 그래픽 작업에 맞춘 낮은 지연</td></tr>
+<tr><th scope="row">Splashtop</th><td>비상업적 용도, 같은 네트워크에서만 무료</td><td>유료 구독</td><td>Windows·Mac·Linux</td><td>유료 구독 필요</td><td>Splashtop 계정</td><td>같은 네트워크에서는 직접 연결, 그 밖에는 자사 중계</td><td>기업 원격 연결·지원</td></tr>
+<tr><th scope="row">StarDesk</th><td>기본 기능 무료, 고급 기능은 유료 구독</td><td>공개 자료로 확인하지 못함</td><td>Windows·Mac</td><td>공개 자료로 확인하지 못함</td><td>StarDesk 계정 또는 기기 코드</td><td>공개 자료로 확인하지 못함</td><td>게임패드 지원, 120·144fps는 유료</td></tr>
 </tbody>
 </table>
 </div>
 <p class="fineprint">2026년 12월에 확인한 공개 자료(각 서비스의 안내와 외부 리뷰)를 요약한 것입니다. 요금과 기능은 바뀔 수 있으니 정확한 내용은 각 서비스에서 확인하십시오. 각 이름은 해당 회사의 상표입니다.</p>
+<details class="sources">
+<summary>비교에 참고한 자료 보기</summary>
+<ul data-keep="">
+<li><b>Windows Remote Desktop</b>: <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access" rel="noopener">Supported editions</a>, <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-outside-access" rel="noopener">Access from outside your network</a></li>
+<li><b>Chrome Remote Desktop</b>: <a href="https://support.google.com/chrome/answer/1649523" rel="noopener">Help</a>, <a href="https://support.google.com/chrome/a/answer/16364503?hl=en" rel="noopener">Network guide</a></li>
+<li><b>TeamViewer</b>: <a href="https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-classic/licensing/personal-use/for-personal-use/" rel="noopener">Personal use</a>, <a href="https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/security/security-statement/" rel="noopener">Security statement</a></li>
+<li><b>AnyDesk</b>: <a href="https://anydesk.com/en/pricing" rel="noopener">Pricing</a>, <a href="https://support.anydesk.com/docs/settings" rel="noopener">Client settings</a>, <a href="https://support.anydesk.com/docs/connect-to-a-remote-client" rel="noopener">Platforms</a></li>
+<li><b>RustDesk</b>: <a href="https://rustdesk.com/pricing/" rel="noopener">Pricing</a>, <a href="https://rustdesk.com/docs/en/self-host/" rel="noopener">Self-host</a></li>
+<li><b>Parsec</b>: <a href="https://parsec.app/pricing" rel="noopener">Pricing</a>, <a href="https://support.parsec.app/hc/en-us/articles/32381913636244-Error-Codes-6023-and-6024-Unable-to-Negotiate-a-Successful-Connection-Home-Networks" rel="noopener">Connection errors 6023 and 6024</a></li>
+<li><b>Splashtop</b>: <a href="https://www.splashtop.com/products/personal" rel="noopener">Personal</a>, <a href="https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/115001811966-What-Are-the-Firewall-Exceptions-and-IP-addresses-of-Splashtop-Servers-Services" rel="noopener">Servers and firewall</a></li>
+<li><b>StarDesk</b>: <a href="https://www.stardesk.net/pricing" rel="noopener">Pricing</a>, <a href="https://apps.apple.com/gb/app/stardesk-remote-desktop/id6751540294" rel="noopener">App Store</a>, <a href="https://www.stardesk.net/blog/how-to-use-stardesk.html" rel="noopener">User guide</a></li>
+<li><b>HP Anyware</b>: <a href="https://anyware.hp.com/hp-anyware-end-of-life" rel="noopener">End-of-life announcement</a>, <a href="https://anyware.hp.com/hp-anyware-eol-faq" rel="noopener">End-of-life FAQ</a></li>
+<li><b>Steam Remote Play</b>: <a href="https://help.steampowered.com/faqs/view/0689-74B8-92AC-10F2" rel="noopener">FAQ</a></li>
+<li><b>Moonlight</b>: <a href="https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide" rel="noopener">Setup guide</a></li>
+</ul>
+</details>
+<h3 class="limits-title">이런 용도라면</h3>
+<ul class="limits">
+<li><b>게임용 휴대기기(UMPC)로 원격 게임</b><span>달달데스크는 게임패드 입력을 보내지 못해 게임패드로 하는 게임에는 맞지 않습니다. 이때는 게임패드를 지원하는 Steam Remote Play, Moonlight, Parsec, StarDesk를 살펴보십시오. 키보드와 마우스로 하는 게임에는 쓸 수 있지만, 중계로 연결되면 느릴 수 있습니다.</span></li>
+<li><b>HP Anyware를 쓰던 경우</b><span>HP는 2026년 5월 7일에 신규 고객 판매를 끝냈고, 기존 고객의 갱신은 2027년 10월 31일까지 받는다고 안내합니다. 워크스테이션용 대안으로는 HP Z Remote Graphics Software(RGS)를 안내합니다. 달달데스크에는 기업용 관리 기능이 없어 그대로 대신하기는 어렵습니다.</span></li>
+</ul>
 <h3 class="limits-title">현재 한계</h3>
 <p class="limits-lead">달달데스크는 아직 정식 출시 전(0.9 버전)입니다. 지금 시점의 한계는 다음과 같습니다.</p>
 <ul class="limits">
@@ -216,7 +238,7 @@
 <li><b>게임패드 미지원</b><span>키보드와 마우스만 전달합니다.</span></li>
 <li><b>H.264 압축만 지원</b><span>4K처럼 큰 화면이나 움직임이 많은 화면은 대역폭이 많이 필요합니다. HEVC·AV1은 아직 지원하지 않습니다.</span></li>
 <li><b>코드 서명 인증서 준비 중</b><span>처음 설치할 때 "Windows의 PC 보호" 창이 뜹니다.</span></li>
-<li><b>기업용 관리 기능 없음</b><span>관리자 화면, 사용자·권한 관리, 서버에 보관되는 접속 기록이 없습니다. 연결 기록은 각 컴퓨터에만 남습니다.</span></li>
+<li><b>기업용 관리 기능 없음</b><span>관리자 화면, 사용자·권한 관리, 서버에 보관되는 연결 기록이 없습니다. 연결 기록은 각 컴퓨터에만 남습니다.</span></li>
 <li><b>지원 방식</b><span>무료 서비스라 문의는 이메일로 받으며, 답변 시간은 보장하지 않습니다.</span></li>
 </ul>
 <p class="fineprint">기업에서 쓰시거나 국내 전용 중계 서버, 관리 기능 같은 유료 서비스가 필요하시면 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 문의해 주십시오.</p>
@@ -240,7 +262,7 @@
 </details>
 <details name="faq">
 <summary>중계로 연결되면 느려집니까?</summary>
-<p>그럴 수 있습니다. 지금 쓰는 공개 중계 서버는 무료로 운영되는 해외 서버이고 속도 제한이 있어, 화면과 입력이 해외를 거쳐 오가는 만큼 지연이 늘고 사용량이 많으면 화질이 낮아질 수 있습니다. 직접 연결에서는 중계 서버를 거치지 않으므로 영향이 없습니다.</p>
+<p>그럴 수 있습니다. 지금 쓰는 공개 중계 서버는 무료로 운영되는 해외 서버이고 속도 제한이 있어, 화면과 입력이 해외를 거쳐 오가는 만큼 지연이 늘고 사용량이 많으면 화질이 낮아질 수 있습니다. 직접 연결되면 화면과 입력이 중계 서버를 거치지 않으므로 이렇게 느려지지 않습니다. 다만 처음 서로를 찾아 연결할 때는 공개 서버의 도움을 받으므로, 그 서버에 장애가 있으면 새로 연결하지 못할 수 있습니다.</p>
 <p>기업에서 사내 방화벽 때문에 중계 연결이 많거나 유료 서비스로 더 안정적인 연결이 필요하시면, 국내 전용 중계 서버를 마련해 드릴 수 있습니다. <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 문의해 주십시오.</p>
 </details>
 <details name="faq">
