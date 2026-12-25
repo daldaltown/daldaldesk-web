@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=b8e5c40493";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=7573deb86c";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -279,7 +279,8 @@ let frames = 0;
 let statsTimer = 0, wakeLock = null;
 const view = { zoom: 1, x: 0, y: 0, fit: 1 };
 const cursors = new Map(); // shape id -> canvas
-let cursor = { display: 0, x: 0, y: 0, visible: false, shape: 0 };
+const NO_CURSOR = { display: -1, x: 0, y: 0, visible: false, shape: 0 }; // none reported yet
+let cursor = NO_CURSOR;
 let mode = store.get("touchMode", "direct"); // "direct" or "touchpad"
 const pad = { x: 0.5, y: 0.5 }; // touchpad pointer, 0..1
 
@@ -466,7 +467,7 @@ function endSession(text) {
   hideKeyboard();
   // Nothing of the remote screen stays behind the message, on the next try or in the title.
   ctx.clearRect(0, 0, screen.width, screen.height);
-  $("cursor").hidden = true;
+  resetPointer();
   document.title = PAGE_TITLE;
   if (text) setStatus(text, true);
 }
@@ -513,6 +514,9 @@ function onEvent(e) {
       onFrame(e);
       break;
     case "cursor":
+      // The mouse having left another monitor says nothing about where it is now.
+      if (e.display !== display && !e.visible) break;
+      noteTheirMove(e);
       cursor = e;
       drawCursor();
       break;
@@ -676,6 +680,7 @@ function clampView() {
 function apply() {
   $("screen-wrap").style.transform = `translate(${view.x}px, ${view.y}px) scale(${scale()})`;
   $("session").classList.toggle("pixelated", scale() >= 2);
+  drawCursor();
 }
 
 function zoomAt(cx, cy, zoom) {
@@ -700,24 +705,121 @@ function toRemote(cx, cy) {
 }
 
 function sendMove(p) {
+  lastSent = p;
   S?.mouse_move(display, Math.round(p.x * 65535), Math.round(p.y * 65535));
 }
 
 // ----- Cursor -----
+// Only one pointer is ever shown. With a mouse it is the browser's own, wearing the remote
+// shape: it does not lag. The remote one is drawn on the picture when there is no such
+// pointer (touch) or when somebody at the remote computer moves the mouse.
+let lastInput = matchMedia("(hover: hover) and (pointer: fine)").matches ? "mouse" : "touch";
+let theirs = true; // the remote mouse is not where ours put it (or ours was not used yet)
+let lastSent = null; // where our input last put the remote mouse, 0..1
+let ours = { x: -1, y: -1, t: 0, held: false }; // our mouse on this page
+let shapeCss = "default"; // kept until the next shape is ready, so nothing flickers
+
+// The remote program hides its mouse (while typing, in a video): a dot, so ours is not lost.
+const DOT = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><circle cx="4.5" cy="4.5" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>')}") 4 4, default`;
+
 function addCursorShape(e) {
   const c = document.createElement("canvas");
   c.width = e.width; c.height = e.height;
   c.getContext("2d").putImageData(new ImageData(e.rgba, e.width, e.height), 0, 0);
   c.hotX = e.hotX; c.hotY = e.hotY;
+  c.blank = true;
+  for (let i = 3; i < e.rgba.length; i += 4) if (e.rgba[i] > 8) { c.blank = false; break; }
+  // Decoded ahead of its use, so changing to it does not flash another pointer.
+  c.png = new Image();
+  c.png.src = c.toDataURL();
+  c.png.decode().then(() => { c.ready = true; drawCursor(); }, () => {});
   cursors.set(e.id, c);
   if (cursors.size > 64) cursors.delete(cursors.keys().next().value);
   drawCursor();
 }
 
+/** The remote shape as a CSS cursor, worked out once per size (this runs on every move). */
+function cssCursor(shape) {
+  const s = Math.min(1, scale());
+  if (shape.cssAt !== s) { shape.cssAt = s; shape.css = makeCssCursor(shape, s); }
+  return shape.css;
+}
+
+function makeCssCursor(shape, s) {
+  // As large as on the picture, but never smaller than usual, and within the 128 px that
+  // browsers accept. Denser pixels than that stay sharp on high-resolution screens.
+  const w = Math.max(shape.width, shape.height);
+  const size = Math.min(128, Math.max(Math.min(w, 32), w * s));
+  const dense = Math.round((w / size) * 100) / 100;
+  const hot = `${Math.round(shape.hotX / dense)} ${Math.round(shape.hotY / dense)}, default`;
+  if (dense === 1) return `url("${shape.png.src}") ${hot}`;
+  for (const f of ["image-set", "-webkit-image-set"]) {
+    const css = `${f}(url("${shape.png.src}") ${dense}x) ${hot}`;
+    if (CSS.supports("cursor", css)) return css;
+  }
+  return w <= 128 ? `url("${shape.png.src}") ${shape.hotX} ${shape.hotY}, default` : "default";
+}
+
+/** Somebody at the remote computer moved the mouse: it left the place we put it. */
+function noteTheirMove(e) {
+  if (theirs || !e.visible || e.display !== display) return;
+  if (cursor.display === e.display && cursor.x === e.x && cursor.y === e.y) return;
+  // Our own moves come back this much later at most.
+  const rtt = FOLLOWER ? parseInt(lastStats, 10) || 0 : direct && directRtt ? directRtt : S?.rtt_ms() || 0;
+  if (performance.now() - ours.t < Math.max(700, rtt * 2 + 300)) return;
+  // (Some computers report the corner of the shape instead of its tip.)
+  const shape = cursors.get(e.shape);
+  const off = (a, b, size, hot) => Math.abs(a / 65535 - b) * size > (hot || 0) + 4;
+  theirs = !lastSent || off(e.x, lastSent.x, frameW, shape?.hotX) || off(e.y, lastSent.y, frameH, shape?.hotY);
+}
+
+/** Notes which device is used, and that our mouse took over. */
+function notePointer(e) {
+  if (!S) return;
+  lastInput = e.pointerType || "mouse";
+  if (lastInput !== "touch") {
+    // Browsers also report a mouse that stands still while the page changes under it.
+    if (e.type === "pointerdown" || e.clientX !== ours.x || e.clientY !== ours.y) {
+      theirs = false;
+      ours.t = performance.now();
+    }
+    ours.x = e.clientX; ours.y = e.clientY;
+    ours.held = e.buttons > 0;
+  }
+  drawCursor();
+}
+
+/** Our mouse is on the picture (a drag counts beyond its edge too), not beside it. */
+function onPicture() {
+  const s = scale(), x = ours.x - view.x, y = ours.y - view.y;
+  return ours.held || (x >= 0 && y >= 0 && x < frameW * s && y < frameH * s);
+}
+
+function resetPointer() {
+  theirs = true;
+  lastSent = null;
+  cursor = NO_CURSOR;
+  $("cursor").shape = undefined;
+  shapeCss = "default";
+  $("cursor").hidden = true;
+  stage.want = stage.style.cursor = "";
+}
+
 function drawCursor() {
   const el = $("cursor");
   const shape = cursors.get(cursor.shape);
-  if (!cursor.visible || cursor.display !== display || !shape || !frameW) { el.hidden = true; return; }
+  const here = cursor.display === display && !!frameW;
+  const drawable = here && cursor.visible && !!shape && !shape.blank;
+  if (drawable && mode === "touchpad") { pad.x = cursor.x / 65535; pad.y = cursor.y / 65535; }
+  const drawn = drawable && (lastInput !== "mouse" || theirs);
+
+  if (drawable && shape.ready) shapeCss = cssCursor(shape);
+  const own = !here ? "default" : !cursor.visible || shape?.blank ? DOT : shapeCss;
+  const css = !S || !frameW || !onPicture() ? "" : drawn ? "none" : own;
+  if (stage.want !== css) { stage.want = css; stage.style.cursor = css; }
+
+  el.hidden = !drawn;
+  if (!drawn) return;
   if (el.shape !== cursor.shape) {
     el.width = shape.width; el.height = shape.height;
     el.getContext("2d").drawImage(shape, 0, 0);
@@ -728,12 +830,11 @@ function drawCursor() {
   // The cursor keeps its own size however far the screen is zoomed.
   const k = Math.max(1, 1 / scale());
   el.style.transform = `translate(${x}px, ${y}px) scale(${Math.min(k, 3)})`;
-  el.hidden = false;
-  if (mode === "touchpad") { pad.x = cursor.x / 65535; pad.y = cursor.y / 65535; }
 }
 
 // ----- Mouse (computers with a mouse) -----
 const stage = $("stage");
+for (const t of ["pointerdown", "pointermove", "pointerup", "pointerenter"]) stage.addEventListener(t, notePointer);
 let pendingMove = null;
 function queueMove(p) {
   if (!pendingMove) requestAnimationFrame(() => { sendMove(pendingMove); pendingMove = null; });
@@ -839,7 +940,6 @@ stage.addEventListener("pointermove", (e) => {
       view.y = mid.y - (gesture.mid.y - gesture.vy) * (s1 / s0);
       clampView();
       apply();
-      drawCursor();
     } else {
       gesture.acc += t.y - py;
       while (Math.abs(gesture.acc) >= 24) {
@@ -1040,7 +1140,6 @@ $("more-menu").addEventListener("click", async (e) => {
     case "fit":
       view.zoom = 1;
       layout();
-      drawCursor();
       break;
   }
 });
@@ -1364,7 +1463,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=b8e5c40493", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=7573deb86c", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
