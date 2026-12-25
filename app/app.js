@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=7573deb86c";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=93e496ef60";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -461,6 +461,7 @@ function endSession(text) {
   try { S?.release_all(); } catch { /* closed */ }
   try { S?.close(); } catch { /* closed */ }
   S = null;
+  forgetClipboard();
   wakeLock?.release?.();
   wakeLock = null;
   closeDecoder();
@@ -524,7 +525,10 @@ function onEvent(e) {
       addCursorShape(e);
       break;
     case "clipboard":
-      toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("현재 기기에 복사", "Copy to this device"), () => navigator.clipboard?.writeText(e.text));
+      remoteCopied({ text: e.text });
+      break;
+    case "done":
+      pasteDone(e.token);
       break;
     case "notice":
       toast(e.text);
@@ -761,13 +765,17 @@ function makeCssCursor(shape, s) {
   return w <= 128 ? `url("${shape.png.src}") ${shape.hotX} ${shape.hotY}, default` : "default";
 }
 
+/** Milliseconds to the remote computer and back. */
+function roundTrip() {
+  return FOLLOWER ? parseInt(lastStats, 10) || 0 : direct && directRtt ? directRtt : S?.rtt_ms() || 0;
+}
+
 /** Somebody at the remote computer moved the mouse: it left the place we put it. */
 function noteTheirMove(e) {
   if (theirs || !e.visible || e.display !== display) return;
   if (cursor.display === e.display && cursor.x === e.x && cursor.y === e.y) return;
   // Our own moves come back this much later at most.
-  const rtt = FOLLOWER ? parseInt(lastStats, 10) || 0 : direct && directRtt ? directRtt : S?.rtt_ms() || 0;
-  if (performance.now() - ours.t < Math.max(700, rtt * 2 + 300)) return;
+  if (performance.now() - ours.t < Math.max(700, roundTrip() * 2 + 300)) return;
   // (Some computers report the corner of the shape instead of its tip.)
   const shape = cursors.get(e.shape);
   const off = (a, b, size, hot) => Math.abs(a / 65535 - b) * size > (hot || 0) + 4;
@@ -1009,32 +1017,28 @@ function codeFor(ch) {
 function tap(code, shift = false) {
   if (!S) return;
   const held = [...mods];
-  for (const m of held) S.key(m, true);
-  if (shift && !mods.has("ShiftLeft")) S.key("ShiftLeft", true);
-  S.key(code, true);
-  S.key(code, false);
-  if (shift && !mods.has("ShiftLeft")) S.key("ShiftLeft", false);
-  for (const m of held.reverse()) S.key(m, false);
+  if (mods.has("ControlLeft") && (code === "KeyC" || code === "KeyX")) copyPressed();
+  for (const m of held) sendKey(m, true);
+  if (shift && !mods.has("ShiftLeft")) sendKey("ShiftLeft", true);
+  sendKey(code, true);
+  sendKey(code, false);
+  if (shift && !mods.has("ShiftLeft")) sendKey("ShiftLeft", false);
+  for (const m of held.reverse()) sendKey(m, false);
   if (held.length) {
     mods.clear();
     document.querySelectorAll("#keys [data-mod]").forEach((b) => b.setAttribute("aria-pressed", "false"));
   }
 }
 
-let pasteQueue = "";
 function typeText(text) {
+  let rest = "";
   for (const ch of text) {
     const k = codeFor(ch);
-    if (k && !pasteQueue) tap(k[0], k[1]);
-    else pasteQueue += ch;
+    if (k && !rest) tap(k[0], k[1]);
+    else rest += ch;
   }
-  if (pasteQueue) {
-    // Korean and other letters go through the clipboard, then Ctrl+V.
-    const t = pasteQueue;
-    pasteQueue = "";
-    S?.clipboard(t);
-    setTimeout(() => { mods.add("ControlLeft"); tap("KeyV"); }, 150);
-  }
+  // Korean and other letters go through the clipboard, then Ctrl+V.
+  if (rest) queuePaste(CTRL_V, { text: rest });
 }
 
 const kbd = $("kbd");
@@ -1088,11 +1092,285 @@ function physical(e, down) {
   if (document.activeElement === kbd && (!e.code || e.key === "Unidentified" || e.key === "Process")) return;
   if (document.activeElement && document.activeElement.closest?.(".menu, dialog")) return;
   if (!e.code) return;
-  if (S.key(e.code, down)) e.preventDefault();
+  if (APPLE && commandKey(e, down)) return;
+  if (down && e.ctrlKey && !e.altKey && !e.metaKey) {
+    if (e.code === "KeyC" || e.code === "KeyX" || e.code === "Insert") copyPressed();
+    // (On a Mac the browser pastes with Command only: Ctrl+V is just a key there.)
+    if (e.code === "KeyV" && !APPLE) return pastePressed([["KeyV", true]]);
+  }
+  if (down && e.code === "Insert" && e.shiftKey && !e.ctrlKey && !e.altKey && !APPLE) return pastePressed([["Insert", true]]);
+  if (sendKey(e.code, down)) e.preventDefault();
 }
+
+// Command on a Mac keyboard. Command+C, X and V are the remote computer's Ctrl+C, X and V.
+// Otherwise it is the Windows key, sent once it is clear that none of those follows. The
+// browser never reports the release of a key pressed with Command, so those are taps.
+const COMMAND_IS_CTRL = new Set(["KeyC", "KeyX", "KeyV"]);
+const NOT_TAPPED = /^(Shift|Control|Alt|Meta|OS|CapsLock)/;
+let command = null; // while held: { code, sent, used }
+function commandKey(e, down) {
+  if (e.key === "Meta") {
+    e.preventDefault();
+    if (down) command ??= { code: "MetaLeft", sent: false, used: false };
+    else if (command) {
+      if (!command.sent && !command.used) sendKey(command.code, true);
+      if (command.sent || !command.used) sendKey(command.code, false);
+      command = null;
+    }
+    return true;
+  }
+  if (!command || !down || NOT_TAPPED.test(e.code)) return false;
+  if (COMMAND_IS_CTRL.has(e.code) && !e.ctrlKey && !e.altKey && !command.sent) {
+    command.used = true;
+    const keys = ctrlWith(e.code);
+    if (e.code === "KeyV") { pastePressed(keys); return true; }
+    copyPressed();
+    for (const k of keys) sendKey(...k);
+  } else {
+    if (!command.sent) { command.sent = true; sendKey(command.code, true); }
+    sendKey(e.code, true);
+    sendKey(e.code, false);
+  }
+  e.preventDefault();
+  return true;
+}
+
 addEventListener("keydown", (e) => physical(e, true));
 addEventListener("keyup", (e) => physical(e, false));
-addEventListener("blur", () => S?.release_all());
+addEventListener("blur", releaseKeys);
+function releaseKeys() {
+  command = null;
+  if (!S) return;
+  if (keyQueue.length) keyQueue.push({ release: true });
+  else S.release_all();
+}
+
+// ----- Clipboard -----
+// Ctrl+V: the browser hands over this device's clipboard in its `paste` event, which needs
+// no permission. The text goes to the remote clipboard first, and the keys wait until the
+// computer says it is there: they travel by another way and would overtake it.
+const APPLE = /^(Mac|iP)/.test(navigator.platform);
+const MAX_TEXT = 1024 * 1024; // bytes; the computer ignores more
+const ctrlWith = (code) => [["ControlLeft", true], [code, true], [code, false], ["ControlLeft", false]];
+const CTRL_V = ctrlWith("KeyV");
+const plain = (t) => t.replace(/\r\n?/g, "\n");
+const bytes = (t) => new Blob([t]).size;
+
+// What waits for a paste under way, in the order it was pressed. A key: { code, down }.
+// A paste: { keys to press, load to put on the remote clipboard first, waiting for the
+// browser's paste event, token while the computer has not confirmed, timer }.
+const keyQueue = [];
+
+function sendKey(code, down) {
+  if (!S) return false;
+  if (!keyQueue.length) return S.key(code, down);
+  keyQueue.push({ code, down });
+  return true;
+}
+
+function queuePaste(keys, load, waiting = false) {
+  const q = { keys, load, waiting, token: 0, timer: 0 };
+  keyQueue.push(q);
+  pumpKeys();
+  return q;
+}
+
+function pumpKeys() {
+  while (S && keyQueue.length) {
+    const q = keyQueue[0];
+    if (q.release) S.release_all();
+    else if (q.code) S.key(q.code, q.down);
+    else if (q.waiting || q.token) return;
+    else if (q.load) { putRemote(q); return; }
+    else for (const k of q.keys) S.key(...k);
+    keyQueue.shift();
+  }
+}
+
+/** Puts `q.load` on the remote clipboard; `q`'s keys follow when it is there. */
+function putRemote(q) {
+  const { text } = q.load;
+  const size = bytes(text);
+  q.load = null;
+  if (size > MAX_TEXT) {
+    q.keys = [];
+    toast(L("글자가 너무 많아 붙여 넣지 못했습니다. 1MB까지 보낼 수 있습니다.", "The text is too long to paste. Up to 1 MB can be sent."));
+    pumpKeys();
+    return;
+  }
+  q.token = 1 + Math.floor(Math.random() * 0xfffffffe);
+  S.clipboard_then(text, q.token, hostText === text);
+  hostText = text;
+  sentAt = performance.now();
+  remote = { text, fresh: false, changed: false };
+  q.timer = setTimeout(() => {
+    toast(L("붙여 넣는 중입니다…", "Pasting…"));
+    q.timer = setTimeout(() => {
+      // Pasting now would paste something else.
+      q.token = 0;
+      q.keys = [];
+      hostText = null;
+      remote = NOTHING;
+      toast(L("원격 컴퓨터가 응답하지 않아 붙여 넣지 못했습니다. 다시 시도하십시오.", "The remote computer did not respond, so nothing was pasted. Please try again."));
+      pumpKeys();
+    }, 6000 + size / 50);
+  }, 1000);
+}
+
+function pasteDone(token) {
+  const q = keyQueue[0];
+  if (!token || q?.token !== token) return;
+  clearTimeout(q.timer);
+  q.token = 0;
+  pumpKeys();
+}
+
+// The remote clipboard as far as this page knows. This device's clipboard does not
+// have what is there: `fresh`, it changed while this page was in use; `changed`, it did
+// since our last paste.
+const NOTHING = { text: null, fresh: false, changed: false };
+let remote = NOTHING;
+let hostText = null; // the last text either side sent: the computer skips it if sent again
+let sentAt = -1e9;
+let lastPasted = null; // this device's clipboard at the last paste
+let copiedAt = -1e9; // when Ctrl+C was last pressed in the remote screen
+
+/** Whether pasting should take this device's text, or what the remote computer has. */
+function localIsNewer(text) {
+  if (remote.text !== null && plain(text) === plain(remote.text)) return false; // the same: keeps its formatting
+  if (remote.fresh || performance.now() - copiedAt < 1500 + 2 * roundTrip()) return false;
+  return !(remote.changed && text === lastPasted);
+}
+
+let refocus = null; // puts the focus back after the paste event
+let missedAt = -1e9; // when the browser last gave no paste event in time
+function pastePressed(keys) {
+  const q = queuePaste(keys, null, true);
+  // Some browsers paste into a text field only.
+  const before = document.activeElement;
+  if (before !== kbd) {
+    refocus = () => { refocus = null; kbd.blur(); if (before !== document.body) before?.focus?.({ preventScroll: true }); };
+    kbd.focus({ preventScroll: true });
+  }
+  q.timer = setTimeout(() => {
+    missedAt = performance.now();
+    q.waiting = false;
+    refocus?.();
+    pumpKeys();
+  }, 500);
+}
+
+addEventListener("beforepaste", (e) => S && e.preventDefault()); // Safari: pasting is possible here
+addEventListener("paste", (e) => {
+  if (!S || $("session").hidden) return;
+  e.preventDefault();
+  refocus?.();
+  const text = e.clipboardData?.getData("text/plain") || "";
+  const q = keyQueue.find((x) => x.waiting);
+  if (!q) {
+    // The browser's own Paste (its menu, a long press). Not a paste event that comes after
+    // the keys went without it.
+    if (text && performance.now() - missedAt > 3000) queuePaste(CTRL_V, { text });
+    return;
+  }
+  clearTimeout(q.timer);
+  q.waiting = false;
+  if (text && localIsNewer(text)) {
+    q.load = { text };
+    lastPasted = text;
+  }
+  pumpKeys();
+});
+
+// Ctrl+C in the remote screen: what it copied comes a moment later. Browsers without a
+// permission for it (Safari, Firefox) let a page write to the clipboard only right after a
+// key or click, but take a promise then: the write starts now and is filled in later.
+let writeAllowed = false;
+navigator.permissions?.query({ name: "clipboard-write" }).then((p) => {
+  writeAllowed = p.state === "granted";
+  p.onchange = () => (writeAllowed = p.state === "granted");
+}, () => {});
+let promised = null; // { fill(text) } while such a write waits
+function copyPressed() {
+  copiedAt = performance.now();
+  if (writeAllowed || !navigator.clipboard?.write || !("ClipboardItem" in window)) return;
+  promised?.drop();
+  let give, drop;
+  const text = new Promise((ok, no) => { give = ok; drop = no; });
+  text.catch(() => {});
+  let written;
+  try { written = navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]); } catch { return; }
+  written.catch(() => {});
+  const p = promised = {
+    drop: () => { clearTimeout(timer); if (promised === p) promised = null; drop(new Error("nothing copied")); },
+    fill: (t) => { clearTimeout(timer); promised = null; give(new Blob([t], { type: "text/plain" })); return written; },
+  };
+  const timer = setTimeout(p.drop, 3000);
+}
+
+let owed = null; // to be written at the next key or click, which browsers may ask for
+let offered = null; // shown with a button, as the page was not in use when it came
+
+/** Something was copied on the remote computer: put it on this device's clipboard too. */
+async function remoteCopied(c) {
+  // The computer may tell us of the text we just gave it.
+  if (performance.now() - sentAt < 3000 && (c.text === " " || (remote.text !== null && plain(c.text) === plain(remote.text)))) return;
+  const inUse = document.hasFocus() && document.visibilityState === "visible";
+  remote = { text: c.text, fresh: inUse, changed: true };
+  hostText = c.text;
+  copiedAt = -1e9;
+  owed = null;
+  offered = c;
+  // Only while the remote screen is in use: this device's clipboard may have moved on.
+  if (!inUse) return offerCopy();
+  try {
+    await (promised ? promised.fill(c.text) : writeLocal(c));
+    wrote(c);
+  } catch {
+    if (offered !== c) return;
+    if (document.hasFocus()) { owed = c; c.shown = true; }
+    offerCopy();
+  }
+}
+
+const writeLocal = async (c) => navigator.clipboard.writeText(c.text);
+
+function wrote(c) {
+  if (offered !== c) return;
+  owed = offered = null;
+  remote.fresh = remote.changed = false; // both have it: another text here is newer
+  toast(L("원격 컴퓨터에서 복사한 글자를 현재 기기에도 복사했습니다.", "The text copied on the remote computer is now on this device too."), null, null, 1800);
+}
+
+function offerCopy() {
+  const c = offered;
+  if (!c) return;
+  toast(L("원격 컴퓨터에서 글자를 복사했습니다.", "Text was copied on the remote computer."), L("현재 기기에 복사", "Copy to this device"), () => writeLocal(c).then(() => wrote(c), copyFailed), 8000);
+}
+function copyFailed() {
+  toast(L("현재 기기의 클립보드에 넣지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not write to this device's clipboard. Allow clipboard access in the browser."));
+}
+
+for (const t of ["keydown", "pointerup", "click"]) addEventListener(t, () => {
+  if (!owed || !S) return;
+  const c = owed;
+  owed = null;
+  writeLocal(c).then(() => wrote(c), () => { if (offered === c && document.hasFocus()) owed = c; });
+}, true);
+// Having left the page, the user may have copied something else: nothing is written by itself.
+addEventListener("blur", () => { owed = null; remote.fresh = false; });
+addEventListener("focus", () => {
+  if (S && offered && !offered.shown) { offered.shown = true; offerCopy(); }
+});
+
+function forgetClipboard() {
+  for (const q of keyQueue) clearTimeout(q.timer);
+  keyQueue.length = 0;
+  promised?.drop();
+  owed = offered = hostText = lastPasted = null;
+  remote = NOTHING;
+  command = null;
+}
 
 $("keys").addEventListener("pointerdown", (e) => e.preventDefault()); // keep the phone keyboard open
 $("keys").addEventListener("click", (e) => {
@@ -1133,7 +1411,8 @@ $("more-menu").addEventListener("click", async (e) => {
     case "paste":
       try {
         const t = await navigator.clipboard.readText();
-        if (t) { S?.clipboard(t); toast(L("원격 컴퓨터의 클립보드에 넣었습니다. Ctrl+V로 붙여 넣으십시오.", "Put on the remote computer's clipboard. Press Ctrl+V to paste.")); }
+        if (t && S) queuePaste(CTRL_V, { text: t });
+        else if (S) toast(L("현재 기기에서 복사한 것 중 붙여 넣을 내용이 없습니다.", "Nothing to paste was copied on this device."));
       } catch {
         toast(L("클립보드를 읽지 못했습니다. 브라우저에서 클립보드 권한을 허용하십시오.", "Could not read the clipboard. Allow clipboard access in the browser."));
       }
@@ -1207,7 +1486,7 @@ document.addEventListener("visibilitychange", async () => {
     askKeyframe();
     try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
   } else if (S) {
-    S.release_all();
+    releaseKeys();
   }
 });
 
@@ -1288,6 +1567,8 @@ function relay(e) {
       }
       break;
     case "cursor":
+    case "clipboard":
+    case "done":
       tabSend({ t: "ev", e });
       break;
     case "cursorShape":
@@ -1306,7 +1587,7 @@ function relay(e) {
 }
 
 // Leader: what the other tabs ask for.
-const TAB_CALLS = new Set(["mouse_move", "mouse_button", "wheel", "key", "release_all", "clipboard", "sas", "chat"]);
+const TAB_CALLS = new Set(["mouse_move", "mouse_button", "wheel", "key", "release_all", "clipboard_then", "sas", "chat"]);
 function fromFollower(m) {
   if (!m || typeof m.from !== "string") return;
   const f = tabs.get(m.from);
@@ -1333,7 +1614,13 @@ function fromFollower(m) {
       if (S) S.request_keyframe(m.display | 0);
       break;
     case "call":
-      if (f && S && TAB_CALLS.has(m.name) && Array.isArray(m.args)) S[m.name](...m.args);
+      if (!f || !S || !TAB_CALLS.has(m.name) || !Array.isArray(m.args)) break;
+      if (m.name === "clipboard_then") {
+        m.args[2] = hostText === m.args[0]; // this tab knows what the others sent
+        hostText = m.args[0];
+        remote = { text: hostText, fresh: false, changed: false };
+      }
+      S[m.name](...m.args);
       break;
     case "bye":
       if (tabs.delete(m.from)) restream();
@@ -1370,7 +1657,7 @@ function tabSession() {
     wheel: call("wheel"),
     key: (code, down) => { tabSend({ t: "call", from, name: "key", args: [code, down] }); return !!code && code !== "Unidentified"; },
     release_all: call("release_all"),
-    clipboard: call("clipboard"),
+    clipboard_then: call("clipboard_then"),
     sas: call("sas"),
     chat: call("chat"),
     request_keyframe: (d) => tabSend({ t: "key", from, display: d }),
@@ -1464,7 +1751,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=7573deb86c", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=93e496ef60", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();
