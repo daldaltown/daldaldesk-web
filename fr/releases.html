@@ -31,8 +31,21 @@
 <main class="wrap doc" id="main">
 <h1>Notes de version</h1>
 <p>Historique des modifications de chaque version de daldalDesk. daldalDesk installé récupère automatiquement les nouvelles versions (à partir de la 0.9.16). Tous les programmes d'installation sont également disponibles dans les <a href="https://github.com/daldaltown/daldaldesk-web/releases">versions GitHub</a>.</p>
+<section class="release" id="v0.9.35">
+<h2>0.9.35 <span class="tag">Dernière</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<ul>
+<li>Correction : les fichiers copiés avec Ctrl+C sur l'ordinateur distant ne pouvaient pas être collés avec Ctrl+V sur cet ordinateur. La progression s'affiche pendant la récupération et vous êtes averti dès que vous pouvez coller.</li>
+<li>Les textes et images copiés à la suite, ou collés juste après la copie, collent désormais bien ce que vous venez de copier.</li>
+<li>Correction : [Envoyer dans ce dossier] de l'explorateur de fichiers distant n'enregistrait pas dans le dossier choisi. L'écran distant ne se fige plus pendant le choix des fichiers.</li>
+<li>Correction : le bas de l'écran pouvait rester brouillé lors des connexions relayées.</li>
+<li>Dans le contrôle web, vous pouvez désormais échanger textes et images avec Ctrl+C et Ctrl+V, envoyer des fichiers par glisser-déposer et en télécharger.</li>
+<li>Lorsque vous vous reconnectez dans une nouvelle fenêtre à un ordinateur distant déjà affiché, ses écrans ne sont plus éteints puis rallumés : l'image apparaît plus vite.</li>
+<li>Correction : après une reconnexion dans une nouvelle fenêtre, l'heure de fin de l'historique des connexions était attribuée à une autre connexion.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.35">Programme d'installation 0.9.35</a></p>
+</section>
 <section class="release" id="v0.9.32">
-<h2>0.9.32 <span class="tag">Dernière</span> <time datetime="2026-12-25">2026-12-25</time></h2>
+<h2>0.9.32 <time datetime="2026-12-25">2026-12-25</time></h2>
 <ul>
 <li>Correction d'un cas où la première image pouvait tarder à s'afficher en se reconnectant, dans une nouvelle fenêtre, à un ordinateur déjà affiché. Si aucune image n'arrive, elle est désormais redemandée aussitôt.</li>
 <li>L'historique des connexions s'ouvre désormais dans une fenêtre daldalDesk au lieu du Bloc-notes, avec les connexions entrantes et sortantes séparées.</li>
