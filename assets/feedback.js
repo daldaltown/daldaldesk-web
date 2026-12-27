@@ -2,11 +2,12 @@
 // which keeps them in a Google Sheet. Reviews show here once marked Y there.
 (() => {
   // The web app URL of the deployed script (…/exec). Empty: the forms point to email.
-  // The privacy policy's section on feedback takes effect at OPEN_FROM (announced 7 days
-  // before), so until then the page behaves as if there were no endpoint.
+  // Closed until the revised privacy policy (overseas transfer, safety measures, disposal,
+  // privacy officer) and the consent boxes are in place. Set OPEN to true with that policy,
+  // on its effective date; never on a timer.
   const URL = "https://script.google.com/macros/s/AKfycbxZp7VfTIyuDh8nwHiDCQx9THEJzpKFPZottLU9faHHyMmCCu1CJZjupFAfJK2JYro/exec";
-  const OPEN_FROM = Date.parse("2026-12-31T00:00:00+09:00");
-  const ENDPOINT = Date.now() >= OPEN_FROM ? URL : "";
+  const OPEN = false;
+  const ENDPOINT = OPEN ? URL : "";
 
   const lang = document.documentElement.lang || "ko";
   const msg = (root, name, vars = {}) => {
