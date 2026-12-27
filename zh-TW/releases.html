@@ -31,8 +31,21 @@
 <main class="wrap doc" id="main">
 <h1>更新記錄檔</h1>
 <p>daldalDesk 各版本的更新記錄檔。已安裝的 daldalDesk 會自動取得新版本（自 0.9.16 起）。所有安裝檔案也可以在 <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub 發佈頁</a>下載。</p>
+<section class="release" id="v0.9.35">
+<h2>0.9.35 <span class="tag">最新</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<ul>
+<li>修正了在遠端電腦上用 Ctrl+C 複製的檔案無法在這台電腦用 Ctrl+V 貼上的問題。取得檔案時會顯示進度，可以貼上時會通知您。</li>
+<li>連續複製文字和圖片，或複製後立即貼上，現在都會貼上剛剛複製的內容。</li>
+<li>修正了遠端檔案瀏覽器的［傳送到此資料夾］未儲存到所選資料夾的問題。選擇要傳送的檔案時，遠端畫面也不再停住。</li>
+<li>修正了透過中繼連線時畫面下方可能一直破損的問題。</li>
+<li>透過網頁控制時，現在可以用 Ctrl+C 和 Ctrl+V 互相複製文字和圖片、拖放傳送檔案，以及下載檔案。</li>
+<li>在新視窗中重新連線到正在檢視的遠端電腦時，不再關閉並重新開啟其顯示器，畫面會更快出現。</li>
+<li>修正了在新視窗中重新連線後，連線記錄的結束時間被記到其他連線上的問題。</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.35">0.9.35 安裝檔案</a></p>
+</section>
 <section class="release" id="v0.9.32">
-<h2>0.9.32 <span class="tag">最新</span> <time datetime="2026-12-25">2026-12-25</time></h2>
+<h2>0.9.32 <time datetime="2026-12-25">2026-12-25</time></h2>
 <ul>
 <li>修正了在新視窗中重新連線到正在檢視的電腦時，第一個畫面可能延遲出現的問題。如果沒有畫面，現在會立即重新要求。</li>
 <li>連線記錄現在會在 daldalDesk 視窗中開啟，不再使用記事本，並分別顯示傳入與傳出的連線。</li>
