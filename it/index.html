@@ -15,7 +15,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -256,6 +256,7 @@
 <details name="faq">
 <summary>Funziona anche se i router dell'ufficio e di casa sono diversi?</summary>
 <p>Sì. Prima tenta la connessione diretta e, se questa è bloccata, ad esempio da un firewall aziendale, si collega automaticamente tramite un relay pubblico cifrato. Puoi verificare se si tratta di una <b>connessione diretta</b> o di un <b>relay</b> nelle informazioni di connessione sullo schermo remoto.</p>
+<p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
 </details>
 <details name="faq">
 <summary>La connessione tramite relay è più lenta?</summary>
@@ -265,6 +266,11 @@
 <details name="faq">
 <summary>La persona davanti al computer remoto può vedere il mio schermo?</summary>
 <p>Con le impostazioni predefinite no. Durante la connessione i monitor del computer remoto vengono oscurati o spenti e anche gli input di tastiera e mouse sul posto vengono bloccati. Alla disconnessione il computer si blocca.</p>
+</details>
+<details name="faq">
+<summary>Il mio luogo di lavoro ispeziona le connessioni Internet. Posso usarlo?</summary>
+<p>Quando ci si connette con il programma daldalDesk, i due computer cifrano separatamente schermo remoto, input e file, quindi gli apparati di ispezione del luogo di lavoro non possono vederli. Tuttavia la password digitata per accedere a Google in un browser web può essere visibile. Anche la pagina di controllo web viene scaricata da Internet, quindi è più sicuro non usarla su un computer ispezionato.</p>
+<p>daldalDesk rifiuta le connessioni a Google che passano attraverso un'ispezione, quindi su questi computer l'accesso potrebbe non riuscire. Chiedere al responsabile della sicurezza del luogo di lavoro di escludere dall'ispezione le connessioni a Google. È possibile anche usare <b>Connessione con codice</b> senza accedere a Google, ma su alcune reti la connessione potrebbe non riuscire.</p>
 </details>
 <details name="faq">
 <summary>Cosa succede se il computer è spento?</summary>
@@ -309,6 +315,7 @@
 <a href="releases.html">Note di rilascio</a>
 <a href="../app/?lang=it">Controllo web</a>
 <a href="feedback.html">Feedback e recensioni</a>
+<a href="terms.html">Condizioni d'uso</a>
 <a href="privacy.html">Informativa sulla privacy</a>
 </nav>
 </div>

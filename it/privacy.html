@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/privacy.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/privacy.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/privacy.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/privacy.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/privacy.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/privacy.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/privacy.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/privacy.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/privacy.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/privacy.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/privacy.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/privacy.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/privacy.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/privacy.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/privacy.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/privacy.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/privacy.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/privacy.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -29,8 +29,10 @@
 </header>
 <main class="wrap doc" id="main">
 <h1>Informativa sulla privacy</h1>
-<p>Data di entrata in vigore: 31 dicembre 2026</p>
+<p>Data di entrata in vigore: 31 dicembre 2026 (aggiunte ai punti 2 e 3: 5 gennaio 2027)</p>
+<p class="note">Modifica del 28 dicembre 2026: sono stati aggiunti la versione del programma e gli indirizzi delle schede di rete salvati nella cartella nascosta dell'app (punto 2) e le informazioni che possono essere viste quando un luogo di lavoro o una scuola ispeziona le connessioni sicure (punto 3). La modifica entra in vigore il 5 gennaio 2027. La versione attuale salva già la versione del programma e gli indirizzi delle schede di rete.</p>
 <p class="note">Modifica del 24 dicembre 2026: è stata aggiunta la raccolta di feedback e recensioni tramite il sito web (punto 6). La modifica entra in vigore il 31 dicembre 2026.</p>
+<p class="note">La pagina Feedback e recensioni non sarà aperta fino a nostra apposita comunicazione.</p>
 <p class="note translated-only" hidden="">La presente informativa è redatta in coreano. In caso di discrepanza tra la traduzione e l'originale coreano, prevale l'originale coreano.</p>
 <p>Daldaltown Co., Ltd. (di seguito «la Società») tratta con cura i dati personali degli utenti del programma daldalDesk, della pagina di controllo web e di questo sito web (di seguito «il Servizio») e rispetta la legge coreana sulla protezione delle informazioni personali (Personal Information Protection Act) e le altre normative applicabili.</p>
 <h2>1. Dati personali raccolti dalla Società</h2>
@@ -42,7 +44,7 @@
 <tbody>
 <tr><td>Indirizzo e-mail dell'account Google</td><td>Computer dell'utente</td><td>Visualizzazione dell'account connesso</td></tr>
 <tr><td>Token di accesso a Google</td><td>Cartella riservata agli amministratori sul computer dell'utente</td><td>Accesso alla cartella dell'app di Google Drive</td></tr>
-<tr><td>Nome del computer, chiave pubblica del dispositivo, ora dell'ultimo accesso</td><td>Cartella nascosta dell'app nel Google Drive dell'utente</td><td>Registrazione reciproca dei computer dello stesso account</td></tr>
+<tr><td>Nome del computer, chiave pubblica del dispositivo, indirizzi delle schede di rete (indirizzi MAC), versione del programma, ora dell'ultimo accesso</td><td>Cartella nascosta dell'app nel Google Drive dell'utente</td><td>Registrazione reciproca dei computer dello stesso account, accensione da remoto di un computer spento</td></tr>
 <tr><td>Cronologia delle connessioni, registri del programma (log)</td><td>Computer dell'utente</td><td>Visualizzazione della cronologia delle connessioni, risoluzione dei problemi</td></tr>
 <tr><td>Chiave del dispositivo per il controllo web, elenco dei computer salvati</td><td>Archiviazione del browser dell'utente</td><td>Utilizzati per riconnettersi</td></tr>
 </tbody>
@@ -50,6 +52,9 @@
 <p>daldalDesk utilizza solo la cartella nascosta dell'app in Google Drive (autorizzazione <code>drive.appdata</code>) e non legge né modifica altri file nel Drive dell'utente. Questi dati non sono accessibili alla Società.</p>
 <h2>3. Dati trasmessi durante la connessione</h2>
 <p>Lo schermo remoto, l'audio, gli input di tastiera e mouse, gli appunti e i file passano solo tra i due computer connessi e sono cifrati da un capo all'altro. Se i due computer non riescono a connettersi direttamente, il traffico passa da un server relay pubblico (relay n0 iroh); il server relay non può vedere il contenuto cifrato ed elabora soltanto le chiavi pubbliche dei dispositivi e gli indirizzi IP necessari alla connessione.</p>
+<h3 id="inspection">Quando un luogo di lavoro o una scuola ispeziona le connessioni sicure</h3>
+<p>Un luogo di lavoro o una scuola può decifrare e ispezionare le connessioni cifrate tra un computer e Internet. In tal caso chi effettua l'ispezione può vedere gli indirizzi IP dei computer e dei server relay, quando sono avvenute le connessioni e la quantità di dati scambiati. Con le versioni di daldalDesk che consentono alle connessioni relay e alla ricerca di aggiornamenti di passare attraverso un'ispezione, può vedere anche le chiavi pubbliche dei due computer e la versione del programma. Lo schermo remoto, l'audio, l'input di tastiera e mouse, gli appunti e i file scambiati tra programmi daldalDesk non possono essere visti con questa ispezione, perché i due computer li cifrano separatamente.</p>
+<p>Possono essere ispezionate anche le informazioni scambiate quando si accede a Google in un browser web (compresa la password digitata) e la pagina di controllo web. Se chi effettua l'ispezione o un'altra persona accede all'account Google dell'utente con queste informazioni, potrebbe anche registrare il proprio computer e connettersi ai computer dell'utente. Se chi effettua l'ispezione modifica la pagina di controllo web, può vedere anche lo schermo, l'input e i file usati tramite il controllo web. Il programma daldalDesk rifiuta le connessioni a Google che passano attraverso un'ispezione, quindi il token di accesso che riceve non può essere visto in questo modo. Daldaltown non partecipa a questa ispezione e non riceve ciò che viene ispezionato.</p>
 <h2>4. Segnalazione di problemi</h2>
 <p>Quando l'utente fa clic su <b>Segnala un problema</b>, i registri del programma vengono salvati nel Google Drive dell'utente stesso. Non vengono inviati automaticamente alla Società; solo se l'utente li invia direttamente, la Società li esamina allo scopo di risolvere il problema e li elimina senza indugio dopo la risoluzione.</p>
 <h2>5. Sito web</h2>
@@ -92,6 +97,7 @@
 <a href="releases.html">Note di rilascio</a>
 <a href="../app/?lang=it">Controllo web</a>
 <a href="feedback.html">Feedback e recensioni</a>
+<a href="terms.html">Condizioni d'uso</a>
 <a href="privacy.html">Informativa sulla privacy</a>
 </nav>
 </div>

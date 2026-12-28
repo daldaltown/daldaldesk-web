@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/privacy.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/privacy.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/privacy.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/privacy.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/privacy.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/privacy.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/privacy.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/privacy.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/privacy.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/privacy.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/privacy.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/privacy.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/privacy.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/privacy.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/privacy.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/privacy.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/privacy.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/privacy.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,8 +29,10 @@
 </header>
 <main class="wrap doc" id="main">
 <h1>Privacy policy</h1>
-<p>Effective date: December 31, 2026</p>
+<p>Effective date: December 31, 2026 (additions to Sections 2 and 3: January 5, 2027)</p>
+<p class="note">Revision notice (December 28, 2026): We added the program version and network adapter addresses stored in the hidden app folder (Section 2), and the information that can be seen when a workplace or school inspects secure connections (Section 3). These additions take effect on January 5, 2027. The current version already stores the program version and network adapter addresses.</p>
 <p class="note">Revision notice (December 24, 2026): We added a section on receiving feedback and reviews through the website (Section 6). This revision takes effect on December 31, 2026.</p>
+<p class="note">The Feedback &amp; reviews page will not open until we announce it separately.</p>
 <p class="note translated-only" hidden="">This policy was written in Korean. If a translation differs from the Korean original, the Korean original prevails.</p>
 <p>Daldaltown Co., Ltd. (the "Company") treats the personal information of those who use the daldalDesk program, the web control page and this website (the "Service") with care, and complies with the Personal Information Protection Act of Korea and other applicable laws.</p>
 <h2>1. Personal information the Company collects</h2>
@@ -42,7 +44,7 @@
 <tbody>
 <tr><td>Google account e-mail address</td><td>Your computer</td><td>Showing the signed-in account</td></tr>
 <tr><td>Google sign-in token</td><td>An administrator-only folder on your computer</td><td>Access to the Google Drive app folder</td></tr>
-<tr><td>Computer name, device public key, last connection time</td><td>The hidden app folder in your Google Drive</td><td>Registering computers in the same account with each other</td></tr>
+<tr><td>Computer name, device public key, network adapter addresses (MAC addresses), program version, last connection time</td><td>The hidden app folder in your Google Drive</td><td>Registering computers in the same account with each other, turning on a computer remotely</td></tr>
 <tr><td>Connection history, program logs</td><td>Your computer</td><td>Showing the connection history, troubleshooting</td></tr>
 <tr><td>Web control device key, saved computer list</td><td>Your browser's storage</td><td>Used when you reconnect</td></tr>
 </tbody>
@@ -50,6 +52,9 @@
 <p>daldalDesk uses only the hidden app folder in Google Drive (the <code>drive.appdata</code> permission) and does not read or change any other files in your Drive. The Company cannot see this information.</p>
 <h2>3. Information transmitted during a connection</h2>
 <p>The remote screen, sound, keyboard and mouse input, clipboard and files pass only between the two connected computers and are encrypted from end to end. If the two computers cannot connect directly, the connection goes through a public relay server (the n0 iroh relay), but the relay server cannot see the encrypted content and processes only the device public keys and IP addresses needed for the connection.</p>
+<h3 id="inspection">When a workplace or school inspects secure connections</h3>
+<p>A workplace or school can decrypt and inspect the encrypted connections between a computer and the internet. The inspecting party can then see the IP addresses of the computers and relay servers, when connections were made and how much data was exchanged. With daldalDesk versions that allow relay connections and update checks to pass through an inspection, it can also see the device public keys of the two computers and the program version. The remote screen, sound, keyboard and mouse input, clipboard and files exchanged between daldalDesk programs cannot be seen through this inspection, because the two computers encrypt them separately.</p>
+<p>Information exchanged when you sign in to Google in a web browser (including the password you type) and the web control page can also be inspected. If the inspecting party or anyone else signs in to your Google account with this information, they could also register their own computer and connect to your computers. If the inspecting party alters the web control page, it can also see the screen, input and files used through web control. The daldalDesk program refuses Google connections that pass through an inspection, so the sign-in token it receives cannot be seen this way. Daldaltown is not involved in this inspection and does not receive what is inspected.</p>
 <h2>4. Problem reports</h2>
 <p>When you press <b>Report a problem</b>, the program logs are saved to your own Google Drive. They are not sent to the Company automatically. Only when you send them to us yourself does the Company review them for troubleshooting, and the Company deletes them without delay once the problem is resolved.</p>
 <h2>5. Website</h2>
@@ -92,6 +97,7 @@
 <a href="releases.html">Release notes</a>
 <a href="../app/?lang=en">Web control</a>
 <a href="feedback.html">Feedback &amp; reviews</a>
+<a href="terms.html">Terms of use</a>
 <a href="privacy.html">Privacy policy</a>
 </nav>
 </div>

@@ -10,7 +10,7 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/privacy.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/privacy.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/privacy.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/privacy.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/privacy.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/privacy.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/privacy.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/privacy.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/privacy.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/privacy.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/privacy.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/privacy.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/privacy.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/privacy.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/privacy.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/privacy.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/privacy.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/privacy.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -29,8 +29,10 @@
 </header>
 <main class="wrap doc" id="main">
 <h1>Kebijakan privasi</h1>
-<p>Berlaku sejak: 31 Desember 2026</p>
+<p>Berlaku sejak: 31 Desember 2026 (tambahan pada Bagian 2 dan 3: 5 Januari 2027)</p>
+<p class="note">Pemberitahuan revisi 28 Desember 2026: Kami menambahkan versi program dan alamat adaptor jaringan yang disimpan di folder aplikasi tersembunyi (Bagian 2), serta informasi yang dapat terlihat saat tempat kerja atau sekolah memeriksa koneksi aman (Bagian 3). Revisi ini berlaku sejak 5 Januari 2027. Versi saat ini sudah menyimpan versi program dan alamat adaptor jaringan.</p>
 <p class="note">Pemberitahuan revisi 24 Desember 2026: Kami menambahkan ketentuan tentang penerimaan masukan dan ulasan melalui situs web (Bagian 6). Revisi ini berlaku sejak 31 Desember 2026.</p>
+<p class="note">Halaman Masukan &amp; ulasan tidak akan dibuka sampai kami mengumumkannya secara terpisah.</p>
 <p class="note translated-only" hidden="">Kebijakan ini ditulis dalam bahasa Korea. Jika terjemahan berbeda dengan teks asli bahasa Korea, teks asli bahasa Korea yang berlaku.</p>
 <p>Daldaltown Co., Ltd. ("Perusahaan") menjaga informasi pribadi pengguna program daldalDesk, halaman kontrol web, dan situs web ini (selanjutnya "Layanan"), serta mematuhi peraturan terkait, termasuk Undang-Undang Perlindungan Informasi Pribadi Korea (Personal Information Protection Act).</p>
 <h2>1. Informasi pribadi yang dikumpulkan Perusahaan</h2>
@@ -42,7 +44,7 @@
 <tbody>
 <tr><td>Alamat email akun Google</td><td>Komputer pengguna</td><td>Menampilkan akun yang sedang masuk</td></tr>
 <tr><td>Token masuk Google</td><td>Folder khusus administrator di komputer pengguna</td><td>Akses ke folder aplikasi Google Drive</td></tr>
-<tr><td>Nama komputer, kunci publik perangkat, waktu koneksi terakhir</td><td>Folder aplikasi tersembunyi di Google Drive pengguna</td><td>Pendaftaran timbal balik antar komputer pada akun yang sama</td></tr>
+<tr><td>Nama komputer, kunci publik perangkat, alamat adaptor jaringan (alamat MAC), versi program, waktu koneksi terakhir</td><td>Folder aplikasi tersembunyi di Google Drive pengguna</td><td>Pendaftaran timbal balik antar komputer pada akun yang sama, menyalakan komputer yang mati dari jarak jauh</td></tr>
 <tr><td>Riwayat koneksi, catatan program (log)</td><td>Komputer pengguna</td><td>Menampilkan riwayat koneksi, pemecahan masalah</td></tr>
 <tr><td>Kunci perangkat kontrol web, daftar komputer yang disimpan</td><td>Penyimpanan browser pengguna</td><td>Digunakan saat menghubungkan kembali</td></tr>
 </tbody>
@@ -50,6 +52,9 @@
 <p>daldalDesk hanya menggunakan folder aplikasi tersembunyi di Google Drive (izin <code>drive.appdata</code>) dan tidak membaca atau mengubah file lain di drive pengguna. Perusahaan tidak dapat melihat informasi ini.</p>
 <h2>3. Informasi yang dikirim selama koneksi</h2>
 <p>Layar jarak jauh, suara, input keyboard dan mouse, clipboard, dan file hanya dipertukarkan antara dua komputer yang terhubung dan dienkripsi dari ujung ke ujung. Jika kedua komputer tidak dapat terhubung langsung, koneksi melewati server relay publik (relay n0 iroh), tetapi server relay tidak dapat melihat isi yang dienkripsi dan hanya memproses kunci publik perangkat dan alamat IP yang diperlukan untuk koneksi.</p>
+<h3 id="inspection">Saat tempat kerja atau sekolah memeriksa koneksi aman</h3>
+<p>Tempat kerja atau sekolah dapat mendekripsi dan memeriksa koneksi terenkripsi antara komputer dan internet. Dalam hal ini, pihak yang memeriksa dapat melihat alamat IP komputer dan server relai, waktu koneksi, dan jumlah data yang dipertukarkan. Pada versi daldalDesk yang mengizinkan koneksi relai dan pengecekan pembaruan melewati pemeriksaan, pihak tersebut juga dapat melihat kunci publik kedua komputer dan versi program. Layar jarak jauh, suara, input keyboard dan mouse, papan klip, dan file yang dipertukarkan antarprogram daldalDesk tidak dapat dilihat melalui pemeriksaan ini karena kedua komputer mengenkripsinya secara terpisah.</p>
+<p>Informasi yang dipertukarkan saat Anda masuk ke Google di browser web (termasuk kata sandi yang diketik) dan halaman kontrol via web juga dapat diperiksa. Jika pihak yang memeriksa atau orang lain masuk ke akun Google Anda dengan informasi ini, mereka juga dapat mendaftarkan komputer mereka sendiri dan terhubung ke komputer Anda. Jika pihak yang memeriksa mengubah halaman kontrol via web, pihak tersebut juga dapat melihat layar, input, dan file yang digunakan melalui kontrol via web. Program daldalDesk menolak koneksi Google yang melewati pemeriksaan, sehingga token masuk yang diterimanya tidak dapat dilihat dengan cara ini. Daldaltown tidak terlibat dalam pemeriksaan ini dan tidak menerima isi yang diperiksa.</p>
 <h2>4. Laporan masalah</h2>
 <p>Saat pengguna menekan <b>Laporkan masalah</b>, catatan program disimpan di Google Drive milik pengguna sendiri. Catatan tersebut tidak dikirim otomatis ke Perusahaan. Hanya jika pengguna mengirimkannya sendiri, Perusahaan memeriksanya untuk menyelesaikan masalah dan menghapusnya segera setelah masalah selesai.</p>
 <h2>5. Situs web</h2>
@@ -92,6 +97,7 @@
 <a href="releases.html">Catatan perubahan</a>
 <a href="../app/?lang=id">Kontrol via web</a>
 <a href="feedback.html">Masukan &amp; ulasan</a>
+<a href="terms.html">Ketentuan penggunaan</a>
 <a href="privacy.html">Kebijakan privasi</a>
 </nav>
 </div>
