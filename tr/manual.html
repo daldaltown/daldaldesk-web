@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Ses ve giriş</td><td>Ses</td><td>Uzak bilgisayarın sesinin bu bilgisayarda mı, ikisinde de mi, yoksa uzak bilgisayarda mı çalınacağını belirler.</td></tr>
 <tr><td>Mikrofonu gönder</td><td>Bu bilgisayarın mikrofon sesini uzak bilgisayara gönderir (görüntülü toplantı vb. için).</td></tr>
 <tr><td>Panoyu paylaş</td><td>Kopyalanan metin, resim ve dosyalar iki bilgisayar arasında paylaşılır.</td></tr>
-<tr><td rowspan="3">Güvenlik ve gizlilik</td><td>Uzak ekranı gizle</td><td>Bağlıyken uzak bilgisayarın monitörlerini örter ve klavyesi ile faresini engeller.</td></tr>
+<tr><td rowspan="3">Güvenlik ve gizlilik</td><td>Uzak ekranı gizle</td><td>Bağlıyken uzak bilgisayarın monitörlerini örter ve klavyesi ile faresini engeller. 0.9.37 ve önceki sürümlerde, kilidi uzaktan açtığınızda ekran <a href="#private">birkaç saniye görünebilir</a>.</td></tr>
 <tr><td>Boşta kalınca bağlantıyı kes</td><td>Belirlenen süre (15, 30 veya 60 dakika) boyunca giriş olmazsa bağlantıyı sonlandırır ve uzak bilgisayarı kilitler.</td></tr>
 <tr><td>Bağlantı geçmişi</td><td>Hangi bilgisayarın ne zaman bağlandığını gösteren tüm geçmişi açar.</td></tr>
 <tr><td rowspan="4">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>İş yerindeki bilgisayarın ekranını başkalarından gizleme</h3>
+<h3>İş yerindeki bilgisayarın ekranını örtme</h3>
 <ol>
 <li><b>Ayarlar → Uzak ekranı gizle</b> seçeneğini açık tutun (varsayılan olarak açıktır).</li>
 <li>Bağlandığınızda uzak bilgisayarın monitörleri örtülür, oradaki klavye ve fare engellenir. <b>Monitörleri otomatik eşleştir</b> açıksa fiziksel monitörler tamamen kapanır.</li>
 <li>Bağlantıyı kestiğinizde, hatta ağ koptuğunda bile uzak bilgisayar her zaman kilitlenir.</li>
 <li>Bilgisayar başından uzun süre ayrılma ihtimaline karşı <b>Boşta kalınca bağlantıyı kes</b> için 15, 30 veya 60 dakikadan birini seçin.</li>
 </ol>
+<p class="note">0.9.37 ve önceki sürümlerde, ekran gizli olsa bile kilidi uzaktan açtığınızda masaüstü ve açık pencereler uzak bilgisayarın monitöründe birkaç saniye görünebilir. Kontrol ettiğimiz bilgisayarda bu süre 7-8 saniyeydi. Bu sırada o bilgisayarın klavyesi ve faresi de engellenmemiş olabilir.</p>
+<p class="note">Uzak bilgisayarın monitörünü önceden kapatırsanız ekran görünmez. Dizüstü bilgisayarlarda olduğu gibi monitör ayrı kapatılamıyorsa, yakında ekranı görebilecek biri varken kilidi uzaktan açmayın.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Uzak bilgisayarın birden fazla monitörünü kendi monitörlerinizde gösterme</h3>

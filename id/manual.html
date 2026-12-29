@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Suara &amp; input</td><td>Suara</td><td>Menentukan apakah suara komputer jarak jauh diputar di komputer ini, di keduanya, atau di komputer jarak jauh.</td></tr>
 <tr><td>Kirim mikrofon</td><td>Mengirim suara mikrofon komputer ini ke komputer jarak jauh (misalnya untuk rapat video).</td></tr>
 <tr><td>Bagikan clipboard</td><td>Teks, gambar, dan file yang disalin dibagikan di kedua komputer.</td></tr>
-<tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya.</td></tr>
+<tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya. Pada versi hingga 0.9.37, layar <a href="#private">dapat terlihat selama beberapa detik</a> saat Anda membuka kunci dari jarak jauh.</td></tr>
 <tr><td>Putuskan saat tidak aktif</td><td>Jika tidak ada input selama waktu yang ditentukan (15, 30, atau 60 menit), koneksi diakhiri dan komputer jarak jauh dikunci.</td></tr>
 <tr><td>Riwayat koneksi</td><td>Membuka seluruh riwayat tentang komputer mana yang terhubung dan kapan.</td></tr>
 <tr><td rowspan="4">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Agar layar komputer kantor tidak terlihat orang lain</h3>
+<h3>Menutupi layar komputer kantor</h3>
 <ol>
 <li>Biarkan <b>Pengaturan → Sembunyikan layar jarak jauh</b> aktif (aktif secara bawaan).</li>
 <li>Saat terhubung, monitor komputer jarak jauh ditutupi, dan keyboard serta mouse di sana diblokir. Jika <b>Cocokkan monitor secara otomatis</b> aktif, monitor fisiknya dimatikan sepenuhnya.</li>
 <li>Saat koneksi diputus, bahkan ketika jaringan terputus, komputer jarak jauh selalu terkunci.</li>
 <li>Untuk berjaga-jaga jika Anda lama meninggalkan tempat, atur <b>Putuskan saat tidak aktif</b> ke 15, 30, atau 60 menit.</li>
 </ol>
+<p class="note">Pada versi hingga 0.9.37, meskipun layar disembunyikan, desktop dan jendela yang terbuka dapat terlihat di monitor komputer jarak jauh selama beberapa detik saat Anda membuka kuncinya dari jarak jauh. Di komputer yang kami periksa, lamanya 7–8 detik. Selama itu, keyboard dan mouse di komputer tersebut mungkin juga tidak diblokir.</p>
+<p class="note">Jika daya monitor komputer jarak jauh dimatikan terlebih dahulu, layarnya tidak terlihat. Jika monitor tidak dapat dimatikan sendiri, seperti pada laptop, jangan membuka kunci dari jarak jauh saat ada orang di dekatnya yang dapat melihat layar.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Menampilkan beberapa monitor komputer jarak jauh di beberapa monitor Anda</h3>

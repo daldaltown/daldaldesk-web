@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Geluid en invoer</td><td>Geluid</td><td>Bepaalt waar het geluid van de externe computer wordt afgespeeld: op deze computer, op beide of op de externe computer.</td></tr>
 <tr><td>Microfoon verzenden</td><td>Verzendt het microfoongeluid van deze computer naar de externe computer (bijvoorbeeld voor videovergaderingen).</td></tr>
 <tr><td>Klembord delen</td><td>Beide computers delen gekopieerde tekst, afbeeldingen en bestanden.</td></tr>
-<tr><td rowspan="3">Beveiliging en privacy</td><td>Extern scherm verbergen</td><td>Bedekt tijdens de verbinding de monitors van de externe computer en blokkeert het toetsenbord en de muis ervan.</td></tr>
+<tr><td rowspan="3">Beveiliging en privacy</td><td>Extern scherm verbergen</td><td>Bedekt tijdens de verbinding de monitors van de externe computer en blokkeert het toetsenbord en de muis ervan. In versies tot en met 0.9.37 <a href="#private">kan het scherm een paar seconden zichtbaar zijn</a> wanneer u de computer op afstand ontgrendelt.</td></tr>
 <tr><td>Verbreken bij inactiviteit</td><td>Als er gedurende de ingestelde tijd (15, 30 of 60 minuten) geen invoer is, wordt de verbinding verbroken en de externe computer vergrendeld.</td></tr>
 <tr><td>Verbindingsgeschiedenis</td><td>Opent de volledige geschiedenis van wanneer welke computer verbinding heeft gemaakt.</td></tr>
 <tr><td rowspan="4">Ondersteuning</td><td>Een probleem melden</td><td>Verzamelt de daldalDesk-logbestanden van deze computer in één map.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Voorkomen dat anderen het scherm van uw werkcomputer zien</h3>
+<h3>Het scherm van uw werkcomputer bedekken</h3>
 <ol>
 <li>Laat <b>Instellingen → Extern scherm verbergen</b> ingeschakeld (standaard aan).</li>
 <li>Zodra u verbinding maakt, worden de monitors van de externe computer bedekt en worden het toetsenbord en de muis ervan geblokkeerd. Als <b>Monitors automatisch afstemmen</b> aan staat, gaan de fysieke monitors helemaal uit.</li>
 <li>Als de verbinding wordt verbroken, ook door een netwerkstoring, wordt de externe computer altijd vergrendeld.</li>
 <li>Kies voor het geval u lang weg bent bij <b>Verbreken bij inactiviteit</b> 15, 30 of 60 minuten.</li>
 </ol>
+<p class="note">In versies tot en met 0.9.37 kunnen het bureaublad en geopende vensters, ook als het scherm verborgen is, een paar seconden zichtbaar zijn op de monitor van de externe computer wanneer u die op afstand ontgrendelt. Op de gecontroleerde computer was dat 7 tot 8 seconden. In die tijd zijn het toetsenbord en de muis daar mogelijk ook niet geblokkeerd.</p>
+<p class="note">Als u de monitor van de externe computer vooraf uitzet, is het scherm niet zichtbaar. Kan de monitor niet apart worden uitgezet, zoals bij een laptop, ontgrendel de computer dan niet op afstand als er iemand in de buurt is die het scherm kan zien.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Meerdere monitors van de externe computer op uw eigen monitors tonen</h3>

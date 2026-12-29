@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Som e entrada</td><td>Som</td><td>Define onde o som do computador remoto será reproduzido: neste computador, em ambos ou no computador remoto.</td></tr>
 <tr><td>Enviar microfone</td><td>Envia o som do microfone deste computador para o computador remoto (para videoconferências, por exemplo).</td></tr>
 <tr><td>Compartilhar área de transferência</td><td>Os dois computadores compartilham textos, imagens e arquivos copiados.</td></tr>
-<tr><td rowspan="3">Segurança e privacidade</td><td>Ocultar tela remota</td><td>Durante a conexão, cobre os monitores do computador remoto e bloqueia o teclado e o mouse dele.</td></tr>
+<tr><td rowspan="3">Segurança e privacidade</td><td>Ocultar tela remota</td><td>Durante a conexão, cobre os monitores do computador remoto e bloqueia o teclado e o mouse dele. Nas versões até a 0.9.37, a tela <a href="#private">pode ficar visível por alguns segundos</a> quando você desbloqueia o computador remotamente.</td></tr>
 <tr><td>Desconectar por inatividade</td><td>Quando o tempo definido (15, 30 ou 60 minutos) passa sem nenhuma entrada, encerra a conexão e bloqueia o computador remoto.</td></tr>
 <tr><td>Histórico de conexões</td><td>Abre o histórico completo de quando e qual computador se conectou.</td></tr>
 <tr><td rowspan="4">Suporte</td><td>Relatar um problema</td><td>Reúne em uma pasta os registros do daldalDesk deste computador.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Impedir que outras pessoas vejam a tela do computador do trabalho</h3>
+<h3>Ocultar a tela do computador do trabalho</h3>
 <ol>
 <li>Deixe ativada a opção <b>Configurações → Ocultar tela remota</b> (ativada por padrão).</li>
 <li>Ao conectar, os monitores do computador remoto são cobertos e o teclado e o mouse dele são bloqueados. Se <b>Ajustar monitores automaticamente</b> estiver ativado, os monitores físicos são totalmente desligados.</li>
 <li>Quando a conexão é encerrada, mesmo por queda da rede, o computador remoto é sempre bloqueado.</li>
 <li>Para quando você se ausentar por muito tempo, defina <b>Desconectar por inatividade</b> como 15, 30 ou 60 minutos.</li>
 </ol>
+<p class="note">Nas versões até a 0.9.37, mesmo com a tela oculta, a área de trabalho e as janelas abertas podem ficar visíveis no monitor do computador remoto por alguns segundos quando você o desbloqueia remotamente. No computador que verificamos, foram de 7 a 8 segundos. Durante esse tempo, o teclado e o mouse dele também podem não estar bloqueados.</p>
+<p class="note">Se você desligar antes o monitor do computador remoto, a tela não ficará visível. Se não for possível desligar o monitor separadamente, como em um notebook, não desbloqueie o computador remotamente quando houver alguém por perto que possa ver a tela.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Mostrar vários monitores do computador remoto em vários monitores seus</h3>

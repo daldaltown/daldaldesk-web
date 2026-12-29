@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Âm thanh &amp; nhập liệu</td><td>Âm thanh</td><td>Chọn phát âm thanh của máy tính từ xa trên máy tính này, trên cả hai hay trên máy tính từ xa.</td></tr>
 <tr><td>Gửi micrô</td><td>Gửi âm thanh micrô của máy tính này tới máy tính từ xa (ví dụ khi họp trực tuyến).</td></tr>
 <tr><td>Chia sẻ bảng nhớ tạm</td><td>Văn bản, hình ảnh và tệp đã sao chép được dùng chung giữa hai máy tính.</td></tr>
-<tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó.</td></tr>
+<tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó. Trong các phiên bản đến 0.9.37, màn hình <a href="#private">có thể hiện ra trong vài giây</a> khi bạn mở khóa từ xa.</td></tr>
 <tr><td>Ngắt kết nối khi không hoạt động</td><td>Khi không có thao tác nào trong khoảng thời gian đã chọn (15, 30 hoặc 60 phút), kết nối sẽ kết thúc và máy tính từ xa bị khóa.</td></tr>
 <tr><td>Lịch sử kết nối</td><td>Mở toàn bộ lịch sử cho biết máy tính nào đã kết nối và khi nào.</td></tr>
 <tr><td rowspan="4">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Không để người khác nhìn thấy màn hình máy tính công ty</h3>
+<h3>Che màn hình máy tính công ty</h3>
 <ol>
 <li>Bật <b>Cài đặt → Ẩn màn hình từ xa</b> (mặc định đang bật).</li>
 <li>Khi kết nối, màn hình của máy tính từ xa được che lại, bàn phím và chuột tại đó bị chặn. Nếu bật <b>Tự động khớp màn hình</b>, màn hình thực sẽ tắt hẳn.</li>
 <li>Khi bạn ngắt kết nối, hay cả khi mạng bị ngắt, máy tính từ xa luôn được khóa.</li>
 <li>Để phòng khi bạn rời máy lâu, hãy đặt <b>Ngắt kết nối khi không hoạt động</b> là 15, 30 hoặc 60 phút.</li>
 </ol>
+<p class="note">Trong các phiên bản đến 0.9.37, dù đã bật ẩn màn hình, màn hình nền và các cửa sổ đang mở vẫn có thể hiện trên màn hình của máy tính từ xa trong vài giây khi bạn mở khóa từ xa. Trên máy tính chúng tôi đã kiểm tra là 7–8 giây. Trong lúc đó, bàn phím và chuột của máy đó cũng có thể không bị chặn.</p>
+<p class="note">Nếu bạn tắt nguồn màn hình của máy tính từ xa từ trước thì sẽ không ai nhìn thấy. Nếu không thể tắt riêng màn hình, chẳng hạn như máy tính xách tay, đừng mở khóa từ xa khi có người ở gần có thể nhìn thấy màn hình.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Hiển thị nhiều màn hình của máy tính từ xa trên nhiều màn hình của bạn</h3>

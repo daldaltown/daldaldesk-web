@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Dźwięk i wprowadzanie</td><td>Dźwięk</td><td>Określa, gdzie odtwarzać dźwięk komputera zdalnego: na tym komputerze, na obu czy na komputerze zdalnym.</td></tr>
 <tr><td>Wysyłaj mikrofon</td><td>Wysyła dźwięk z mikrofonu tego komputera na komputer zdalny (np. podczas wideokonferencji).</td></tr>
 <tr><td>Udostępnij schowek</td><td>Oba komputery wspólnie korzystają ze skopiowanego tekstu, obrazów i plików.</td></tr>
-<tr><td rowspan="3">Zabezpieczenia i prywatność</td><td>Ukryj ekran zdalny</td><td>Podczas połączenia zasłania monitory komputera zdalnego i blokuje jego klawiaturę oraz mysz.</td></tr>
+<tr><td rowspan="3">Zabezpieczenia i prywatność</td><td>Ukryj ekran zdalny</td><td>Podczas połączenia zasłania monitory komputera zdalnego i blokuje jego klawiaturę oraz mysz. W wersjach do 0.9.37 włącznie podczas zdalnego odblokowywania ekran <a href="#private">może być widoczny przez kilka sekund</a>.</td></tr>
 <tr><td>Rozłącz przy bezczynności</td><td>Po upływie ustawionego czasu (15, 30 lub 60 minut) bez żadnego wprowadzania kończy połączenie i blokuje komputer zdalny.</td></tr>
 <tr><td>Historia połączeń</td><td>Otwiera pełną historię: kiedy i który komputer się łączył.</td></tr>
 <tr><td rowspan="4">Pomoc</td><td>Zgłoś problem</td><td>Zbiera dzienniki daldalDesk z tego komputera w jednym folderze.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Ukrywanie ekranu komputera w pracy przed innymi</h3>
+<h3>Zasłanianie ekranu komputera w pracy</h3>
 <ol>
 <li>Pozostaw włączoną opcję <b>Ustawienia → Ukryj ekran zdalny</b> (domyślnie włączona).</li>
 <li>Po połączeniu monitory komputera zdalnego są zasłaniane, a jego klawiatura i mysz blokowane. Jeśli włączona jest opcja <b>Dopasowuj monitory automatycznie</b>, fizyczne monitory są całkowicie wyłączane.</li>
 <li>Po rozłączeniu, nawet z powodu utraty sieci, komputer zdalny zawsze jest blokowany.</li>
 <li>Na wypadek dłuższej nieobecności ustaw opcję <b>Rozłącz przy bezczynności</b> na 15, 30 lub 60 minut.</li>
 </ol>
+<p class="note">W wersjach do 0.9.37 włącznie, nawet gdy ekran jest ukryty, podczas zdalnego odblokowywania pulpit i otwarte okna mogą być widoczne na monitorze komputera zdalnego przez kilka sekund. Na sprawdzonym komputerze trwało to 7–8 sekund. W tym czasie jego klawiatura i mysz również mogą nie być zablokowane.</p>
+<p class="note">Jeśli wcześniej wyłączysz zasilanie monitora komputera zdalnego, ekran nie będzie widoczny. Jeśli monitora nie można wyłączyć osobno, jak w laptopie, nie odblokowuj komputera zdalnie, gdy w pobliżu jest ktoś, kto może zobaczyć ekran.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Wyświetlanie kilku monitorów komputera zdalnego na kilku własnych monitorach</h3>

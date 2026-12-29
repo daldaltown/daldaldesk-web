@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Sonido y entrada</td><td>Sonido</td><td>Define dónde se reproduce el sonido del equipo remoto: en este equipo, en ambos o en el equipo remoto.</td></tr>
 <tr><td>Enviar micrófono</td><td>Envía el sonido del micrófono de este equipo al equipo remoto (para videoconferencias, etc.).</td></tr>
 <tr><td>Compartir portapapeles</td><td>El texto, las imágenes y los archivos copiados se comparten entre ambos equipos.</td></tr>
-<tr><td rowspan="3">Seguridad y privacidad</td><td>Ocultar pantalla remota</td><td>Durante la conexión, cubre los monitores del equipo remoto y bloquea su teclado y su ratón.</td></tr>
+<tr><td rowspan="3">Seguridad y privacidad</td><td>Ocultar pantalla remota</td><td>Durante la conexión, cubre los monitores del equipo remoto y bloquea su teclado y su ratón. En las versiones hasta la 0.9.37, la pantalla <a href="#private">puede verse durante unos segundos</a> al desbloquear el equipo de forma remota.</td></tr>
 <tr><td>Desconectar por inactividad</td><td>Si transcurre el tiempo elegido (15, 30 o 60 minutos) sin actividad, finaliza la conexión y bloquea el equipo remoto.</td></tr>
 <tr><td>Historial de conexiones</td><td>Abre el historial completo de qué equipo se conectó y cuándo.</td></tr>
 <tr><td rowspan="4">Soporte</td><td>Informar de un problema</td><td>Reúne los registros de daldalDesk de este equipo en una carpeta.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Evitar que otros vean la pantalla del equipo de la oficina</h3>
+<h3>Ocultar la pantalla del equipo de la oficina</h3>
 <ol>
 <li>Deje activado <b>Configuración → Ocultar pantalla remota</b> (activado de forma predeterminada).</li>
 <li>Al conectarse, los monitores del equipo remoto quedan cubiertos y su teclado y su ratón, bloqueados. Si <b>Ajustar monitores automáticamente</b> está activado, los monitores reales se apagan por completo.</li>
 <li>Al finalizar la conexión, aunque sea por un corte de red, el equipo remoto siempre se bloquea.</li>
 <li>Por si se ausenta durante mucho tiempo, elija 15, 30 o 60 minutos en <b>Desconectar por inactividad</b>.</li>
 </ol>
+<p class="note">En las versiones hasta la 0.9.37, aunque la pantalla esté oculta, al desbloquear el equipo de forma remota el escritorio y las ventanas abiertas pueden verse en su monitor durante unos segundos. En el equipo que comprobamos fueron de 7 a 8 segundos. Durante ese tiempo, es posible que su teclado y su ratón tampoco estén bloqueados.</p>
+<p class="note">Si apaga antes el monitor del equipo remoto, no se verá la pantalla. Si el monitor no se puede apagar por separado, como en un portátil, no desbloquee el equipo de forma remota cuando haya cerca alguien que pueda verlo.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Mostrar varios monitores del equipo remoto en varios monitores propios</h3>
