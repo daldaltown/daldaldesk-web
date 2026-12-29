@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Son et saisie</td><td>Son</td><td>Détermine où lire le son de l'ordinateur distant : sur cet ordinateur, sur les deux ou sur l'ordinateur distant.</td></tr>
 <tr><td>Envoyer le microphone</td><td>Envoie le son du microphone de cet ordinateur à l'ordinateur distant (visioconférences, etc.).</td></tr>
 <tr><td>Partager le presse-papiers</td><td>Le texte, les images et les fichiers copiés sont partagés entre les deux ordinateurs.</td></tr>
-<tr><td rowspan="3">Sécurité et confidentialité</td><td>Masquer l'écran distant</td><td>Pendant la connexion, masque les moniteurs de l'ordinateur distant et bloque son clavier et sa souris.</td></tr>
+<tr><td rowspan="3">Sécurité et confidentialité</td><td>Masquer l'écran distant</td><td>Pendant la connexion, masque les moniteurs de l'ordinateur distant et bloque son clavier et sa souris. Dans les versions jusqu'à la 0.9.37, l'écran <a href="#private">peut être visible pendant quelques secondes</a> lorsque vous déverrouillez l'ordinateur à distance.</td></tr>
 <tr><td>Déconnecter si inactif</td><td>Après la durée choisie (15, 30 ou 60 minutes) sans saisie, met fin à la connexion et verrouille l'ordinateur distant.</td></tr>
 <tr><td>Historique des connexions</td><td>Ouvre l'historique complet indiquant quel ordinateur s'est connecté et quand.</td></tr>
 <tr><td rowspan="4">Assistance</td><td>Signaler un problème</td><td>Rassemble les journaux daldalDesk de cet ordinateur dans un seul dossier.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Empêcher les autres de voir l'écran de l'ordinateur du bureau</h3>
+<h3>Masquer l'écran de l'ordinateur du bureau</h3>
 <ol>
 <li>Laissez <b>Paramètres → Masquer l'écran distant</b> activé (activé par défaut).</li>
 <li>À la connexion, les moniteurs de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Si <b>Adapter automatiquement les moniteurs</b> est activé, les moniteurs réels sont complètement éteints.</li>
 <li>À la fin de la connexion, même en cas de coupure du réseau, l'ordinateur distant est toujours verrouillé.</li>
 <li>En prévision d'une absence prolongée, choisissez 15, 30 ou 60 minutes pour <b>Déconnecter si inactif</b>.</li>
 </ol>
+<p class="note">Dans les versions jusqu'à la 0.9.37, même si l'écran est masqué, le bureau et les fenêtres ouvertes peuvent être visibles sur le moniteur de l'ordinateur distant pendant quelques secondes lorsque vous le déverrouillez à distance. Sur l'ordinateur vérifié, cela durait 7 à 8 secondes. Pendant ce temps, son clavier et sa souris peuvent ne pas être bloqués non plus.</p>
+<p class="note">Si vous éteignez au préalable le moniteur de l'ordinateur distant, l'écran n'est pas visible. Si le moniteur ne peut pas être éteint séparément, comme sur un ordinateur portable, ne déverrouillez pas l'ordinateur à distance lorsqu'une personne pouvant voir l'écran se trouve à proximité.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Afficher plusieurs moniteurs de l'ordinateur distant sur vos propres moniteurs</h3>

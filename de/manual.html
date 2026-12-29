@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Ton und Eingabe</td><td>Ton</td><td>Legt fest, wo der Ton des Remotecomputers wiedergegeben wird: auf diesem Computer, auf beiden oder auf dem Remotecomputer.</td></tr>
 <tr><td>Mikrofon senden</td><td>Sendet den Ton des Mikrofons dieses Computers an den Remotecomputer (z. B. für Videokonferenzen).</td></tr>
 <tr><td>Zwischenablage teilen</td><td>Kopierte Texte, Bilder und Dateien werden von beiden Computern gemeinsam genutzt.</td></tr>
-<tr><td rowspan="3">Sicherheit und Datenschutz</td><td>Remotebildschirm ausblenden</td><td>Deckt während der Verbindung die Monitore des Remotecomputers ab und sperrt seine Tastatur und Maus.</td></tr>
+<tr><td rowspan="3">Sicherheit und Datenschutz</td><td>Remotebildschirm ausblenden</td><td>Deckt während der Verbindung die Monitore des Remotecomputers ab und sperrt seine Tastatur und Maus. In Versionen bis 0.9.37 <a href="#private">kann der Bildschirm einige Sekunden lang sichtbar sein</a>, wenn Sie den Computer aus der Ferne entsperren.</td></tr>
 <tr><td>Bei Inaktivität trennen</td><td>Beendet nach der gewählten Zeit (15, 30 oder 60 Minuten) ohne Eingabe die Verbindung und sperrt den Remotecomputer.</td></tr>
 <tr><td>Verbindungsverlauf</td><td>Öffnet den vollständigen Verlauf, der zeigt, wann sich welcher Computer verbunden hat.</td></tr>
 <tr><td rowspan="4">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Den Bildschirm des Firmencomputers vor anderen verbergen</h3>
+<h3>Den Bildschirm des Firmencomputers verdecken</h3>
 <ol>
 <li>Lassen Sie <b>Einstellungen → Remotebildschirm ausblenden</b> eingeschaltet (standardmäßig eingeschaltet).</li>
 <li>Beim Verbinden werden die Monitore des Remotecomputers abgedeckt und seine Tastatur und Maus gesperrt. Ist <b>Monitore automatisch anpassen</b> eingeschaltet, werden die echten Monitore ganz ausgeschaltet.</li>
 <li>Wenn die Verbindung endet, auch bei einem Netzwerkausfall, wird der Remotecomputer immer gesperrt.</li>
 <li>Für den Fall, dass Sie länger abwesend sind, wählen Sie unter <b>Bei Inaktivität trennen</b> 15, 30 oder 60 Minuten.</li>
 </ol>
+<p class="note">In Versionen bis 0.9.37 können der Desktop und geöffnete Fenster auch bei verborgenem Bildschirm einige Sekunden lang auf dem Monitor des Remotecomputers sichtbar sein, wenn Sie ihn aus der Ferne entsperren. Auf dem geprüften Computer waren es 7 bis 8 Sekunden. In dieser Zeit sind möglicherweise auch Tastatur und Maus dort nicht gesperrt.</p>
+<p class="note">Wenn Sie den Monitor des Remotecomputers vorher ausschalten, ist nichts zu sehen. Lässt sich der Monitor nicht einzeln ausschalten, wie bei einem Notebook, entsperren Sie den Computer nicht aus der Ferne, solange jemand in der Nähe ist, der den Bildschirm sehen kann.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Mehrere Monitore des Remotecomputers auf mehreren eigenen Monitoren anzeigen</h3>

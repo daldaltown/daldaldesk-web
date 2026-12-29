@@ -171,7 +171,7 @@
 <tr><td rowspan="3">Audio e input</td><td>Audio</td><td>Stabilisce dove riprodurre l'audio del computer remoto: su questo computer, su entrambi o sul computer remoto.</td></tr>
 <tr><td>Invia microfono</td><td>Invia l'audio del microfono di questo computer al computer remoto (ad esempio per le videoconferenze).</td></tr>
 <tr><td>Condividi appunti</td><td>Testo, immagini e file copiati sono condivisi da entrambi i computer.</td></tr>
-<tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse.</td></tr>
+<tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse. Nelle versioni fino alla 0.9.37, lo schermo <a href="#private">può essere visibile per alcuni secondi</a> quando si sblocca il computer da remoto.</td></tr>
 <tr><td>Disconnetti se inattivo</td><td>Dopo il tempo scelto (15, 30 o 60 minuti) senza input, termina la connessione e blocca il computer remoto.</td></tr>
 <tr><td>Cronologia connessioni</td><td>Apre la cronologia completa che indica quale computer si è connesso e quando.</td></tr>
 <tr><td rowspan="4">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella.</td></tr>
@@ -215,13 +215,15 @@
 </ol>
 </section>
 <section class="scenario" id="private">
-<h3>Impedire che altri vedano lo schermo del computer dell'ufficio</h3>
+<h3>Oscurare lo schermo del computer dell'ufficio</h3>
 <ol>
 <li>Lascia attivo <b>Impostazioni → Nascondi schermo remoto</b> (attivo per impostazione predefinita).</li>
 <li>Quando ti connetti, i monitor del computer remoto vengono coperti e la sua tastiera e il suo mouse vengono bloccati. Se <b>Adatta i monitor automaticamente</b> è attivo, i monitor reali si spengono del tutto.</li>
 <li>Al termine della connessione, anche se cade la rete, il computer remoto si blocca sempre.</li>
 <li>Se prevedi di allontanarti a lungo, scegli 15, 30 o 60 minuti in <b>Disconnetti se inattivo</b>.</li>
 </ol>
+<p class="note">Nelle versioni fino alla 0.9.37, anche con lo schermo nascosto, il desktop e le finestre aperte possono essere visibili sul monitor del computer remoto per alcuni secondi quando lo si sblocca da remoto. Sul computer controllato sono stati 7-8 secondi. In quel lasso di tempo anche la tastiera e il mouse del computer potrebbero non essere bloccati.</p>
+<p class="note">Se si spegne prima il monitor del computer remoto, lo schermo non è visibile. Se il monitor non può essere spento separatamente, come in un portatile, non sbloccare il computer da remoto quando nelle vicinanze c'è qualcuno che può vedere lo schermo.</p>
 </section>
 <section class="scenario" id="multi-monitor">
 <h3>Mostrare più monitor del computer remoto su più monitor propri</h3>
