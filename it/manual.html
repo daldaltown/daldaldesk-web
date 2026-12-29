@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principale" class="nav">
 <a href="./#features">Funzioni</a>
 <a href="./#security">Sicurezza</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">I miei computer</h3>
 <figure class="mshot"><img alt="Schermata dell'elenco I miei computer" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>I miei computer. I computer con lo stesso account compaiono come schede.</figcaption></figure>
 <ul>
-<li>Il punto verde significa <b>Acceso</b>, quello grigio <b>Spento</b>. In alto è indicato il numero di computer accesi.</li>
+<li>Il punto verde significa <b>Acceso</b>, quello grigio <b>Non raggiungibile</b>. In alto è indicato il numero di computer accesi.</li>
+<li><b>Non raggiungibile</b> significa che il computer è spento, in sospensione o senza connessione a Internet. La scheda mostra anche quando è stato visto l'ultima volta, ad esempio «Visto 3 h fa». Dopo lo spegnimento di un computer servono circa 5 minuti perché lo stato cambi.</li>
 <li>Fai <b>doppio clic</b> su una scheda o premi <b>[Connetti]</b> per aprire lo schermo remoto.</li>
 <li>I computer registrati con un codice, senza account Google, compaiono a parte nel gruppo <b>Computer aggiunti tramite codice</b>.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Inviare</b>: trascina i file di questo computer sullo schermo remoto oppure scegli <b>Invia file da questo computer</b> nel menu File. Puoi anche copiarli in Esplora file (Ctrl+C) e incollarli nello schermo remoto (Ctrl+V).</li>
 <li><b>Ricevere</b>: copia i file sul computer remoto (Ctrl+C) e il recupero inizia subito. Quando vieni avvisato che puoi incollare, premi Ctrl+V in una cartella di questo computer. Oltre 1 GB, scegli <b>Ricevi i file copiati sul computer remoto</b> nel menu File; in tal caso i file vengono salvati nella cartella dei file ricevuti.</li>
-<li><b>Ricevere trascinando</b>: tieni la finestra remota in modalità finestra e trascina i file dello schermo remoto fuori dalla finestra. Quando compare il messaggio, rilascia il pulsante del mouse sopra una cartella o il desktop di questo computer.</li>
-<li><b>Dimensione dei file</b>: tra le app non ci sono limiti di dimensione. I file copiati sul computer remoto che superano 1 GB non vengono recuperati automaticamente: riceverli dal menu. Il controllo web può inviare fino a 4 GB (5.000 file) e ricevere fino a 1 GB (300 MB su telefoni e tablet) alla volta, ma i file passano da un server relay e sono lenti: per i file grandi usare l'app.</li>
+<li><b>Ricevere trascinando</b>: tieni la finestra remota in modalità finestra, trascina i file dello schermo remoto fuori dalla finestra e rilasciali in una cartella o sul desktop di questo computer. I file vengono trasferiti dopo il rilascio; per annullare, premi Esc prima di rilasciarli. Durante la ricezione non trascinare altri file: potrebbero non arrivare né gli uni né gli altri. A volte non è possibile rilasciare i file direttamente nel riquadro di caricamento di un browser web. Rilasciali prima in una cartella di Esplora file, poi caricali.</li>
+<li><b>Dimensione dei file</b>: tra le app non ci sono limiti di dimensione. I file copiati sul computer remoto che superano 1 GB non vengono recuperati automaticamente: riceverli dal menu. Il controllo web può inviare fino a 4 GB (5.000 file) e ricevere fino a 1 GB (300 MB su telefoni e tablet) alla volta. Per i file più grandi usare l'app.</li>
+<li><b>Velocità dei file nel controllo web</b>: con una connessione diretta anche i file passano direttamente, senza server relay (il computer remoto deve avere la versione 0.9.38 o successiva). Senza connessione diretta passano da un server relay e possono essere lenti; in questo caso lo schermo mostra un avviso e il tempo rimanente.</li>
 <li>Puoi trovare subito i file ricevuti con <b>Apri la cartella dei file ricevuti</b>.</li>
 </ul>
 <h2 id="settings">4. Impostazioni</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Audio e input</td><td>Audio</td><td>Stabilisce dove riprodurre l'audio del computer remoto: su questo computer, su entrambi o sul computer remoto.</td></tr>
 <tr><td>Invia microfono</td><td>Invia l'audio del microfono di questo computer al computer remoto (ad esempio per le videoconferenze).</td></tr>
 <tr><td>Condividi appunti</td><td>Testo, immagini e file copiati sono condivisi da entrambi i computer.</td></tr>
-<tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse. Nelle versioni fino alla 0.9.37, lo schermo <a href="#private">può essere visibile per alcuni secondi</a> quando si sblocca il computer da remoto.</td></tr>
+<tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. Nelle versioni fino alla 0.9.37, lo schermo <a href="#private">può essere visibile per alcuni secondi</a> quando si sblocca il computer da remoto.</td></tr>
 <tr><td>Disconnetti se inattivo</td><td>Dopo il tempo scelto (15, 30 o 60 minuti) senza input, termina la connessione e blocca il computer remoto.</td></tr>
 <tr><td>Cronologia connessioni</td><td>Apre la cronologia completa che indica quale computer si è connesso e quando.</td></tr>
-<tr><td rowspan="4">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella.</td></tr>
+<tr><td rowspan="5">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella.</td></tr>
+<tr><td>Note open source</td><td>Mostra i diritti d'autore e le licenze del software open source utilizzato.</td></tr>
 <tr><td>Aggiornamenti</td><td><b>Installa automaticamente</b> (predefinito) o <b>Chiedi prima di installare</b>. Per cambiarlo serve la conferma dell'amministratore.</td></tr>
 <tr><td>Versione attuale</td><td>La versione in uso e il risultato dell'ultimo controllo. <b>[Controlla]</b> cerca subito una nuova versione, senza attendere il controllo automatico (ogni 30 minuti).</td></tr>
 <tr><td>Nuova versione pronta</td><td>Il pulsante [Installa] che appare quando una nuova versione è stata scaricata. Anche con l'installazione automatica, facendo clic si installa senza attendere.</td></tr>
@@ -191,6 +194,7 @@
 <li>In seguito ti basta toccare il computer nell'elenco per connetterti subito. Se lo stato indica <b>Diretta</b>, sei connesso tramite il percorso più veloce.</li>
 </ol>
 <p>Un tocco equivale a un clic; un tocco prolungato o con due dita equivale al clic destro; far scorrere due dita permette di scorrere e allontanarle permette di ingrandire. Cambiando la <b>Modalità tocco</b> nella barra degli strumenti puoi muovere il cursore come sul touchpad di un notebook. I file si possono scambiare in entrambe le direzioni; quelli copiati sul computer remoto vengono scaricati. L'audio è supportato solo nell'app installata. Nel browser di un computer, con il pulsante ↗ del menu dei monitor puoi aprire ciascun monitor in una nuova scheda.</p>
+<p>Durante la connessione i monitor del computer remoto vengono oscurati e la sua tastiera e il suo mouse bloccati. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. È possibile disattivare questa opzione in <b>Altro → Nascondi lo schermo remoto</b> nella barra degli strumenti; la scelta resta valida per le connessioni successive. Lo schermo non viene oscurato quando ci si connette allo strumento di assistenza.</p>
 <p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
 <h3 id="support-tool">Strumento di assistenza (ricevere aiuto senza installare nulla)</h3>
 <figure class="mshot"><img alt="Finestra dello strumento di assistenza" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Strumento di assistenza: mostra un codice e un numero monouso senza installazione.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Oscurare lo schermo del computer dell'ufficio</h3>
 <ol>
 <li>Lascia attivo <b>Impostazioni → Nascondi schermo remoto</b> (attivo per impostazione predefinita).</li>
-<li>Quando ti connetti, i monitor del computer remoto vengono coperti e la sua tastiera e il suo mouse vengono bloccati. Se <b>Adatta i monitor automaticamente</b> è attivo, i monitor reali si spengono del tutto.</li>
+<li>Quando ti connetti, i monitor del computer remoto vengono coperti e la sua tastiera e il suo mouse vengono bloccati. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. Se <b>Adatta i monitor automaticamente</b> è attivo, i monitor reali si spengono del tutto.</li>
 <li>Al termine della connessione, anche se cade la rete, il computer remoto si blocca sempre.</li>
 <li>Se prevedi di allontanarti a lungo, scegli 15, 30 o 60 minuti in <b>Disconnetti se inattivo</b>.</li>
 </ol>
 <p class="note">Nelle versioni fino alla 0.9.37, anche con lo schermo nascosto, il desktop e le finestre aperte possono essere visibili sul monitor del computer remoto per alcuni secondi quando lo si sblocca da remoto. Sul computer controllato sono stati 7-8 secondi. In quel lasso di tempo anche la tastiera e il mouse del computer potrebbero non essere bloccati.</p>
+<p class="note">Dalla versione 0.9.38 questo tempo è più breve ma non è scomparso: lo schermo può ancora essere visibile per un istante durante lo sblocco. Sul computer controllato è di circa 1-3 secondi. In quel lasso di tempo anche la tastiera e il mouse del computer non sono bloccati.</p>
 <p class="note">Se si spegne prima il monitor del computer remoto, lo schermo non è visibile. Se il monitor non può essere spento separatamente, come in un portatile, non sbloccare il computer da remoto quando nelle vicinanze c'è qualcuno che può vedere lo schermo.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Sintomo</th><th scope="col">Cosa controllare</th></tr></thead>
 <tbody>
 <tr><td>Un altro computer non compare nell'elenco I miei computer</td><td>Verifica che i due computer abbiano eseguito l'accesso con lo stesso account Google e attendi circa un minuto.</td></tr>
-<tr><td>La scheda risulta Spento</td><td>Verifica che quel computer sia acceso e connesso a Internet e che il suo stato in <b>Computer attuale</b> sia verde.</td></tr>
+<tr><td>La scheda risulta Non raggiungibile</td><td>Verifica che quel computer sia acceso e connesso a Internet e che il suo stato in <b>Computer attuale</b> sia verde.</td></tr>
 <tr><td>Impossibile connettersi a un computer su un'altra rete</td><td>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</td></tr>
 <tr><td>La connessione è lenta</td><td>Attiva <b>Visualizza → Mostra info connessione</b> e controlla il tipo di connessione. Se è una connessione tramite relay, il firewall aziendale potrebbe bloccare la connessione diretta. Impostando <b>Qualità</b> su <b>Velocità</b> la latenza si riduce.</td></tr>
 <tr><td>Lo schermo remoto è nero</td><td>I monitor virtuali potrebbero essere in fase di accensione. Attendi fino a 25 secondi. Se il problema continua, disattiva <b>Adatta i monitor automaticamente</b> e riprova a connetterti.</td></tr>

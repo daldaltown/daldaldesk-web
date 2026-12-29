@@ -15,13 +15,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Passer au contenu</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principal" class="nav">
 <a href="#features">Fonctionnalités</a>
 <a href="#security">Sécurité</a>
@@ -181,7 +181,7 @@
 <p class="fineprint">Si la fenêtre « Windows a protégé votre ordinateur » s'affiche au premier lancement, cliquez sur <b>Informations complémentaires → Exécuter quand même</b>. Pour plus de détails, consultez le <a href="guide.html#install">guide d'utilisation</a>.</p>
 </div>
 </section>
-<section aria-labelledby="compare" id="compare-section">
+<section id="compare-section">
 <div class="wrap">
 <div class="section-head">
 <h2 id="compare">Comparaison avec d'autres bureaux à distance</h2>
@@ -265,8 +265,10 @@
 </details>
 <details name="faq">
 <summary>La personne devant l'ordinateur distant peut-elle voir mon écran ?</summary>
-<p>Avec les paramètres par défaut, pendant la connexion, les moniteurs de l'ordinateur distant sont masqués ou éteints, et les saisies au clavier et à la souris sur place sont bloquées. À la déconnexion, l'ordinateur se verrouille.</p>
+<p>Avec les paramètres par défaut, pendant la connexion, les moniteurs de l'ordinateur distant sont masqués ou éteints, et les saisies au clavier et à la souris sur place sont bloquées. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. À la déconnexion, l'ordinateur se verrouille.</p>
 <p>Toutefois, dans les versions jusqu'à la 0.9.37, le bureau peut être visible pendant quelques secondes lorsque vous déverrouillez l'ordinateur à distance. Voyez <a href="manual.html#private">comment l'éviter</a>.</p>
+<p>À partir de la version 0.9.38, cette durée est réduite mais pas supprimée : l'écran peut encore être visible un court instant au déverrouillage. Sur l'ordinateur vérifié, elle est d'environ 1 à 3 secondes.</p>
+<p>Lorsque l'ordinateur distant utilise l'<b>outil d'assistance</b>, l'écran n'est pas masqué.</p>
 </details>
 <details name="faq">
 <summary>Mon lieu de travail inspecte les connexions Internet. Puis-je l'utiliser ?</summary>
@@ -275,7 +277,7 @@
 </details>
 <details name="faq">
 <summary>Que faire si l'ordinateur est éteint ?</summary>
-<p>Si un autre ordinateur daldalDesk est allumé sur le même routeur, vous pouvez cliquer sur « Allumer » dans la liste pour l'allumer à distance (pour les ordinateurs compatibles Wake-on-LAN).</p>
+<p>Si un autre ordinateur daldalDesk est allumé sur le même routeur, vous pouvez allumer l'ordinateur en choisissant <b>Allumer à distance</b> dans le menu … de sa carte (pour les ordinateurs compatibles Wake-on-LAN).</p>
 </details>
 <details name="faq">
 <summary>Où adresser mes questions ?</summary>

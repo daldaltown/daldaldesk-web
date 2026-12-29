@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Hauptmenü" class="nav">
 <a href="./#features">Funktionen</a>
 <a href="./#security">Sicherheit</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Neueste</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Wenn Sie Dateien auf dem Remotebildschirm aus dem Fenster ziehen, folgt dem Mauszeiger wie im Datei-Explorer ein Bild der Dateien. Legen Sie sie in einem Ordner oder auf dem Desktop dieses Computers ab, werden sie dorthin übertragen. Ziehen Sie während des Empfangs keine weiteren Dateien herüber; möglicherweise kommt dann keine der beiden Übertragungen an. In das Upload-Feld eines Webbrowsers lassen sich Dateien mitunter nicht direkt ablegen. Legen Sie sie zuerst in einem Ordner im Datei-Explorer ab und laden Sie sie dann hoch.</li>
+<li>In der Websteuerung werden bei einer direkten Verbindung auch Dateien direkt und nicht über einen Relay-Server übertragen (auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich). Während der Verbindung werden auch die Monitore des Remotecomputers verdeckt; dies können Sie unter <b>Mehr → Remotebildschirm verbergen</b> ausschalten.</li>
+<li>Endet eine Verbindung mit verborgenem Remotebildschirm, wird die Abdeckung erst entfernt, wenn bestätigt ist, dass der Bildschirm gesperrt ist. Wird der Bildschirm nicht gesperrt, wird die Abdeckung spätestens nach 30 Sekunden entfernt und die Person an diesem Computer darauf hingewiesen. Zuvor konnte der Bildschirm kurz vor dem Sperren einen Moment lang sichtbar sein. Auch die mitunter lange Zeit bis zum Sperren nach dem Ende der Verbindung ist jetzt kürzer. Auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich.</li>
+<li>Auch bei verborgenem Remotebildschirm konnte der Desktop beim Entsperren aus der Ferne einige Sekunden lang auf dem Monitor des Remotecomputers sichtbar sein (7 bis 8 Sekunden auf dem geprüften Computer). Diese Zeit ist jetzt kürzer; beim Wechsel der Anzeige kann der Bildschirm aber noch kurz sichtbar sein. Auf dem geprüften Computer sind es etwa 1 bis 3 Sekunden. Auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich.</li>
+<li>Ein Problem wurde behoben, durch das ein Klick oben in der Mitte des Remotebildschirms die Verbindung beenden konnte. Auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich.</li>
+<li>Solange der Remotebildschirm nicht ankommt oder die Verbindung wiederhergestellt wird, wird das alte Bild abgedunkelt oder verdeckt und der aktuelle Zustand angezeigt.</li>
+<li>Der Remotebildschirm bleibt nicht mehr stehen, während ein Nachrichtenfenster oder die Bestätigung zum Herunterfahren oder Neustarten geöffnet ist. Auch die Zeit, die der Bildschirm beim Kopieren eines Bildes über eine langsame Verbindung stehen bleibt, ist kürzer (beide Computer benötigen 0.9.38 oder neuer).</li>
+<li>Auf der Karte eines nicht erreichbaren Computers steht jetzt, wann er zuletzt gesehen wurde, zum Beispiel „Zuletzt vor 3 Std.“. Das Menü links ist jetzt hell mintfarben.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">Installationsdatei 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Neueste</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Aus dem Remotefenster gezogene Dateien kommen jetzt auch bei mehr als 1 GB vollständig an. Können Dateien nicht gespeichert werden, wird der Grund auf dem Bildschirm angezeigt.</li>
 <li>Auch mit einem über das Support-Tool verbundenen Computer lassen sich Dateien jetzt in beide Richtungen übertragen. Das Support-Tool muss ebenfalls Version 0.9.37 oder neuer sein.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Änderungsprotokoll</a>
 <a href="../app/?lang=de">Websteuerung</a>
 <a href="feedback.html">Feedback &amp; Bewertungen</a>
+<a href="terms.html">Nutzungsbedingungen</a>
 <a href="privacy.html">Datenschutzerklärung</a>
 </nav>
 </div>

@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- This browser's secret key is stored here, so only the site's own scripts may run. Connections:
+     the relay and address servers (https, wss). Their names end in a dot, which a policy cannot name. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https: wss:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1222">
 <title data-en="Web control — daldalDesk">웹으로 제어 — 달달데스크</title>
@@ -9,11 +12,11 @@
 <link rel="canonical" href="https://desk.daldaltown.com/app/">
 <link rel="icon" href="../assets/logo.svg?v=0923" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/peerdesk-256.png?v=0923">
-<link rel="modulepreload" href="pkg/peerdesk_web.js?v=198970f35e">
+<link rel="modulepreload" href="pkg/peerdesk_web.js?v=358fe77532">
 <link rel="stylesheet" href="../assets/pretendard.css?v=9c4e11e545">
-<link rel="stylesheet" href="../assets/style.css?v=0926m">
-<link rel="stylesheet" href="app.css?v=f725fb8aa0">
-<script type="module" src="app.js?v=d3d1fd9007"></script>
+<link rel="stylesheet" href="../assets/style.css?v=dca5c40822">
+<link rel="stylesheet" href="app.css?v=94d83cc5d2">
+<script type="module" src="app.js?v=699330503c"></script>
 </head>
 <body class="app">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -145,6 +148,7 @@
     <button type="button" data-act="paste" data-en="Paste&lt;small&gt;What was copied on this device, into the remote computer&lt;/small&gt;">붙여넣기<small>현재 기기에서 복사한 내용을 원격 컴퓨터에</small></button>
     <button type="button" data-act="send" data-en="Send files&lt;small&gt;To the received files folder of the remote computer&lt;/small&gt;">파일 보내기<small>원격 컴퓨터의 받은 파일 폴더로</small></button>
     <button type="button" data-act="fetch" data-en="Download copied files&lt;small&gt;Files copied with Ctrl+C on the remote computer&lt;/small&gt;">복사한 파일 내려받기<small>원격 컴퓨터에서 Ctrl+C로 복사한 파일</small></button>
+    <button type="button" data-act="privacy" role="switch" aria-checked="true" data-en="Hide the remote screen&lt;small&gt;Also blocks the remote computer's keyboard and mouse&lt;/small&gt;">원격 화면 가리기<small>원격 컴퓨터의 키보드와 마우스도 막습니다</small></button>
     <button type="button" data-act="fit" data-en="Fit to screen">화면 맞춤</button>
   </div>
 
@@ -153,6 +157,8 @@
     <button type="button" data-mod="AltLeft">Alt</button>
     <button type="button" data-mod="ShiftLeft">Shift</button>
     <button type="button" data-mod="MetaLeft">Win</button>
+    <button type="button" data-key="Lang1" data-korean lang="ko" hidden>한/영</button>
+    <button type="button" data-key="Lang2" data-korean lang="ko" hidden>한자</button>
     <button type="button" data-key="Escape">Esc</button>
     <button type="button" data-key="Tab">Tab</button>
     <button type="button" data-key="ArrowLeft" aria-label="왼쪽" data-en-label="Left">←</button>
@@ -183,6 +189,7 @@
     <nav aria-label="바닥글 메뉴" data-en-label="Footer menu">
       <a href="../guide.html" data-en="Guide">사용 안내</a>
       <a href="../privacy.html" data-en="Privacy policy">개인정보처리방침</a>
+      <a href="pkg/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener" data-en="Open source notices">오픈소스 고지</a>
     </nav>
   </div>
 </footer>

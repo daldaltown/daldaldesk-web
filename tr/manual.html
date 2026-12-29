@@ -10,17 +10,17 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Ana menü" class="nav">
 <a href="./#features">Özellikler</a>
 <a href="./#security">Güvenlik</a>
-<a href="guide.html">Kullanım kılavuzu</a>
+<a href="guide.html">Başlangıç rehberi</a>
 <a aria-current="page" href="manual.html">Kılavuz</a>
 <a href="../app/?lang=tr">Web denetimi</a>
 </nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../manual.html">한국어</option><option data-lang="en" value="../en/manual.html">English</option><option data-lang="ja" value="../ja/manual.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/manual.html">简体中文</option><option data-lang="zh-TW" value="../zh-TW/manual.html">繁體中文</option><option data-lang="es" value="../es/manual.html">Español</option><option data-lang="fr" value="../fr/manual.html">Français</option><option data-lang="de" value="../de/manual.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/manual.html">Português (Brasil)</option><option data-lang="it" value="../it/manual.html">Italiano</option><option data-lang="ru" value="../ru/manual.html">Русский</option><option data-lang="vi" value="../vi/manual.html">Tiếng Việt</option><option data-lang="th" value="../th/manual.html">ไทย</option><option data-lang="id" value="../id/manual.html">Bahasa Indonesia</option><option data-lang="tr" selected="" value="../tr/manual.html">Türkçe</option><option data-lang="pl" value="../pl/manual.html">Polski</option><option data-lang="nl" value="../nl/manual.html">Nederlands</option></select>
@@ -71,7 +71,8 @@
 <h3 id="pcs">Bilgisayarlarım</h3>
 <figure class="mshot"><img alt="Bilgisayarlarım listesi ekranı" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Bilgisayarlarım. Aynı hesapla oturum açmış bilgisayarlar kart olarak görünür.</figcaption></figure>
 <ul>
-<li>Yeşil nokta <b>Açık</b>, gri nokta <b>Kapalı</b> anlamına gelir. Açık olan bilgisayarların sayısı üst kısımda gösterilir.</li>
+<li>Yeşil nokta <b>Açık</b>, gri nokta <b>Ulaşılamıyor</b> anlamına gelir. Açık olan bilgisayarların sayısı üst kısımda gösterilir.</li>
+<li><b>Ulaşılamıyor</b>, bilgisayarın kapalı olduğu, uyku modunda olduğu veya internet bağlantısının olmadığı anlamına gelir. Kartta bilgisayarın en son ne zaman görüldüğü de yazar, örneğin "Son görülme 3 sa önce". Bilgisayar kapatıldıktan sonra durumun değişmesi yaklaşık 5 dakika sürer.</li>
 <li>Uzak ekranı açmak için kartı <b>çift tıklayın</b> veya <b>[Bağlan]</b>'a basın.</li>
 <li>Google hesabı olmadan kodla kaydedilen bilgisayarlar <b>Kodla eklenen bilgisayarlar</b> grubunda ayrıca gösterilir.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Gönderme</b>: bu bilgisayardaki dosyaları uzak ekrana sürükleyip bırakın veya Dosyalar menüsünden <b>Bu bilgisayardan dosya gönder</b>'i seçin. Dosya Gezgini'nde kopyalayıp (Ctrl+C) uzak ekranda yapıştırabilirsiniz de (Ctrl+V).</li>
 <li><b>Alma</b>: uzak bilgisayarda dosyaları kopyalayın (Ctrl+C); dosyalar hemen alınmaya başlar. Yapıştırabileceğiniz bildirilince bu bilgisayardaki bir klasörde Ctrl+V'ye basın. 1 GB'tan büyükse Dosyalar menüsünden <b>Uzak bilgisayarda kopyalanan dosyaları al</b>'ı seçin; bu durumda dosyalar alınan dosyalar klasörüne kaydedilir.</li>
-<li><b>Sürükleyerek alma</b>: Uzak pencereyi pencere modunda tutun ve uzak ekrandaki dosyaları pencerenin dışına sürükleyin. İleti göründüğünde fare düğmesini bu bilgisayardaki bir klasörün veya masaüstünün üzerinde bırakın.</li>
-<li><b>Dosya boyutu</b>: Uygulamalar arasında boyut sınırı yoktur. Uzak bilgisayarda kopyalanan ve 1 GB'ı aşan dosyalar otomatik alınmaz; menüden alın. Web denetimi tek seferde en fazla 4 GB (5.000 dosya) gönderebilir ve en fazla 1 GB (telefon ve tabletlerde 300 MB) alabilir; ancak dosyalar bir aktarma sunucusundan geçtiği için yavaştır. Büyük dosyalar için uygulamayı kullanın.</li>
+<li><b>Sürükleyerek alma</b>: Uzak pencereyi pencere modunda tutun, uzak ekrandaki dosyaları pencerenin dışına sürükleyin ve bu bilgisayardaki bir klasöre veya masaüstüne bırakın. Dosyalar bırakıldıktan sonra alınır; iptal etmek için bırakmadan önce Esc tuşuna basın. Dosyalar alınırken başka dosya sürükleyip bırakmayın; ikisi de alınamayabilir. Dosyalar bazen web tarayıcısındaki dosya yükleme alanına doğrudan bırakılamaz. Önce Dosya Gezgini'nde bir klasöre bırakın, sonra yükleyin.</li>
+<li><b>Dosya boyutu</b>: Uygulamalar arasında boyut sınırı yoktur. Uzak bilgisayarda kopyalanan ve 1 GB'ı aşan dosyalar otomatik alınmaz; menüden alın. Web denetimi tek seferde en fazla 4 GB (5.000 dosya) gönderebilir ve en fazla 1 GB (telefon ve tabletlerde 300 MB) alabilir. Daha büyük dosyalar için uygulamayı kullanın.</li>
+<li><b>Web denetiminde dosya hızı</b>: Doğrudan bağlantıda dosyalar da aktarma sunucusundan geçmeden doğrudan gider (uzak bilgisayarda 0.9.38 veya sonrası gerekir). Doğrudan bağlantı yoksa aktarma sunucusundan geçer ve yavaş olabilir; bu durumda ekranda bir bildirim ve kalan süre gösterilir.</li>
 <li>Alınan dosyaları <b>Alınan dosyalar klasörünü aç</b> ile hemen bulabilirsiniz.</li>
 </ul>
 <h2 id="settings">4. Ayarlar</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Ses ve giriş</td><td>Ses</td><td>Uzak bilgisayarın sesinin bu bilgisayarda mı, ikisinde de mi, yoksa uzak bilgisayarda mı çalınacağını belirler.</td></tr>
 <tr><td>Mikrofonu gönder</td><td>Bu bilgisayarın mikrofon sesini uzak bilgisayara gönderir (görüntülü toplantı vb. için).</td></tr>
 <tr><td>Panoyu paylaş</td><td>Kopyalanan metin, resim ve dosyalar iki bilgisayar arasında paylaşılır.</td></tr>
-<tr><td rowspan="3">Güvenlik ve gizlilik</td><td>Uzak ekranı gizle</td><td>Bağlıyken uzak bilgisayarın monitörlerini örter ve klavyesi ile faresini engeller. 0.9.37 ve önceki sürümlerde, kilidi uzaktan açtığınızda ekran <a href="#private">birkaç saniye görünebilir</a>.</td></tr>
+<tr><td rowspan="3">Güvenlik ve gizlilik</td><td>Uzak ekranı gizle</td><td>Bağlıyken uzak bilgisayarın monitörlerini örter ve klavyesi ile faresini engeller. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. 0.9.37 ve önceki sürümlerde, kilidi uzaktan açtığınızda ekran <a href="#private">birkaç saniye görünebilir</a>.</td></tr>
 <tr><td>Boşta kalınca bağlantıyı kes</td><td>Belirlenen süre (15, 30 veya 60 dakika) boyunca giriş olmazsa bağlantıyı sonlandırır ve uzak bilgisayarı kilitler.</td></tr>
 <tr><td>Bağlantı geçmişi</td><td>Hangi bilgisayarın ne zaman bağlandığını gösteren tüm geçmişi açar.</td></tr>
-<tr><td rowspan="4">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar.</td></tr>
+<tr><td rowspan="5">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar.</td></tr>
+<tr><td>Açık kaynak bildirimleri</td><td>Kullanılan açık kaynak yazılımların telif haklarını ve lisanslarını gösterir.</td></tr>
 <tr><td>Güncellemeler</td><td><b>Otomatik yükle</b> (varsayılan) veya <b>Yüklemeden önce sor</b>. Değiştirmek için yönetici onayı gerekir.</td></tr>
 <tr><td>Geçerli sürüm</td><td>Kullanılan sürüm ve son denetimin sonucu. <b>[Denetle]</b>, otomatik denetimi (30 dakikada bir) beklemeden hemen yeni sürüm arar.</td></tr>
 <tr><td>Yeni sürüm hazır</td><td>Yeni sürüm indirildiğinde görünen [Yükle] düğmesi. Otomatik yükleme seçiliyken de tıklandığında beklemeden yükler.</td></tr>
@@ -191,6 +194,7 @@
 <li>Sonrasında listeden bilgisayara dokunarak doğrudan bağlanırsınız. Durum göstergesinde <b>Doğrudan</b> yazıyorsa en hızlı yoldan bağlanmışsınız demektir.</li>
 </ol>
 <p>Bir kez dokunmak tıklamadır; uzun basmak veya iki parmakla dokunmak sağ tıklamadır; iki parmakla kaydırmak kaydırma, parmakları açmak yakınlaştırmadır. Araç çubuğundaki <b>Dokunmatik mod</b>'u değiştirirseniz imleci dizüstü bilgisayarın dokunmatik yüzeyi gibi hareket ettirebilirsiniz. Dosyalar iki yönde de gönderilebilir; uzak bilgisayarda kopyalanan dosyalar indirilir. Ses yalnızca kurulu uygulamada desteklenir. Bilgisayarın tarayıcısında, monitör menüsündeki ↗ düğmesiyle her monitörü yeni bir sekmede açabilirsiniz.</p>
+<p>Bağlantı sırasında uzak bilgisayarın monitörleri örtülür, klavyesi ve faresi engellenir. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. Bunu araç çubuğundaki <b>Diğer → Uzak ekranı gizle</b> seçeneğinden kapatabilirsiniz; seçiminiz sonraki bağlantılarda da geçerli olur. Destek aracına bağlanırken ekran örtülmez.</p>
 <p>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</p>
 <h3 id="support-tool">Destek aracı (kurulum yapmadan yardım alma)</h3>
 <figure class="mshot"><img alt="Destek aracı penceresi" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Destek aracı: kurulum gerektirmeden kodu ve tek kullanımlık numarayı gösterir.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>İş yerindeki bilgisayarın ekranını örtme</h3>
 <ol>
 <li><b>Ayarlar → Uzak ekranı gizle</b> seçeneğini açık tutun (varsayılan olarak açıktır).</li>
-<li>Bağlandığınızda uzak bilgisayarın monitörleri örtülür, oradaki klavye ve fare engellenir. <b>Monitörleri otomatik eşleştir</b> açıksa fiziksel monitörler tamamen kapanır.</li>
+<li>Bağlandığınızda uzak bilgisayarın monitörleri örtülür, oradaki klavye ve fare engellenir. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. <b>Monitörleri otomatik eşleştir</b> açıksa fiziksel monitörler tamamen kapanır.</li>
 <li>Bağlantıyı kestiğinizde, hatta ağ koptuğunda bile uzak bilgisayar her zaman kilitlenir.</li>
 <li>Bilgisayar başından uzun süre ayrılma ihtimaline karşı <b>Boşta kalınca bağlantıyı kes</b> için 15, 30 veya 60 dakikadan birini seçin.</li>
 </ol>
 <p class="note">0.9.37 ve önceki sürümlerde, ekran gizli olsa bile kilidi uzaktan açtığınızda masaüstü ve açık pencereler uzak bilgisayarın monitöründe birkaç saniye görünebilir. Kontrol ettiğimiz bilgisayarda bu süre 7-8 saniyeydi. Bu sırada o bilgisayarın klavyesi ve faresi de engellenmemiş olabilir.</p>
+<p class="note">0.9.38 sürümünden itibaren bu süre daha kısa, ancak tamamen ortadan kalkmadı; kilit açılırken ekran yine de bir an görünebilir. Kontrol ettiğimiz bilgisayarda yaklaşık 1-3 saniye. Bu sırada o bilgisayarın klavyesi ve faresi de engellenmez.</p>
 <p class="note">Uzak bilgisayarın monitörünü önceden kapatırsanız ekran görünmez. Dizüstü bilgisayarlarda olduğu gibi monitör ayrı kapatılamıyorsa, yakında ekranı görebilecek biri varken kilidi uzaktan açmayın.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Belirti</th><th scope="col">Kontrol edilecekler</th></tr></thead>
 <tbody>
 <tr><td>Diğer bilgisayar Bilgisayarlarım listesinde görünmüyor</td><td>İki bilgisayarın da aynı Google hesabıyla oturum açtığını kontrol edin ve yaklaşık 1 dakika bekleyin.</td></tr>
-<tr><td>Kart Kapalı olarak görünüyor</td><td>O bilgisayarın açık ve internete bağlı olduğunu, o bilgisayardaki <b>Geçerli bilgisayar</b> durumunun yeşil olduğunu kontrol edin.</td></tr>
+<tr><td>Kart Ulaşılamıyor olarak görünüyor</td><td>O bilgisayarın açık ve internete bağlı olduğunu, o bilgisayardaki <b>Geçerli bilgisayar</b> durumunun yeşil olduğunu kontrol edin.</td></tr>
 <tr><td>Başka bir ağdaki bilgisayara bağlanılamıyor</td><td>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</td></tr>
 <tr><td>Bağlantı yavaş</td><td><b>Görünüm → Bağlantı bilgisini göster</b>'i açıp bağlantı yolunu kontrol edin. Aktarmalı bağlantıysa şirket güvenlik duvarı doğrudan bağlantıyı engelliyor olabilir. <b>Kalite</b> ayarını <b>Hız</b> olarak değiştirirseniz gecikme azalır.</td></tr>
 <tr><td>Uzak ekran siyah görünüyor</td><td>Sanal monitörler açılıyor olabilir. En fazla 25 saniye bekleyin. Sorun sürerse <b>Monitörleri otomatik eşleştir</b>'i kapatıp yeniden bağlanmayı deneyin.</td></tr>
@@ -338,7 +343,7 @@
 <p>İletişim: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
 </div>
 <nav aria-label="Alt bilgi menüsü">
-<a href="guide.html">Kullanım kılavuzu</a>
+<a href="guide.html">Başlangıç rehberi</a>
 <a href="manual.html">Kullanım kılavuzu</a>
 <a href="releases.html">Sürüm notları</a>
 <a href="../app/?lang=tr">Web denetimi</a>

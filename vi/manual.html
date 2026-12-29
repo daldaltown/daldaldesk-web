@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Chuyển đến nội dung</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu chính" class="nav">
 <a href="./#features">Tính năng</a>
 <a href="./#security">Bảo mật</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">Máy tính của tôi</h3>
 <figure class="mshot"><img alt="Màn hình danh sách Máy tính của tôi" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Máy tính của tôi. Các máy tính đăng nhập cùng tài khoản hiển thị dưới dạng thẻ.</figcaption></figure>
 <ul>
-<li>Chấm xanh lá là <b>Đang bật</b>, chấm xám là <b>Đã tắt</b>. Số máy đang bật được hiển thị ở phía trên.</li>
+<li>Chấm xanh lá là <b>Đang bật</b>, chấm xám là <b>Không thể kết nối</b>. Số máy đang bật được hiển thị ở phía trên.</li>
+<li><b>Không thể kết nối</b> nghĩa là máy tính đã tắt, đang ngủ hoặc mất kết nối Internet. Thẻ cũng cho biết lần cuối nhìn thấy máy, ví dụ "Thấy 3 giờ trước". Sau khi tắt máy tính, mất khoảng 5 phút để trạng thái thay đổi.</li>
 <li><b>Nhấp đúp</b> vào thẻ hoặc nhấn <b>[Kết nối]</b> để mở màn hình từ xa.</li>
 <li>Các máy tính được đăng ký bằng mã mà không dùng tài khoản Google sẽ hiển thị riêng trong nhóm <b>Máy tính được thêm bằng mã</b>.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Gửi</b>: kéo tệp từ máy tính này thả vào màn hình từ xa, hoặc chọn <b>Gửi tệp từ máy tính này</b> trong menu Tệp. Bạn cũng có thể sao chép (Ctrl+C) trong File Explorer rồi dán (Ctrl+V) trên màn hình từ xa.</li>
 <li><b>Nhận</b>: sao chép tệp (Ctrl+C) trên máy tính từ xa và tệp sẽ được lấy về ngay. Khi có thông báo rằng có thể dán, hãy nhấn Ctrl+V trong một thư mục trên máy tính này. Nếu lớn hơn 1 GB, hãy chọn <b>Nhận các tệp đã sao chép trên máy tính từ xa</b> trong menu Tệp; khi đó tệp được lưu trong thư mục tệp đã nhận.</li>
-<li><b>Nhận bằng cách kéo</b>: để cửa sổ từ xa ở chế độ cửa sổ và kéo tệp trên màn hình từ xa ra ngoài cửa sổ. Khi thông báo xuất hiện, hãy thả nút chuột trên một thư mục hoặc màn hình nền của máy tính này.</li>
-<li><b>Kích thước tệp</b>: giữa các ứng dụng không giới hạn kích thước. Tệp sao chép trên máy tính từ xa lớn hơn 1 GB không được tự động tải về; hãy nhận từ menu. Điều khiển qua web có thể gửi tối đa 4 GB (5.000 tệp) và nhận tối đa 1 GB (300 MB trên điện thoại và máy tính bảng) mỗi lần, nhưng tệp đi qua máy chủ chuyển tiếp nên chậm; hãy dùng ứng dụng cho tệp lớn.</li>
+<li><b>Nhận bằng cách kéo</b>: để cửa sổ từ xa ở chế độ cửa sổ, kéo tệp trên màn hình từ xa ra ngoài cửa sổ rồi thả vào một thư mục hoặc màn hình nền của máy tính này. Tệp được nhận sau khi bạn thả; để hủy, hãy nhấn Esc trước khi thả. Trong khi đang nhận, đừng kéo thả tệp khác; có thể cả hai đều không nhận được. Đôi khi không thể thả trực tiếp vào ô tải tệp lên của trình duyệt web. Hãy thả vào một thư mục trong File Explorer trước rồi tải lên.</li>
+<li><b>Kích thước tệp</b>: giữa các ứng dụng không giới hạn kích thước. Tệp sao chép trên máy tính từ xa lớn hơn 1 GB không được tự động tải về; hãy nhận từ menu. Điều khiển qua web có thể gửi tối đa 4 GB (5.000 tệp) và nhận tối đa 1 GB (300 MB trên điện thoại và máy tính bảng) mỗi lần. Hãy dùng ứng dụng cho tệp lớn hơn.</li>
+<li><b>Tốc độ tệp khi điều khiển qua web</b>: khi có kết nối trực tiếp, tệp cũng được truyền trực tiếp, không qua máy chủ chuyển tiếp (máy tính từ xa cần phiên bản 0.9.38 trở lên). Nếu không có kết nối trực tiếp, tệp đi qua máy chủ chuyển tiếp và có thể chậm; khi đó màn hình hiển thị thông báo và thời gian còn lại.</li>
 <li>Bạn có thể tìm ngay các tệp đã nhận bằng <b>Mở thư mục tệp đã nhận</b>.</li>
 </ul>
 <h2 id="settings">4. Cài đặt</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Âm thanh &amp; nhập liệu</td><td>Âm thanh</td><td>Chọn phát âm thanh của máy tính từ xa trên máy tính này, trên cả hai hay trên máy tính từ xa.</td></tr>
 <tr><td>Gửi micrô</td><td>Gửi âm thanh micrô của máy tính này tới máy tính từ xa (ví dụ khi họp trực tuyến).</td></tr>
 <tr><td>Chia sẻ bảng nhớ tạm</td><td>Văn bản, hình ảnh và tệp đã sao chép được dùng chung giữa hai máy tính.</td></tr>
-<tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó. Trong các phiên bản đến 0.9.37, màn hình <a href="#private">có thể hiện ra trong vài giây</a> khi bạn mở khóa từ xa.</td></tr>
+<tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó. Thao tác vuốt bằng ba ngón tay trở lên trên bàn di chuột (như chuyển cửa sổ, hiện màn hình nền) có thể không bị chặn. Thao tác trên màn hình cảm ứng và bằng bút cũng có thể không bị chặn. Trong các phiên bản đến 0.9.37, màn hình <a href="#private">có thể hiện ra trong vài giây</a> khi bạn mở khóa từ xa.</td></tr>
 <tr><td>Ngắt kết nối khi không hoạt động</td><td>Khi không có thao tác nào trong khoảng thời gian đã chọn (15, 30 hoặc 60 phút), kết nối sẽ kết thúc và máy tính từ xa bị khóa.</td></tr>
 <tr><td>Lịch sử kết nối</td><td>Mở toàn bộ lịch sử cho biết máy tính nào đã kết nối và khi nào.</td></tr>
-<tr><td rowspan="4">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục.</td></tr>
+<tr><td rowspan="5">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục.</td></tr>
+<tr><td>Thông báo mã nguồn mở</td><td>Hiển thị bản quyền và giấy phép của phần mềm mã nguồn mở được sử dụng.</td></tr>
 <tr><td>Cập nhật</td><td><b>Tự động cài</b> (mặc định) hoặc <b>Hỏi trước khi cài</b>. Khi thay đổi cần có xác nhận của quản trị viên.</td></tr>
 <tr><td>Phiên bản hiện tại</td><td>Phiên bản đang dùng và kết quả lần kiểm tra gần nhất. <b>[Kiểm tra]</b> tìm phiên bản mới ngay mà không cần chờ kiểm tra tự động (30 phút một lần).</td></tr>
 <tr><td>Đã có phiên bản mới</td><td>Nút [Cài] xuất hiện khi phiên bản mới đã được tải xuống. Ngay cả khi đặt cài đặt tự động, nhấn nút này sẽ cài đặt ngay mà không cần chờ.</td></tr>
@@ -191,6 +194,7 @@
 <li>Từ lần sau, chỉ cần chạm vào máy tính trong danh sách để kết nối ngay. Nếu trạng thái hiển thị <b>Trực tiếp</b> thì bạn đang kết nối theo tuyến nhanh nhất.</li>
 </ol>
 <p>Chạm một lần để nhấp, nhấn giữ hoặc chạm bằng hai ngón tay để nhấp chuột phải, vuốt bằng hai ngón tay để cuộn, và mở hai ngón tay ra để phóng to. Nếu đổi <b>Chế độ cảm ứng</b> trên thanh công cụ, bạn có thể di chuyển con trỏ giống như bàn di chuột của máy tính xách tay. Có thể gửi tệp theo cả hai chiều; tệp sao chép trên máy tính từ xa sẽ được tải xuống. Âm thanh chỉ được hỗ trợ trong ứng dụng cài đặt. Trên trình duyệt máy tính, bạn có thể mở từng màn hình trong tab mới bằng nút ↗ trong menu màn hình.</p>
+<p>Trong khi kết nối, màn hình của máy tính từ xa được che, còn bàn phím và chuột của máy đó bị khóa. Thao tác vuốt bằng ba ngón tay trở lên trên bàn di chuột (như chuyển cửa sổ, hiện màn hình nền) có thể không bị chặn. Thao tác trên màn hình cảm ứng và bằng bút cũng có thể không bị chặn. Bạn có thể tắt trong <b>Thêm → Ẩn màn hình từ xa</b> trên thanh công cụ, và lựa chọn này được giữ cho các lần kết nối sau. Màn hình không được che khi kết nối với công cụ hỗ trợ.</p>
 <p>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</p>
 <h3 id="support-tool">Công cụ hỗ trợ (nhận trợ giúp không cần cài đặt)</h3>
 <figure class="mshot"><img alt="Cửa sổ công cụ hỗ trợ" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Công cụ hỗ trợ: hiển thị mã và số dùng một lần mà không cần cài đặt.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Che màn hình máy tính công ty</h3>
 <ol>
 <li>Bật <b>Cài đặt → Ẩn màn hình từ xa</b> (mặc định đang bật).</li>
-<li>Khi kết nối, màn hình của máy tính từ xa được che lại, bàn phím và chuột tại đó bị chặn. Nếu bật <b>Tự động khớp màn hình</b>, màn hình thực sẽ tắt hẳn.</li>
+<li>Khi kết nối, màn hình của máy tính từ xa được che lại, bàn phím và chuột tại đó bị chặn. Thao tác vuốt bằng ba ngón tay trở lên trên bàn di chuột (như chuyển cửa sổ, hiện màn hình nền) có thể không bị chặn. Thao tác trên màn hình cảm ứng và bằng bút cũng có thể không bị chặn. Nếu bật <b>Tự động khớp màn hình</b>, màn hình thực sẽ tắt hẳn.</li>
 <li>Khi bạn ngắt kết nối, hay cả khi mạng bị ngắt, máy tính từ xa luôn được khóa.</li>
 <li>Để phòng khi bạn rời máy lâu, hãy đặt <b>Ngắt kết nối khi không hoạt động</b> là 15, 30 hoặc 60 phút.</li>
 </ol>
 <p class="note">Trong các phiên bản đến 0.9.37, dù đã bật ẩn màn hình, màn hình nền và các cửa sổ đang mở vẫn có thể hiện trên màn hình của máy tính từ xa trong vài giây khi bạn mở khóa từ xa. Trên máy tính chúng tôi đã kiểm tra là 7–8 giây. Trong lúc đó, bàn phím và chuột của máy đó cũng có thể không bị chặn.</p>
+<p class="note">Từ phiên bản 0.9.38, thời gian này ngắn hơn nhưng chưa hết hẳn, nên màn hình vẫn có thể hiện ra trong chốc lát khi mở khóa. Trên máy tính chúng tôi đã kiểm tra, khoảng 1–3 giây. Trong lúc đó, bàn phím và chuột của máy đó cũng không bị chặn.</p>
 <p class="note">Nếu bạn tắt nguồn màn hình của máy tính từ xa từ trước thì sẽ không ai nhìn thấy. Nếu không thể tắt riêng màn hình, chẳng hạn như máy tính xách tay, đừng mở khóa từ xa khi có người ở gần có thể nhìn thấy màn hình.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Triệu chứng</th><th scope="col">Cần kiểm tra</th></tr></thead>
 <tbody>
 <tr><td>Không thấy máy tính khác trong danh sách Máy tính của tôi</td><td>Hãy kiểm tra cả hai máy tính đã đăng nhập cùng một tài khoản Google rồi đợi khoảng một phút.</td></tr>
-<tr><td>Thẻ hiển thị là Đã tắt</td><td>Hãy kiểm tra máy tính đó đã bật và đã kết nối Internet, và trạng thái <b>Máy tính hiện tại</b> trên máy đó có màu xanh lá hay không.</td></tr>
+<tr><td>Thẻ hiển thị là Không thể kết nối</td><td>Hãy kiểm tra máy tính đó đã bật và đã kết nối Internet, và trạng thái <b>Máy tính hiện tại</b> trên máy đó có màu xanh lá hay không.</td></tr>
 <tr><td>Không kết nối được tới máy tính ở mạng khác</td><td>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</td></tr>
 <tr><td>Kết nối chậm</td><td>Bật <b>Xem → Hiện thông tin kết nối</b> và kiểm tra tuyến kết nối. Nếu là kết nối chuyển tiếp, có thể tường lửa công ty đang chặn kết nối trực tiếp. Đổi <b>Chất lượng</b> thành <b>Tốc độ</b> sẽ giảm độ trễ.</td></tr>
 <tr><td>Màn hình từ xa bị đen</td><td>Có thể màn hình ảo đang được bật. Hãy đợi tối đa 25 giây. Nếu vẫn vậy, hãy tắt <b>Tự động khớp màn hình</b> rồi kết nối lại.</td></tr>

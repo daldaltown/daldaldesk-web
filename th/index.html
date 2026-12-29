@@ -15,13 +15,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="เมนูหลัก" class="nav">
 <a href="#features">ฟีเจอร์</a>
 <a href="#security">ความปลอดภัย</a>
@@ -181,7 +181,7 @@
 <p class="fineprint">หากมีหน้าต่าง "Windows ปกป้องพีซีของคุณ" ปรากฏขึ้นเมื่อเรียกใช้ครั้งแรก ให้กด <b>ข้อมูลเพิ่มเติม → เรียกใช้อยู่ดี</b> ดูรายละเอียดเพิ่มเติมได้ที่ <a href="guide.html#install">คู่มือการใช้งาน</a></p>
 </div>
 </section>
-<section aria-labelledby="compare" id="compare-section">
+<section id="compare-section">
 <div class="wrap">
 <div class="section-head">
 <h2 id="compare">เปรียบเทียบกับรีโมตเดสก์ท็อปอื่น</h2>
@@ -265,8 +265,10 @@
 </details>
 <details name="faq">
 <summary>ผู้ที่อยู่หน้าคอมพิวเตอร์ระยะไกลมองเห็นหน้าจอของฉันได้หรือไม่</summary>
-<p>ในการตั้งค่าเริ่มต้น ขณะเชื่อมต่อ จอภาพของคอมพิวเตอร์ระยะไกลจะถูกบังหรือปิด และการป้อนข้อมูลจากคีย์บอร์ดและเมาส์ที่เครื่องนั้นก็ถูกบล็อกด้วย เมื่อตัดการเชื่อมต่อ คอมพิวเตอร์จะล็อก</p>
+<p>ในการตั้งค่าเริ่มต้น ขณะเชื่อมต่อ จอภาพของคอมพิวเตอร์ระยะไกลจะถูกบังหรือปิด และการป้อนข้อมูลจากคีย์บอร์ดและเมาส์ที่เครื่องนั้นก็ถูกบล็อกด้วย การปัดด้วยสามนิ้วขึ้นไปบนทัชแพด (เช่น สลับหน้าต่างหรือแสดงเดสก์ท็อป) อาจไม่ถูกบล็อก การป้อนข้อมูลจากหน้าจอสัมผัสและปากกาก็อาจไม่ถูกบล็อกเช่นกัน เมื่อตัดการเชื่อมต่อ คอมพิวเตอร์จะล็อก</p>
 <p>อย่างไรก็ตาม ในเวอร์ชันถึง 0.9.37 เดสก์ท็อปอาจมองเห็นได้ไม่กี่วินาทีเมื่อคุณปลดล็อกจากระยะไกล ดู<a href="manual.html#private">วิธีหลีกเลี่ยง</a></p>
+<p>ตั้งแต่เวอร์ชัน 0.9.38 ช่วงเวลานี้สั้นลงแต่ยังไม่หมดไป หน้าจอจึงยังอาจมองเห็นได้ชั่วขณะตอนปลดล็อก ในคอมพิวเตอร์ที่เราตรวจสอบอยู่ที่ประมาณ 1–3 วินาที</p>
+<p>เมื่อคอมพิวเตอร์ระยะไกลใช้<b>เครื่องมือช่วยเหลือ</b> หน้าจอจะไม่ถูกบัง</p>
 </details>
 <details name="faq">
 <summary>ที่ทำงานตรวจสอบการเชื่อมต่ออินเทอร์เน็ต ยังใช้ได้หรือไม่</summary>
@@ -275,7 +277,7 @@
 </details>
 <details name="faq">
 <summary>ถ้าคอมพิวเตอร์ปิดอยู่ต้องทำอย่างไร</summary>
-<p>หากมีคอมพิวเตอร์ daldalDesk เครื่องอื่นเปิดอยู่บนเราเตอร์เดียวกัน คุณสามารถกด 'เปิด' ในรายการเพื่อเปิดเครื่องจากระยะไกลได้ (สำหรับคอมพิวเตอร์ที่รองรับ Wake-on-LAN)</p>
+<p>หากมีคอมพิวเตอร์ daldalDesk เครื่องอื่นเปิดอยู่บนเราเตอร์เดียวกัน คุณสามารถเปิดเครื่องได้โดยเลือก<b>เปิดจากระยะไกล</b>ในเมนู … บนการ์ดของเครื่องที่ปิดอยู่ (สำหรับคอมพิวเตอร์ที่รองรับ Wake-on-LAN)</p>
 </details>
 <details name="faq">
 <summary>ติดต่อได้ที่ไหน</summary>

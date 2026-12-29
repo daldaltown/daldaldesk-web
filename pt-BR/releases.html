@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principal" class="nav">
 <a href="./#features">Recursos</a>
 <a href="./#security">Segurança</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Notas de versão</h1>
 <p>Notas de versão de cada versão do daldalDesk. O daldalDesk instalado recebe automaticamente as novas versões (a partir da 0.9.16). Todos os instaladores também estão disponíveis em <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Mais recente</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Ao arrastar arquivos da tela remota para fora da janela, uma imagem dos arquivos acompanha o ponteiro, como no Explorador de Arquivos; ao soltá-los em uma pasta ou na área de trabalho deste computador, eles são trazidos para esse local. Durante o recebimento, não arraste e solte outros arquivos: talvez nenhum dos dois seja recebido. Às vezes não é possível soltar os arquivos diretamente na caixa de envio de arquivos de um navegador. Solte-os primeiro em uma pasta do Explorador de Arquivos e depois envie-os.</li>
+<li>No controle pela web, com conexão direta, os arquivos também vão diretamente, sem passar por um servidor de retransmissão (o computador remoto precisa da versão 0.9.38 ou posterior). Os monitores do computador remoto também são ocultados durante a conexão; você pode desativar isso em <b>Mais → Ocultar a tela remota</b>.</li>
+<li>Quando termina uma conexão com a tela remota oculta, ela só deixa de ser ocultada depois de confirmado que a tela está bloqueada. Se a tela não for bloqueada, ela deixa de ser ocultada em no máximo 30 segundos, e a pessoa diante desse computador é avisada. Antes, a tela podia ficar visível por um instante logo antes do bloqueio. O tempo que o computador podia levar para ser bloqueado após o fim da conexão também foi reduzido. O computador remoto precisa da versão 0.9.38 ou posterior.</li>
+<li>Mesmo com a tela remota oculta, a área de trabalho podia ficar visível no monitor do computador remoto por alguns segundos ao desbloqueá-lo remotamente (de 7 a 8 segundos no computador que verificamos). Agora esse tempo é menor, mas a tela ainda pode aparecer por um instante durante a mudança. No computador que verificamos, são cerca de 1 a 3 segundos. O computador remoto precisa da versão 0.9.38 ou posterior.</li>
+<li>Corrigido um problema em que clicar na parte superior central da tela remota podia encerrar a conexão. O computador remoto precisa da versão 0.9.38 ou posterior.</li>
+<li>Enquanto a tela remota não chega ou a conexão está sendo restabelecida, a imagem antiga que restou é escurecida ou coberta, e o estado atual é mostrado.</li>
+<li>A tela remota não congela mais enquanto a janela de mensagem ou a de confirmação de desligamento ou reinicialização está aberta. O tempo em que a tela congela ao copiar uma imagem em uma conexão lenta também foi reduzido (os dois computadores precisam da versão 0.9.38 ou posterior).</li>
+<li>O cartão de um computador inacessível agora mostra quando ele foi visto pela última vez, por exemplo "Visto há 3 h". O menu à esquerda agora é de um tom claro de menta.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">Instalador da 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Mais recente</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Arquivos arrastados para fora da janela remota agora chegam por completo mesmo com mais de 1 GB. Se não for possível salvar os arquivos, o motivo aparece na tela.</li>
 <li>Agora também é possível enviar e receber arquivos com um computador conectado pela ferramenta de suporte. A ferramenta de suporte também precisa ser a versão 0.9.37 ou posterior.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Notas de versão</a>
 <a href="../app/?lang=pt-BR">Controle pela web</a>
 <a href="feedback.html">Feedback e avaliações</a>
+<a href="terms.html">Termos de uso</a>
 <a href="privacy.html">Política de privacidade</a>
 </nav>
 </div>

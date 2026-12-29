@@ -15,13 +15,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principale" class="nav">
 <a href="#features">Funzioni</a>
 <a href="#security">Sicurezza</a>
@@ -181,7 +181,7 @@
 <p class="fineprint">Se al primo avvio compare la finestra «Windows ha protetto il PC», fai clic su <b>Ulteriori informazioni → Esegui comunque</b>. Per i dettagli consulta la <a href="guide.html#install">guida all'uso</a>.</p>
 </div>
 </section>
-<section aria-labelledby="compare" id="compare-section">
+<section id="compare-section">
 <div class="wrap">
 <div class="section-head">
 <h2 id="compare">Confronto con altri desktop remoti</h2>
@@ -265,8 +265,10 @@
 </details>
 <details name="faq">
 <summary>La persona davanti al computer remoto può vedere il mio schermo?</summary>
-<p>Con le impostazioni predefinite, durante la connessione i monitor del computer remoto vengono oscurati o spenti e anche gli input di tastiera e mouse sul posto vengono bloccati. Alla disconnessione il computer si blocca.</p>
+<p>Con le impostazioni predefinite, durante la connessione i monitor del computer remoto vengono oscurati o spenti e anche gli input di tastiera e mouse sul posto vengono bloccati. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. Alla disconnessione il computer si blocca.</p>
 <p>Tuttavia, nelle versioni fino alla 0.9.37, il desktop può essere visibile per alcuni secondi quando si sblocca il computer da remoto. Vedi <a href="manual.html#private">come evitarlo</a>.</p>
+<p>Dalla versione 0.9.38 questo tempo è più breve ma non è scomparso: lo schermo può ancora essere visibile per un istante durante lo sblocco. Sul computer controllato è di circa 1-3 secondi.</p>
+<p>Se il computer remoto usa lo <b>strumento di assistenza</b>, lo schermo non viene oscurato.</p>
 </details>
 <details name="faq">
 <summary>Il mio luogo di lavoro ispeziona le connessioni Internet. Posso usarlo?</summary>
@@ -275,7 +277,7 @@
 </details>
 <details name="faq">
 <summary>Cosa succede se il computer è spento?</summary>
-<p>Se sullo stesso router c'è un altro computer con daldalDesk acceso, puoi fare clic su «Accendi» nell'elenco per accenderlo da remoto (per i computer compatibili con Wake-on-LAN).</p>
+<p>Se sullo stesso router c'è un altro computer con daldalDesk acceso, puoi accendere il computer scegliendo <b>Accendi da remoto</b> nel menu … della sua scheda (per i computer compatibili con Wake-on-LAN).</p>
 </details>
 <details name="faq">
 <summary>A chi posso rivolgermi per assistenza?</summary>

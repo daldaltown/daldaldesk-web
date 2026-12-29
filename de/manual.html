@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Hauptmenü" class="nav">
 <a href="./#features">Funktionen</a>
 <a href="./#security">Sicherheit</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">Meine Computer</h3>
 <figure class="mshot"><img alt="Ansicht der Liste Meine Computer" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Meine Computer. Computer, die mit demselben Konto angemeldet sind, erscheinen als Karten.</figcaption></figure>
 <ul>
-<li>Ein grüner Punkt bedeutet <b>Eingeschaltet</b>, ein grauer Punkt <b>Ausgeschaltet</b>. Oben wird die Anzahl der eingeschalteten Computer angezeigt.</li>
+<li>Ein grüner Punkt bedeutet <b>Eingeschaltet</b>, ein grauer Punkt <b>Nicht erreichbar</b>. Oben wird die Anzahl der eingeschalteten Computer angezeigt.</li>
+<li><b>Nicht erreichbar</b> bedeutet, dass der Computer ausgeschaltet ist, sich im Energiesparmodus befindet oder keine Internetverbindung hat. Auf der Karte steht auch, wann er zuletzt gesehen wurde, zum Beispiel „Zuletzt vor 3 Std.“. Nach dem Ausschalten dauert es etwa 5 Minuten, bis sich die Anzeige ändert.</li>
 <li>Führen Sie einen <b>Doppelklick</b> auf eine Karte aus oder klicken Sie auf <b>[Verbinden]</b>, um den Remotebildschirm zu öffnen.</li>
 <li>Computer, die ohne Google-Konto per Code registriert wurden, erscheinen separat in der Gruppe <b>Per Code hinzugefügte Computer</b>.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Senden</b>: Ziehen Sie Dateien dieses Computers auf den Remotebildschirm oder wählen Sie im Menü Dateien den Eintrag <b>Dateien von diesem Computer senden</b>. Sie können sie auch im Datei-Explorer kopieren (Ctrl+C) und auf dem Remotebildschirm einfügen (Ctrl+V).</li>
 <li><b>Empfangen</b>: Kopieren Sie Dateien auf dem Remotecomputer (Ctrl+C); sie werden sofort abgerufen. Sobald der Hinweis erscheint, dass Sie einfügen können, drücken Sie Ctrl+V in einem Ordner dieses Computers. Bei mehr als 1 GB wählen Sie im Menü Dateien <b>Auf dem Remotecomputer kopierte Dateien empfangen</b>; die Dateien werden dann im Ordner für empfangene Dateien gespeichert.</li>
-<li><b>Empfangen durch Ziehen</b>: Lassen Sie das Remotefenster im Fenstermodus und ziehen Sie Dateien auf dem Remotebildschirm aus dem Fenster heraus. Wenn der Hinweis erscheint, lassen Sie die Maustaste über einem Ordner oder dem Desktop dieses Computers los.</li>
-<li><b>Dateigröße</b>: Zwischen den Apps gibt es keine Größenbeschränkung. Auf dem Remotecomputer kopierte Dateien über 1 GB werden nicht automatisch abgerufen; empfangen Sie sie über das Menü. Die Websteuerung kann auf einmal bis zu 4 GB (5.000 Dateien) senden und bis zu 1 GB (300 MB auf Smartphones und Tablets) empfangen. Die Dateien laufen dabei jedoch über einen Relay-Server und sind langsam; verwenden Sie für große Dateien die App.</li>
+<li><b>Empfangen durch Ziehen</b>: Lassen Sie das Remotefenster im Fenstermodus, ziehen Sie Dateien auf dem Remotebildschirm aus dem Fenster heraus und legen Sie sie in einem Ordner oder auf dem Desktop dieses Computers ab. Die Dateien werden nach dem Ablegen übertragen; zum Abbrechen drücken Sie vor dem Ablegen Esc. Ziehen Sie während des Empfangs keine weiteren Dateien herüber; möglicherweise kommt dann keine der beiden Übertragungen an. In das Upload-Feld eines Webbrowsers lassen sich Dateien mitunter nicht direkt ablegen. Legen Sie sie zuerst in einem Ordner im Datei-Explorer ab und laden Sie sie dann hoch.</li>
+<li><b>Dateigröße</b>: Zwischen den Apps gibt es keine Größenbeschränkung. Auf dem Remotecomputer kopierte Dateien über 1 GB werden nicht automatisch abgerufen; empfangen Sie sie über das Menü. Die Websteuerung kann auf einmal bis zu 4 GB (5.000 Dateien) senden und bis zu 1 GB (300 MB auf Smartphones und Tablets) empfangen. Verwenden Sie für größere Dateien die App.</li>
+<li><b>Dateigeschwindigkeit in der Websteuerung</b>: Bei einer direkten Verbindung werden auch Dateien direkt und nicht über einen Relay-Server übertragen (auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich). Ohne direkte Verbindung laufen sie über einen Relay-Server und können langsam sein; dann werden ein Hinweis und die verbleibende Zeit angezeigt.</li>
 <li>Empfangene Dateien finden Sie sofort über <b>Ordner für empfangene Dateien öffnen</b>.</li>
 </ul>
 <h2 id="settings">4. Einstellungen</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Ton und Eingabe</td><td>Ton</td><td>Legt fest, wo der Ton des Remotecomputers wiedergegeben wird: auf diesem Computer, auf beiden oder auf dem Remotecomputer.</td></tr>
 <tr><td>Mikrofon senden</td><td>Sendet den Ton des Mikrofons dieses Computers an den Remotecomputer (z. B. für Videokonferenzen).</td></tr>
 <tr><td>Zwischenablage teilen</td><td>Kopierte Texte, Bilder und Dateien werden von beiden Computern gemeinsam genutzt.</td></tr>
-<tr><td rowspan="3">Sicherheit und Datenschutz</td><td>Remotebildschirm ausblenden</td><td>Deckt während der Verbindung die Monitore des Remotecomputers ab und sperrt seine Tastatur und Maus. In Versionen bis 0.9.37 <a href="#private">kann der Bildschirm einige Sekunden lang sichtbar sein</a>, wenn Sie den Computer aus der Ferne entsperren.</td></tr>
+<tr><td rowspan="3">Sicherheit und Datenschutz</td><td>Remotebildschirm ausblenden</td><td>Deckt während der Verbindung die Monitore des Remotecomputers ab und sperrt seine Tastatur und Maus. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. In Versionen bis 0.9.37 <a href="#private">kann der Bildschirm einige Sekunden lang sichtbar sein</a>, wenn Sie den Computer aus der Ferne entsperren.</td></tr>
 <tr><td>Bei Inaktivität trennen</td><td>Beendet nach der gewählten Zeit (15, 30 oder 60 Minuten) ohne Eingabe die Verbindung und sperrt den Remotecomputer.</td></tr>
 <tr><td>Verbindungsverlauf</td><td>Öffnet den vollständigen Verlauf, der zeigt, wann sich welcher Computer verbunden hat.</td></tr>
-<tr><td rowspan="4">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner.</td></tr>
+<tr><td rowspan="5">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner.</td></tr>
+<tr><td>Open-Source-Hinweise</td><td>Zeigt die Urheberrechte und Lizenzen der verwendeten Open-Source-Software an.</td></tr>
 <tr><td>Updates</td><td><b>Automatisch installieren</b> (Standard) oder <b>Vor der Installation fragen</b>. Zum Ändern ist eine Bestätigung durch den Administrator erforderlich.</td></tr>
 <tr><td>Aktuelle Version</td><td>Die verwendete Version und das Ergebnis der letzten Prüfung. <b>[Jetzt prüfen]</b> sucht sofort nach einer neuen Version, ohne auf die automatische Prüfung (alle 30 Minuten) zu warten.</td></tr>
 <tr><td>Neue Version bereit</td><td>Die Schaltfläche [Installieren], die erscheint, sobald eine neue Version heruntergeladen wurde. Auch bei automatischer Installation wird nach einem Klick ohne Warten installiert.</td></tr>
@@ -191,6 +194,7 @@
 <li>Danach tippen Sie in der Liste einfach auf den Computer, um sich zu verbinden. Zeigt der Status <b>Direkt</b> an, sind Sie über den schnellsten Weg verbunden.</li>
 </ol>
 <p>Tippen ist ein Klick; langes Drücken oder Tippen mit zwei Fingern ist ein Rechtsklick; mit zwei Fingern wischen scrollt, und Spreizen zoomt. Wenn Sie in der Symbolleiste den <b>Touch-Modus</b> ändern, bewegen Sie den Cursor wie mit dem Touchpad eines Notebooks. Dateien lassen sich in beide Richtungen übertragen; auf dem Remotecomputer kopierte Dateien werden heruntergeladen. Ton wird nur in der installierten App unterstützt. Im Browser eines Computers können Sie mit der Schaltfläche ↗ im Monitormenü jeden Monitor in einem neuen Tab öffnen.</p>
+<p>Während der Verbindung werden die Monitore des Remotecomputers verdeckt und seine Tastatur und Maus gesperrt. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. In der Symbolleiste können Sie dies unter <b>Mehr → Remotebildschirm verbergen</b> ausschalten; Ihre Auswahl gilt auch für spätere Verbindungen. Bei einer Verbindung mit dem Fernhilfe-Tool wird der Bildschirm nicht verdeckt.</p>
 <p>Wenn es auf einem Firmencomputer blockiert wird, lesen Sie <a href="work-network.html">Wenn es auf einem Firmencomputer blockiert wird</a>. Dort finden Sie eine Anfrage für den Administrator.</p>
 <h3 id="support-tool">Fernhilfe-Tool (Hilfe erhalten ohne Installation)</h3>
 <figure class="mshot"><img alt="Fenster des Fernhilfe-Tools" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Fernhilfe-Tool: zeigt ohne Installation einen Code und eine Einmalnummer an.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Den Bildschirm des Firmencomputers verdecken</h3>
 <ol>
 <li>Lassen Sie <b>Einstellungen → Remotebildschirm ausblenden</b> eingeschaltet (standardmäßig eingeschaltet).</li>
-<li>Beim Verbinden werden die Monitore des Remotecomputers abgedeckt und seine Tastatur und Maus gesperrt. Ist <b>Monitore automatisch anpassen</b> eingeschaltet, werden die echten Monitore ganz ausgeschaltet.</li>
+<li>Beim Verbinden werden die Monitore des Remotecomputers abgedeckt und seine Tastatur und Maus gesperrt. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. Ist <b>Monitore automatisch anpassen</b> eingeschaltet, werden die echten Monitore ganz ausgeschaltet.</li>
 <li>Wenn die Verbindung endet, auch bei einem Netzwerkausfall, wird der Remotecomputer immer gesperrt.</li>
 <li>Für den Fall, dass Sie länger abwesend sind, wählen Sie unter <b>Bei Inaktivität trennen</b> 15, 30 oder 60 Minuten.</li>
 </ol>
 <p class="note">In Versionen bis 0.9.37 können der Desktop und geöffnete Fenster auch bei verborgenem Bildschirm einige Sekunden lang auf dem Monitor des Remotecomputers sichtbar sein, wenn Sie ihn aus der Ferne entsperren. Auf dem geprüften Computer waren es 7 bis 8 Sekunden. In dieser Zeit sind möglicherweise auch Tastatur und Maus dort nicht gesperrt.</p>
+<p class="note">Ab 0.9.38 ist diese Zeit kürzer, aber nicht ganz verschwunden: Beim Entsperren kann der Bildschirm noch kurz sichtbar sein. Auf dem geprüften Computer sind es etwa 1 bis 3 Sekunden. In dieser Zeit sind auch Tastatur und Maus dort nicht gesperrt.</p>
 <p class="note">Wenn Sie den Monitor des Remotecomputers vorher ausschalten, ist nichts zu sehen. Lässt sich der Monitor nicht einzeln ausschalten, wie bei einem Notebook, entsperren Sie den Computer nicht aus der Ferne, solange jemand in der Nähe ist, der den Bildschirm sehen kann.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Symptom</th><th scope="col">Was zu prüfen ist</th></tr></thead>
 <tbody>
 <tr><td>Ein anderer Computer erscheint nicht in der Liste Meine Computer</td><td>Prüfen Sie, ob beide Computer mit demselben Google-Konto angemeldet sind, und warten Sie etwa eine Minute.</td></tr>
-<tr><td>Die Karte zeigt „Ausgeschaltet“ an</td><td>Prüfen Sie, ob dieser Computer eingeschaltet und mit dem Internet verbunden ist und ob sein Status unter <b>Aktueller Computer</b> grün ist.</td></tr>
+<tr><td>Die Karte zeigt „Nicht erreichbar“ an</td><td>Prüfen Sie, ob dieser Computer eingeschaltet und mit dem Internet verbunden ist und ob sein Status unter <b>Aktueller Computer</b> grün ist.</td></tr>
 <tr><td>Keine Verbindung zu einem Computer in einem anderen Netzwerk</td><td>Wenn es auf einem Firmencomputer blockiert wird, lesen Sie <a href="work-network.html">Wenn es auf einem Firmencomputer blockiert wird</a>. Dort finden Sie eine Anfrage für den Administrator.</td></tr>
 <tr><td>Die Verbindung ist langsam</td><td>Schalten Sie <b>Ansicht → Verbindungsinfo anzeigen</b> ein und prüfen Sie die Verbindungsart. Bei einer weitergeleiteten Verbindung blockiert möglicherweise die Firmen-Firewall die direkte Verbindung. Wenn Sie <b>Qualität</b> auf <b>Geschwindigkeit</b> stellen, verringert sich die Latenz.</td></tr>
 <tr><td>Der Remotebildschirm ist schwarz</td><td>Möglicherweise werden die virtuellen Monitore gerade eingeschaltet. Warten Sie bis zu 25 Sekunden. Bleibt das Problem bestehen, schalten Sie <b>Monitore automatisch anpassen</b> aus und verbinden Sie sich erneut.</td></tr>

@@ -10,13 +10,13 @@
 <link href="assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/><script data-lang-redirect="">(function(){try{var C=["ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt-BR", "it", "ru", "vi", "th", "id", "tr", "pl", "nl"];var s=JSON.parse(localStorage.getItem('peerdesk.lang')||'null');function m(t){t=(t||'').toLowerCase().replace('_','-');var p=t.split('-');if(p[0]==='zh')return /-(hant|tw|hk|mo)/.test(t)?'zh-TW':'zh-CN';if(p[0]==='pt')return 'pt-BR';if(p[0]==='in'||p[0]==='ms')return 'id';return C.indexOf(p[0])>=0?p[0]:null}var l=C.indexOf(s)>=0?s:null;if(!l){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length&&!l;i++)l=m(n[i]);l=l||'en'}if(l!=='ko')location.replace(l+'/'+location.pathname.split('/').pop()+location.search+location.hash)}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="주 메뉴" class="nav">
 <a href="./#features">기능</a>
 <a href="./#security">보안</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>변경 내역</h1>
 <p>달달데스크 버전별 변경 내역입니다. 설치된 달달데스크는 새 버전을 자동으로 받습니다(0.9.16부터). 모든 설치 파일은 <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub 릴리스</a>에서도 받을 수 있습니다.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">최신</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>원격 화면의 파일을 창 밖으로 끌면 탐색기처럼 파일 그림이 따라오고, 현재 컴퓨터의 폴더나 바탕 화면에 놓으면 그곳으로 가져옵니다. 받는 동안에는 다른 파일을 끌어 놓지 마십시오. 둘 다 받지 못할 수 있습니다. 웹 브라우저의 파일 올리기 칸에는 바로 놓을 수 없는 경우가 있습니다. 탐색기의 폴더에 놓은 뒤 올려 주십시오.</li>
+<li>웹으로 제어에서 직접 연결되면 파일도 중계 서버를 거치지 않고 직접 주고받습니다(원격 컴퓨터에 0.9.38 이상 필요). 연결하는 동안 원격 컴퓨터의 모니터도 가리며, <b>더 보기 → 원격 화면 가리기</b>에서 끌 수 있습니다.</li>
+<li>화면 가리기를 켠 연결이 끝날 때, 화면이 잠긴 것을 확인한 뒤에 가리기를 끕니다. 잠기지 않으면 늦어도 30초 뒤에 가리기를 끄고, 그 컴퓨터 앞에 있는 사람에게 알립니다. 전에는 잠기기 직전에 화면이 잠깐 보일 수 있었습니다. 연결이 끝난 뒤 잠기기까지 오래 걸릴 수 있던 시간도 줄였습니다. 원격 컴퓨터에 0.9.38 이상이 필요합니다.</li>
+<li>화면 가리기를 켜 두어도, 원격으로 잠금을 풀 때 원격 컴퓨터의 모니터에 바탕 화면이 몇 초 동안(확인한 컴퓨터에서는 7~8초) 보일 수 있던 문제가 있었습니다. 이 시간을 줄였으며, 화면이 바뀌는 순간에는 잠깐 보일 수 있습니다. 확인한 컴퓨터에서는 1~3초쯤입니다. 원격 컴퓨터에 0.9.38 이상이 필요합니다.</li>
+<li>원격 화면의 위쪽 가운데를 누르면 연결이 끊길 수 있던 문제를 고쳤습니다. 원격 컴퓨터에 0.9.38 이상이 필요합니다.</li>
+<li>원격 화면이 오지 않거나 다시 연결하는 동안, 남아 있던 옛 화면을 어둡게 하거나 가리고 지금 상태를 알려 줍니다.</li>
+<li>메시지 창이나 전원 확인 창을 띄워도 원격 화면이 멈추지 않습니다. 느린 연결에서 그림을 복사할 때 화면이 멈추는 시간도 줄였습니다(두 컴퓨터 모두 0.9.38 이상 필요).</li>
+<li>연결할 수 없는 컴퓨터의 카드에 "마지막 확인 3시간 전"처럼 마지막으로 확인한 때가 나옵니다. 왼쪽 메뉴는 밝은 민트색으로 바뀌었습니다.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">0.9.38 설치 파일</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">최신</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>원격 창 밖으로 끌어내 가져오는 파일이 1GB를 넘어도 끝까지 받습니다. 파일을 저장하지 못하면 이유를 화면에 알려 줍니다.</li>
 <li>지원 도구로 연결한 컴퓨터와도 파일을 양방향으로 주고받을 수 있습니다. 지원 도구도 0.9.37 이상이어야 합니다.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">변경 내역</a>
 <a href="app/">웹으로 제어</a>
 <a href="feedback.html">의견·리뷰</a>
+<a href="terms.html">이용약관</a>
 <a href="privacy.html">개인정보처리방침</a>
 </nav>
 </div>

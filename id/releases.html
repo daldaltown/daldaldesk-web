@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu utama" class="nav">
 <a href="./#features">Fitur</a>
 <a href="./#security">Keamanan</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Catatan perubahan</h1>
 <p>Catatan perubahan daldalDesk untuk setiap versi. daldalDesk yang terpasang menerima versi baru secara otomatis (mulai 0.9.16). Semua file instalasi juga tersedia di <a href="https://github.com/daldaltown/daldaldesk-web/releases">rilis GitHub</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Terbaru</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Saat Anda menyeret file di layar jarak jauh ke luar jendela, gambar file mengikuti penunjuk seperti di File Explorer; lepaskan di folder atau desktop komputer ini untuk mengambilnya ke sana. Saat file sedang diterima, jangan menyeret dan melepaskan file lain; keduanya mungkin tidak diterima. Kadang file tidak dapat dilepaskan langsung di kotak unggah file pada browser web. Lepaskan dahulu di folder File Explorer, lalu unggah.</li>
+<li>Di Kontrol via web, dengan koneksi langsung, file juga dikirim langsung tanpa melewati server relai (komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru). Monitor komputer jarak jauh juga ditutupi selama terhubung; Anda dapat mematikannya di <b>Lainnya → Sembunyikan layar jarak jauh</b>.</li>
+<li>Saat koneksi dengan layar jarak jauh tersembunyi berakhir, penutup baru dilepas setelah layar dipastikan terkunci. Jika layar tidak terkunci, penutup dilepas paling lambat setelah 30 detik dan orang di depan komputer itu diberi tahu. Sebelumnya, layar bisa terlihat sesaat tepat sebelum terkunci. Waktu hingga komputer terkunci setelah koneksi berakhir, yang kadang lama, juga dipersingkat. Komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru.</li>
+<li>Meskipun layar jarak jauh disembunyikan, desktop dapat terlihat di monitor komputer jarak jauh selama beberapa detik saat kuncinya dibuka dari jarak jauh (7–8 detik di komputer yang kami periksa). Kini waktunya lebih singkat, tetapi layar masih dapat terlihat sesaat ketika tampilan berganti. Di komputer yang kami periksa, sekitar 1–3 detik. Komputer jarak jauh memerlukan versi 0.9.38 atau yang lebih baru.</li>
+<li>Memperbaiki masalah ketika mengeklik bagian tengah atas layar jarak jauh dapat memutus koneksi. Komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru.</li>
+<li>Selama layar jarak jauh belum diterima atau sedang menghubungkan kembali, gambar lama yang tersisa diredupkan atau ditutupi, dan status saat ini ditampilkan.</li>
+<li>Layar jarak jauh tidak lagi membeku saat jendela pesan atau jendela konfirmasi mematikan atau memulai ulang terbuka. Waktu layar membeku saat menyalin gambar lewat koneksi lambat juga lebih singkat (kedua komputer memerlukan versi 0.9.38 atau lebih baru).</li>
+<li>Kartu komputer yang tidak terjangkau kini menampilkan kapan komputer terakhir terlihat, misalnya "Terlihat 3 jam lalu". Menu di sebelah kiri kini berwarna mint cerah.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">File instalasi 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Terbaru</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>File yang diseret keluar dari jendela jarak jauh kini diterima sepenuhnya meskipun lebih dari 1 GB. Jika file tidak dapat disimpan, alasannya ditampilkan di layar.</li>
 <li>Kini file juga dapat dikirim dua arah dengan komputer yang terhubung melalui alat dukungan. Alat dukungan juga harus versi 0.9.37 atau yang lebih baru.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Catatan perubahan</a>
 <a href="../app/?lang=id">Kontrol via web</a>
 <a href="feedback.html">Masukan &amp; ulasan</a>
+<a href="terms.html">Ketentuan penggunaan</a>
 <a href="privacy.html">Kebijakan privasi</a>
 </nav>
 </div>

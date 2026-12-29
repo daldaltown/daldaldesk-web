@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principale" class="nav">
 <a href="./#features">Funzioni</a>
 <a href="./#security">Sicurezza</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Ultima</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Quando trascini i file dello schermo remoto fuori dalla finestra, un'immagine dei file segue il puntatore come in Esplora file; rilasciali in una cartella o sul desktop di questo computer per trasferirli lì. Durante la ricezione non trascinare altri file: potrebbero non arrivare né gli uni né gli altri. A volte non è possibile rilasciare i file direttamente nel riquadro di caricamento di un browser web. Rilasciali prima in una cartella di Esplora file, poi caricali.</li>
+<li>Nel controllo web, con una connessione diretta anche i file passano direttamente, senza server relay (il computer remoto deve avere la versione 0.9.38 o successiva). Durante la connessione vengono oscurati anche i monitor del computer remoto; è possibile disattivare questa opzione in <b>Altro → Nascondi lo schermo remoto</b>.</li>
+<li>Quando termina una connessione con lo schermo remoto nascosto, l'oscuramento viene rimosso solo dopo aver verificato che lo schermo è bloccato. Se lo schermo non si blocca, l'oscuramento viene rimosso al massimo dopo 30 secondi e la persona davanti a quel computer viene avvisata. Prima lo schermo poteva essere visibile per un attimo appena prima del blocco. È stato ridotto anche il tempo, a volte lungo, che il computer poteva impiegare per bloccarsi al termine della connessione. Il computer remoto deve avere la versione 0.9.38 o successiva.</li>
+<li>Anche con lo schermo remoto nascosto, sbloccando il computer da remoto il desktop poteva essere visibile sul suo monitor per alcuni secondi (7-8 sul computer controllato). Ora questo tempo è più breve, ma lo schermo può ancora essere visibile per un istante durante il cambio di schermata. Sul computer controllato è di circa 1-3 secondi. Sul computer remoto serve la versione 0.9.38 o successiva.</li>
+<li>Corretto un problema per cui un clic in alto al centro dello schermo remoto poteva interrompere la connessione. Il computer remoto deve avere la versione 0.9.38 o successiva.</li>
+<li>Quando lo schermo remoto non arriva o durante la riconnessione, la vecchia immagine rimasta viene scurita o coperta e viene mostrato lo stato attuale.</li>
+<li>Lo schermo remoto non si blocca più mentre è aperta la finestra dei messaggi o quella di conferma dello spegnimento o del riavvio. È stato ridotto anche il tempo in cui lo schermo resta fermo quando si copia un'immagine con una connessione lenta (entrambi i computer richiedono la versione 0.9.38 o successiva).</li>
+<li>La scheda di un computer non raggiungibile ora mostra quando è stato visto l'ultima volta, ad esempio «Visto 3 h fa». Il menu a sinistra è ora di un color menta chiaro.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">Programma di installazione 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Ultima</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>I file trascinati fuori dalla finestra remota ora arrivano per intero anche oltre 1 GB. Se i file non possono essere salvati, il motivo viene mostrato sullo schermo.</li>
 <li>Ora è possibile scambiare file in entrambe le direzioni anche con un computer connesso tramite lo strumento di assistenza. Anche lo strumento di assistenza deve essere alla versione 0.9.37 o successiva.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Note di rilascio</a>
 <a href="../app/?lang=it">Controllo web</a>
 <a href="feedback.html">Feedback e recensioni</a>
+<a href="terms.html">Condizioni d'uso</a>
 <a href="privacy.html">Informativa sulla privacy</a>
 </nav>
 </div>

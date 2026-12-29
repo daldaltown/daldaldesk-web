@@ -15,13 +15,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Hauptmenü" class="nav">
 <a href="#features">Funktionen</a>
 <a href="#security">Sicherheit</a>
@@ -181,7 +181,7 @@
 <p class="fineprint">Wenn beim ersten Start das Fenster "Der Computer wurde durch Windows geschützt" erscheint, klicken Sie auf <b>Weitere Informationen → Trotzdem ausführen</b>. Details finden Sie in der <a href="guide.html#install">Anleitung</a>.</p>
 </div>
 </section>
-<section aria-labelledby="compare" id="compare-section">
+<section id="compare-section">
 <div class="wrap">
 <div class="section-head">
 <h2 id="compare">Vergleich mit anderen Remotedesktops</h2>
@@ -265,8 +265,10 @@
 </details>
 <details name="faq">
 <summary>Kann die Person vor dem Remotecomputer meinen Bildschirm sehen?</summary>
-<p>Mit den Standardeinstellungen wird der Monitor des Remotecomputers während der Verbindung verdeckt oder ausgeschaltet, und auch Tastatur- und Mauseingaben dort werden gesperrt. Beim Trennen wird der Computer gesperrt.</p>
+<p>Mit den Standardeinstellungen wird der Monitor des Remotecomputers während der Verbindung verdeckt oder ausgeschaltet, und auch Tastatur- und Mauseingaben dort werden gesperrt. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. Beim Trennen wird der Computer gesperrt.</p>
 <p>In Versionen bis 0.9.37 kann der Desktop jedoch einige Sekunden lang sichtbar sein, wenn Sie den Computer aus der Ferne entsperren. Lesen Sie, <a href="manual.html#private">wie Sie das vermeiden</a>.</p>
+<p>Ab 0.9.38 ist diese Zeit kürzer, aber nicht ganz verschwunden: Beim Entsperren kann der Bildschirm noch kurz sichtbar sein. Auf dem geprüften Computer sind es etwa 1 bis 3 Sekunden.</p>
+<p>Wenn auf dem Remotecomputer das <b>Fernhilfe-Tool</b> läuft, wird der Bildschirm nicht verdeckt.</p>
 </details>
 <details name="faq">
 <summary>Mein Arbeitgeber prüft Internetverbindungen. Kann ich es trotzdem verwenden?</summary>
@@ -275,7 +277,7 @@
 </details>
 <details name="faq">
 <summary>Was ist, wenn der Computer ausgeschaltet ist?</summary>
-<p>Wenn am selben Router ein weiterer daldalDesk-Computer eingeschaltet ist, können Sie in der Liste auf 'Einschalten' klicken, um den Computer aus der Ferne einzuschalten (bei Computern mit Wake-on-LAN-Unterstützung).</p>
+<p>Wenn am selben Router ein weiterer daldalDesk-Computer eingeschaltet ist, können Sie im Menü … auf der Karte des ausgeschalteten Computers <b>Aus der Ferne einschalten</b> wählen (bei Computern mit Wake-on-LAN-Unterstützung).</p>
 </details>
 <details name="faq">
 <summary>Wohin kann ich mich bei Fragen wenden?</summary>
