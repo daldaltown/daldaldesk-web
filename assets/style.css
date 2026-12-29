@@ -180,6 +180,10 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .doc p, .doc li { color: #22332f; }
 .doc ol, .doc ul { padding-left: 22px; display: grid; gap: 6px; }
 .doc .note { background: var(--bg-soft); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 12px 12px 0; }
+.doc .request { border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; overflow-wrap: anywhere; }
+.doc .request .line { margin: 4px 0; }
+.doc .addresses td { overflow-wrap: anywhere; }
+.doc .addresses th:first-child { overflow-wrap: normal; white-space: nowrap; }
 .doc table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
 .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px 8px; vertical-align: top; }
 .doc th { background: var(--bg-soft); }
