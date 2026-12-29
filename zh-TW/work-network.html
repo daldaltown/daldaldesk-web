@@ -76,6 +76,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>api.github.com</code><br/><code>github.com</code><br/><code>release-assets.githubusercontent.com</code> TCP 443</td><td>檢查和下載新版本</td></tr>
 <tr><td data-keep="">3</td><td>對外 UDP</td><td>兩台電腦的直接連線。如果被封鎖，則經過中繼伺服器。</td></tr>
 <tr><td data-keep="">3</td><td data-keep=""><code>*.relay.n0.iroh.link</code> UDP 7842</td><td>確認用於直接連線的位址</td></tr>
+<tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>使用網頁控制時取得直接連線所需的位址（Google 和 Cloudflare）</td></tr>
 </tbody>
 </table>
 <p>目前的版本不接受被公司檢查設備替換的憑證。因此僅允許這些位址還不夠，還必須將其從加密連線檢查中排除。</p>

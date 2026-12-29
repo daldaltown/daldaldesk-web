@@ -76,6 +76,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>api.github.com</code><br/><code>github.com</code><br/><code>release-assets.githubusercontent.com</code> TCP 443</td><td>Recherche et téléchargement des nouvelles versions</td></tr>
 <tr><td data-keep="">3</td><td>UDP sortant</td><td>Connexion directe entre les deux ordinateurs. En cas de blocage, un serveur relais est utilisé.</td></tr>
 <tr><td data-keep="">3</td><td data-keep=""><code>*.relay.n0.iroh.link</code> UDP 7842</td><td>Détermination de l'adresse pour la connexion directe</td></tr>
+<tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Recherche de l'adresse pour la connexion directe lors du contrôle web (Google et Cloudflare)</td></tr>
 </tbody>
 </table>
 <p>La version actuelle n'accepte pas les certificats remplacés par les équipements d'inspection d'une entreprise. Autoriser les adresses ne suffit donc pas : il faut aussi les exclure de l'inspection des connexions chiffrées.</p>
