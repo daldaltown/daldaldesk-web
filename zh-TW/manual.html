@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="主選單" class="nav">
 <a href="./#features">功能</a>
 <a href="./#security">安全</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">我的電腦</h3>
 <figure class="mshot"><img alt="我的電腦列表畫面" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>我的電腦。使用同一個帳號登入的電腦以卡片形式顯示。</figcaption></figure>
 <ul>
-<li>綠點表示<b>已開機</b>，灰點表示<b>已關機</b>。上方顯示已開機的電腦數量。</li>
+<li>綠點表示<b>已開機</b>，灰點表示<b>無法連線</b>。上方顯示已開機的電腦數量。</li>
+<li><b>無法連線</b>表示電腦已關機、處於睡眠狀態或沒有網路連線。卡片上也會顯示最後一次確認的時間，例如「上次上線：3 小時前」。電腦關機後，大約需要 5 分鐘狀態才會改變。</li>
 <li><b>按兩下</b>卡片或點選<b>[連線]</b>，即可開啟遠端螢幕。</li>
 <li>未使用 Google 帳號而透過代碼註冊的電腦，會單獨顯示在<b>透過代碼新增的電腦</b>群組中。</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>傳送</b>：將本電腦上的檔案拖放到遠端螢幕上，或在檔案選單中選擇<b>從本電腦傳送檔案</b>。也可以在檔案總管中複製 (Ctrl+C)，然後在遠端螢幕上貼上 (Ctrl+V)。</li>
 <li><b>接收</b>：在遠端電腦上複製檔案 (Ctrl+C) 後會立即開始取得。出現可以貼上的提示後，在本電腦的資料夾中貼上 (Ctrl+V)。超過 1 GB 時，請在檔案選單中選擇<b>接收在遠端電腦上複製的檔案</b>，此時檔案會儲存到接收資料夾。</li>
-<li><b>拖曳接收</b>：讓遠端視窗處於視窗模式，將遠端螢幕上的檔案拖出視窗。出現提示後，在本電腦的資料夾或桌面上放開滑鼠按鍵。</li>
-<li><b>檔案大小</b>：應用程式之間沒有大小限制。在遠端電腦上複製的檔案超過 1 GB 時不會自動取得，請從選單接收。網頁控制一次最多可傳送 4 GB（5,000 個檔案），最多可接收 1 GB（手機和平板為 300 MB），但檔案會經由中繼伺服器傳輸，速度較慢，大型檔案請使用應用程式。</li>
+<li><b>拖曳接收</b>：讓遠端視窗處於視窗模式，將遠端螢幕上的檔案拖出視窗，放到本電腦的資料夾或桌面上。放下之後才開始接收檔案；放下之前按 Esc 可以取消。接收期間請不要再拖放其他檔案，否則兩者都可能無法接收。有時無法直接放到網頁瀏覽器的檔案上傳欄位中。請先放到檔案總管的資料夾中，然後再上傳。</li>
+<li><b>檔案大小</b>：應用程式之間沒有大小限制。在遠端電腦上複製的檔案超過 1 GB 時不會自動取得，請從選單接收。網頁控制一次最多可傳送 4 GB（5,000 個檔案），最多可接收 1 GB（手機和平板為 300 MB）。更大的檔案請使用應用程式。</li>
+<li><b>網頁控制的檔案速度</b>：直接連線時，檔案也會直接傳輸，不經過中繼伺服器（遠端電腦需要 0.9.38 或更新版本）。無法直接連線時，檔案會經由中繼伺服器傳輸，速度可能較慢，此時螢幕上會顯示提示和剩餘時間。</li>
 <li>透過<b>開啟接收檔案資料夾</b>，可以直接找到接收的檔案。</li>
 </ul>
 <h2 id="settings">4. 設定</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">聲音和輸入</td><td>聲音</td><td>選擇遠端電腦的聲音在本電腦、兩邊還是遠端電腦上播放。</td></tr>
 <tr><td>傳送麥克風</td><td>將本電腦的麥克風聲音傳送到遠端電腦（用於視訊會議等）。</td></tr>
 <tr><td>共享剪貼簿</td><td>複製的文字、圖片和檔案由兩台電腦共享。</td></tr>
-<tr><td rowspan="3">安全與隱私</td><td>隱藏遠端螢幕</td><td>連線期間，遮蓋遠端電腦的顯示器並阻止其鍵盤和滑鼠。在 0.9.37 及更早版本中，遠端解鎖時螢幕<a href="#private">可能會顯示幾秒鐘</a>。</td></tr>
+<tr><td rowspan="3">安全與隱私</td><td>隱藏遠端螢幕</td><td>連線期間，遮蓋遠端電腦的顯示器並阻止其鍵盤和滑鼠。可能無法阻止在觸控板上用三根或更多手指滑動的操作（如切換視窗、顯示桌面等）。觸控螢幕和手寫筆的輸入也可能無法阻止。在 0.9.37 及更早版本中，遠端解鎖時螢幕<a href="#private">可能會顯示幾秒鐘</a>。</td></tr>
 <tr><td>空閒時中斷連線</td><td>無輸入狀態達到設定時間（15、30 或 60 分鐘）後，中斷連線並鎖定遠端電腦。</td></tr>
 <tr><td>連線記錄</td><td>開啟完整記錄，檢視哪台電腦在何時進行過連線。</td></tr>
-<tr><td rowspan="4">支援</td><td>報告問題</td><td>將本電腦的 daldalDesk 記錄檔收集到一個資料夾中。</td></tr>
+<tr><td rowspan="5">支援</td><td>報告問題</td><td>將本電腦的 daldalDesk 記錄檔收集到一個資料夾中。</td></tr>
+<tr><td>開放原始碼聲明</td><td>顯示所使用的開放原始碼軟體的著作權和授權條款。</td></tr>
 <tr><td>更新</td><td><b>自動安裝</b>（預設）或<b>安裝前詢問</b>。變更時需要系統管理員確認。</td></tr>
 <tr><td>目前版本</td><td>正在使用的版本與上次檢查的結果。按一下<b>[立即檢查]</b>可立即尋找新版本，不必等待自動檢查（每 30 分鐘一次）。</td></tr>
 <tr><td>新版本已就緒</td><td>新版本下載完成後出現的 [安裝] 按鈕。即使設為自動安裝，按一下也會立即安裝，不必等待。</td></tr>
@@ -191,6 +194,7 @@
 <li>之後，只需在列表中點選電腦即可直接連線。如果狀態顯示為<b>直接連線</b>，則表示已透過最快的路徑連線。</li>
 </ol>
 <p>點按一次為按一下，長按或雙指點按為按右鍵，雙指滑動為捲動，張開為放大。切換工具列中的<b>觸控模式</b>，即可像膝上型電腦觸控板一樣移動游標。檔案也可雙向傳輸，在遠端電腦上複製的檔案以下載方式取得。聲音僅在安裝版應用程式中支援。在電腦瀏覽器中，可透過顯示器選單中的 ↗ 按鈕在新分頁中開啟各個顯示器。</p>
+<p>連線期間會遮蓋遠端電腦的螢幕，並停用其鍵盤和滑鼠。可能無法阻止在觸控板上用三根或更多手指滑動的操作（如切換視窗、顯示桌面等）。觸控螢幕和手寫筆的輸入也可能無法阻止。可以在工具列的<b>更多 → 隱藏遠端螢幕</b>中關閉，所選設定在下次連線時仍然有效。連線到協助工具時不會遮蓋螢幕。</p>
 <p>如果在公司電腦上被封鎖，請查看<a href="work-network.html">公司電腦上被封鎖時</a>。其中有可傳送給管理員的申請內容。</p>
 <h3 id="support-tool">協助工具（無需安裝即可獲得幫助）</h3>
 <figure class="mshot"><img alt="協助工具視窗" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>協助工具：無需安裝即可顯示代碼和一次性號碼。</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>遮蓋公司電腦的螢幕</h3>
 <ol>
 <li>保持<b>設定 → 隱藏遠端螢幕</b>為開啟狀態（預設開啟）。</li>
-<li>連線後，遠端電腦的顯示器會被遮蓋，其鍵盤和滑鼠也會被阻止。如果已開啟<b>自動配合顯示器</b>，實際顯示器會完全關閉。</li>
+<li>連線後，遠端電腦的顯示器會被遮蓋，其鍵盤和滑鼠也會被阻止。可能無法阻止在觸控板上用三根或更多手指滑動的操作（如切換視窗、顯示桌面等）。觸控螢幕和手寫筆的輸入也可能無法阻止。如果已開啟<b>自動配合顯示器</b>，實際顯示器會完全關閉。</li>
 <li>中斷連線時，即使是網路中斷，遠端電腦也始終會鎖定。</li>
 <li>為因應長時間離開的情況，請將<b>空閒時中斷連線</b>設為 15、30 或 60 分鐘。</li>
 </ol>
 <p class="note">在 0.9.37 及更早版本中，即使已開啟隱藏螢幕，遠端解鎖時，遠端電腦的顯示器上仍可能顯示桌面和已開啟的視窗幾秒鐘。在我們檢查的電腦上為 7~8 秒。在此期間，該電腦的鍵盤和滑鼠也可能未被阻止。</p>
+<p class="note">從 0.9.38 起，這段時間已縮短但並未完全消除，解鎖的瞬間螢幕仍可能短暫可見。在我們檢查的電腦上約為 1~3 秒。在此期間，該電腦的鍵盤和滑鼠也不會被阻止。</p>
 <p class="note">事先關閉遠端電腦顯示器的電源，就看不到螢幕。如果像筆記型電腦那樣無法單獨關閉顯示器，請不要在附近有人能看到螢幕時遠端解鎖。</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">症狀</th><th scope="col">檢查事項</th></tr></thead>
 <tbody>
 <tr><td>我的電腦列表中看不到其他電腦</td><td>請確認兩台電腦使用的是同一個 Google 帳號登入，並等待約一分鐘。</td></tr>
-<tr><td>卡片顯示為已關機</td><td>請確認該電腦已開機並已連線網際網路，且該電腦上<b>目前電腦</b>的狀態為綠色。</td></tr>
+<tr><td>卡片顯示為無法連線</td><td>請確認該電腦已開機並已連線網際網路，且該電腦上<b>目前電腦</b>的狀態為綠色。</td></tr>
 <tr><td>無法連線到其他網路中的電腦</td><td>如果在公司電腦上被封鎖，請查看<a href="work-network.html">公司電腦上被封鎖時</a>。其中有可傳送給管理員的申請內容。</td></tr>
 <tr><td>連線緩慢</td><td>請開啟<b>檢視 → 顯示連線資訊</b>並確認連線方式。如果是中繼連線，可能是公司防火牆阻止了直接連線。將<b>畫質</b>改為<b>速度</b>可降低延遲。</td></tr>
 <tr><td>遠端螢幕顯示為黑畫面</td><td>可能是虛擬顯示器正在啟動。請等待最長 25 秒。如果仍然如此，請關閉<b>自動配合顯示器</b>後重新連線。</td></tr>

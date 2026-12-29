@@ -93,6 +93,9 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
 .stage { position: absolute; inset: 0; overflow: hidden; }
 .screen-wrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 #screen { display: block; width: 100%; height: 100%; image-rendering: auto; }
+/* The computer cannot show its screen: what is left is an old picture (as dark as in the
+   app: OLD_PICTURE in crates/core/src/picture_now.rs). */
+.session.old #screen { opacity: .35; }
 .session.pixelated #screen { image-rendering: pixelated; }
 .cursor { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
 
@@ -192,6 +195,8 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
 .transfers label { grid-column: 1 / -1; overflow-wrap: anywhere; line-height: 1.4; }
 .transfers progress { grid-column: 1 / -1; width: 100%; accent-color: #8fb0ff; }
 .transfers small { color: #aab4c8; font-variant-numeric: tabular-nums; }
+.transfers small.slow { grid-column: 1 / -1; line-height: 1.4; }
+.transfers small.slow[hidden] { display: none; }
 .transfers button { grid-column: 2; min-height: 32px; border: 0; border-radius: 8px; padding: 4px 12px; background: rgba(255,255,255,.14); color: #fff; font: inherit; cursor: pointer; }
 .drop-hint {
   position: absolute; inset: 8px; display: grid; place-items: center; pointer-events: none;

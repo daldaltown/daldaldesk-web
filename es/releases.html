@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menú principal" class="nav">
 <a href="./#features">Funciones</a>
 <a href="./#security">Seguridad</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Novedades de cada versión</h1>
 <p>Novedades de cada versión de daldalDesk. El daldalDesk instalado recibe automáticamente las versiones nuevas (a partir de la 0.9.16). También puede descargar todos los instaladores en <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Última</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Al arrastrar archivos de la pantalla remota fuera de la ventana, una imagen de los archivos sigue al puntero como en el Explorador de archivos; al soltarlos en una carpeta o en el escritorio de este equipo, se traen a ese lugar. Mientras se reciben archivos, no arrastre ni suelte otros: es posible que no se reciba ninguno de los dos. A veces no se pueden soltar directamente en el cuadro de carga de archivos de un navegador web. Suéltelos primero en una carpeta del Explorador de archivos y después cárguelos.</li>
+<li>En el control web, con conexión directa, los archivos también van directamente, sin pasar por un servidor de retransmisión (el equipo remoto necesita la versión 0.9.38 o posterior). Además, los monitores del equipo remoto se ocultan mientras está conectado; puede desactivarlo en <b>Más → Ocultar la pantalla remota</b>.</li>
+<li>Cuando termina una conexión con la pantalla remota oculta, solo se deja de ocultar después de confirmar que la pantalla está bloqueada. Si la pantalla no se bloquea, deja de ocultarse como máximo a los 30 segundos y se avisa a quien esté ante ese equipo. Antes, la pantalla podía verse un instante justo antes de bloquearse. También se ha reducido el tiempo que podía tardar el equipo en bloquearse al terminar la conexión. El equipo remoto necesita la versión 0.9.38 o posterior.</li>
+<li>Aunque la pantalla remota estuviera oculta, al desbloquear el equipo de forma remota el escritorio podía verse en su monitor durante unos segundos (de 7 a 8 en el equipo que comprobamos). Ahora ese tiempo es más corto, pero la pantalla aún puede verse un instante mientras cambia. En el equipo que comprobamos es de 1 a 3 segundos aproximadamente. El equipo remoto necesita la versión 0.9.38 o posterior.</li>
+<li>Se ha corregido un problema por el que hacer clic en la parte superior central de la pantalla remota podía cortar la conexión. El equipo remoto necesita la versión 0.9.38 o posterior.</li>
+<li>Mientras la pantalla remota no llega o se restablece la conexión, la imagen antigua que quedaba se oscurece o se tapa y se muestra el estado actual.</li>
+<li>La pantalla remota ya no se congela mientras está abierta la ventana de mensajes o la de confirmación de apagado o reinicio. También se ha reducido el tiempo que la pantalla se congela al copiar una imagen con una conexión lenta (ambos equipos necesitan la versión 0.9.38 o posterior).</li>
+<li>La tarjeta de un equipo sin conexión muestra ahora cuándo se vio por última vez, por ejemplo «Visto hace 3 h». El menú de la izquierda es ahora de un color menta claro.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">Instalador de la 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Última</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Los archivos que se arrastran fuera de la ventana remota ahora llegan completos aunque superen 1 GB. Si no se pueden guardar, el motivo se muestra en la pantalla.</li>
 <li>Ahora también se pueden enviar y recibir archivos con un equipo conectado mediante la herramienta de soporte. La herramienta de soporte también debe ser la versión 0.9.37 o posterior.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Novedades de cada versión</a>
 <a href="../app/?lang=es">Control web</a>
 <a href="feedback.html">Comentarios y opiniones</a>
+<a href="terms.html">Condiciones de uso</a>
 <a href="privacy.html">Política de privacidad</a>
 </nav>
 </div>

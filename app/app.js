@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=198970f35e";
+import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=358fe77532";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -72,8 +72,8 @@ if (LANG !== "ko") {
     });
   }
 }
-// Only for tests with a local relay; normal use goes through the public relays.
-const RELAY = params.get("relay") || undefined;
+// Only for tests with a local relay, so only on this device; normal use goes through the public relays.
+const RELAY = (["localhost", "127.0.0.1"].includes(location.hostname) && params.get("relay")) || undefined;
 
 // ---------- Stored state ----------
 const store = {
@@ -332,6 +332,9 @@ async function startSession(c) {
     if (no !== sessionNo) { s.close(); return; }
     S = s;
     sessionSince = Date.now();
+    // The computer uncovers its screen whenever a connection ends, so each one asks anew.
+    setPrivacy(store.get("privacy", true));
+    if (hidesScreen) S.privacy?.(true);
     showDisplay(display); // with the chosen quality
     if (channel) tabSend({ t: "reset", host: c.id }); // tabs left from the last session join again
   } catch (x) {
@@ -362,13 +365,60 @@ const DIRECT_RETRY = [5, 15, 60, 300];
 let directTries = 0;
 let directTimer = 0;
 let toDirect = () => {};
-
 async function startDirect(s) {
   if (!("RTCPeerConnection" in window)) return;
   directTries = 0;
   // Datagrams to send, whichever channel is the current one.
   s.rtc_attach((b) => toDirect(b));
   await tryDirect(s);
+}
+
+// Files take a direct connection of their own, where what is lost is sent again: on the
+// picture's, one lost packet of a file could hold up the picture. Only for a computer that
+// says it takes them so (0.9.38 and later). Without it they go through the relay.
+const FILES_RETRY = [1, 5, 15, 60, 300];
+let takesFiles = null; // the session whose computer said so
+let filesPc = null;
+let filesTries = 0;
+let filesTimer = 0;
+
+async function tryFiles(s) {
+  if (S !== s || takesFiles !== s || filesPc) return;
+  clearTimeout(filesTimer);
+  const p = filesPc = new RTCPeerConnection({ iceServers: ICE });
+  let no = 0;
+  const over = () => {
+    if (filesPc !== p) return;
+    filesPc = null;
+    clearTimeout(filesTimer);
+    try { p.close(); } catch { /* closed */ }
+    if (S !== s) return;
+    if (no) s.files_detach(no);
+    // Without a path for the picture there is none for files either; see `tryDirect`.
+    const wait = FILES_RETRY[Math.min(filesTries++, FILES_RETRY.length - 1)];
+    if (direct) filesTimer = setTimeout(tryFiles, wait * 1000, s);
+  };
+  try {
+    filesTimer = setTimeout(over, 20000);
+    const ch = p.createDataChannel("f");
+    ch.binaryType = "arraybuffer";
+    ch.onopen = () => {
+      if (S !== s || filesPc !== p) return;
+      clearTimeout(filesTimer);
+      filesTries = 0;
+      no = s.files_attach((b) => { if (ch.readyState === "open") ch.send(b); });
+    };
+    ch.onmessage = (m) => S === s && no && s.files_message(no, new Uint8Array(m.data));
+    ch.onclose = over;
+    // Not only "failed", which takes 15 s more: a file waits, and a new path costs little.
+    p.onconnectionstatechange = () => /^(failed|disconnected)$/.test(p.connectionState) && over();
+    await p.setLocalDescription(await p.createOffer());
+    await gathered(p, 1500);
+    if (filesPc === p && S === s) s.files_offer(p.localDescription.sdp);
+  } catch (x) {
+    if (DEBUG) console.log("webrtc files", x);
+    over();
+  }
 }
 
 async function tryDirect(s) {
@@ -394,6 +444,7 @@ async function tryDirect(s) {
       directTries = 0;
       direct = true;
       s.rtc_open(true);
+      tryFiles(s);
     };
     ch.onclose = () => {
       if (S !== s || over) return;
@@ -433,7 +484,10 @@ function gathered(p, ms) {
 function stopDirect() {
   clearTimeout(directTimer);
   try { pc?.close(); } catch { /* closed */ }
-  pc = null;
+  clearTimeout(filesTimer);
+  try { filesPc?.close(); } catch { /* closed */ }
+  pc = filesPc = takesFiles = null;
+  filesTries = 0;
   direct = false;
   directRtt = 0;
 }
@@ -468,6 +522,7 @@ function endSession(text) {
   hideKeyboard();
   // Nothing of the remote screen stays behind the message, on the next try or in the title.
   ctx.clearRect(0, 0, screen.width, screen.height);
+  $("session").classList.remove("old");
   resetPointer();
   document.title = PAGE_TITLE;
   if (text) setStatus(text, true);
@@ -498,7 +553,7 @@ function showStats() {
 const DEBUG = params.has("debug");
 function onEvent(e) {
   if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
-  if (performance.now() < quietUntil && (e.type === "notice" || (e.type === "filesSaved" && !e.count))) {
+  if (performance.now() < quietUntil && ((e.type === "notice" && !e.noPicture) || (e.type === "filesSaved" && !e.count))) {
     quietUntil = 0;
     return;
   }
@@ -544,10 +599,20 @@ function onEvent(e) {
       pasteDone(e.token);
       break;
     case "notice":
-      noticeAt = performance.now();
-      // (Such as: no files are copied there.)
-      if (fetching?.empty) fetching.stop = true, S.stop_fetching?.();
+      if (e.noPicture) oldPicture();
+      else {
+        // About files, maybe (such as: none are copied there).
+        noticeAt = performance.now();
+        if (fetching?.empty) fetching.stop = true, S.stop_fetching?.();
+      }
       toast(e.text, null, null, 6000);
+      break;
+    case "filesChannel":
+      takesFiles = S;
+      if (direct) tryFiles(S);
+      break;
+    case "filesAnswer":
+      filesPc?.setRemoteDescription({ type: "answer", sdp: e.sdp }).catch((x) => DEBUG && console.log("webrtc files", x));
       break;
     case "rtcAnswer":
       pc?.setRemoteDescription({ type: "answer", sdp: e.sdp }).catch((x) => DEBUG && console.log("webrtc", x));
@@ -672,6 +737,7 @@ function drawFrame(f) {
   }
   ctx.drawImage(f, 0, 0);
   f.close();
+  $("session").classList.remove("old");
   if (!$("status").hidden && !$("status").classList.contains("done")) setStatus("");
 }
 
@@ -1072,6 +1138,8 @@ function hideKeyboard() {
   kbd.blur();
   $("tb-keyboard").setAttribute("aria-pressed", "false");
 }
+// Phones and Mac keyboards have no 한/영 key.
+for (const b of document.querySelectorAll("#keys [data-korean]")) b.hidden = LANG !== "ko" && !/^ko\b/i.test(navigator.language);
 $("tb-keyboard").addEventListener("click", () => ($("keys").hidden ? showKeyboard() : hideKeyboard()));
 
 let composedAt = 0, composedText = "";
@@ -1102,12 +1170,33 @@ kbd.addEventListener("compositionend", (e) => {
   setTimeout(resetKbd, 0);
 });
 
+/** The key to send. Where the right Alt or Ctrl is 한/영 or 한자, the browser names what it
+ *  does in `key` and where it is in `code`. On a Mac, Print Screen, Scroll Lock and Pause of
+ *  a PC keyboard are F13 to F15. */
+const KOREAN_KEYS = { HangulMode: "Lang1", HanjaMode: "Lang2" };
+const PC_KEYS_ON_MAC = { F13: "PrintScreen", F14: "ScrollLock", F15: "Pause" };
+const keyCodeOf = (e) => KOREAN_KEYS[e.key] || (APPLE && PC_KEYS_ON_MAC[e.code]) || e.code;
+
 // Physical keyboards (computers, tablets with a keyboard): send keys as they are.
 function physical(e, down) {
   if (!S || $("session").hidden) return;
   if (document.activeElement === kbd && (!e.code || e.key === "Unidentified" || e.key === "Process")) return;
   if (document.activeElement && document.activeElement.closest?.(".menu, dialog")) return;
-  if (!e.code) return;
+  const code = keyCodeOf(e);
+  if (!code) return;
+  if (code === "Lang1" || code === "Lang2") {
+    // Held down it is still pressed once. Some keyboards never tell of its release.
+    if (down && !e.repeat) { sendKey(code, true); sendKey(code, false); }
+    e.preventDefault();
+    return;
+  }
+  if (APPLE && code === "CapsLock") {
+    // A Mac browser tells of "down" when it goes on, and of "up" when it goes off.
+    sendKey(code, true);
+    sendKey(code, false);
+    e.preventDefault();
+    return;
+  }
   if (APPLE && commandKey(e, down)) return;
   if (down && e.ctrlKey && !e.altKey && !e.metaKey) {
     if (e.code === "KeyC" || e.code === "KeyX" || e.code === "Insert") copyPressed();
@@ -1115,7 +1204,7 @@ function physical(e, down) {
     if (e.code === "KeyV" && !APPLE) return pastePressed([["KeyV", true]]);
   }
   if (down && e.code === "Insert" && e.shiftKey && !e.ctrlKey && !e.altKey && !APPLE) return pastePressed([["Insert", true]]);
-  if (sendKey(e.code, down)) e.preventDefault();
+  if (sendKey(code, down)) e.preventDefault();
 }
 
 // Command on a Mac keyboard. Command+C, X and V are the remote computer's Ctrl+C, X and V.
@@ -1579,10 +1668,14 @@ async function sendFiles(files, kind, key = null) {
         if (t.stop) break;
         await out.write(piece);
         t.done += piece.length;
+        t.slow = !out.is_direct();
         drawTransfers();
       }
       if (t.stop) break;
-      if (!(await out.finish())) { why = "refused"; throw new Error("refused"); }
+      // What was given to the relay last is still on its way.
+      const tick = setInterval(drawTransfers, 1000);
+      const taken = await out.finish().finally(() => clearInterval(tick));
+      if (!taken) { why = "refused"; throw new Error("refused"); }
       out.free();
       out = null;
     }
@@ -1665,6 +1758,7 @@ async function fetchFiles(to = null) {
           // The browser may keep a Blob on the disk.
           if (heldSize >= 8 * MB) { file.parts.push(new Blob(held)); held = []; heldSize = 0; }
           t.done += piece.length;
+          t.slow = !f.is_direct();
           drawTransfers();
         }
         if (t.stop) break;
@@ -1753,9 +1847,30 @@ let drawnAt = 0;
 function drawTransfers(now = false) {
   if (!now && performance.now() - drawnAt < 200) return;
   drawnAt = performance.now();
-  const rows = transfers.map(({ id, title, done, total }) => ({ id, title, done, total }));
+  const rows = transfers.map((t) => ({ id: t.id, title: t.title, done: t.done, total: t.total, slow: !!t.slow, left: secondsLeft(t) }));
   showTransfers(rows);
   if (tabs.size) tabSend({ t: "transfers", rows });
+}
+/** How long a transfer still takes, going by its last seconds; 0 while that is not known. */
+function secondsLeft(t) {
+  const now = performance.now();
+  const marks = t.marks ??= [];
+  if (t.done !== marks.at(-1)?.done) marks.push({ at: now, done: t.done });
+  while (marks.length > 2 && now - marks[1].at > 6000) marks.shift();
+  const first = marks[0], last = marks.at(-1);
+  const took = last.at - first.at;
+  if (t.done < t.total || !t.rate) {
+    if (took < 1000) return 0;
+    t.rate = (last.done - first.done) / took;
+  }
+  // On the relay's path about the last megabyte sent still waits on this device.
+  const waiting = t.up && t.slow ? Math.min(t.done, MB) : 0;
+  return Math.max(1, ((t.total - t.done + waiting) / t.rate - (now - last.at)) / 1000);
+}
+function timeText(s) {
+  if (s < 60) return LF("약 {0}초 남음", "About {0} s left", [Math.ceil(s / 5) * 5]);
+  if (s < 3600) return LF("약 {0}분 남음", "About {0} min left", [Math.ceil(s / 60)]);
+  return LF("약 {0}시간 남음", "About {0} h left", [Math.ceil(s / 360) / 10]);
 }
 function endTransfer(t) {
   const i = transfers.indexOf(t);
@@ -1777,7 +1892,8 @@ function showTransfers(rows) {
     let el = box.children[i];
     if (!el) {
       el = document.createElement("div");
-      el.innerHTML = '<label></label><progress max="1"></progress><small></small><button type="button"></button>';
+      el.innerHTML = '<label></label><progress max="1"></progress><small></small><button type="button"></button><small class="slow" hidden></small>';
+      el.querySelector(".slow").textContent = L("직접 연결이 아니어서 중계 서버로 보냅니다. 느릴 수 있습니다.", "There is no direct connection, so this goes through a relay server. It may be slow.");
       el.querySelector("label").htmlFor = el.querySelector("progress").id = `transfer-${i}`;
       const b = el.querySelector("button");
       b.textContent = L("취소", "Cancel");
@@ -1790,6 +1906,8 @@ function showTransfers(rows) {
     if (r.total) p.value = r.done / r.total;
     else p.removeAttribute("value");
     el.querySelector("small").textContent = r.total ? `${sizeText(r.done)} / ${sizeText(r.total)}` : "";
+    if (r.left > (r.slow ? 0 : 5)) el.querySelector("small").textContent += ` · ${timeText(r.left)}`;
+    el.querySelector(".slow").hidden = !r.slow;
   });
   while (box.children.length > rows.length) box.lastChild.remove();
 }
@@ -1833,6 +1951,23 @@ $("keys").addEventListener("click", (e) => {
   }
 });
 
+// ----- Hiding the remote screen -----
+// How it is in this session; the stored choice is for the next ones. A monitor's own tab
+// asks the first tab, which alone talks to the computer.
+let hidesScreen = true;
+function setPrivacy(on) {
+  hidesScreen = on;
+  document.querySelector("[data-act=privacy]").setAttribute("aria-checked", String(on));
+  if (!FOLLOWER && tabs.size) tabSend({ t: "privacy", on });
+}
+function choosePrivacy(on) {
+  if (FOLLOWER) return tabSend({ t: "hide", from: S?.from, on });
+  if (!S) return;
+  store.set("privacy", on);
+  S.privacy?.(on);
+  setPrivacy(on);
+}
+
 // ----- Menus -----
 $("quality-menu").addEventListener("click", (e) => {
   const b = e.target.closest("[data-q]");
@@ -1872,6 +2007,14 @@ $("more-menu").addEventListener("click", async (e) => {
     case "fetch":
       fetchFiles();
       break;
+    case "privacy": {
+      const on = !hidesScreen;
+      choosePrivacy(on);
+      toast(on
+        ? L("원격 컴퓨터 화면을 가리고 그 컴퓨터의 키보드·마우스를 막았습니다", "The remote screen is hidden and its keyboard and mouse are blocked")
+        : L("원격 컴퓨터 화면 가리기를 껐습니다 (원격 컴퓨터 앞에서 화면이 보입니다)", "Remote screen hiding is off (the screen is visible at the remote computer)"), null, null, 4000);
+      break;
+    }
     case "fit":
       view.zoom = 1;
       layout();
@@ -1986,18 +2129,36 @@ function showDisplay(d) {
   S?.stream(d, q.fps, q.kbps);
 }
 
-// Asks the computer for this tab's display and those of the visible tabs.
-function restream() {
-  if (!S || FOLLOWER) return;
-  const q = quality();
+/** The displays of this tab and of the visible tabs. */
+function onView() {
   const want = [];
   if (document.visibilityState === "visible" || !tabs.size) want.push(display);
   for (const f of tabs.values()) if (f.visible && !want.includes(f.display)) want.push(f.display);
   if (!want.length) want.push(display);
+  return want;
+}
+
+// One display at a time: several keyframes at once would not fit the direct path's queue.
+function askEach(want) {
+  want.forEach((d, i) => (i ? setTimeout(() => S?.request_keyframe(d), i * 150) : S.request_keyframe(d)));
+}
+
+/** The computer cannot show its screen: until the next picture, the one here looks old. */
+function oldPicture() {
+  $("session").classList.add("old");
+  // It may be about one display only. Another that merely stands still sends nothing by itself.
+  const want = onView();
+  if (!FOLLOWER && want.length > 1) askEach(want);
+}
+
+// Asks the computer for what is on view.
+function restream() {
+  if (!S || FOLLOWER) return;
+  const q = quality();
+  const want = onView();
   if (want.length === 1 && want[0] === display) S.stream(display, q.fps, q.kbps);
   else S.stream_displays(Uint8Array.from(want), q.fps, q.kbps);
-  // One display at a time: several keyframes at once would not fit the direct path's queue.
-  want.forEach((d, i) => (i ? setTimeout(() => S?.request_keyframe(d), i * 150) : S.request_keyframe(d)));
+  askEach(want);
 }
 
 function openTab(d) {
@@ -2055,6 +2216,7 @@ function fromFollower(m) {
       tabs.set(m.from, { display: m.display | 0, visible: !!m.visible, seen: Date.now() });
       tabSend({ t: "ev", to: m.from, e: { type: "welcome", id: target?.id, host: document.title, displays, streaming: m.display | 0 } });
       for (const e of shapes.values()) tabSend({ t: "ev", to: m.from, e });
+      tabSend({ t: "privacy", to: m.from, on: hidesScreen });
       restream();
       break;
     }
@@ -2088,6 +2250,9 @@ function fromFollower(m) {
       break;
     case "cancel":
       if (f) cancelTransfer(m.id);
+      break;
+    case "hide":
+      if (f) choosePrivacy(!!m.on);
       break;
     case "bye":
       if (tabs.delete(m.from)) restream();
@@ -2184,6 +2349,9 @@ function fromLeader(m) {
     case "stats":
       lastStats = m.text || "";
       break;
+    case "privacy":
+      setPrivacy(!!m.on);
+      break;
     case "transfers":
       showTransfers(m.rows);
       break;
@@ -2228,7 +2396,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=198970f35e", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=358fe77532", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();

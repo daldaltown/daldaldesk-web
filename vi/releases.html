@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Chuyển đến nội dung</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu chính" class="nav">
 <a href="./#features">Tính năng</a>
 <a href="./#security">Bảo mật</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Nhật ký thay đổi</h1>
 <p>Nhật ký thay đổi theo từng phiên bản daldalDesk. daldalDesk đã cài đặt tự động nhận phiên bản mới (từ 0.9.16). Bạn cũng có thể tải mọi tệp cài đặt tại <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Mới nhất</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Khi kéo tệp trên màn hình từ xa ra ngoài cửa sổ, hình ảnh của tệp sẽ đi theo con trỏ như trong File Explorer; thả vào một thư mục hoặc màn hình nền của máy tính này để nhận tệp tại đó. Trong khi đang nhận, đừng kéo thả tệp khác; có thể cả hai đều không nhận được. Đôi khi không thể thả trực tiếp vào ô tải tệp lên của trình duyệt web. Hãy thả vào một thư mục trong File Explorer trước rồi tải lên.</li>
+<li>Khi điều khiển qua web có kết nối trực tiếp, tệp cũng được truyền trực tiếp, không qua máy chủ chuyển tiếp (máy tính từ xa cần phiên bản 0.9.38 trở lên). Màn hình của máy tính từ xa cũng được che trong khi kết nối; bạn có thể tắt trong <b>Thêm → Ẩn màn hình từ xa</b>.</li>
+<li>Khi một kết nối đang ẩn màn hình từ xa kết thúc, lớp che chỉ được gỡ sau khi xác nhận màn hình đã khóa. Nếu màn hình không khóa, lớp che được gỡ chậm nhất sau 30 giây và người đang ngồi trước máy tính đó được thông báo. Trước đây, màn hình có thể hiện ra trong chốc lát ngay trước khi khóa. Khoảng thời gian đôi khi kéo dài từ lúc kết nối kết thúc đến khi máy tính khóa cũng đã được rút ngắn. Máy tính từ xa cần phiên bản 0.9.38 trở lên.</li>
+<li>Dù đã ẩn màn hình từ xa, khi bạn mở khóa từ xa, màn hình nền vẫn có thể hiện trên màn hình của máy tính từ xa trong vài giây (7–8 giây trên máy tính chúng tôi đã kiểm tra). Thời gian này nay đã ngắn hơn, nhưng màn hình vẫn có thể hiện ra trong chốc lát khi hình ảnh chuyển đổi. Trên máy tính chúng tôi đã kiểm tra, khoảng 1–3 giây. Máy tính từ xa cần phiên bản 0.9.38 trở lên.</li>
+<li>Đã sửa lỗi khiến kết nối có thể bị ngắt khi nhấp vào chính giữa phía trên màn hình từ xa. Máy tính từ xa cần phiên bản 0.9.38 trở lên.</li>
+<li>Khi màn hình từ xa chưa truyền tới hoặc đang kết nối lại, hình ảnh cũ còn lại sẽ được làm tối hoặc che đi và trạng thái hiện tại được hiển thị.</li>
+<li>Màn hình từ xa không còn bị đứng khi cửa sổ tin nhắn hoặc cửa sổ xác nhận tắt máy, khởi động lại đang mở. Thời gian màn hình bị đứng khi sao chép hình ảnh qua kết nối chậm cũng ngắn hơn (cả hai máy tính cần phiên bản 0.9.38 trở lên).</li>
+<li>Thẻ của máy tính không thể kết nối giờ cho biết lần cuối nhìn thấy máy, ví dụ "Thấy 3 giờ trước". Trình đơn bên trái đã chuyển sang màu bạc hà tươi sáng.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">Tệp cài đặt 0.9.38</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Mới nhất</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Tệp kéo ra ngoài cửa sổ từ xa nay được nhận đầy đủ ngay cả khi lớn hơn 1 GB. Nếu không lưu được tệp, lý do sẽ hiển thị trên màn hình.</li>
 <li>Nay có thể gửi và nhận tệp hai chiều với cả máy tính được kết nối bằng công cụ hỗ trợ. Công cụ hỗ trợ cũng phải là phiên bản 0.9.37 trở lên.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Nhật ký thay đổi</a>
 <a href="../app/?lang=vi">Điều khiển qua web</a>
 <a href="feedback.html">Góp ý &amp; đánh giá</a>
+<a href="terms.html">Điều khoản sử dụng</a>
 <a href="privacy.html">Chính sách quyền riêng tư</a>
 </nav>
 </div>

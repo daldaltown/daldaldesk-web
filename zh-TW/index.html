@@ -15,13 +15,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="主選單" class="nav">
 <a href="#features">功能</a>
 <a href="#security">安全</a>
@@ -181,7 +181,7 @@
 <p class="fineprint">首次執行時如果出現「Windows 已保護你的電腦」視窗，請點選<b>更多資訊 → 仍要執行</b>。詳情請參閱<a href="guide.html#install">使用指南</a>。</p>
 </div>
 </section>
-<section aria-labelledby="compare" id="compare-section">
+<section id="compare-section">
 <div class="wrap">
 <div class="section-head">
 <h2 id="compare">與其他遠端桌面的比較</h2>
@@ -265,8 +265,10 @@
 </details>
 <details name="faq">
 <summary>遠端電腦前的人能看到我的螢幕嗎？</summary>
-<p>在預設設定下，連線期間遠端電腦的顯示器會被遮蓋或關閉，其鍵盤和滑鼠輸入也會被阻止。中斷連線後，電腦會自動鎖定。</p>
+<p>在預設設定下，連線期間遠端電腦的顯示器會被遮蓋或關閉，其鍵盤和滑鼠輸入也會被阻止。可能無法阻止在觸控板上用三根或更多手指滑動的操作（如切換視窗、顯示桌面等）。觸控螢幕和手寫筆的輸入也可能無法阻止。中斷連線後，電腦會自動鎖定。</p>
 <p>但在 0.9.37 及更早版本中，遠端解鎖時桌面可能會顯示幾秒鐘。請查看<a href="manual.html#private">避免方法</a>。</p>
+<p>從 0.9.38 起，這段時間已縮短但並未完全消除，解鎖的瞬間螢幕仍可能短暫可見。在我們檢查的電腦上約為 1~3 秒。</p>
+<p>遠端電腦使用<b>協助工具</b>時，不會遮蓋螢幕。</p>
 </details>
 <details name="faq">
 <summary>公司會檢查網際網路連線，還可以使用嗎？</summary>
@@ -275,7 +277,7 @@
 </details>
 <details name="faq">
 <summary>電腦關機了怎麼辦？</summary>
-<p>如果同一路由器下還有其他已開機的 daldalDesk 電腦，您可以在列表中點選「開機」遠端將其開機（需電腦支援 Wake-on-LAN）。</p>
+<p>如果同一路由器下還有其他已開機的 daldalDesk 電腦，您可以在已關機電腦的卡片上開啟 … 選單，選擇<b>遠端開機</b>將其開機（需電腦支援 Wake-on-LAN）。</p>
 </details>
 <details name="faq">
 <summary>有問題該聯絡誰？</summary>

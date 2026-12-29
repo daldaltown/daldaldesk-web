@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="主菜单" class="nav">
 <a href="./#features">功能</a>
 <a href="./#security">安全</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">我的电脑</h3>
 <figure class="mshot"><img alt="我的电脑列表画面" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>我的电脑。使用同一个账号登录的电脑以卡片形式显示。</figcaption></figure>
 <ul>
-<li>绿点表示<b>已开机</b>，灰点表示<b>已关机</b>。上方显示已开机的电脑数量。</li>
+<li>绿点表示<b>已开机</b>，灰点表示<b>无法连接</b>。上方显示已开机的电脑数量。</li>
+<li><b>无法连接</b>表示电脑已关机、处于睡眠状态或没有联网。卡片上还会显示最后一次确认的时间，例如“上次在线：3 小时前”。电脑关机后，大约需要 5 分钟状态才会改变。</li>
 <li><b>双击</b>卡片或点击<b>[连接]</b>，即可打开远程屏幕。</li>
 <li>未使用 Google 账号而通过代码注册的电脑，会单独显示在<b>通过代码添加的电脑</b>分组中。</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>发送</b>：将本电脑上的文件拖放到远程屏幕上，或在文件菜单中选择<b>从本电脑发送文件</b>。也可以在文件资源管理器中复制 (Ctrl+C)，然后在远程屏幕上粘贴 (Ctrl+V)。</li>
 <li><b>接收</b>：在远程电脑上复制文件 (Ctrl+C) 后会立即开始获取。出现可以粘贴的提示后，在本电脑的文件夹中粘贴 (Ctrl+V)。超过 1 GB 时，请在文件菜单中选择<b>接收在远程电脑上复制的文件</b>，此时文件会保存到接收文件夹。</li>
-<li><b>拖动接收</b>：让远程窗口处于窗口模式，将远程屏幕上的文件拖出窗口。出现提示后，在本电脑的文件夹或桌面上松开鼠标按键。</li>
-<li><b>文件大小</b>：应用之间没有大小限制。在远程电脑上复制的文件超过 1 GB 时不会自动获取，请从菜单接收。网页控制一次最多可发送 4 GB（5,000 个文件），最多可接收 1 GB（手机和平板为 300 MB），但文件经由中继服务器传输，速度较慢，大文件请使用应用。</li>
+<li><b>拖动接收</b>：让远程窗口处于窗口模式，将远程屏幕上的文件拖出窗口，放到本电脑的文件夹或桌面上。放下之后才开始接收文件；放下之前按 Esc 可以取消。接收期间请不要再拖放其他文件，否则两者都可能无法接收。有时无法直接放到网页浏览器的文件上传框中。请先放到文件资源管理器的文件夹中，然后再上传。</li>
+<li><b>文件大小</b>：应用之间没有大小限制。在远程电脑上复制的文件超过 1 GB 时不会自动获取，请从菜单接收。网页控制一次最多可发送 4 GB（5,000 个文件），最多可接收 1 GB（手机和平板为 300 MB）。更大的文件请使用应用。</li>
+<li><b>网页控制的文件速度</b>：直接连接时，文件也会直接传输，不经过中继服务器（远程电脑需要 0.9.38 或更高版本）。无法直接连接时，文件经由中继服务器传输，速度可能较慢，此时屏幕上会显示提示和剩余时间。</li>
 <li>通过<b>打开接收文件文件夹</b>，可以直接找到接收的文件。</li>
 </ul>
 <h2 id="settings">4. 设置</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">声音和输入</td><td>声音</td><td>选择远程电脑的声音在本电脑、两边还是远程电脑上播放。</td></tr>
 <tr><td>发送麦克风</td><td>将本电脑的麦克风声音发送到远程电脑（用于视频会议等）。</td></tr>
 <tr><td>共享剪贴板</td><td>复制的文字、图片和文件由两台电脑共享。</td></tr>
-<tr><td rowspan="3">安全与隐私</td><td>隐藏远程屏幕</td><td>连接期间，遮盖远程电脑的显示器并阻止其键盘和鼠标。在 0.9.37 及更早版本中，远程解锁时屏幕<a href="#private">可能会显示几秒钟</a>。</td></tr>
+<tr><td rowspan="3">安全与隐私</td><td>隐藏远程屏幕</td><td>连接期间，遮盖远程电脑的显示器并阻止其键盘和鼠标。可能无法阻止在触摸板上用三根或更多手指滑动的操作（如切换窗口、显示桌面等）。触摸屏和触控笔的输入也可能无法阻止。在 0.9.37 及更早版本中，远程解锁时屏幕<a href="#private">可能会显示几秒钟</a>。</td></tr>
 <tr><td>空闲时断开连接</td><td>无输入状态达到设定时间（15、30 或 60 分钟）后，断开连接并锁定远程电脑。</td></tr>
 <tr><td>连接记录</td><td>打开完整记录，查看哪台电脑在何时进行过连接。</td></tr>
-<tr><td rowspan="4">支持</td><td>报告问题</td><td>将本电脑的 daldalDesk 日志收集到一个文件夹中。</td></tr>
+<tr><td rowspan="5">支持</td><td>报告问题</td><td>将本电脑的 daldalDesk 日志收集到一个文件夹中。</td></tr>
+<tr><td>开源声明</td><td>显示所使用的开源软件的版权和许可证。</td></tr>
 <tr><td>更新</td><td><b>自动安装</b>（默认）或<b>安装前询问</b>。更改时需要管理员确认。</td></tr>
 <tr><td>当前版本</td><td>正在使用的版本和上次检查的结果。点击<b>[立即检查]</b>可立即查找新版本，无需等待自动检查（每 30 分钟一次）。</td></tr>
 <tr><td>新版本已就绪</td><td>新版本下载完成后出现的 [安装] 按钮。即使设为自动安装，点击后也会立即安装，无需等待。</td></tr>
@@ -191,6 +194,7 @@
 <li>之后，只需在列表中点击电脑即可直接连接。如果状态显示为<b>直连</b>，则表示已通过最快的路径连接。</li>
 </ol>
 <p>点按一次为单击，长按或双指点按为右击，双指滑动为滚动，张开为放大。切换工具栏中的<b>触控模式</b>，即可像笔记本电脑触摸板一样移动光标。文件也可双向传输，在远程电脑上复制的文件以下载方式获取。声音仅在安装版应用中支持。在电脑浏览器中，可通过显示器菜单中的 ↗ 按钮在新标签页中打开各个显示器。</p>
+<p>连接期间会遮盖远程电脑的显示器，并禁用其键盘和鼠标。可能无法阻止在触摸板上用三根或更多手指滑动的操作（如切换窗口、显示桌面等）。触摸屏和触控笔的输入也可能无法阻止。可以在工具栏的<b>更多 → 隐藏远程屏幕</b>中关闭，所选设置在下次连接时仍然有效。连接协助工具时不会遮盖屏幕。</p>
 <p>如果在工作电脑上被阻止，请查看<a href="work-network.html">工作电脑上被阻止时</a>。其中有可发送给管理员的申请内容。</p>
 <h3 id="support-tool">协助工具（无需安装即可获得帮助）</h3>
 <figure class="mshot"><img alt="协助工具窗口" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>协助工具：无需安装即可显示代码和一次性号码。</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>遮盖公司电脑的屏幕</h3>
 <ol>
 <li>保持<b>设置 → 隐藏远程屏幕</b>为开启状态（默认开启）。</li>
-<li>连接后，远程电脑的显示器会被遮盖，其键盘和鼠标也会被阻止。如果已开启<b>自动匹配显示器</b>，实际显示器会完全关闭。</li>
+<li>连接后，远程电脑的显示器会被遮盖，其键盘和鼠标也会被阻止。可能无法阻止在触摸板上用三根或更多手指滑动的操作（如切换窗口、显示桌面等）。触摸屏和触控笔的输入也可能无法阻止。如果已开启<b>自动匹配显示器</b>，实际显示器会完全关闭。</li>
 <li>断开连接时，即使是网络中断，远程电脑也始终会锁定。</li>
 <li>为应对长时间离开的情况，请将<b>空闲时断开连接</b>设为 15、30 或 60 分钟。</li>
 </ol>
 <p class="note">在 0.9.37 及更早版本中，即使已开启隐藏屏幕，远程解锁时，远程电脑的显示器上仍可能显示桌面和已打开的窗口几秒钟。在我们检查的电脑上为 7~8 秒。在此期间，该电脑的键盘和鼠标也可能未被阻止。</p>
+<p class="note">从 0.9.38 起，这段时间已缩短但并未完全消除，解锁的瞬间屏幕仍可能短暂可见。在我们检查的电脑上约为 1~3 秒。在此期间，该电脑的键盘和鼠标也不会被阻止。</p>
 <p class="note">事先关闭远程电脑显示器的电源，就看不到屏幕。如果像笔记本电脑那样无法单独关闭显示器，请不要在附近有人能看到屏幕时远程解锁。</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">症状</th><th scope="col">检查事项</th></tr></thead>
 <tbody>
 <tr><td>我的电脑列表中看不到其他电脑</td><td>请确认两台电脑使用的是同一个 Google 账号登录，并等待约一分钟。</td></tr>
-<tr><td>卡片显示为已关机</td><td>请确认该电脑已开机并已连接互联网，且该电脑上<b>当前电脑</b>的状态为绿色。</td></tr>
+<tr><td>卡片显示为无法连接</td><td>请确认该电脑已开机并已连接互联网，且该电脑上<b>当前电脑</b>的状态为绿色。</td></tr>
 <tr><td>无法连接到其他网络中的电脑</td><td>如果在工作电脑上被阻止，请查看<a href="work-network.html">工作电脑上被阻止时</a>。其中有可发送给管理员的申请内容。</td></tr>
 <tr><td>连接缓慢</td><td>请开启<b>查看 → 显示连接信息</b>并确认连接方式。如果是中继连接，可能是公司防火墙阻止了直接连接。将<b>画质</b>改为<b>速度</b>可降低延迟。</td></tr>
 <tr><td>远程屏幕显示为黑屏</td><td>可能是虚拟显示器正在启动。请等待最长 25 秒。如果仍然如此，请关闭<b>自动匹配显示器</b>后重新连接。</td></tr>

@@ -10,17 +10,17 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Ana menü" class="nav">
 <a href="./#features">Özellikler</a>
 <a href="./#security">Güvenlik</a>
-<a href="guide.html">Kullanım kılavuzu</a>
+<a href="guide.html">Başlangıç rehberi</a>
 <a href="manual.html">Kılavuz</a>
 <a aria-current="page" href="releases.html">Sürüm notları</a>
 <a href="../app/?lang=tr">Web denetimi</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Sürüm notları</h1>
 <p>daldalDesk'in sürümlere göre değişiklik notları. Kurulu daldalDesk yeni sürümleri otomatik alır (0.9.16'dan itibaren). Tüm kurulum dosyalarını <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub sürümlerinden</a> de indirebilirsiniz.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">En son</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>Uzak ekrandaki dosyaları pencerenin dışına sürüklediğinizde, Dosya Gezgini'nde olduğu gibi dosyaların resmi işaretçiyi izler; bu bilgisayardaki bir klasöre veya masaüstüne bıraktığınızda dosyalar oraya alınır. Dosyalar alınırken başka dosya sürükleyip bırakmayın; ikisi de alınamayabilir. Dosyalar bazen web tarayıcısındaki dosya yükleme alanına doğrudan bırakılamaz. Önce Dosya Gezgini'nde bir klasöre bırakın, sonra yükleyin.</li>
+<li>Web denetiminde doğrudan bağlantı olduğunda dosyalar da aktarma sunucusundan geçmeden doğrudan gider (uzak bilgisayarda 0.9.38 veya sonrası gerekir). Bağlantı sırasında uzak bilgisayarın monitörleri de örtülür; bunu <b>Diğer → Uzak ekranı gizle</b> seçeneğinden kapatabilirsiniz.</li>
+<li>Uzak ekranın gizlendiği bir bağlantı sona erdiğinde, örtü ancak ekranın kilitlendiği doğrulandıktan sonra kaldırılır. Ekran kilitlenmezse örtü en geç 30 saniye sonra kaldırılır ve o bilgisayarın başındaki kişiye bildirilir. Önceden ekran, kilitlenmeden hemen önce kısa bir an görünebiliyordu. Bağlantı sona erdikten sonra bilgisayarın kilitlenmesine kadar geçen, bazen uzun olabilen süre de kısaltıldı. Uzak bilgisayarda 0.9.38 veya sonrası gerekir.</li>
+<li>Uzak ekran gizli olsa bile, kilit uzaktan açıldığında masaüstü uzak bilgisayarın monitöründe birkaç saniye görünebiliyordu (kontrol ettiğimiz bilgisayarda 7-8 saniye). Bu süre artık daha kısa, ancak görüntü değişirken ekran yine de bir an görünebilir. Kontrol ettiğimiz bilgisayarda yaklaşık 1-3 saniye. Uzak bilgisayarda 0.9.38 veya sonraki bir sürüm gerekir.</li>
+<li>Uzak ekranın üst orta kısmına tıklamanın bağlantıyı sonlandırabildiği bir sorun giderildi. Uzak bilgisayarda 0.9.38 veya sonrası gerekir.</li>
+<li>Uzak ekran gelmediğinde veya yeniden bağlanılırken, ekranda kalan eski görüntü karartılır ya da örtülür ve geçerli durum gösterilir.</li>
+<li>İleti penceresi veya kapatma ya da yeniden başlatma onay penceresi açıkken uzak ekran artık donmaz. Yavaş bir bağlantıda resim kopyalarken ekranın donduğu süre de kısaldı (her iki bilgisayarda da 0.9.38 veya sonrası gerekir).</li>
+<li>Ulaşılamayan bir bilgisayarın kartında artık en son ne zaman görüldüğü yazar, örneğin "Son görülme 3 sa önce". Soldaki menü artık açık nane renginde.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">0.9.38 kurulum dosyası</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">En son</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Uzak pencerenin dışına sürüklenen dosyalar artık 1 GB'ı aşsa bile eksiksiz alınır. Dosyalar kaydedilemezse nedeni ekranda gösterilir.</li>
 <li>Destek aracıyla bağlanan bir bilgisayarla da artık iki yönlü dosya alışverişi yapılabilir. Destek aracının da 0.9.37 veya üzeri olması gerekir.</li>
@@ -306,11 +320,12 @@
 <p>İletişim: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
 </div>
 <nav aria-label="Alt bilgi menüsü">
-<a href="guide.html">Kullanım kılavuzu</a>
+<a href="guide.html">Başlangıç rehberi</a>
 <a href="manual.html">Kullanım kılavuzu</a>
 <a href="releases.html">Sürüm notları</a>
 <a href="../app/?lang=tr">Web denetimi</a>
 <a href="feedback.html">Geri bildirim ve yorumlar</a>
+<a href="terms.html">Kullanım koşulları</a>
 <a href="privacy.html">Gizlilik politikası</a>
 </nav>
 </div>

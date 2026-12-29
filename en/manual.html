@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Main menu" class="nav">
 <a href="./#features">Features</a>
 <a href="./#security">Security</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">My computers</h3>
 <figure class="mshot"><img alt="My computers list screen" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>My computers. Computers signed in with the same account appear as cards.</figcaption></figure>
 <ul>
-<li>A green dot means <b>On</b> and a gray dot means <b>Off</b>. The number of computers that are on is shown at the top.</li>
+<li>A green dot means <b>On</b> and a gray dot means <b>Not reachable</b>. The number of computers that are on is shown at the top.</li>
+<li><b>Not reachable</b> means the computer is off, asleep or has no internet connection. The card also shows when it was last seen, such as "Last seen 3 h ago". It takes about 5 minutes to change after a computer is turned off.</li>
 <li><b>Double-click</b> a card or press <b>[Connect]</b> to open the remote screen.</li>
 <li>Computers registered by code without a Google account appear separately in the <b>Computers added by code</b> group.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Sending</b>: drag files from this computer onto the remote screen, or choose <b>Send files from this computer</b> in the Files menu. You can also copy them in File Explorer (Ctrl+C) and paste them on the remote screen (Ctrl+V).</li>
 <li><b>Receiving</b>: copy files on the remote computer (Ctrl+C) and they are fetched right away. When you are told that you can paste, press Ctrl+V in a folder on this computer. For more than 1 GB, choose <b>Receive files copied on the remote computer</b> in the Files menu; the files are then saved in the received-files folder.</li>
-<li><b>Receiving by dragging</b>: keep the remote window in windowed mode and drag files on the remote screen out of the window. When the message appears, release the mouse button over a folder or the desktop of this computer.</li>
-<li><b>File size</b>: between apps there is no size limit. Files copied on the remote computer that exceed 1 GB are not fetched automatically, so receive them from the menu. Web control can send up to 4 GB (5,000 files) and receive up to 1 GB (300 MB on phones and tablets) at a time, but files go through a relay server and are slow, so use the app for large files.</li>
+<li><b>Receiving by dragging</b>: keep the remote window in windowed mode, drag files on the remote screen out of the window, and drop them on a folder or the desktop of this computer. The files are brought over after you drop them; press Esc before dropping to cancel. Do not drag and drop other files while files are being received; both transfers may fail. You may not be able to drop files directly on a file upload box in a web browser. Drop them in a folder in File Explorer first, then upload them.</li>
+<li><b>File size</b>: between apps there is no size limit. Files copied on the remote computer that exceed 1 GB are not fetched automatically, so receive them from the menu. Web control can send up to 4 GB (5,000 files) and receive up to 1 GB (300 MB on phones and tablets) at a time. For larger files, use the app.</li>
+<li><b>File speed in Web control</b>: with a direct connection, files also go directly, not through a relay server (the remote computer needs 0.9.38 or later). Without a direct connection they go through a relay server and may be slow; the screen then shows a notice and the time left.</li>
 <li>You can find received files right away with <b>Open received files folder</b>.</li>
 </ul>
 <h2 id="settings">4. Settings</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Sound &amp; input</td><td>Sound</td><td>Chooses where the remote computer's sound plays: this computer, both, or the remote computer.</td></tr>
 <tr><td>Send microphone</td><td>Sends this computer's microphone to the remote computer (for video meetings and so on).</td></tr>
 <tr><td>Share clipboard</td><td>Copied text, images and files are shared by both computers.</td></tr>
-<tr><td rowspan="3">Security &amp; privacy</td><td>Hide remote screen</td><td>While connected, covers the remote computer's monitors and blocks its keyboard and mouse. In versions up to 0.9.37, the screen <a href="#private">can be visible for a few seconds</a> when you unlock the computer remotely.</td></tr>
+<tr><td rowspan="3">Security &amp; privacy</td><td>Hide remote screen</td><td>While connected, covers the remote computer's monitors and blocks its keyboard and mouse. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. In versions up to 0.9.37, the screen <a href="#private">can be visible for a few seconds</a> when you unlock the computer remotely.</td></tr>
 <tr><td>Disconnect when idle</td><td>When the set time (15, 30 or 60 minutes) passes without any input, ends the connection and locks the remote computer.</td></tr>
 <tr><td>Connection history</td><td>Opens the full record of which computer connected and when.</td></tr>
-<tr><td rowspan="4">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder.</td></tr>
+<tr><td rowspan="5">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder.</td></tr>
+<tr><td>Open source notices</td><td>Shows the copyrights and licenses of the open source software used.</td></tr>
 <tr><td>Updates</td><td><b>Install automatically</b> (default) or <b>Ask before installing</b>. Changing it needs administrator approval.</td></tr>
 <tr><td>Current version</td><td>The version in use and the result of the last check. <b>[Check now]</b> looks for a new version right away instead of waiting for the automatic check (every 30 minutes).</td></tr>
 <tr><td>New version ready</td><td>The [Install] button that appears once a new version has been downloaded. Even when updates install automatically, clicking it installs without waiting.</td></tr>
@@ -191,6 +194,7 @@
 <li>After that, just tap the computer in the list to connect right away. If the status shows <b>Direct</b>, you are connected over the fastest path.</li>
 </ol>
 <p>Tap once to click, long-press or tap with two fingers to right-click, slide with two fingers to scroll, and spread two fingers to zoom. Change the <b>Touch mode</b> in the toolbar to move the cursor like a laptop touchpad. Files can be sent both ways; files copied on the remote computer are downloaded. Sound is supported only in the installed app. In a computer's browser, you can open each monitor in a new tab with the ↗ button in the monitor menu.</p>
+<p>While you are connected, the remote computer's monitors are covered and its keyboard and mouse are blocked. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. You can turn this off under <b>More → Hide the remote screen</b> on the toolbar, and your choice is kept for later connections. The screen is not covered when you connect to the support tool.</p>
 <p>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</p>
 <h3 id="support-tool">Support tool (get help without installing)</h3>
 <figure class="mshot"><img alt="Support tool window" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Support tool: shows a code and a one-time number without installation.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Covering your work computer's screen</h3>
 <ol>
 <li>Keep <b>Settings → Hide remote screen</b> on (it is on by default).</li>
-<li>When you connect, the remote computer's monitors are covered and its keyboard and mouse are blocked. If <b>Match monitors automatically</b> is on, the physical monitors turn off completely.</li>
+<li>When you connect, the remote computer's monitors are covered and its keyboard and mouse are blocked. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. If <b>Match monitors automatically</b> is on, the physical monitors turn off completely.</li>
 <li>When you disconnect, or even if the network drops, the remote computer always locks.</li>
 <li>In case you are away for a long time, choose 15, 30 or 60 minutes for <b>Disconnect when idle</b>.</li>
 </ol>
 <p class="note">In versions up to 0.9.37, even with the screen hidden, the desktop and open windows can be visible on the remote computer's monitor for a few seconds when you unlock it remotely. On the computer we checked, it was 7 to 8 seconds. During that time, the keyboard and mouse at that computer may not be blocked either.</p>
+<p class="note">From 0.9.38 this time is shorter but not gone, so the screen can still be visible for a moment as the computer unlocks. On the computer we checked, it is about 1 to 3 seconds. During that time, the keyboard and mouse at that computer are not blocked either.</p>
 <p class="note">If you turn off the power of the remote computer's monitor beforehand, nothing can be seen. If the monitor cannot be turned off separately, as on a laptop, do not unlock the computer remotely while someone who could see it is nearby.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Symptom</th><th scope="col">What to check</th></tr></thead>
 <tbody>
 <tr><td>Another computer does not appear in the My computers list</td><td>Check that both computers are signed in with the same Google account, and wait about a minute.</td></tr>
-<tr><td>The card shows Off</td><td>Check that the computer is on and connected to the internet, and that its <b>Current computer</b> status is green.</td></tr>
+<tr><td>The card shows Not reachable</td><td>Check that the computer is on and connected to the internet, and that its <b>Current computer</b> status is green.</td></tr>
 <tr><td>Cannot connect to a computer on another network</td><td>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</td></tr>
 <tr><td>The connection is slow</td><td>Turn on <b>View → Show connection info</b> and check the connection type. If it is a relayed connection, a company firewall may be blocking direct connections. Changing <b>Quality</b> to <b>Speed</b> reduces latency.</td></tr>
 <tr><td>The remote screen is black</td><td>The virtual monitors may still be turning on. Wait up to 25 seconds. If it continues, turn off <b>Match monitors automatically</b> and connect again.</td></tr>

@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Passer au contenu</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu principal" class="nav">
 <a href="./#features">Fonctionnalités</a>
 <a href="./#security">Sécurité</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">Mes ordinateurs</h3>
 <figure class="mshot"><img alt="Écran de la liste Mes ordinateurs" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Mes ordinateurs. Les ordinateurs connectés avec le même compte apparaissent sous forme de cartes.</figcaption></figure>
 <ul>
-<li>Un point vert signifie <b>Allumé</b>, un point gris <b>Éteint</b>. Le nombre d'ordinateurs allumés est indiqué en haut.</li>
+<li>Un point vert signifie <b>Allumé</b>, un point gris <b>Injoignable</b>. Le nombre d'ordinateurs allumés est indiqué en haut.</li>
+<li><b>Injoignable</b> signifie que l'ordinateur est éteint, en veille ou sans connexion Internet. La carte indique aussi quand il a été vu pour la dernière fois, par exemple « Vu il y a 3 h ». Après l'extinction d'un ordinateur, il faut environ 5 minutes pour que l'état change.</li>
 <li><b>Double-cliquez</b> sur une carte ou appuyez sur <b>[Connecter]</b> pour ouvrir l'écran distant.</li>
 <li>Les ordinateurs enregistrés par code, sans compte Google, apparaissent à part dans le groupe <b>Ordinateurs ajoutés par code</b>.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Envoyer</b> : faites glisser des fichiers de cet ordinateur sur l'écran distant ou choisissez <b>Envoyer des fichiers depuis cet ordinateur</b> dans le menu Fichiers. Vous pouvez aussi les copier dans l'Explorateur de fichiers (Ctrl+C), puis les coller sur l'écran distant (Ctrl+V).</li>
 <li><b>Recevoir</b> : copiez les fichiers sur l'ordinateur distant (Ctrl+C) ; leur récupération commence aussitôt. Lorsque vous êtes averti que vous pouvez coller, appuyez sur Ctrl+V dans un dossier de cet ordinateur. Au-delà de 1 Go, choisissez <b>Recevoir les fichiers copiés sur l'ordinateur distant</b> dans le menu Fichiers ; ils sont alors enregistrés dans le dossier des fichiers reçus.</li>
-<li><b>Recevoir par glisser-déposer</b> : gardez la fenêtre distante en mode fenêtré et faites glisser les fichiers de l'écran distant hors de la fenêtre. Lorsque le message apparaît, relâchez le bouton de la souris au-dessus d'un dossier ou du bureau de cet ordinateur.</li>
-<li><b>Taille des fichiers</b> : entre applications, il n'y a pas de limite de taille. Les fichiers copiés sur l'ordinateur distant qui dépassent 1 Go ne sont pas récupérés automatiquement ; recevez-les depuis le menu. Le contrôle web peut envoyer jusqu'à 4 Go (5 000 fichiers) et recevoir jusqu'à 1 Go (300 Mo sur téléphone et tablette) à la fois, mais les fichiers passent par un serveur relais et le transfert est lent : utilisez l'application pour les gros fichiers.</li>
+<li><b>Recevoir par glisser-déposer</b> : gardez la fenêtre distante en mode fenêtré, faites glisser les fichiers de l'écran distant hors de la fenêtre et déposez-les dans un dossier ou sur le bureau de cet ordinateur. Les fichiers sont récupérés une fois déposés ; pour annuler, appuyez sur Échap avant de les déposer. Pendant la réception, ne faites pas glisser d'autres fichiers : il se peut qu'aucun des deux envois n'aboutisse. Il n'est pas toujours possible de déposer les fichiers directement dans la zone d'envoi de fichiers d'un navigateur web. Déposez-les d'abord dans un dossier de l'Explorateur de fichiers, puis envoyez-les.</li>
+<li><b>Taille des fichiers</b> : entre applications, il n'y a pas de limite de taille. Les fichiers copiés sur l'ordinateur distant qui dépassent 1 Go ne sont pas récupérés automatiquement ; recevez-les depuis le menu. Le contrôle web peut envoyer jusqu'à 4 Go (5 000 fichiers) et recevoir jusqu'à 1 Go (300 Mo sur téléphone et tablette) à la fois. Pour les fichiers plus gros, utilisez l'application.</li>
+<li><b>Vitesse des fichiers dans le contrôle web</b> : avec une connexion directe, les fichiers passent eux aussi directement, sans serveur relais (l'ordinateur distant doit avoir la version 0.9.38 ou ultérieure). Sans connexion directe, ils passent par un serveur relais et le transfert peut être lent ; l'écran affiche alors un avis et le temps restant.</li>
 <li><b>Ouvrir le dossier des fichiers reçus</b> permet de retrouver immédiatement les fichiers reçus.</li>
 </ul>
 <h2 id="settings">4. Paramètres</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Son et saisie</td><td>Son</td><td>Détermine où lire le son de l'ordinateur distant : sur cet ordinateur, sur les deux ou sur l'ordinateur distant.</td></tr>
 <tr><td>Envoyer le microphone</td><td>Envoie le son du microphone de cet ordinateur à l'ordinateur distant (visioconférences, etc.).</td></tr>
 <tr><td>Partager le presse-papiers</td><td>Le texte, les images et les fichiers copiés sont partagés entre les deux ordinateurs.</td></tr>
-<tr><td rowspan="3">Sécurité et confidentialité</td><td>Masquer l'écran distant</td><td>Pendant la connexion, masque les moniteurs de l'ordinateur distant et bloque son clavier et sa souris. Dans les versions jusqu'à la 0.9.37, l'écran <a href="#private">peut être visible pendant quelques secondes</a> lorsque vous déverrouillez l'ordinateur à distance.</td></tr>
+<tr><td rowspan="3">Sécurité et confidentialité</td><td>Masquer l'écran distant</td><td>Pendant la connexion, masque les moniteurs de l'ordinateur distant et bloque son clavier et sa souris. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. Dans les versions jusqu'à la 0.9.37, l'écran <a href="#private">peut être visible pendant quelques secondes</a> lorsque vous déverrouillez l'ordinateur à distance.</td></tr>
 <tr><td>Déconnecter si inactif</td><td>Après la durée choisie (15, 30 ou 60 minutes) sans saisie, met fin à la connexion et verrouille l'ordinateur distant.</td></tr>
 <tr><td>Historique des connexions</td><td>Ouvre l'historique complet indiquant quel ordinateur s'est connecté et quand.</td></tr>
-<tr><td rowspan="4">Assistance</td><td>Signaler un problème</td><td>Rassemble les journaux daldalDesk de cet ordinateur dans un seul dossier.</td></tr>
+<tr><td rowspan="5">Assistance</td><td>Signaler un problème</td><td>Rassemble les journaux daldalDesk de cet ordinateur dans un seul dossier.</td></tr>
+<tr><td>Mentions open source</td><td>Affiche les droits d'auteur et les licences des logiciels open source utilisés.</td></tr>
 <tr><td>Mises à jour</td><td><b>Installer automatiquement</b> (par défaut) ou <b>Demander avant d'installer</b>. La modification nécessite une confirmation de l'administrateur.</td></tr>
 <tr><td>Version actuelle</td><td>La version utilisée et le résultat de la dernière vérification. <b>[Vérifier]</b> recherche tout de suite une nouvelle version, sans attendre la vérification automatique (toutes les 30 minutes).</td></tr>
 <tr><td>Nouvelle version prête</td><td>Le bouton [Installer] qui apparaît une fois une nouvelle version téléchargée. Même si les mises à jour s'installent automatiquement, un clic l'installe sans attendre.</td></tr>
@@ -191,6 +194,7 @@
 <li>Ensuite, il suffit de toucher l'ordinateur dans la liste pour vous connecter directement. Si l'état indique <b>Directe</b>, vous êtes connecté par le chemin le plus rapide.</li>
 </ol>
 <p>Un appui correspond à un clic ; un appui long ou un appui à deux doigts, à un clic droit ; faire glisser deux doigts permet de défiler et les écarter permet de zoomer. En changeant le <b>Mode tactile</b> dans la barre d'outils, vous pouvez déplacer le curseur comme avec le pavé tactile d'un ordinateur portable. Les fichiers peuvent être échangés dans les deux sens ; ceux copiés sur l'ordinateur distant sont téléchargés. Le son n'est pris en charge que dans l'application installée. Dans le navigateur d'un ordinateur, le bouton ↗ du menu des moniteurs ouvre chaque moniteur dans un nouvel onglet.</p>
+<p>Pendant la connexion, les écrans de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. Vous pouvez désactiver cette option dans <b>Plus → Masquer l'écran distant</b>, dans la barre d'outils ; votre choix est conservé pour les connexions suivantes. L'écran n'est pas masqué lorsque vous vous connectez à l'outil d'assistance.</p>
 <p>En cas de blocage sur un ordinateur professionnel, consultez <a href="work-network.html">En cas de blocage sur un ordinateur professionnel</a>. Vous y trouverez une demande à envoyer à l'administrateur.</p>
 <h3 id="support-tool">Outil d'assistance (se faire aider sans rien installer)</h3>
 <figure class="mshot"><img alt="Fenêtre de l'outil d'assistance" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Outil d'assistance : affiche un code et un numéro à usage unique, sans installation.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Masquer l'écran de l'ordinateur du bureau</h3>
 <ol>
 <li>Laissez <b>Paramètres → Masquer l'écran distant</b> activé (activé par défaut).</li>
-<li>À la connexion, les moniteurs de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Si <b>Adapter automatiquement les moniteurs</b> est activé, les moniteurs réels sont complètement éteints.</li>
+<li>À la connexion, les moniteurs de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. Si <b>Adapter automatiquement les moniteurs</b> est activé, les moniteurs réels sont complètement éteints.</li>
 <li>À la fin de la connexion, même en cas de coupure du réseau, l'ordinateur distant est toujours verrouillé.</li>
 <li>En prévision d'une absence prolongée, choisissez 15, 30 ou 60 minutes pour <b>Déconnecter si inactif</b>.</li>
 </ol>
 <p class="note">Dans les versions jusqu'à la 0.9.37, même si l'écran est masqué, le bureau et les fenêtres ouvertes peuvent être visibles sur le moniteur de l'ordinateur distant pendant quelques secondes lorsque vous le déverrouillez à distance. Sur l'ordinateur vérifié, cela durait 7 à 8 secondes. Pendant ce temps, son clavier et sa souris peuvent ne pas être bloqués non plus.</p>
+<p class="note">À partir de la version 0.9.38, cette durée est réduite mais pas supprimée : l'écran peut encore être visible un court instant au déverrouillage. Sur l'ordinateur vérifié, elle est d'environ 1 à 3 secondes. Pendant ce temps, son clavier et sa souris ne sont pas bloqués non plus.</p>
 <p class="note">Si vous éteignez au préalable le moniteur de l'ordinateur distant, l'écran n'est pas visible. Si le moniteur ne peut pas être éteint séparément, comme sur un ordinateur portable, ne déverrouillez pas l'ordinateur à distance lorsqu'une personne pouvant voir l'écran se trouve à proximité.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Symptôme</th><th scope="col">À vérifier</th></tr></thead>
 <tbody>
 <tr><td>Un autre ordinateur n'apparaît pas dans la liste Mes ordinateurs</td><td>Vérifiez que les deux ordinateurs sont connectés avec le même compte Google, puis patientez environ une minute.</td></tr>
-<tr><td>La carte indique Éteint</td><td>Vérifiez que cet ordinateur est allumé et connecté à Internet, et que son état dans <b>Ordinateur actuel</b> est vert.</td></tr>
+<tr><td>La carte indique Injoignable</td><td>Vérifiez que cet ordinateur est allumé et connecté à Internet, et que son état dans <b>Ordinateur actuel</b> est vert.</td></tr>
 <tr><td>Connexion impossible à un ordinateur d'un autre réseau</td><td>En cas de blocage sur un ordinateur professionnel, consultez <a href="work-network.html">En cas de blocage sur un ordinateur professionnel</a>. Vous y trouverez une demande à envoyer à l'administrateur.</td></tr>
 <tr><td>La connexion est lente</td><td>Activez <b>Affichage → Afficher les infos de connexion</b> et vérifiez le type de connexion. S'il s'agit d'une connexion relayée, le pare-feu de l'entreprise bloque peut-être la connexion directe. Régler <b>Qualité</b> sur <b>Vitesse</b> réduit la latence.</td></tr>
 <tr><td>L'écran distant est noir</td><td>Les moniteurs virtuels sont peut-être en cours d'allumage. Patientez jusqu'à 25 secondes. Si le problème persiste, désactivez <b>Adapter automatiquement les moniteurs</b> et reconnectez-vous.</td></tr>

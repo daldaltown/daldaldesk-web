@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=0926m" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/releases.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/releases.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/releases.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/releases.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/releases.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/releases.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/releases.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/releases.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/releases.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/releases.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/releases.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/releases.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/releases.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/releases.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/releases.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/releases.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/releases.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/releases.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Main menu" class="nav">
 <a href="./#features">Features</a>
 <a href="./#security">Security</a>
@@ -31,8 +31,22 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.38">
+<h2>0.9.38 <span class="tag">Latest</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<ul>
+<li>When you drag files on the remote screen out of the window, a picture of the files follows the pointer as in File Explorer, and dropping them on a folder or the desktop of this computer brings them there. Do not drag and drop other files while files are being received; both transfers may fail. You may not be able to drop files directly on a file upload box in a web browser. Drop them in a folder in File Explorer first, then upload them.</li>
+<li>In Web control, files also go directly, not through a relay server, when there is a direct connection (the remote computer needs 0.9.38 or later). The remote computer's monitors are also covered while you are connected; you can turn this off under <b>More → Hide the remote screen</b>.</li>
+<li>When a connection with the remote screen hidden ends, the cover is removed only after the screen is confirmed to be locked. If the screen does not lock, the cover is removed after 30 seconds at the latest and the person at that computer is told. Before, the screen could be visible for a moment just before it locked. The time it could take for the computer to lock after a connection ends is also shorter. The remote computer needs 0.9.38 or later.</li>
+<li>With the remote screen hidden, the desktop could be visible on the remote computer's monitor for a few seconds when you unlocked it remotely (7 to 8 seconds on the computer we checked). This time is now shorter, but the screen may still be visible for a moment while it changes. On the computer we checked, it is about 1 to 3 seconds. The remote computer needs 0.9.38 or later.</li>
+<li>Fixed a problem where clicking the top center of the remote screen could end the connection. The remote computer needs 0.9.38 or later.</li>
+<li>While the remote screen is not arriving or the connection is being restored, the old picture left on the screen is dimmed or covered, and the current state is shown.</li>
+<li>The remote screen no longer freezes while a message window or a power confirmation window is open. The time the screen freezes when you copy a picture over a slow connection is also shorter (both computers need 0.9.38 or later).</li>
+<li>The card of a computer that is not reachable now shows when it was last seen, such as "Last seen 3 h ago". The menu on the left is now a bright mint color.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.38">0.9.38 installer</a></p>
+</section>
 <section class="release" id="v0.9.37">
-<h2>0.9.37 <span class="tag">Latest</span> <time datetime="2026-12-27">2026-12-27</time></h2>
+<h2>0.9.37 <time datetime="2026-12-27">2026-12-27</time></h2>
 <ul>
 <li>Files dragged out of the remote window now arrive in full even when they are larger than 1 GB. If files cannot be saved, the reason is shown on the screen.</li>
 <li>Files can now be sent both ways with a computer connected through the support tool. The support tool must also be 0.9.37 or later.</li>
@@ -311,6 +325,7 @@
 <a href="releases.html">Release notes</a>
 <a href="../app/?lang=en">Web control</a>
 <a href="feedback.html">Feedback &amp; reviews</a>
+<a href="terms.html">Terms of use</a>
 <a href="privacy.html">Privacy policy</a>
 </nav>
 </div>

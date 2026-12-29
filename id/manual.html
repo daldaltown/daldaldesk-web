@@ -10,13 +10,13 @@
 <link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
 <link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
 <link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
-<link href="../assets/style.css?v=827e45890a" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
 <link href="https://desk.daldaltown.com/manual.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/manual.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/manual.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/manual.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/manual.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/manual.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/manual.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/manual.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/manual.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/manual.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/manual.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/manual.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/manual.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/manual.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/manual.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/manual.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/manual.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/manual.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
 <nav aria-label="Menu utama" class="nav">
 <a href="./#features">Fitur</a>
 <a href="./#security">Keamanan</a>
@@ -71,7 +71,8 @@
 <h3 id="pcs">Komputer saya</h3>
 <figure class="mshot"><img alt="Layar daftar Komputer saya" height="789" loading="lazy" src="../assets/manual/en-01-home-pcs.webp" width="1127"/><figcaption>Komputer saya. Komputer yang masuk dengan akun yang sama muncul sebagai kartu.</figcaption></figure>
 <ul>
-<li>Titik hijau berarti <b>Menyala</b>, titik abu-abu berarti <b>Mati</b>. Jumlah komputer yang menyala ditampilkan di bagian atas.</li>
+<li>Titik hijau berarti <b>Menyala</b>, titik abu-abu berarti <b>Tidak terjangkau</b>. Jumlah komputer yang menyala ditampilkan di bagian atas.</li>
+<li><b>Tidak terjangkau</b> berarti komputer mati, dalam mode tidur, atau tidak terhubung ke internet. Kartu juga menampilkan kapan komputer terakhir terlihat, misalnya "Terlihat 3 jam lalu". Setelah komputer dimatikan, perlu sekitar 5 menit sampai statusnya berubah.</li>
 <li><b>Klik dua kali</b> kartu atau tekan <b>[Hubungkan]</b> untuk membuka layar jarak jauh.</li>
 <li>Komputer yang didaftarkan dengan kode tanpa akun Google muncul terpisah dalam grup <b>Komputer yang ditambahkan dengan kode</b>.</li>
 </ul>
@@ -148,8 +149,9 @@
 <ul>
 <li><b>Kirim</b>: seret file dari komputer ini ke layar jarak jauh, atau pilih <b>Kirim file dari komputer ini</b> di menu File. Anda juga dapat menyalin (Ctrl+C) di File Explorer lalu menempel (Ctrl+V) di layar jarak jauh.</li>
 <li><b>Terima</b>: salin file (Ctrl+C) di komputer jarak jauh dan file langsung mulai diambil. Setelah ada pemberitahuan bahwa file bisa ditempel, tekan Ctrl+V di folder komputer ini. Jika lebih dari 1 GB, pilih <b>Terima file yang disalin di komputer jarak jauh</b> di menu File; file akan disimpan di folder file yang diterima.</li>
-<li><b>Menerima dengan menyeret</b>: biarkan jendela jarak jauh dalam mode jendela dan seret file di layar jarak jauh ke luar jendela. Saat pesan muncul, lepaskan tombol mouse di atas folder atau desktop komputer ini.</li>
-<li><b>Ukuran file</b>: antaraplikasi tidak ada batas ukuran. File yang disalin di komputer jarak jauh dan melebihi 1 GB tidak diambil secara otomatis; terima melalui menu. Kontrol web dapat mengirim hingga 4 GB (5.000 file) dan menerima hingga 1 GB (300 MB di ponsel dan tablet) sekaligus, tetapi file melewati server relai sehingga lambat; gunakan aplikasi untuk file besar.</li>
+<li><b>Menerima dengan menyeret</b>: biarkan jendela jarak jauh dalam mode jendela, seret file di layar jarak jauh ke luar jendela, lalu lepaskan di folder atau desktop komputer ini. File diambil setelah dilepaskan; untuk membatalkan, tekan Esc sebelum melepaskannya. Saat file sedang diterima, jangan menyeret dan melepaskan file lain; keduanya mungkin tidak diterima. Kadang file tidak dapat dilepaskan langsung di kotak unggah file pada browser web. Lepaskan dahulu di folder File Explorer, lalu unggah.</li>
+<li><b>Ukuran file</b>: antaraplikasi tidak ada batas ukuran. File yang disalin di komputer jarak jauh dan melebihi 1 GB tidak diambil secara otomatis; terima melalui menu. Kontrol web dapat mengirim hingga 4 GB (5.000 file) dan menerima hingga 1 GB (300 MB di ponsel dan tablet) sekaligus. Untuk file yang lebih besar, gunakan aplikasi.</li>
+<li><b>Kecepatan file di Kontrol via web</b>: dengan koneksi langsung, file juga dikirim langsung tanpa melewati server relai (komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru). Tanpa koneksi langsung, file melewati server relai dan bisa lambat; layar akan menampilkan pemberitahuan dan sisa waktu.</li>
 <li>File yang diterima dapat langsung ditemukan dengan <b>Buka folder file yang diterima</b>.</li>
 </ul>
 <h2 id="settings">4. Pengaturan</h2>
@@ -171,10 +173,11 @@
 <tr><td rowspan="3">Suara &amp; input</td><td>Suara</td><td>Menentukan apakah suara komputer jarak jauh diputar di komputer ini, di keduanya, atau di komputer jarak jauh.</td></tr>
 <tr><td>Kirim mikrofon</td><td>Mengirim suara mikrofon komputer ini ke komputer jarak jauh (misalnya untuk rapat video).</td></tr>
 <tr><td>Bagikan clipboard</td><td>Teks, gambar, dan file yang disalin dibagikan di kedua komputer.</td></tr>
-<tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya. Pada versi hingga 0.9.37, layar <a href="#private">dapat terlihat selama beberapa detik</a> saat Anda membuka kunci dari jarak jauh.</td></tr>
+<tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Pada versi hingga 0.9.37, layar <a href="#private">dapat terlihat selama beberapa detik</a> saat Anda membuka kunci dari jarak jauh.</td></tr>
 <tr><td>Putuskan saat tidak aktif</td><td>Jika tidak ada input selama waktu yang ditentukan (15, 30, atau 60 menit), koneksi diakhiri dan komputer jarak jauh dikunci.</td></tr>
 <tr><td>Riwayat koneksi</td><td>Membuka seluruh riwayat tentang komputer mana yang terhubung dan kapan.</td></tr>
-<tr><td rowspan="4">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder.</td></tr>
+<tr><td rowspan="5">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder.</td></tr>
+<tr><td>Pemberitahuan sumber terbuka</td><td>Menampilkan hak cipta dan lisensi perangkat lunak sumber terbuka yang digunakan.</td></tr>
 <tr><td>Pembaruan</td><td><b>Pasang otomatis</b> (bawaan) atau <b>Tanya sebelum memasang</b>. Mengubahnya memerlukan konfirmasi administrator.</td></tr>
 <tr><td>Versi saat ini</td><td>Versi yang digunakan dan hasil pemeriksaan terakhir. <b>[Periksa]</b> langsung mencari versi baru tanpa menunggu pemeriksaan otomatis (setiap 30 menit).</td></tr>
 <tr><td>Versi baru siap</td><td>Tombol [Pasang] yang muncul setelah versi baru diunduh. Meskipun diatur untuk memasang otomatis, mengekliknya akan memasang tanpa menunggu.</td></tr>
@@ -191,6 +194,7 @@
 <li>Setelah itu, ketuk komputer di daftar untuk langsung terhubung. Jika status menampilkan <b>Langsung</b>, Anda terhubung melalui rute tercepat.</li>
 </ol>
 <p>Ketuk sekali untuk mengklik, tekan lama atau ketuk dengan dua jari untuk klik kanan, geser dengan dua jari untuk menggulir, dan rentangkan jari untuk memperbesar. Jika Anda mengubah <b>Mode sentuh</b> di toolbar, kursor dapat digerakkan seperti pada touchpad laptop. File dapat dikirim dua arah; file yang disalin di komputer jarak jauh diunduh. Suara hanya didukung di aplikasi yang dipasang. Di browser komputer, Anda dapat membuka setiap monitor di tab baru dengan tombol ↗ di menu monitor.</p>
+<p>Selama terhubung, monitor komputer jarak jauh ditutupi serta keyboard dan mouse-nya diblokir. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Anda dapat mematikannya di <b>Lainnya → Sembunyikan layar jarak jauh</b> pada bilah alat, dan pilihan Anda tetap dipakai untuk koneksi berikutnya. Layar tidak ditutupi saat terhubung ke alat bantuan.</p>
 <p>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</p>
 <h3 id="support-tool">Alat bantuan (menerima bantuan tanpa memasang apa pun)</h3>
 <figure class="mshot"><img alt="Jendela alat bantuan" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Alat bantuan: menampilkan kode dan nomor sekali pakai tanpa instalasi.</figcaption></figure>
@@ -218,11 +222,12 @@
 <h3>Menutupi layar komputer kantor</h3>
 <ol>
 <li>Biarkan <b>Pengaturan → Sembunyikan layar jarak jauh</b> aktif (aktif secara bawaan).</li>
-<li>Saat terhubung, monitor komputer jarak jauh ditutupi, dan keyboard serta mouse di sana diblokir. Jika <b>Cocokkan monitor secara otomatis</b> aktif, monitor fisiknya dimatikan sepenuhnya.</li>
+<li>Saat terhubung, monitor komputer jarak jauh ditutupi, dan keyboard serta mouse di sana diblokir. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Jika <b>Cocokkan monitor secara otomatis</b> aktif, monitor fisiknya dimatikan sepenuhnya.</li>
 <li>Saat koneksi diputus, bahkan ketika jaringan terputus, komputer jarak jauh selalu terkunci.</li>
 <li>Untuk berjaga-jaga jika Anda lama meninggalkan tempat, atur <b>Putuskan saat tidak aktif</b> ke 15, 30, atau 60 menit.</li>
 </ol>
 <p class="note">Pada versi hingga 0.9.37, meskipun layar disembunyikan, desktop dan jendela yang terbuka dapat terlihat di monitor komputer jarak jauh selama beberapa detik saat Anda membuka kuncinya dari jarak jauh. Di komputer yang kami periksa, lamanya 7–8 detik. Selama itu, keyboard dan mouse di komputer tersebut mungkin juga tidak diblokir.</p>
+<p class="note">Mulai versi 0.9.38, waktu ini lebih singkat tetapi belum hilang, sehingga layar masih dapat terlihat sesaat ketika kunci dibuka. Di komputer yang kami periksa, sekitar 1–3 detik. Selama itu, keyboard dan mouse di komputer tersebut juga tidak diblokir.</p>
 <p class="note">Jika daya monitor komputer jarak jauh dimatikan terlebih dahulu, layarnya tidak terlihat. Jika monitor tidak dapat dimatikan sendiri, seperti pada laptop, jangan membuka kunci dari jarak jauh saat ada orang di dekatnya yang dapat melihat layar.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -321,7 +326,7 @@
 <thead><tr><th scope="col">Gejala</th><th scope="col">Yang perlu diperiksa</th></tr></thead>
 <tbody>
 <tr><td>Komputer lain tidak terlihat di daftar Komputer saya</td><td>Pastikan kedua komputer masuk dengan akun Google yang sama, lalu tunggu sekitar 1 menit.</td></tr>
-<tr><td>Kartu ditampilkan sebagai Mati</td><td>Pastikan komputer itu menyala dan terhubung ke internet, serta status <b>Komputer saat ini</b> di komputer tersebut berwarna hijau.</td></tr>
+<tr><td>Kartu ditampilkan sebagai Tidak terjangkau</td><td>Pastikan komputer itu menyala dan terhubung ke internet, serta status <b>Komputer saat ini</b> di komputer tersebut berwarna hijau.</td></tr>
 <tr><td>Tidak dapat terhubung ke komputer di jaringan lain</td><td>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</td></tr>
 <tr><td>Koneksi lambat</td><td>Aktifkan <b>Tampilan → Tampilkan info koneksi</b> dan periksa rute koneksinya. Jika melalui relai, firewall kantor mungkin memblokir koneksi langsung. Mengubah <b>Kualitas</b> ke <b>Kecepatan</b> akan mengurangi latensi.</td></tr>
 <tr><td>Layar jarak jauh tampil hitam</td><td>Monitor virtual mungkin sedang dinyalakan. Tunggu hingga 25 detik. Jika terus terjadi, nonaktifkan <b>Cocokkan monitor secara otomatis</b>, lalu coba hubungkan lagi.</td></tr>
