@@ -76,6 +76,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>api.github.com</code><br/><code>github.com</code><br/><code>release-assets.githubusercontent.com</code> TCP 443</td><td>检查和下载新版本</td></tr>
 <tr><td data-keep="">3</td><td>出站 UDP</td><td>两台电脑的直接连接。如果被阻止，则经过中继服务器。</td></tr>
 <tr><td data-keep="">3</td><td data-keep=""><code>*.relay.n0.iroh.link</code> UDP 7842</td><td>确定用于直接连接的地址</td></tr>
+<tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>使用网页控制时获取直接连接所需的地址（Google 和 Cloudflare）</td></tr>
 </tbody>
 </table>
 <p>当前版本不接受被单位检查设备替换的证书。因此仅允许这些地址还不够，还必须将其从加密连接检查中排除。</p>
