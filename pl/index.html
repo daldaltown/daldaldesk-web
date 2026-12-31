@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=pl">Sterowanie przez Internet</a>
 </div>
 <div class="dl">
-<span class="tag later">W przygotowaniu</span>
+<span class="tag">Wersja zapoznawcza</span>
 <h3>Mac</h3>
-<p>Przygotowujemy daldalDesk dla systemu macOS. Na razie z poziomu Maca możesz sterować komputerami z systemem Windows przez przeglądarkę.</p>
-<a class="btn btn-ghost" href="../app/?lang=pl">Użyj w przeglądarce</a>
+<p>Nie wszystko w tej wersji sprawdził człowiek na prawdziwym komputerze. Działa w systemie macOS 12.3 lub nowszym. macOS blokuje aplikację przy pierwszym otwarciu, dlatego najpierw przeczytaj instrukcję.</p>
+<a class="btn btn-ghost" href="mac.html">Zobacz instrukcję i pobierz</a>
+<p class="ver"><a href="mac.html#unchecked">Czego nie sprawdzono</a></p>
 </div>
 </div>
 <p class="fineprint">Jeśli przy pierwszym uruchomieniu pojawi się okno „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>. Szczegóły znajdziesz w <a href="guide.html#install">przewodniku</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Usługa</th><th scope="col">Użytek prywatny</th><th scope="col">Użytek służbowy</th><th scope="col">Komputer zdalny</th><th scope="col">Połączenie z zewnątrz</th><th scope="col">Logowanie</th><th scope="col">Serwer przekaźnikowy</th><th scope="col">Cechy</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Bezpłatnie</td><td>Bezpłatnie</td><td>Windows 10 i 11<br/>(Mac wkrótce)</td><td>Połączenie bez konfiguracji portów</td><td>Konto Google lub kod</td><td>Najpierw bezpośrednio, przy blokadzie publiczny przekaźnik za granicą (dedykowany przekaźnik w Korei – na zapytanie)</td><td>Bezpłatnie między własnymi komputerami; automatyczna blokada po zakończeniu sesji, ukrywanie zdalnego ekranu i monitor wirtualny dopasowany do rozdzielczości urządzenia, z którego się łączysz</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Bezpłatnie</td><td>Bezpłatnie</td><td>Windows 10 i 11<br/>(inne: <a href="#download">wersja zapoznawcza</a>)</td><td>Połączenie bez konfiguracji portów</td><td>Konto Google lub kod</td><td>Najpierw bezpośrednio, przy blokadzie publiczny przekaźnik za granicą (dedykowany przekaźnik w Korei – na zapytanie)</td><td>Bezpłatnie między własnymi komputerami; automatyczna blokada po zakończeniu sesji, ukrywanie zdalnego ekranu i monitor wirtualny dopasowany do rozdzielczości urządzenia, z którego się łączysz</td></tr>
 <tr><th scope="row">Pulpit zdalny systemu Windows</th><td>W zestawie z Windows</td><td>W zestawie z Windows</td><td>Windows Pro·Enterprise·Education</td><td>Wymaga VPN lub przekierowania portów</td><td>Konto Windows</td><td>Brak (połączenie bezpośrednie)</td><td>Wbudowana funkcja Windows; dobra do pracy w tej samej sieci</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Bezpłatnie</td><td>Bezpłatnie</td><td>Windows·Mac·Linux</td><td>Połączenie bez konfiguracji portów</td><td>Konto Google</td><td>Najpierw bezpośrednio, przy blokadzie przekaźnik Google</td><td>Prosta instalacja, działa w przeglądarce</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Bezpłatnie do użytku niekomercyjnego</td><td>Płatna subskrypcja</td><td>Windows·Mac·Linux</td><td>Połączenie bez konfiguracji portów</td><td>TeamViewer ID lub konto</td><td>Najpierw bezpośrednio, przy blokadzie własny przekaźnik dostawcy</td><td>Rozbudowane funkcje zdalnej pomocy i zarządzania dla firm</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Obecne ograniczenia</h3>
 <p class="limits-lead">daldalDesk nie ma jeszcze oficjalnego wydania (wersja 0.9). Obecne ograniczenia są następujące.</p>
 <ul class="limits">
-<li><b>Tylko Windows</b><span>Komputer zdalny musi mieć 64-bitowy Windows 10 (2004 lub nowszy) albo 11. Aplikacja na Maca jest w fazie testów, a Linux nie jest obsługiwany.</span></li>
+<li><b>Głównie dla systemu Windows</b><span>Obsługiwane są 64-bitowe systemy Windows 10 (2004 lub nowszy) i 11. Aplikacje dla innych systemów są dostępne tylko jako wersje zapoznawcze i tylko te, które znajdują się w sekcji <a href="#download">Pobieranie</a>.</span></li>
 <li><b>Brak aplikacji na telefon i tablet</b><span>Używaj sterowania przez Internet w przeglądarce. Pliki można przesyłać w obie strony; pliki skopiowane na komputerze zdalnym są pobierane. Dźwięk jest obsługiwany tylko w zainstalowanej aplikacji.</span></li>
 <li><b>Szybkość połączenia przez przekaźnik</b><span>W sieciach, w których połączenie bezpośrednie jest zablokowane, ruch przechodzi przez bezpłatne publiczne serwery przekaźnikowe za granicą z ograniczeniem prędkości. Działanie może być wtedy wolniejsze, a wydajność nie jest gwarantowana. Sterowanie przez Internet przy pierwszym połączeniu zawsze korzysta z tego przekaźnika, a następnie przechodzi na połączenie bezpośrednie.</span></li>
 <li><b>Jedno połączenie naraz</b><span>Z komputerem można się łączyć jednocześnie tylko z jednego miejsca. Połączenie z innego miejsca rozłącza wcześniejsze.</span></li>
@@ -268,6 +269,7 @@
 <p>Przy ustawieniach domyślnych podczas połączenia monitor komputera zdalnego jest zasłaniany lub wyłączany, a wprowadzanie z jego klawiatury i myszy jest blokowane. Gesty przesuwania trzema lub większą liczbą palców na płytce dotykowej (np. przełączanie okien lub pokazywanie pulpitu) mogą nie być blokowane. Wprowadzanie z ekranu dotykowego i piórem również może nie być blokowane. Po rozłączeniu komputer jest blokowany.</p>
 <p>Jednak w wersjach do 0.9.37 włącznie podczas zdalnego odblokowywania pulpit może być widoczny przez kilka sekund. Zobacz, <a href="manual.html#private">jak tego uniknąć</a>.</p>
 <p>Od wersji 0.9.38 ten czas jest krótszy, ale nie zniknął całkowicie: podczas odblokowywania ekran nadal może być przez chwilę widoczny. Na sprawdzonym komputerze to około 1–3 sekund.</p>
+<p>Jeśli komputer zdalny to Mac lub komputer z systemem Linux używający Wayland, nie można ukryć jego ekranu.</p>
 <p>Gdy na komputerze zdalnym działa <b>narzędzie pomocy</b>, ekran nie jest zasłaniany.</p>
 </details>
 <details name="faq">

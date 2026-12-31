@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=en">Web control</a>
 </div>
 <div class="dl">
-<span class="tag later">Coming soon</span>
+<span class="tag">Preview</span>
 <h3>Mac</h3>
-<p>We are preparing daldalDesk for macOS. In the meantime, you can control a Windows computer from your Mac using a browser.</p>
-<a class="btn btn-ghost" href="../app/?lang=en">Use in a browser</a>
+<p>Not everything in this version has been checked by a person on a real computer. Opens on macOS 12.3 or later. macOS blocks it once the first time, so please read the guide first.</p>
+<a class="btn btn-ghost" href="mac.html">Read the guide and download</a>
+<p class="ver"><a href="mac.html#unchecked">What has not been checked</a></p>
 </div>
 </div>
 <p class="fineprint">The first time you run it, if the "Windows protected your PC" window appears, click <b>More info → Run anyway</b>. For details, see the <a href="guide.html#install">Guide</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Service</th><th scope="col">Personal use</th><th scope="col">Business use</th><th scope="col">Computer being accessed</th><th scope="col">Access from outside</th><th scope="col">Sign-in</th><th scope="col">Relay server</th><th scope="col">Highlights</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Free</td><td>Free</td><td>Windows 10 and 11<br/>(Mac coming soon)</td><td>Connects without port setup</td><td>Google account or code</td><td>Direct first; overseas public relay if blocked (contact us for a dedicated relay in Korea)</td><td>Free between your own computers; automatic lock when a session ends, remote screen hiding, and a virtual monitor matched to the connecting device's resolution</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Free</td><td>Free</td><td>Windows 10 and 11<br/>(others: <a href="#download">preview</a>)</td><td>Connects without port setup</td><td>Google account or code</td><td>Direct first; overseas public relay if blocked (contact us for a dedicated relay in Korea)</td><td>Free between your own computers; automatic lock when a session ends, remote screen hiding, and a virtual monitor matched to the connecting device's resolution</td></tr>
 <tr><th scope="row">Windows Remote Desktop</th><td>Included with Windows</td><td>Included with Windows</td><td>Windows Pro·Enterprise·Education</td><td>Requires a VPN or port forwarding</td><td>Windows account</td><td>None (direct connection)</td><td>Built into Windows; well suited to use on the same network</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Free</td><td>Free</td><td>Windows·Mac·Linux</td><td>Connects without port setup</td><td>Google account</td><td>Direct first; Google relay if blocked</td><td>Easy to install; works in a browser</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Free for non-commercial use</td><td>Paid subscription</td><td>Windows·Mac·Linux</td><td>Connects without port setup</td><td>TeamViewer ID or account</td><td>Direct first; vendor's own relay if blocked</td><td>Extensive enterprise remote support and management features</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Current limitations</h3>
 <p class="limits-lead">daldalDesk has not been officially released yet (version 0.9). Its current limitations are as follows.</p>
 <ul class="limits">
-<li><b>Windows only</b><span>The computer being accessed must run 64-bit Windows 10 (2004 or later) or 11. A Mac app is in testing, and Linux is not supported.</span></li>
+<li><b>Mainly for Windows</b><span>64-bit Windows 10 (2004 or later) and 11 are supported. Apps for other systems are available only as previews, and only those listed under <a href="#download">Download</a>.</span></li>
 <li><b>No phone or tablet app</b><span>Use Web control in your browser instead. Files can be sent both ways; files copied on the remote computer are downloaded. Sound is supported only in the installed app.</span></li>
 <li><b>Relay connection speed</b><span>On networks where direct connections are blocked, traffic passes through free, rate-limited public relay servers located overseas. Connections may be slower in this case, and performance is not guaranteed. Web control always starts through this relay and then switches to a direct connection.</span></li>
 <li><b>One connection at a time</b><span>A computer accepts a connection from only one place at a time. If someone connects from elsewhere, the earlier connection is dropped.</span></li>
@@ -268,6 +269,7 @@
 <p>With the default settings, the remote computer's monitor is covered or turned off while you are connected, and keyboard and mouse input at that computer is blocked. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. When you disconnect, the computer locks.</p>
 <p>However, in versions up to 0.9.37, the desktop can be visible for a few seconds when you unlock the computer remotely. See <a href="manual.html#private">how to avoid this</a>.</p>
 <p>From 0.9.38 this time is shorter but not gone, so the screen can still be visible for a moment as the computer unlocks. On the computer we checked, it is about 1 to 3 seconds.</p>
+<p>If the remote computer is a Mac, or a Linux computer using Wayland, its screen cannot be hidden.</p>
 <p>The screen is not covered when the remote computer is running the <b>support tool</b>.</p>
 </details>
 <details name="faq">

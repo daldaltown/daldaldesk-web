@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=fr">Contrôle web</a>
 </div>
 <div class="dl">
-<span class="tag later">Bientôt disponible</span>
+<span class="tag">Préversion</span>
 <h3>Mac</h3>
-<p>daldalDesk pour macOS est en préparation. En attendant, depuis un Mac, vous pouvez contrôler un ordinateur Windows avec le navigateur.</p>
-<a class="btn btn-ghost" href="../app/?lang=fr">Utiliser dans le navigateur</a>
+<p>Tout n'a pas été vérifié par une personne sur un ordinateur réel. S'ouvre sur macOS 12.3 ou version ultérieure. macOS bloque l'application à la première ouverture : lisez d'abord le guide.</p>
+<a class="btn btn-ghost" href="mac.html">Lire le guide et télécharger</a>
+<p class="ver"><a href="mac.html#unchecked">Ce qui n'a pas été vérifié</a></p>
 </div>
 </div>
 <p class="fineprint">Si la fenêtre « Windows a protégé votre ordinateur » s'affiche au premier lancement, cliquez sur <b>Informations complémentaires → Exécuter quand même</b>. Pour plus de détails, consultez le <a href="guide.html#install">guide d'utilisation</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Service</th><th scope="col">Usage personnel</th><th scope="col">Usage professionnel</th><th scope="col">Ordinateur contrôlé</th><th scope="col">Accès depuis l'extérieur</th><th scope="col">Connexion au compte</th><th scope="col">Serveur relais</th><th scope="col">Points forts</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratuit</td><td>Gratuit</td><td>Windows 10 et 11<br/>(Mac bientôt disponible)</td><td>Connexion sans configurer de ports</td><td>Compte Google ou code</td><td>Connexion directe en priorité, relais public à l'étranger si bloquée (contactez-nous pour un relais dédié en Corée)</td><td>Gratuit entre vos propres ordinateurs ; verrouillage automatique en fin de session, masquage de l'écran distant et moniteur virtuel adapté à la résolution de l'appareil qui se connecte</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratuit</td><td>Gratuit</td><td>Windows 10 et 11<br/>(autres : <a href="#download">préversion</a>)</td><td>Connexion sans configurer de ports</td><td>Compte Google ou code</td><td>Connexion directe en priorité, relais public à l'étranger si bloquée (contactez-nous pour un relais dédié en Corée)</td><td>Gratuit entre vos propres ordinateurs ; verrouillage automatique en fin de session, masquage de l'écran distant et moniteur virtuel adapté à la résolution de l'appareil qui se connecte</td></tr>
 <tr><th scope="row">Bureau à distance Windows</th><td>Inclus dans Windows</td><td>Inclus dans Windows</td><td>Windows Pro·Enterprise·Education</td><td>VPN ou redirection de ports nécessaire</td><td>Compte Windows</td><td>Aucun (connexion directe)</td><td>Fonction intégrée à Windows, adaptée à un usage sur le même réseau</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratuit</td><td>Gratuit</td><td>Windows·Mac·Linux</td><td>Connexion sans configurer de ports</td><td>Compte Google</td><td>Connexion directe en priorité, relais Google si bloquée</td><td>Installation simple, utilisable dans le navigateur</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratuit pour un usage non commercial</td><td>Abonnement payant</td><td>Windows·Mac·Linux</td><td>Connexion sans configurer de ports</td><td>ID ou compte TeamViewer</td><td>Connexion directe en priorité, relais de l'éditeur si bloquée</td><td>Nombreuses fonctions d'assistance à distance et de gestion pour les entreprises</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Limites actuelles</h3>
 <p class="limits-lead">daldalDesk n'est pas encore officiellement disponible (version 0.9). Ses limites actuelles sont les suivantes.</p>
 <ul class="limits">
-<li><b>Windows uniquement</b><span>L'ordinateur contrôlé doit fonctionner sous Windows 10 (2004 ou ultérieur) ou 11 en 64 bits. L'application Mac est en test et Linux n'est pas pris en charge.</span></li>
+<li><b>Surtout pour Windows</b><span>Windows 10 (2004 ou version ultérieure) et 11 en 64 bits sont pris en charge. Les applications pour d'autres systèmes ne sont proposées qu'en préversion, et uniquement celles qui figurent dans <a href="#download">Téléchargement</a>.</span></li>
 <li><b>Pas d'application pour téléphone ou tablette</b><span>Utilisez le contrôle web dans le navigateur. Les fichiers peuvent être échangés dans les deux sens ; ceux copiés sur l'ordinateur distant sont téléchargés. Le son n'est pris en charge que dans l'application installée.</span></li>
 <li><b>Vitesse de la connexion relayée</b><span>Sur les réseaux où la connexion directe est bloquée, le trafic passe par des serveurs relais publics gratuits, à débit limité, situés à l'étranger. La connexion peut alors être plus lente et les performances ne sont pas garanties. Le contrôle web passe toujours par ce relais lors de la première connexion, puis bascule en connexion directe.</span></li>
 <li><b>Une seule connexion à la fois</b><span>Un ordinateur n'accepte qu'une connexion à la fois. Si quelqu'un se connecte depuis un autre endroit, la connexion précédente est interrompue.</span></li>
@@ -268,6 +269,7 @@
 <p>Avec les paramètres par défaut, pendant la connexion, les moniteurs de l'ordinateur distant sont masqués ou éteints, et les saisies au clavier et à la souris sur place sont bloquées. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. À la déconnexion, l'ordinateur se verrouille.</p>
 <p>Toutefois, dans les versions jusqu'à la 0.9.37, le bureau peut être visible pendant quelques secondes lorsque vous déverrouillez l'ordinateur à distance. Voyez <a href="manual.html#private">comment l'éviter</a>.</p>
 <p>À partir de la version 0.9.38, cette durée est réduite mais pas supprimée : l'écran peut encore être visible un court instant au déverrouillage. Sur l'ordinateur vérifié, elle est d'environ 1 à 3 secondes.</p>
+<p>Si l'ordinateur distant est un Mac ou un ordinateur Linux utilisant Wayland, son écran ne peut pas être masqué.</p>
 <p>Lorsque l'ordinateur distant utilise l'<b>outil d'assistance</b>, l'écran n'est pas masqué.</p>
 </details>
 <details name="faq">

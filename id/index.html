@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=id">Kontrol via web</a>
 </div>
 <div class="dl">
-<span class="tag later">Segera hadir</span>
+<span class="tag">Pratinjau</span>
 <h3>Mac</h3>
-<p>Kami sedang menyiapkan daldalDesk untuk macOS. Sementara itu, di Mac Anda dapat mengendalikan komputer Windows melalui browser.</p>
-<a class="btn btn-ghost" href="../app/?lang=id">Gunakan di browser</a>
+<p>Tidak semua hal di versi ini telah diperiksa orang di komputer sungguhan. Dapat dibuka di macOS 12.3 atau lebih baru. macOS memblokirnya sekali saat pertama dibuka, jadi baca panduannya dahulu.</p>
+<a class="btn btn-ghost" href="mac.html">Lihat panduan dan unduh</a>
+<p class="ver"><a href="mac.html#unchecked">Yang belum diperiksa</a></p>
 </div>
 </div>
 <p class="fineprint">Jika jendela "Windows melindungi PC Anda" muncul saat pertama kali dijalankan, klik <b>Informasi selengkapnya → Tetap jalankan</b>. Untuk detailnya, lihat <a href="guide.html#install">Panduan</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Layanan</th><th scope="col">Penggunaan pribadi</th><th scope="col">Penggunaan bisnis</th><th scope="col">Komputer yang diakses</th><th scope="col">Akses dari luar</th><th scope="col">Masuk</th><th scope="col">Server relay</th><th scope="col">Keunggulan</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 dan 11<br/>(Mac segera hadir)</td><td>Terhubung tanpa pengaturan port</td><td>Akun Google atau kode</td><td>Utamakan koneksi langsung; jika diblokir, relay publik di luar negeri (hubungi kami untuk relay khusus di Korea)</td><td>Gratis antarkomputer Anda sendiri; kunci otomatis saat sesi berakhir, sembunyikan layar jarak jauh, dan monitor virtual yang menyesuaikan resolusi perangkat yang terhubung</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 dan 11<br/>(lainnya: <a href="#download">pratinjau</a>)</td><td>Terhubung tanpa pengaturan port</td><td>Akun Google atau kode</td><td>Utamakan koneksi langsung; jika diblokir, relay publik di luar negeri (hubungi kami untuk relay khusus di Korea)</td><td>Gratis antarkomputer Anda sendiri; kunci otomatis saat sesi berakhir, sembunyikan layar jarak jauh, dan monitor virtual yang menyesuaikan resolusi perangkat yang terhubung</td></tr>
 <tr><th scope="row">Desktop Jarak Jauh Windows</th><td>Bawaan Windows</td><td>Bawaan Windows</td><td>Windows Pro·Enterprise·Education</td><td>Memerlukan VPN atau port forwarding</td><td>Akun Windows</td><td>Tidak ada (koneksi langsung)</td><td>Fitur bawaan Windows; cocok digunakan di jaringan yang sama</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratis</td><td>Gratis</td><td>Windows·Mac·Linux</td><td>Terhubung tanpa pengaturan port</td><td>Akun Google</td><td>Utamakan koneksi langsung; jika diblokir, relay Google</td><td>Mudah dipasang dan digunakan di browser</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratis untuk penggunaan nonkomersial</td><td>Langganan berbayar</td><td>Windows·Mac·Linux</td><td>Terhubung tanpa pengaturan port</td><td>ID atau akun TeamViewer</td><td>Utamakan koneksi langsung; jika diblokir, relay milik penyedia</td><td>Fitur dukungan jarak jauh dan manajemen yang lengkap untuk perusahaan</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Keterbatasan saat ini</h3>
 <p class="limits-lead">daldalDesk belum dirilis secara resmi (versi 0.9). Keterbatasannya saat ini adalah sebagai berikut.</p>
 <ul class="limits">
-<li><b>Khusus Windows</b><span>Komputer yang diakses hanya mendukung Windows 10 (2004 atau lebih baru) dan 11 64-bit. Aplikasi Mac sedang diuji, dan Linux tidak didukung.</span></li>
+<li><b>Terutama untuk Windows</b><span>Yang didukung adalah Windows 10 (2004 atau lebih baru) dan 11 versi 64-bit. Aplikasi untuk sistem lain hanya tersedia sebagai pratinjau, dan hanya yang tercantum di <a href="#download">Unduhan</a>.</span></li>
 <li><b>Belum ada aplikasi ponsel atau tablet</b><span>Gunakan kontrol via web di browser. File dapat dikirim dua arah; file yang disalin di komputer jarak jauh diunduh. Suara hanya didukung di aplikasi yang dipasang.</span></li>
 <li><b>Kecepatan koneksi relay</b><span>Di jaringan yang memblokir koneksi langsung, lalu lintas melewati server relay publik gratis di luar negeri yang kecepatannya dibatasi. Dalam kondisi ini koneksi bisa lebih lambat dan performa tidak dijamin. Kontrol via web selalu melewati relay ini saat pertama terhubung, lalu beralih ke koneksi langsung.</span></li>
 <li><b>Satu koneksi dalam satu waktu</b><span>Satu komputer hanya dapat menerima koneksi dari satu tempat dalam satu waktu. Jika ada yang terhubung dari tempat lain, koneksi sebelumnya akan terputus.</span></li>
@@ -268,6 +269,7 @@
 <p>Dengan pengaturan default, selama terhubung, monitor komputer jarak jauh ditutupi atau dimatikan, dan input keyboard serta mouse di komputer itu diblokir. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Saat koneksi diputus, komputer terkunci.</p>
 <p>Namun, pada versi hingga 0.9.37, desktop dapat terlihat selama beberapa detik saat Anda membuka kunci dari jarak jauh. Lihat <a href="manual.html#private">cara menghindarinya</a>.</p>
 <p>Mulai versi 0.9.38, waktu ini lebih singkat tetapi belum hilang, sehingga layar masih dapat terlihat sesaat ketika kunci dibuka. Di komputer yang kami periksa, sekitar 1–3 detik.</p>
+<p>Jika komputer jarak jauh adalah Mac atau komputer Linux yang memakai Wayland, layarnya tidak dapat disembunyikan.</p>
 <p>Saat komputer jarak jauh memakai <b>alat bantuan</b>, layarnya tidak ditutupi.</p>
 </details>
 <details name="faq">

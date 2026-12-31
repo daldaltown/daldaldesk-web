@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=nl">Webbediening</a>
 </div>
 <div class="dl">
-<span class="tag later">In voorbereiding</span>
+<span class="tag">Preview</span>
 <h3>Mac</h3>
-<p>We werken aan daldalDesk voor macOS. Tot die tijd kunt u vanaf een Mac via de browser een Windows-computer bedienen.</p>
-<a class="btn btn-ghost" href="../app/?lang=nl">Gebruiken in de browser</a>
+<p>Niet alles in deze versie is door een mens op een echte computer gecontroleerd. Werkt op macOS 12.3 of nieuwer. macOS blokkeert de app de eerste keer, dus lees eerst de uitleg.</p>
+<a class="btn btn-ghost" href="mac.html">Uitleg bekijken en downloaden</a>
+<p class="ver"><a href="mac.html#unchecked">Wat niet is gecontroleerd</a></p>
 </div>
 </div>
 <p class="fineprint">Als bij de eerste start het venster "Windows heeft uw pc beveiligd" verschijnt, klikt u op <b>Meer info → Toch uitvoeren</b>. Zie <a href="guide.html#install">Aan de slag</a> voor details.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Dienst</th><th scope="col">Persoonlijk gebruik</th><th scope="col">Zakelijk gebruik</th><th scope="col">Computer op afstand</th><th scope="col">Toegang van buitenaf</th><th scope="col">Aanmelden</th><th scope="col">Relayserver</th><th scope="col">Kenmerken</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 en 11<br/>(Mac in voorbereiding)</td><td>Verbinden zonder poortinstellingen</td><td>Google-account of code</td><td>Eerst direct; bij blokkering een openbare relay in het buitenland (neem contact op voor een eigen relay in Korea)</td><td>Gratis tussen uw eigen computers; automatische vergrendeling na de sessie, verbergen van het externe scherm en een virtuele monitor afgestemd op de resolutie van het verbindende apparaat</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 en 11<br/>(andere: <a href="#download">preview</a>)</td><td>Verbinden zonder poortinstellingen</td><td>Google-account of code</td><td>Eerst direct; bij blokkering een openbare relay in het buitenland (neem contact op voor een eigen relay in Korea)</td><td>Gratis tussen uw eigen computers; automatische vergrendeling na de sessie, verbergen van het externe scherm en een virtuele monitor afgestemd op de resolutie van het verbindende apparaat</td></tr>
 <tr><th scope="row">Extern bureaublad van Windows</th><td>Inbegrepen bij Windows</td><td>Inbegrepen bij Windows</td><td>Windows Pro·Enterprise·Education</td><td>VPN of port forwarding vereist</td><td>Windows-account</td><td>Geen (directe verbinding)</td><td>Ingebouwd in Windows; geschikt voor gebruik binnen hetzelfde netwerk</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratis</td><td>Gratis</td><td>Windows·Mac·Linux</td><td>Verbinden zonder poortinstellingen</td><td>Google-account</td><td>Eerst direct; bij blokkering een relay van Google</td><td>Eenvoudig te installeren, werkt in de browser</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratis voor niet-commercieel gebruik</td><td>Betaald abonnement</td><td>Windows·Mac·Linux</td><td>Verbinden zonder poortinstellingen</td><td>TeamViewer-ID of account</td><td>Eerst direct; bij blokkering een eigen relay van de leverancier</td><td>Uitgebreide functies voor ondersteuning op afstand en beheer voor bedrijven</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Huidige beperkingen</h3>
 <p class="limits-lead">daldalDesk is nog niet officieel uitgebracht (versie 0.9). De huidige beperkingen zijn als volgt.</p>
 <ul class="limits">
-<li><b>Alleen Windows</b><span>De computer op afstand moet 64-bits Windows 10 (2004 of hoger) of 11 hebben. De Mac-app wordt getest en Linux wordt niet ondersteund.</span></li>
+<li><b>Vooral voor Windows</b><span>64-bits Windows 10 (2004 of nieuwer) en 11 worden ondersteund. Apps voor andere systemen zijn alleen als preview beschikbaar, en alleen de apps die bij <a href="#download">Downloaden</a> staan.</span></li>
 <li><b>Geen app voor telefoon of tablet</b><span>Gebruik Webbediening in de browser. Bestanden kunnen in beide richtingen worden verzonden; bestanden die op de externe computer zijn gekopieerd, worden gedownload. Geluid wordt alleen in de geïnstalleerde app ondersteund.</span></li>
 <li><b>Snelheid via een relay</b><span>Op netwerken waar directe verbindingen worden geblokkeerd, loopt het verkeer via gratis openbare relayservers in het buitenland met een snelheidslimiet. De verbinding kan dan trager zijn en de prestaties worden niet gegarandeerd. Webbediening loopt bij de eerste verbinding altijd via deze relay en schakelt daarna over op een directe verbinding.</span></li>
 <li><b>Eén verbinding tegelijk</b><span>Een computer accepteert maar vanaf één plek tegelijk een verbinding. Verbindt iemand vanaf een andere plek, dan wordt de eerdere verbinding verbroken.</span></li>
@@ -268,6 +269,7 @@
 <p>Met de standaardinstellingen wordt de monitor van de externe computer tijdens de verbinding bedekt of uitgeschakeld, en ook de toetsenbord- en muisinvoer daar wordt geblokkeerd. Veegbewegingen met drie of meer vingers op het touchpad (zoals van venster wisselen of het bureaublad tonen) worden mogelijk niet geblokkeerd. Invoer via het aanraakscherm en met de pen wordt mogelijk ook niet geblokkeerd. Bij het verbreken wordt de computer vergrendeld.</p>
 <p>In versies tot en met 0.9.37 kan het bureaublad echter een paar seconden zichtbaar zijn wanneer u de computer op afstand ontgrendelt. Lees <a href="manual.html#private">hoe u dit voorkomt</a>.</p>
 <p>Vanaf 0.9.38 is deze tijd korter, maar niet helemaal weg: bij het ontgrendelen kan het scherm nog heel even zichtbaar zijn. Op de gecontroleerde computer is dat ongeveer 1 tot 3 seconden.</p>
+<p>Als de externe computer een Mac is of een Linux-computer met Wayland, kan het scherm ervan niet worden verborgen.</p>
 <p>Als op de externe computer de <b>hulptool</b> draait, wordt het scherm niet bedekt.</p>
 </details>
 <details name="faq">

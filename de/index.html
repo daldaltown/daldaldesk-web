@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=de">Websteuerung</a>
 </div>
 <div class="dl">
-<span class="tag later">In Vorbereitung</span>
+<span class="tag">Vorschau</span>
 <h3>Mac</h3>
-<p>Wir arbeiten an daldalDesk für macOS. Bis dahin können Sie von einem Mac aus per Browser einen Windows-Computer steuern.</p>
-<a class="btn btn-ghost" href="../app/?lang=de">Im Browser verwenden</a>
+<p>Nicht alles in dieser Version wurde von einem Menschen auf einem echten Computer geprüft. Läuft ab macOS 12.3. macOS blockiert die App beim ersten Öffnen einmal; lesen Sie daher zuerst die Anleitung.</p>
+<a class="btn btn-ghost" href="mac.html">Anleitung lesen und herunterladen</a>
+<p class="ver"><a href="mac.html#unchecked">Was nicht geprüft wurde</a></p>
 </div>
 </div>
 <p class="fineprint">Wenn beim ersten Start das Fenster "Der Computer wurde durch Windows geschützt" erscheint, klicken Sie auf <b>Weitere Informationen → Trotzdem ausführen</b>. Details finden Sie in der <a href="guide.html#install">Anleitung</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Dienst</th><th scope="col">Private Nutzung</th><th scope="col">Geschäftliche Nutzung</th><th scope="col">Ferngesteuerter Computer</th><th scope="col">Zugriff von außen</th><th scope="col">Anmeldung</th><th scope="col">Relay-Server</th><th scope="col">Besonderheiten</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Kostenlos</td><td>Kostenlos</td><td>Windows 10 und 11<br/>(Mac in Vorbereitung)</td><td>Verbindung ohne Port-Einrichtung</td><td>Google-Konto oder Code</td><td>Direkt bevorzugt, bei Blockierung öffentliches Relay im Ausland (dediziertes Relay in Korea auf Anfrage)</td><td>Kostenlos zwischen Ihren eigenen Computern; automatische Sperre nach Sitzungsende, Ausblenden des Remote-Bildschirms und virtueller Monitor passend zur Auflösung des zugreifenden Geräts</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Kostenlos</td><td>Kostenlos</td><td>Windows 10 und 11<br/>(andere: <a href="#download">Vorschau</a>)</td><td>Verbindung ohne Port-Einrichtung</td><td>Google-Konto oder Code</td><td>Direkt bevorzugt, bei Blockierung öffentliches Relay im Ausland (dediziertes Relay in Korea auf Anfrage)</td><td>Kostenlos zwischen Ihren eigenen Computern; automatische Sperre nach Sitzungsende, Ausblenden des Remote-Bildschirms und virtueller Monitor passend zur Auflösung des zugreifenden Geräts</td></tr>
 <tr><th scope="row">Windows-Remotedesktop</th><td>In Windows enthalten</td><td>In Windows enthalten</td><td>Windows Pro·Enterprise·Education</td><td>VPN oder Portweiterleitung erforderlich</td><td>Windows-Konto</td><td>Keiner (direkte Verbindung)</td><td>In Windows integriert; gut geeignet für die Nutzung im selben Netzwerk</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Kostenlos</td><td>Kostenlos</td><td>Windows·Mac·Linux</td><td>Verbindung ohne Port-Einrichtung</td><td>Google-Konto</td><td>Direkt bevorzugt, bei Blockierung Google-Relay</td><td>Einfache Installation, Nutzung im Browser</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Kostenlos für nicht-kommerzielle Nutzung</td><td>Kostenpflichtiges Abo</td><td>Windows·Mac·Linux</td><td>Verbindung ohne Port-Einrichtung</td><td>TeamViewer-ID oder Konto</td><td>Direkt bevorzugt, bei Blockierung eigenes Relay des Anbieters</td><td>Umfangreiche Fernsupport- und Verwaltungsfunktionen für Unternehmen</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Aktuelle Einschränkungen</h3>
 <p class="limits-lead">daldalDesk ist noch nicht offiziell veröffentlicht (Version 0.9). Derzeit gelten folgende Einschränkungen.</p>
 <ul class="limits">
-<li><b>Nur Windows</b><span>Auf dem ferngesteuerten Computer wird nur Windows 10 (2004 oder neuer) und 11 in der 64-Bit-Version unterstützt. Die Mac-App befindet sich im Test, Linux wird nicht unterstützt.</span></li>
+<li><b>Vor allem für Windows</b><span>Unterstützt werden Windows 10 (ab 2004) und 11 mit 64 Bit. Apps für andere Systeme gibt es nur als Vorschau, und nur die unter <a href="#download">Download</a> aufgeführten.</span></li>
 <li><b>Keine App für Smartphone oder Tablet</b><span>Nutzen Sie die Websteuerung im Browser. Dateien lassen sich in beide Richtungen übertragen; auf dem Remotecomputer kopierte Dateien werden heruntergeladen. Ton wird nur in der installierten App unterstützt.</span></li>
 <li><b>Geschwindigkeit über Relay</b><span>In Netzwerken, in denen direkte Verbindungen blockiert sind, läuft der Datenverkehr über kostenlos betriebene, geschwindigkeitsbegrenzte öffentliche Relay-Server im Ausland. Die Verbindung kann dann langsamer sein, und die Leistung ist nicht garantiert. Die Websteuerung läuft beim ersten Verbindungsaufbau immer über dieses Relay und wechselt dann zur direkten Verbindung.</span></li>
 <li><b>Nur eine Verbindung gleichzeitig</b><span>Ein Computer kann jeweils nur von einem Ort aus verbunden werden. Verbindet sich jemand von einem anderen Ort, wird die bestehende Verbindung getrennt.</span></li>
@@ -268,6 +269,7 @@
 <p>Mit den Standardeinstellungen wird der Monitor des Remotecomputers während der Verbindung verdeckt oder ausgeschaltet, und auch Tastatur- und Mauseingaben dort werden gesperrt. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. Beim Trennen wird der Computer gesperrt.</p>
 <p>In Versionen bis 0.9.37 kann der Desktop jedoch einige Sekunden lang sichtbar sein, wenn Sie den Computer aus der Ferne entsperren. Lesen Sie, <a href="manual.html#private">wie Sie das vermeiden</a>.</p>
 <p>Ab 0.9.38 ist diese Zeit kürzer, aber nicht ganz verschwunden: Beim Entsperren kann der Bildschirm noch kurz sichtbar sein. Auf dem geprüften Computer sind es etwa 1 bis 3 Sekunden.</p>
+<p>Ist der Remotecomputer ein Mac oder ein Linux-Computer mit Wayland, kann sein Bildschirm nicht ausgeblendet werden.</p>
 <p>Wenn auf dem Remotecomputer das <b>Fernhilfe-Tool</b> läuft, wird der Bildschirm nicht verdeckt.</p>
 </details>
 <details name="faq">

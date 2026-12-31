@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=it">Controllo web</a>
 </div>
 <div class="dl">
-<span class="tag later">In arrivo</span>
+<span class="tag">Anteprima</span>
 <h3>Mac</h3>
-<p>daldalDesk per macOS è in preparazione. Nel frattempo, da un Mac puoi controllare un computer Windows tramite il browser.</p>
-<a class="btn btn-ghost" href="../app/?lang=it">Usa nel browser</a>
+<p>Non tutto in questa versione è stato verificato da una persona su un computer reale. Si apre su macOS 12.3 o successivo. Alla prima apertura macOS la blocca una volta, quindi leggere prima la guida.</p>
+<a class="btn btn-ghost" href="mac.html">Leggi la guida e scarica</a>
+<p class="ver"><a href="mac.html#unchecked">Cosa non è stato verificato</a></p>
 </div>
 </div>
 <p class="fineprint">Se al primo avvio compare la finestra «Windows ha protetto il PC», fai clic su <b>Ulteriori informazioni → Esegui comunque</b>. Per i dettagli consulta la <a href="guide.html#install">guida all'uso</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Servizio</th><th scope="col">Uso personale</th><th scope="col">Uso aziendale</th><th scope="col">Computer controllato</th><th scope="col">Accesso dall'esterno</th><th scope="col">Accesso</th><th scope="col">Server relay</th><th scope="col">Caratteristiche</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 e 11<br/>(Mac in arrivo)</td><td>Connessione senza configurare porte</td><td>Account Google o codice</td><td>Prima la connessione diretta; se bloccata, relay pubblico all'estero (relay dedicato in Corea su richiesta)</td><td>Gratis tra i propri computer; blocco automatico a fine sessione, schermo remoto oscurato e monitor virtuale adattato alla risoluzione del dispositivo che si collega</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 e 11<br/>(altri: <a href="#download">anteprima</a>)</td><td>Connessione senza configurare porte</td><td>Account Google o codice</td><td>Prima la connessione diretta; se bloccata, relay pubblico all'estero (relay dedicato in Corea su richiesta)</td><td>Gratis tra i propri computer; blocco automatico a fine sessione, schermo remoto oscurato e monitor virtuale adattato alla risoluzione del dispositivo che si collega</td></tr>
 <tr><th scope="row">Desktop remoto di Windows</th><td>Incluso in Windows</td><td>Incluso in Windows</td><td>Windows Pro·Enterprise·Education</td><td>Richiede VPN o port forwarding</td><td>Account Windows</td><td>Nessuno (connessione diretta)</td><td>Funzione integrata di Windows, ideale sulla stessa rete</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratis</td><td>Gratis</td><td>Windows·Mac·Linux</td><td>Connessione senza configurare porte</td><td>Account Google</td><td>Prima la connessione diretta; se bloccata, relay di Google</td><td>Installazione semplice, si usa dal browser</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratis per uso non commerciale</td><td>Abbonamento a pagamento</td><td>Windows·Mac·Linux</td><td>Connessione senza configurare porte</td><td>ID o account TeamViewer</td><td>Prima la connessione diretta; se bloccata, relay proprietario</td><td>Ricche funzioni di assistenza remota e gestione per le aziende</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Limiti attuali</h3>
 <p class="limits-lead">daldalDesk non è ancora stato rilasciato ufficialmente (versione 0.9). Ecco i limiti attuali.</p>
 <ul class="limits">
-<li><b>Solo Windows</b><span>Il computer controllato deve avere Windows 10 (2004 o successivo) o 11 a 64 bit. L'app per Mac è in fase di test e Linux non è supportato.</span></li>
+<li><b>Soprattutto per Windows</b><span>Sono supportati Windows 10 (2004 o successivo) e 11 a 64 bit. Le app per altri sistemi sono disponibili solo come anteprima, e solo quelle elencate in <a href="#download">Download</a>.</span></li>
 <li><b>Nessuna app per smartphone o tablet</b><span>Usa il controllo web dal browser. I file si possono scambiare in entrambe le direzioni; quelli copiati sul computer remoto vengono scaricati. L'audio è supportato solo nell'app installata.</span></li>
 <li><b>Velocità della connessione tramite relay</b><span>Nelle reti in cui la connessione diretta è bloccata, il traffico passa per server relay pubblici gratuiti, con limiti di velocità, situati all'estero. In questo caso la connessione può essere più lenta e le prestazioni non sono garantite. Il controllo web passa sempre per questo relay alla prima connessione e poi passa alla connessione diretta.</span></li>
 <li><b>Una connessione alla volta</b><span>Un computer accetta connessioni da un solo luogo alla volta. Se qualcuno si collega da un altro luogo, la connessione precedente viene chiusa.</span></li>
@@ -268,6 +269,7 @@
 <p>Con le impostazioni predefinite, durante la connessione i monitor del computer remoto vengono oscurati o spenti e anche gli input di tastiera e mouse sul posto vengono bloccati. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. Alla disconnessione il computer si blocca.</p>
 <p>Tuttavia, nelle versioni fino alla 0.9.37, il desktop può essere visibile per alcuni secondi quando si sblocca il computer da remoto. Vedi <a href="manual.html#private">come evitarlo</a>.</p>
 <p>Dalla versione 0.9.38 questo tempo è più breve ma non è scomparso: lo schermo può ancora essere visibile per un istante durante lo sblocco. Sul computer controllato è di circa 1-3 secondi.</p>
+<p>Se il computer remoto è un Mac o un computer Linux con Wayland, il suo schermo non può essere nascosto.</p>
 <p>Se il computer remoto usa lo <b>strumento di assistenza</b>, lo schermo non viene oscurato.</p>
 </details>
 <details name="faq">
