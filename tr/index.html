@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=tr">Web denetimi</a>
 </div>
 <div class="dl">
-<span class="tag later">Hazırlanıyor</span>
+<span class="tag">Önizleme</span>
 <h3>Mac</h3>
-<p>macOS için daldalDesk hazırlanıyor. Bu arada Mac'ten tarayıcı üzerinden Windows bilgisayarınızı denetleyebilirsiniz.</p>
-<a class="btn btn-ghost" href="../app/?lang=tr">Tarayıcıyla kullan</a>
+<p>Bu sürümdeki her şey bir insan tarafından gerçek bir bilgisayarda denetlenmedi. macOS 12.3 veya üzerinde açılır. macOS ilk açılışta bir kez engeller, bu nedenle önce kılavuza bakın.</p>
+<a class="btn btn-ghost" href="mac.html">Kılavuza bak ve indir</a>
+<p class="ver"><a href="mac.html#unchecked">Denetlenmeyenler</a></p>
 </div>
 </div>
 <p class="fineprint">İlk çalıştırmada "Windows bilgisayarınızı korudu" penceresi görünürse <b>Daha fazla bilgi → Yine de çalıştır</b> seçeneğine tıklayın. Ayrıntılar için <a href="guide.html#install">Başlangıç rehberi</a>'ne bakın.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Hizmet</th><th scope="col">Kişisel kullanım</th><th scope="col">İş kullanımı</th><th scope="col">Bağlanılan bilgisayar</th><th scope="col">Dışarıdan bağlantı</th><th scope="col">Oturum açma</th><th scope="col">Aktarma sunucusu</th><th scope="col">Öne çıkanlar</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Ücretsiz</td><td>Ücretsiz</td><td>Windows 10 ve 11<br/>(Mac yakında)</td><td>Bağlantı noktası ayarı olmadan bağlanır</td><td>Google hesabı veya kod</td><td>Önce doğrudan; engellenirse yurt dışındaki genel aktarma sunucusu (Kore'de özel aktarma sunucusu için bize ulaşın)</td><td>Kendi bilgisayarlarınız arasında ücretsiz; oturum bitince otomatik kilit, uzak ekranı gizleme ve bağlanan cihazın çözünürlüğüne uyan sanal monitör</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Ücretsiz</td><td>Ücretsiz</td><td>Windows 10 ve 11<br/>(diğerleri: <a href="#download">önizleme</a>)</td><td>Bağlantı noktası ayarı olmadan bağlanır</td><td>Google hesabı veya kod</td><td>Önce doğrudan; engellenirse yurt dışındaki genel aktarma sunucusu (Kore'de özel aktarma sunucusu için bize ulaşın)</td><td>Kendi bilgisayarlarınız arasında ücretsiz; oturum bitince otomatik kilit, uzak ekranı gizleme ve bağlanan cihazın çözünürlüğüne uyan sanal monitör</td></tr>
 <tr><th scope="row">Windows Uzak Masaüstü</th><td>Windows'a dahil</td><td>Windows'a dahil</td><td>Windows Pro·Enterprise·Education</td><td>VPN veya bağlantı noktası yönlendirme gerekir</td><td>Windows hesabı</td><td>Yok (doğrudan bağlantı)</td><td>Windows'un yerleşik özelliği; aynı ağda kullanıma uygun</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Ücretsiz</td><td>Ücretsiz</td><td>Windows·Mac·Linux</td><td>Bağlantı noktası ayarı olmadan bağlanır</td><td>Google hesabı</td><td>Önce doğrudan; engellenirse Google aktarma sunucusu</td><td>Kurulumu kolay, tarayıcıdan kullanılır</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Ticari olmayan kullanım için ücretsiz</td><td>Ücretli abonelik</td><td>Windows·Mac·Linux</td><td>Bağlantı noktası ayarı olmadan bağlanır</td><td>TeamViewer ID veya hesap</td><td>Önce doğrudan; engellenirse sağlayıcının kendi aktarma sunucusu</td><td>Kurumlar için zengin uzaktan destek ve yönetim özellikleri</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Mevcut sınırlamalar</h3>
 <p class="limits-lead">daldalDesk henüz resmi olarak yayımlanmadı (sürüm 0.9). Şu anki sınırlamalar şunlardır.</p>
 <ul class="limits">
-<li><b>Yalnızca Windows</b><span>Bağlanılan bilgisayarda yalnızca 64 bit Windows 10 (2004 veya üzeri) ve 11 desteklenir. Mac uygulaması test aşamasındadır, Linux desteklenmez.</span></li>
+<li><b>Öncelikle Windows için</b><span>64 bit Windows 10 (2004 veya üzeri) ve 11 desteklenir. Diğer sistemlerin uygulamaları yalnızca önizleme olarak ve yalnızca <a href="#download">İndirme</a> bölümünde yer alanlar için sunulur.</span></li>
 <li><b>Telefon ve tablet uygulaması yok</b><span>Tarayıcıda web denetimini kullanın. Dosyalar iki yönde de gönderilebilir; uzak bilgisayarda kopyalanan dosyalar indirilir. Ses yalnızca kurulu uygulamada desteklenir.</span></li>
 <li><b>Aktarma bağlantısının hızı</b><span>Doğrudan bağlantının engellendiği ağlarda trafik, yurt dışındaki ücretsiz ve hız sınırlı genel aktarma sunucularından geçer. Bu durumda bağlantı yavaşlayabilir ve performans garanti edilmez. Web denetimi ilk bağlantıda her zaman bu aktarma sunucusundan geçer, ardından doğrudan bağlantıya geçer.</span></li>
 <li><b>Aynı anda tek bağlantı</b><span>Bir bilgisayara aynı anda yalnızca tek bir yerden bağlanılabilir. Başka bir yerden bağlanılırsa önceki bağlantı kesilir.</span></li>
@@ -268,6 +269,7 @@
 <p>Varsayılan ayarlarda, bağlantı süresince uzak bilgisayarın monitörü örtülür veya kapatılır ve o bilgisayardaki klavye ile fare girişi engellenir. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. Bağlantıyı kestiğinizde bilgisayar kilitlenir.</p>
 <p>Ancak 0.9.37 ve önceki sürümlerde, kilidi uzaktan açtığınızda masaüstü birkaç saniye görünebilir. <a href="manual.html#private">Bunu nasıl önleyeceğinize</a> bakın.</p>
 <p>0.9.38 sürümünden itibaren bu süre daha kısa, ancak tamamen ortadan kalkmadı; kilit açılırken ekran yine de bir an görünebilir. Kontrol ettiğimiz bilgisayarda yaklaşık 1-3 saniye.</p>
+<p>Uzak bilgisayar bir Mac ya da Wayland kullanan bir Linux bilgisayarsa ekranı gizlenemez.</p>
 <p>Uzak bilgisayarda <b>destek aracı</b> kullanıldığında ekran örtülmez.</p>
 </details>
 <details name="faq">

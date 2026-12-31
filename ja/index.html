@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=ja">Web コントロール</a>
 </div>
 <div class="dl">
-<span class="tag later">準備中</span>
+<span class="tag">プレビュー版</span>
 <h3>Mac</h3>
-<p>macOS 版 daldalDesk を準備しています。それまでは、Mac からブラウザーで Windows コンピューターを操作できます。</p>
-<a class="btn btn-ghost" href="../app/?lang=ja">ブラウザーで使う</a>
+<p>人が実際のコンピューターですべてを確認したバージョンではありません。macOS 12.3 以降で開けます。初めて開くときに macOS が一度ブロックするため、先に案内をご覧ください。</p>
+<a class="btn btn-ghost" href="mac.html">案内を見てダウンロード</a>
+<p class="ver"><a href="mac.html#unchecked">確認できていないこと</a></p>
 </div>
 </div>
 <p class="fineprint">初めて実行したときに「Windows によって PC が保護されました」というウィンドウが表示された場合は、<b>詳細情報 → 実行</b>をクリックしてください。詳しくは<a href="guide.html#install">使い方ガイド</a>をご覧ください。</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">サービス</th><th scope="col">個人利用</th><th scope="col">業務利用</th><th scope="col">接続される側</th><th scope="col">外部からの接続</th><th scope="col">ログイン</th><th scope="col">中継サーバー</th><th scope="col">特長</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>無料</td><td>無料</td><td>Windows 10・11<br/>(Mac は準備中)</td><td>ポート設定なしで接続</td><td>Google アカウントまたはコード</td><td>直接接続を優先、ブロック時は海外の公開中継(韓国国内の専用中継はお問い合わせ)</td><td>自分のコンピューター同士なら無料。接続終了時の自動ロック、リモート画面の非表示、接続側の解像度に合わせた仮想モニター</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>無料</td><td>無料</td><td>Windows 10・11<br/>(その他は<a href="#download">プレビュー版</a>)</td><td>ポート設定なしで接続</td><td>Google アカウントまたはコード</td><td>直接接続を優先、ブロック時は海外の公開中継(韓国国内の専用中継はお問い合わせ)</td><td>自分のコンピューター同士なら無料。接続終了時の自動ロック、リモート画面の非表示、接続側の解像度に合わせた仮想モニター</td></tr>
 <tr><th scope="row">Windows リモート デスクトップ</th><td>Windows に付属</td><td>Windows に付属</td><td>Windows Pro·Enterprise·Education</td><td>VPN またはポート フォワーディングが必要</td><td>Windows アカウント</td><td>なし(直接接続)</td><td>Windows の標準機能。同じネットワーク内での利用に最適</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>無料</td><td>無料</td><td>Windows·Mac·Linux</td><td>ポート設定なしで接続</td><td>Google アカウント</td><td>直接接続を優先、ブロック時は Google の中継</td><td>インストールが簡単で、ブラウザーで利用可能</td></tr>
 <tr><th scope="row">TeamViewer</th><td>非商用利用は無料</td><td>有料サブスクリプション</td><td>Windows·Mac·Linux</td><td>ポート設定なしで接続</td><td>TeamViewer ID またはアカウント</td><td>直接接続を優先、ブロック時は自社の中継</td><td>企業向けのリモート サポート・管理機能が豊富</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">現在の制限事項</h3>
 <p class="limits-lead">daldalDesk はまだ正式リリース前(バージョン 0.9)です。現時点での制限事項は次のとおりです。</p>
 <ul class="limits">
-<li><b>Windows 専用</b><span>接続される側は Windows 10 (2004 以降)・11 の 64 ビット版のみ対応しています。Mac アプリはテスト中で、Linux には対応していません。</span></li>
+<li><b>Windows が中心</b><span>基本的に対応しているのは Windows 10 (2004 以降)・11 の 64 ビット版です。ほかの OS 用アプリは、<a href="#download">ダウンロード</a>にあるものだけをプレビュー版として使えます。</span></li>
 <li><b>スマートフォン・タブレット用アプリなし</b><span>ブラウザーの Web コントロールをご利用ください。ファイルも双方向にやり取りでき、リモートコンピューターでコピーしたファイルはダウンロードで取得します。サウンドはインストール版アプリでのみ対応しています。</span></li>
 <li><b>中継接続の速度</b><span>直接接続がブロックされるネットワークでは、無料で運用され速度制限のある海外の公開中継サーバーを経由します。この場合は遅くなることがあり、性能は保証されません。Web コントロールは、最初の接続時に必ずこの中継を経由し、その後直接接続に切り替わります。</span></li>
 <li><b>同時接続は 1 か所のみ</b><span>1 台のコンピューターには、同時に 1 か所からしか接続できません。別の場所から接続すると、先に接続していた側は切断されます。</span></li>
@@ -268,6 +269,7 @@
 <p>既定の設定では、接続中はリモートコンピューターのモニターを覆うかオフにし、そのコンピューターのキーボードとマウスの入力もブロックします。タッチパッドを3本以上の指でスワイプする操作(ウィンドウの切り替え、デスクトップの表示など)はブロックできないことがあります。タッチ画面とペンの入力もブロックできないことがあります。切断するとコンピューターはロックされます。</p>
 <p>ただし、0.9.37までのバージョンでは、リモートでロックを解除するときにデスクトップが数秒間見えることがあります。<a href="manual.html#private">避ける方法</a>をご確認ください。</p>
 <p>0.9.38からはこの時間が短くなりましたが、なくなったわけではなく、ロックを解除する瞬間に少し見えることがあります。確認したコンピューターでは1~3秒ほどです。</p>
+<p>リモート コンピューターが Mac、または Wayland を使う Linux の場合は、画面を隠せません。</p>
 <p>リモートコンピューターで<b>サポート ツール</b>を使っている場合は、画面を覆いません。</p>
 </details>
 <details name="faq">

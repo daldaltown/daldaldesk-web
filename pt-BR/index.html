@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=pt-BR">Controle pela web</a>
 </div>
 <div class="dl">
-<span class="tag later">Em breve</span>
+<span class="tag">Prévia</span>
 <h3>Mac</h3>
-<p>Estamos preparando o daldalDesk para macOS. Enquanto isso, no Mac você pode controlar um computador Windows pelo navegador.</p>
-<a class="btn btn-ghost" href="../app/?lang=pt-BR">Usar pelo navegador</a>
+<p>Nem tudo nesta versão foi verificado por uma pessoa em um computador real. Abre no macOS 12.3 ou posterior. O macOS bloqueia o aplicativo na primeira abertura, então leia o guia antes.</p>
+<a class="btn btn-ghost" href="mac.html">Ver o guia e baixar</a>
+<p class="ver"><a href="mac.html#unchecked">O que não foi verificado</a></p>
 </div>
 </div>
 <p class="fineprint">Se, na primeira execução, aparecer a janela "O Windows protegeu o computador", clique em <b>Mais informações → Executar assim mesmo</b>. Para mais detalhes, consulte o <a href="guide.html#install">guia de uso</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Serviço</th><th scope="col">Uso pessoal</th><th scope="col">Uso comercial</th><th scope="col">Computador acessado</th><th scope="col">Acesso externo</th><th scope="col">Login</th><th scope="col">Servidor de retransmissão</th><th scope="col">Destaques</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratuito</td><td>Gratuito</td><td>Windows 10 e 11<br/>(Mac em breve)</td><td>Conecta sem configurar portas</td><td>Conta do Google ou código</td><td>Conexão direta primeiro; se bloqueada, retransmissão pública no exterior (consulte-nos sobre retransmissão dedicada na Coreia)</td><td>Gratuito entre seus próprios computadores; bloqueio automático ao encerrar a sessão, ocultação da tela remota e monitor virtual ajustado à resolução do dispositivo que acessa</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratuito</td><td>Gratuito</td><td>Windows 10 e 11<br/>(outros: <a href="#download">prévia</a>)</td><td>Conecta sem configurar portas</td><td>Conta do Google ou código</td><td>Conexão direta primeiro; se bloqueada, retransmissão pública no exterior (consulte-nos sobre retransmissão dedicada na Coreia)</td><td>Gratuito entre seus próprios computadores; bloqueio automático ao encerrar a sessão, ocultação da tela remota e monitor virtual ajustado à resolução do dispositivo que acessa</td></tr>
 <tr><th scope="row">Área de Trabalho Remota do Windows</th><td>Incluído no Windows</td><td>Incluído no Windows</td><td>Windows Pro·Enterprise·Education</td><td>Requer VPN ou encaminhamento de portas</td><td>Conta do Windows</td><td>Nenhum (conexão direta)</td><td>Recurso nativo do Windows; ideal para uso na mesma rede</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratuito</td><td>Gratuito</td><td>Windows·Mac·Linux</td><td>Conecta sem configurar portas</td><td>Conta do Google</td><td>Conexão direta primeiro; se bloqueada, retransmissão do Google</td><td>Instalação simples; funciona no navegador</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratuito para uso não comercial</td><td>Assinatura paga</td><td>Windows·Mac·Linux</td><td>Conecta sem configurar portas</td><td>ID ou conta do TeamViewer</td><td>Conexão direta primeiro; se bloqueada, retransmissão própria do fornecedor</td><td>Amplos recursos de suporte remoto e gerenciamento para empresas</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Limitações atuais</h3>
 <p class="limits-lead">O daldalDesk ainda não foi lançado oficialmente (versão 0.9). As limitações atuais são as seguintes.</p>
 <ul class="limits">
-<li><b>Somente Windows</b><span>O computador acessado precisa ter Windows 10 (2004 ou posterior) ou 11 de 64 bits. O app para Mac está em testes, e o Linux não é compatível.</span></li>
+<li><b>Principalmente para Windows</b><span>Há suporte para Windows 10 (2004 ou posterior) e 11 de 64 bits. Os aplicativos para outros sistemas estão disponíveis apenas como prévia, e somente os que aparecem em <a href="#download">Download</a>.</span></li>
 <li><b>Sem app para celular ou tablet</b><span>Use o controle pela web no navegador. Os arquivos podem ser enviados nos dois sentidos; os copiados no computador remoto são baixados. O som só funciona no app instalado.</span></li>
 <li><b>Velocidade da conexão por retransmissão</b><span>Em redes onde a conexão direta é bloqueada, o tráfego passa por servidores de retransmissão públicos, gratuitos e com limite de velocidade, localizados no exterior. Nesse caso, a conexão pode ficar mais lenta e o desempenho não é garantido. O controle pela web sempre passa por essa retransmissão na primeira conexão e depois muda para conexão direta.</span></li>
 <li><b>Uma conexão por vez</b><span>Um computador aceita conexão de apenas um local por vez. Se alguém se conectar de outro local, a conexão anterior é encerrada.</span></li>
@@ -268,6 +269,7 @@
 <p>Com a configuração padrão, durante a conexão, o monitor do computador remoto é ocultado ou desligado, e as entradas do teclado e do mouse dele também são bloqueadas. Os gestos de deslizar com três ou mais dedos no touchpad (como alternar janelas ou mostrar a área de trabalho) podem não ser bloqueados. As entradas da tela sensível ao toque e da caneta também podem não ser bloqueadas. Ao desconectar, o computador é bloqueado.</p>
 <p>No entanto, nas versões até a 0.9.37, a área de trabalho pode ficar visível por alguns segundos quando você desbloqueia o computador remotamente. Veja <a href="manual.html#private">como evitar isso</a>.</p>
 <p>A partir da versão 0.9.38, esse tempo é menor, mas não deixou de existir: a tela ainda pode aparecer por um instante ao desbloquear o computador. No computador que verificamos, são cerca de 1 a 3 segundos.</p>
+<p>Se o computador remoto for um Mac ou um computador Linux com Wayland, não é possível ocultar a tela dele.</p>
 <p>Quando o computador remoto usa a <b>ferramenta de suporte</b>, a tela não é ocultada.</p>
 </details>
 <details name="faq">

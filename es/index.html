@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=es">Control web</a>
 </div>
 <div class="dl">
-<span class="tag later">Próximamente</span>
+<span class="tag">Versión preliminar</span>
 <h3>Mac</h3>
-<p>Estamos preparando daldalDesk para macOS. Mientras tanto, desde un Mac puede controlar un equipo Windows con el navegador.</p>
-<a class="btn btn-ghost" href="../app/?lang=es">Usar con el navegador</a>
+<p>Una persona no ha comprobado todo en un equipo real. Se abre en macOS 12.3 o posterior. macOS la bloquea una vez al abrirla por primera vez, así que lea antes la guía.</p>
+<a class="btn btn-ghost" href="mac.html">Ver la guía y descargar</a>
+<p class="ver"><a href="mac.html#unchecked">Lo que no se ha comprobado</a></p>
 </div>
 </div>
 <p class="fineprint">Si la primera vez que lo ejecuta aparece la ventana "Windows protegió su PC", pulse <b>Más información → Ejecutar de todas formas</b>. Para más detalles, consulte la <a href="guide.html#install">guía de uso</a>.</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">Servicio</th><th scope="col">Uso personal</th><th scope="col">Uso empresarial</th><th scope="col">Equipo al que se accede</th><th scope="col">Acceso desde fuera</th><th scope="col">Inicio de sesión</th><th scope="col">Servidor de retransmisión</th><th scope="col">Características</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 y 11<br/>(Mac próximamente)</td><td>Se conecta sin configurar puertos</td><td>Cuenta de Google o código</td><td>Primero conexión directa; si está bloqueada, retransmisión pública en el extranjero (consúltenos para una retransmisión dedicada en Corea)</td><td>Gratis entre sus propios equipos; bloqueo automático al terminar la sesión, ocultación de la pantalla remota y monitor virtual adaptado a la resolución del dispositivo que se conecta</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>Gratis</td><td>Gratis</td><td>Windows 10 y 11<br/>(otros: <a href="#download">versión preliminar</a>)</td><td>Se conecta sin configurar puertos</td><td>Cuenta de Google o código</td><td>Primero conexión directa; si está bloqueada, retransmisión pública en el extranjero (consúltenos para una retransmisión dedicada en Corea)</td><td>Gratis entre sus propios equipos; bloqueo automático al terminar la sesión, ocultación de la pantalla remota y monitor virtual adaptado a la resolución del dispositivo que se conecta</td></tr>
 <tr><th scope="row">Escritorio remoto de Windows</th><td>Incluido en Windows</td><td>Incluido en Windows</td><td>Windows Pro·Enterprise·Education</td><td>Requiere VPN o reenvío de puertos</td><td>Cuenta de Windows</td><td>Ninguno (conexión directa)</td><td>Función integrada de Windows; adecuada para usar en la misma red</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>Gratis</td><td>Gratis</td><td>Windows·Mac·Linux</td><td>Se conecta sin configurar puertos</td><td>Cuenta de Google</td><td>Primero conexión directa; si está bloqueada, retransmisión de Google</td><td>Fácil de instalar; se usa desde el navegador</td></tr>
 <tr><th scope="row">TeamViewer</th><td>Gratis para uso no comercial</td><td>Suscripción de pago</td><td>Windows·Mac·Linux</td><td>Se conecta sin configurar puertos</td><td>ID o cuenta de TeamViewer</td><td>Primero conexión directa; si está bloqueada, retransmisión propia del proveedor</td><td>Amplias funciones de soporte remoto y gestión para empresas</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">Limitaciones actuales</h3>
 <p class="limits-lead">daldalDesk aún no se ha lanzado oficialmente (versión 0.9). Sus limitaciones actuales son las siguientes.</p>
 <ul class="limits">
-<li><b>Solo Windows</b><span>El equipo al que se accede debe tener Windows 10 (2004 o posterior) u 11 de 64 bits. La app para Mac está en pruebas y Linux no es compatible.</span></li>
+<li><b>Principalmente para Windows</b><span>Se admiten Windows 10 (2004 o posterior) y 11 de 64 bits. Las aplicaciones para otros sistemas solo están disponibles como versión preliminar, y solo las que aparecen en <a href="#download">Descarga</a>.</span></li>
 <li><b>Sin app para teléfono o tableta</b><span>Use el control web desde el navegador. Los archivos se pueden enviar en ambos sentidos; los copiados en el equipo remoto se descargan. El sonido solo se admite en la app instalada.</span></li>
 <li><b>Velocidad de la conexión por retransmisión</b><span>En redes donde la conexión directa está bloqueada, el tráfico pasa por servidores de retransmisión públicos, gratuitos y con límite de velocidad, ubicados en el extranjero. En ese caso la conexión puede ser más lenta y no se garantiza el rendimiento. El control web siempre pasa por esta retransmisión al conectarse por primera vez y luego cambia a conexión directa.</span></li>
 <li><b>Una conexión a la vez</b><span>Un equipo solo admite conexión desde un lugar a la vez. Si alguien se conecta desde otro lugar, se desconecta la conexión anterior.</span></li>
@@ -268,6 +269,7 @@
 <p>Con la configuración predeterminada, mientras está conectado, el monitor del equipo remoto se oculta o se apaga, y también se bloquean las entradas de su teclado y ratón. Es posible que no se bloqueen los deslizamientos con tres o más dedos en el panel táctil (como cambiar de ventana o mostrar el escritorio). Tampoco es seguro que se bloqueen las entradas de la pantalla táctil y del lápiz. Al desconectarse, el equipo se bloquea.</p>
 <p>Sin embargo, en las versiones hasta la 0.9.37, el escritorio puede verse durante unos segundos al desbloquear el equipo de forma remota. Consulte <a href="manual.html#private">cómo evitarlo</a>.</p>
 <p>Desde la versión 0.9.38 este tiempo es más corto, pero no ha desaparecido: la pantalla aún puede verse un instante al desbloquear el equipo. En el equipo que comprobamos es de 1 a 3 segundos aproximadamente.</p>
+<p>Si el equipo remoto es un Mac o un equipo Linux con Wayland, no se puede ocultar su pantalla.</p>
 <p>Si el equipo remoto usa la <b>herramienta de asistencia</b>, la pantalla no se oculta.</p>
 </details>
 <details name="faq">

@@ -172,10 +172,11 @@
 <a class="btn btn-ghost" href="../app/?lang=zh-CN">网页控制</a>
 </div>
 <div class="dl">
-<span class="tag later">敬请期待</span>
+<span class="tag">预览版</span>
 <h3>Mac</h3>
-<p>我们正在准备适用于 macOS 的 daldalDesk。在此期间，Mac 用户可以通过浏览器控制 Windows 电脑。</p>
-<a class="btn btn-ghost" href="../app/?lang=zh-CN">在浏览器中使用</a>
+<p>此版本并未由人在真实电脑上全部确认。可在 macOS 12.3 及以上打开。首次打开时 macOS 会阻止一次，请先查看说明。</p>
+<a class="btn btn-ghost" href="mac.html">查看说明并下载</a>
+<p class="ver"><a href="mac.html#unchecked">尚未确认的内容</a></p>
 </div>
 </div>
 <p class="fineprint">首次运行时如果出现“Windows 已保护你的电脑”窗口，请点击<b>更多信息 → 仍要运行</b>。详情请参阅<a href="guide.html#install">使用指南</a>。</p>
@@ -191,7 +192,7 @@
 <table class="compare">
 <thead><tr><th scope="col">服务</th><th scope="col">个人使用</th><th scope="col">商业使用</th><th scope="col">被控端</th><th scope="col">从外部连接</th><th scope="col">登录</th><th scope="col">中继服务器</th><th scope="col">特点</th></tr></thead>
 <tbody>
-<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>免费</td><td>免费</td><td>Windows 10、11<br/>（Mac 版即将推出）</td><td>无需设置端口即可连接</td><td>Google 账号或代码</td><td>优先直接连接，受阻时使用海外公共中继（韩国国内专用中继请咨询）</td><td>自己的电脑之间免费使用，连接结束后自动锁定、隐藏远程屏幕、按控制端分辨率匹配的虚拟显示器</td></tr>
+<tr class="ours"><th scope="row"><b>daldalDesk</b></th><td>免费</td><td>免费</td><td>Windows 10、11<br/>（其他系统为<a href="#download">预览版</a>）</td><td>无需设置端口即可连接</td><td>Google 账号或代码</td><td>优先直接连接，受阻时使用海外公共中继（韩国国内专用中继请咨询）</td><td>自己的电脑之间免费使用，连接结束后自动锁定、隐藏远程屏幕、按控制端分辨率匹配的虚拟显示器</td></tr>
 <tr><th scope="row">Windows 远程桌面</th><td>Windows 自带</td><td>Windows 自带</td><td>Windows Pro·Enterprise·Education</td><td>需要 VPN 或端口转发</td><td>Windows 账户</td><td>无（直接连接）</td><td>Windows 内置功能，适合在同一网络中使用</td></tr>
 <tr><th scope="row">Chrome Remote Desktop</th><td>免费</td><td>免费</td><td>Windows·Mac·Linux</td><td>无需设置端口即可连接</td><td>Google 账号</td><td>优先直接连接，受阻时使用 Google 中继</td><td>安装简单，可在浏览器中使用</td></tr>
 <tr><th scope="row">TeamViewer</th><td>非商业用途免费</td><td>付费订阅</td><td>Windows·Mac·Linux</td><td>无需设置端口即可连接</td><td>TeamViewer ID 或账号</td><td>优先直接连接，受阻时使用自有中继</td><td>企业远程支持与管理功能丰富</td></tr>
@@ -228,7 +229,7 @@
 <h3 class="limits-title">当前限制</h3>
 <p class="limits-lead">daldalDesk 尚未正式发布（0.9 版）。目前的限制如下。</p>
 <ul class="limits">
-<li><b>仅限 Windows</b><span>被控端仅支持 64 位 Windows 10（2004 或更高版本）和 11。Mac 应用正在测试中，不支持 Linux。</span></li>
+<li><b>以 Windows 为主</b><span>基本支持的是 64 位 Windows 10（2004 及以上）和 11。其他操作系统的应用仅限<a href="#download">下载</a>中列出的，并以预览版提供。</span></li>
 <li><b>无手机和平板应用</b><span>请使用浏览器中的网页控制。文件也可双向传输，在远程电脑上复制的文件以下载方式获取。声音仅在安装版应用中支持。</span></li>
 <li><b>中继连接的速度</b><span>在无法直接连接的网络中，会经过免费运营且有限速的海外公共中继服务器。此时速度可能变慢，且不保证性能。网页控制在首次连接时总是先经过此中继，然后再切换为直接连接。</span></li>
 <li><b>同一时间仅限一处</b><span>一台电脑同一时间只能接受来自一处的连接。从其他地方连接时，先前的连接将被断开。</span></li>
@@ -268,6 +269,7 @@
 <p>在默认设置下，连接期间远程电脑的显示器会被遮盖或关闭，其键盘和鼠标输入也会被阻止。可能无法阻止在触摸板上用三根或更多手指滑动的操作（如切换窗口、显示桌面等）。触摸屏和触控笔的输入也可能无法阻止。断开连接后，电脑会自动锁定。</p>
 <p>但在 0.9.37 及更早版本中，远程解锁时桌面可能会显示几秒钟。请查看<a href="manual.html#private">避免方法</a>。</p>
 <p>从 0.9.38 起，这段时间已缩短但并未完全消除，解锁的瞬间屏幕仍可能短暂可见。在我们检查的电脑上约为 1~3 秒。</p>
+<p>如果远程电脑是 Mac，或是使用 Wayland 的 Linux，则无法遮挡其屏幕。</p>
 <p>远程电脑使用<b>协助工具</b>时，不会遮盖屏幕。</p>
 </details>
 <details name="faq">
