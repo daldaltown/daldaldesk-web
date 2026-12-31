@@ -31,8 +31,10 @@
 <h1>Préversion pour Mac</h1>
 <p class="note"><b>Ceci est une préversion.</b> Elle a réussi les vérifications automatiques, mais tout n'a pas été vérifié par une personne sur un ordinateur réel. Pour un ordinateur auquel vous devez absolument accéder, gardez aussi un autre moyen de connexion.</p>
 <p>S'ouvre sur macOS 12.3 ou version ultérieure. Les Mac avec puce Apple et Intel utilisent le même fichier.</p>
+<p>Pour voir ce Mac depuis un autre ordinateur, activez deux autorisations : <b>Enregistrement de l'écran</b> et <b>Accessibilité</b>. Si vous ne faites que voir d'autres ordinateurs depuis ce Mac, vous n'en avez pas besoin.</p>
+<h2 id="download">1. Télécharger</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Télécharger pour Mac (0.9.39)</a></p>
-<h2 id="install">Installer et ouvrir pour la première fois</h2>
+<h2 id="install">2. Installer et ouvrir pour la première fois</h2>
 <ol>
 <li>Ouvrez le fichier téléchargé et double-cliquez sur <b>daldalDesk</b>. Si macOS le bloque, fermez l'avertissement sans placer l'application dans la corbeille.</li>
 <li>Tout en bas de <b>Réglages Système → Confidentialité et sécurité</b>, cliquez sur <b>[Ouvrir quand même]</b> à côté du message indiquant que daldalDesk a été bloqué. Dans la fenêtre qui redemande confirmation, choisissez encore une fois d'ouvrir l'application, puis saisissez le mot de passe du Mac. Si le bouton n'apparaît pas, essayez d'ouvrir l'application encore une fois.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Le nom des boutons peut varier légèrement selon la version de macOS. Sur macOS 12, allez dans <b>Préférences Système → Sécurité et confidentialité → Général</b>.</p>
 <p class="note">Cet avertissement apparaît parce que l'application n'a pas été vérifiée (notarisée) par Apple. Ne l'ouvrez que si vous avez téléchargé le fichier depuis ce site. Si macOS indique que le fichier est endommagé ou contient un logiciel malveillant, ne l'ouvrez pas : supprimez-le et téléchargez-le de nouveau.</p>
-<h2 id="permissions">Pour voir ce Mac depuis un autre ordinateur</h2>
-<p>Dans daldalDesk, ouvrez <b>Ordinateur actuel</b> et activez <b>Enregistrement de l'écran</b> et <b>Accessibilité</b>. Ce n'est pas nécessaire si vous ne faites que voir d'autres ordinateurs depuis ce Mac.</p>
+<h2 id="permissions">3. Activer les autorisations</h2>
+<ol>
+<li>Dans <b>Autorisations</b>, sous <b>Ordinateur actuel</b> dans la fenêtre de daldalDesk, cliquez sur <b>[Ouvrir les réglages]</b> pour <b>Enregistrement de l'écran</b> et activez daldalDesk dans la liste des Réglages Système. Cette autorisation montre l'écran de cet ordinateur à l'ordinateur connecté.</li>
+<li>Activez ensuite <b>Accessibilité</b> de la même façon. Cette autorisation permet à l'ordinateur connecté d'utiliser sa souris et son clavier ici. Une fois activée, daldalDesk affiche <b>Autorisé</b> en quelques secondes.</li>
+</ol>
+<p>Si daldalDesk n'affiche pas <b>Autorisé</b> alors que l'autorisation est activée dans les Réglages Système, cliquez sur <b>[Ouvrir les réglages]</b>, puis sur <b>[Réinitialiser et autoriser de nouveau]</b>, qui apparaît en dessous, et activez-la de nouveau. Cela arrive lorsqu'il reste une autorisation d'une version antérieure. Le bouton ne peut pas être utilisé pendant une connexion à distance : cliquez dessus devant ce Mac.</p>
+<p>macOS demande l'autorisation pour <b>Réseau local</b> (se connecter directement aux ordinateurs du même réseau et les allumer), <b>Fichiers et dossiers</b> (échanger des fichiers des dossiers Bureau, Documents et Téléchargements) et <b>Automatisation</b> (redémarrer ou éteindre cet ordinateur depuis un autre) à la première utilisation de chacune. Autorisez-les à ce moment-là.</p>
 <p>À partir de macOS 15, le système peut demander si l'application peut rechercher des appareils sur le réseau local et si vous continuez d'autoriser l'enregistrement de l'écran. Autorisez les deux pour que la connexion fonctionne bien.</p>
+<h2 id="login">4. Se connecter avec un compte Google</h2>
+<p>Dans la fenêtre de daldalDesk, cliquez sur <b>Se connecter avec Google</b> et choisissez votre compte dans le navigateur. Connectez-vous avec le même compte sur l'autre ordinateur : chacun apparaît alors dans la liste <b>Mes ordinateurs</b> de l'autre.</p>
+<h2 id="check">5. Vérifier que la connexion fonctionne</h2>
+<p>Sur un autre ordinateur, cliquez sur cet ordinateur dans la liste <b>Mes ordinateurs</b> pour vous connecter. Si vous voyez l'écran et que la souris et le clavier fonctionnent, la configuration est terminée. Sinon, consultez <a href="manual.html#trouble">7. Dépannage</a>.</p>
+<p>Plus de détails et le dépannage se trouvent dans le <a href="manual.html#install-mac">Manuel d'utilisation</a>.</p>
 <h2 id="limits">Bon à savoir</h2>
 <ul>
 <li>L'écran du Mac ne peut pas être masqué pendant la connexion. Les personnes devant le Mac peuvent le voir.</li>

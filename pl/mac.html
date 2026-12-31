@@ -31,8 +31,10 @@
 <h1>Wersja zapoznawcza dla Mac</h1>
 <p class="note"><b>To jest wersja zapoznawcza.</b> Przeszła automatyczne testy, ale nie wszystko sprawdził człowiek na prawdziwym komputerze. W przypadku komputera, z którym połączenie jest niezbędne, zachowaj też inny sposób łączenia.</p>
 <p>Działa w systemie macOS 12.3 lub nowszym. Komputery Mac z układem Apple i z procesorem Intel używają tego samego pliku.</p>
+<p>Aby widzieć ten komputer Mac z innego komputera, włącz dwa uprawnienia: <b>Nagrywanie ekranu</b> i <b>Dostępność</b>. Jeśli z tego komputera Mac tylko oglądasz inne komputery, nie są potrzebne.</p>
+<h2 id="download">1. Pobieranie</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Pobierz dla Mac (0.9.39)</a></p>
-<h2 id="install">Instalacja i pierwsze otwarcie</h2>
+<h2 id="install">2. Instalacja i pierwsze otwarcie</h2>
 <ol>
 <li>Otwórz pobrany plik i kliknij dwukrotnie <b>daldalDesk</b>. Jeśli macOS zablokuje aplikację, zamknij ostrzeżenie bez przenoszenia jej do Kosza.</li>
 <li>Na samym dole <b>Ustawienia systemowe → Prywatność i ochrona</b> kliknij <b>[Otwórz mimo to]</b> obok komunikatu o zablokowaniu daldalDesk. W oknie z ponownym pytaniem jeszcze raz wybierz otwarcie i wpisz hasło do komputera Mac. Jeśli nie ma tego przycisku, spróbuj otworzyć aplikację jeszcze raz.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Nazwy przycisków mogą się nieco różnić w zależności od wersji systemu macOS. W systemie macOS 12 przejdź do <b>Preferencje systemowe → Ochrona i prywatność → Ogólne</b>.</p>
 <p class="note">To ostrzeżenie pojawia się, ponieważ aplikacja nie została sprawdzona (poświadczona) przez Apple. Otwórz ją tylko wtedy, gdy plik pochodzi z tej strony. Jeśli pojawi się komunikat, że plik jest uszkodzony lub zawiera złośliwe oprogramowanie, nie otwieraj go: usuń go i pobierz ponownie.</p>
-<h2 id="permissions">Aby widzieć ten komputer Mac z innego komputera</h2>
-<p>W daldalDesk otwórz <b>Ten komputer</b> i włącz <b>Nagrywanie ekranu</b> oraz <b>Dostępność</b>. Nie jest to potrzebne, jeśli z tego komputera Mac tylko oglądasz inne komputery.</p>
+<h2 id="permissions">3. Włączanie uprawnień</h2>
+<ol>
+<li>W oknie daldalDesk, w sekcji <b>Uprawnienia</b> w obszarze <b>Ten komputer</b>, kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Nagrywanie ekranu</b> i włącz daldalDesk na liście w Ustawieniach systemowych. To uprawnienie pokazuje ekran tego komputera połączonemu komputerowi.</li>
+<li>Następnie w ten sam sposób włącz <b>Dostępność</b>. To uprawnienie pozwala połączonemu komputerowi sterować tym komputerem za pomocą własnej myszy i klawiatury. Po włączeniu daldalDesk w ciągu kilku sekund pokaże <b>Zezwolono</b>.</li>
+</ol>
+<p>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac.</p>
+<p>O uprawnienia <b>Sieć lokalna</b> (bezpośrednie łączenie z komputerami w tej samej sieci i ich włączanie), <b>Pliki i foldery</b> (wymiana plików z folderów Biurko, Dokumenty i Pobrane) oraz <b>Automatyzacja</b> (ponowne uruchamianie lub wyłączanie tego komputera z innego) macOS pyta przy pierwszym użyciu każdego z nich. Wtedy na nie zezwól.</p>
 <p>Od systemu macOS 15 może pojawić się pytanie, czy aplikacja może wyszukiwać urządzenia w sieci lokalnej i czy nadal zezwalać na nagrywanie ekranu. Zezwól, aby połączenie działało dobrze.</p>
+<h2 id="login">4. Logowanie na konto Google</h2>
+<p>W oknie daldalDesk kliknij <b>Zaloguj się przez Google</b> i wybierz konto w przeglądarce. Zaloguj się na to samo konto także na drugim komputerze, a każdy z nich pojawi się na liście <b>Moje komputery</b> drugiego.</p>
+<h2 id="check">5. Sprawdzenie, czy połączenie działa</h2>
+<p>Na innym komputerze kliknij ten komputer na liście <b>Moje komputery</b>, aby się połączyć. Jeśli widać ekran, a mysz i klawiatura działają, konfiguracja jest zakończona. Jeśli nie, zobacz <a href="manual.html#trouble">7. Rozwiązywanie problemów</a>.</p>
+<p>Szczegółowy opis i rozwiązywanie problemów znajdziesz w dokumencie <a href="manual.html#install-mac">Instrukcja obsługi</a>.</p>
 <h2 id="limits">Warto wiedzieć</h2>
 <ul>
 <li>Podczas połączenia nie można ukryć ekranu komputera Mac. Widzą go osoby znajdujące się przed nim.</li>

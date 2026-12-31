@@ -31,12 +31,19 @@
 <h1>Preview voor Linux</h1>
 <p class="note"><b>Dit is een preview.</b> Deze is door de automatische controles op virtuele computers gekomen, maar is niet door een mens op een echte computer gecontroleerd. Houd voor een computer die u altijd moet kunnen bereiken ook een andere manier van verbinden achter de hand.</p>
 <p>Voor Ubuntu 24.04 of nieuwer op 64-bits Intel- of AMD-computers. Ubuntu 22.04, Debian 12, Fedora en ARM-computers worden niet ondersteund.</p>
+<p>Op Xorg en GNOME Wayland hoeft u geen machtigingen in te schakelen, en op KDE Wayland klikt u de eerste keer één keer op <b>[Toestaan]</b>. Als u vanaf deze computer alleen andere computers bekijkt, is ook dat niet nodig.</p>
+<h2 id="download">1. Downloaden</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Downloaden voor Linux (0.9.39)</a></p>
-<h2 id="install">Installeren</h2>
+<h2 id="install">2. Installeren</h2>
 <p>Dubbelklik op het gedownloade bestand om het te installeren en open <b>daldalDesk</b> vanuit de lijst met apps. Lukt het installeren niet, open dan een terminal in de map met het bestand en voer de onderstaande opdracht uit.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Deze computer vanaf een andere computer bekijken</h2>
-<p>Wat mogelijk is, hangt af van het weergavesysteem dat bij het aanmelden is gekozen. Als het tandwiel op het aanmeldscherm <b>Ubuntu on Xorg</b> biedt, raden we dat aan.</p>
+<h2 id="display">3. Machtigingen inschakelen</h2>
+<ol>
+<li>Welk weergavesysteem u gebruikt, ziet u door in een terminal <code>echo $XDG_SESSION_TYPE</code> uit te voeren. <code>x11</code> betekent Xorg en <code>wayland</code> betekent Wayland.</li>
+<li>Op Xorg en GNOME Wayland hoeft niets te worden toegestaan. Klik op KDE Wayland op <b>[Toestaan]</b> onder <b>Huidige computer</b> in het venster van daldalDesk. Opent het bureaublad een venster met een vraag, sta dan het delen en bedienen van het scherm toe. Meestal hoeft dit maar één keer.</li>
+<li>Wat mogelijk is, hangt af van het weergavesysteem dat bij het aanmelden is gekozen. Als het tandwiel op het aanmeldscherm <b>Ubuntu on Xorg</b> biedt, raden we dat aan.</li>
+</ol>
+<p>Om naar Xorg over te stappen meldt u zich af, kiest u uw naam op het aanmeldscherm, kiest u <b>Ubuntu on Xorg</b> via het tandwiel in de hoek van het scherm en meldt u zich aan. Sommige Ubuntu-versies hebben deze optie niet. Staat <b>Ubuntu on Wayland</b> in de lijst, dan is <b>Ubuntu</b> Xorg. Kies die optie.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Wat mogelijk is</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (experimenteel)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Aanmelden met een Google-account</h2>
+<p>Klik in het venster van daldalDesk op <b>Aanmelden met Google</b> en kies uw account in de browser. Meld u op de andere computer met hetzelfde account aan; elk van beide verschijnt dan in de lijst <b>Mijn computers</b> van de ander.</p>
+<h2 id="check">5. Controleren of verbinden lukt</h2>
+<p>Klik op een andere computer in de lijst <b>Mijn computers</b> op deze computer om te verbinden. Ziet u het scherm en werken muis en toetsenbord, dan is de installatie klaar. Zo niet, zie dan <a href="manual.html#trouble">7. Problemen oplossen</a>.</p>
+<p>Meer uitleg en het oplossen van problemen vindt u in de <a href="manual.html#install-linux">Gebruikershandleiding</a>.</p>
 <h2 id="limits">Goed om te weten</h2>
 <ul>
 <li>Nadat de computer opnieuw is opgestart, kunt u pas verbinden als iemand zich heeft aangemeld. Bij automatisch aanmelden is het bureaublad enkele seconden zichtbaar voordat het wordt vergrendeld.</li>

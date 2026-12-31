@@ -31,8 +31,10 @@
 <h1>Mac-Vorschau</h1>
 <p class="note"><b>Dies ist eine Vorschau.</b> Sie hat die automatischen Prüfungen bestanden, aber nicht alles wurde von einem Menschen auf einem echten Computer geprüft. Behalten Sie für Computer, die Sie unbedingt erreichen müssen, auch einen anderen Verbindungsweg.</p>
 <p>Läuft ab macOS 12.3. Macs mit Apple-Chip und mit Intel verwenden dieselbe Datei.</p>
+<p>Damit ein anderer Computer diesen Mac sehen kann, schalten Sie zwei Berechtigungen ein: <b>Bildschirmaufnahme</b> und <b>Bedienungshilfen</b>. Wenn Sie von diesem Mac aus nur andere Computer ansehen, brauchen Sie sie nicht.</p>
+<h2 id="download">1. Herunterladen</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Für Mac herunterladen (0.9.39)</a></p>
-<h2 id="install">Installieren und zum ersten Mal öffnen</h2>
+<h2 id="install">2. Installieren und zum ersten Mal öffnen</h2>
 <ol>
 <li>Öffnen Sie die heruntergeladene Datei und doppelklicken Sie auf <b>daldalDesk</b>. Wenn macOS die App blockiert, schließen Sie die Warnung, ohne die App in den Papierkorb zu legen.</li>
 <li>Klicken Sie ganz unten in <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b> neben dem Hinweis, dass daldalDesk blockiert wurde, auf <b>[Dennoch öffnen]</b>. Wählen Sie im Fenster, das noch einmal nachfragt, erneut das Öffnen und geben Sie das Passwort des Mac ein. Fehlt die Taste, öffnen Sie die App noch einmal.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Die Namen der Tasten können je nach macOS-Version leicht abweichen. Unter macOS 12 finden Sie dies in <b>Systemeinstellungen → Sicherheit → Allgemein</b>.</p>
 <p class="note">Diese Warnung erscheint, weil die App nicht von Apple geprüft (notarisiert) wurde. Öffnen Sie sie nur, wenn Sie die Datei von dieser Website geladen haben. Meldet macOS, dass die Datei beschädigt ist oder Schadsoftware enthält, öffnen Sie sie nicht, sondern löschen Sie sie und laden Sie sie erneut herunter.</p>
-<h2 id="permissions">Diesen Mac von einem anderen Computer aus sehen</h2>
-<p>Öffnen Sie in daldalDesk <b>Aktueller Computer</b> und schalten Sie <b>Bildschirmaufnahme</b> und <b>Bedienungshilfen</b> ein. Das ist nicht nötig, wenn Sie von diesem Mac aus nur andere Computer ansehen.</p>
+<h2 id="permissions">3. Berechtigungen einschalten</h2>
+<ol>
+<li>Klicken Sie im daldalDesk-Fenster unter <b>Aktueller Computer</b> im Bereich <b>Berechtigungen</b> bei <b>Bildschirmaufnahme</b> auf <b>[Einstellungen öffnen]</b> und schalten Sie daldalDesk in der Liste in den Systemeinstellungen ein. Diese Berechtigung zeigt dem verbundenen Computer den Bildschirm dieses Computers.</li>
+<li>Schalten Sie danach <b>Bedienungshilfen</b> auf dieselbe Weise ein. Diese Berechtigung lässt den verbundenen Computer diesen Computer mit Maus und Tastatur bedienen. Nach dem Einschalten zeigt daldalDesk innerhalb weniger Sekunden <b>Zugelassen</b> an.</li>
+</ol>
+<p>Wenn daldalDesk nicht <b>Zugelassen</b> anzeigt, obwohl die Berechtigung in den Systemeinstellungen eingeschaltet ist, klicken Sie auf <b>[Einstellungen öffnen]</b>, dann auf <b>[Zurücksetzen und neu erlauben]</b>, das darunter erscheint, und schalten Sie sie erneut ein. Das passiert, wenn eine Berechtigung aus einer früheren Version übrig ist. Während einer Fernverbindung lässt sich die Taste nicht verwenden, klicken Sie also direkt an diesem Mac.</p>
+<p>Nach <b>Lokales Netzwerk</b> (direkte Verbindung zu Computern im selben Netzwerk und deren Einschalten), <b>Dateien und Ordner</b> (Austausch von Dateien in den Ordnern Schreibtisch, Dokumente und Downloads) und <b>Automation</b> (Neustart oder Ausschalten dieses Computers von einem anderen aus) fragt macOS bei der ersten Verwendung. Erlauben Sie es dann.</p>
 <p>Ab macOS 15 kann gefragt werden, ob die App Geräte im lokalen Netzwerk suchen darf und ob Sie die Bildschirmaufnahme weiterhin erlauben. Erlauben Sie beides, damit die Verbindung gut funktioniert.</p>
+<h2 id="login">4. Mit dem Google-Konto anmelden</h2>
+<p>Klicken Sie im daldalDesk-Fenster auf <b>Mit Google anmelden</b> und wählen Sie im Browser Ihr Konto. Melden Sie sich auch auf dem anderen Computer mit demselben Konto an, dann erscheinen beide gegenseitig in der Liste <b>Meine Computer</b>.</p>
+<h2 id="check">5. Prüfen, ob die Verbindung klappt</h2>
+<p>Klicken Sie auf einem anderen Computer in der Liste <b>Meine Computer</b> auf diesen Computer, um sich zu verbinden. Wenn Sie den Bildschirm sehen und Maus und Tastatur funktionieren, ist die Einrichtung abgeschlossen. Andernfalls lesen Sie <a href="manual.html#trouble">7. Fehlerbehebung</a>.</p>
+<p>Weitere Einzelheiten und die Fehlerbehebung finden Sie im <a href="manual.html#install-mac">Benutzerhandbuch</a>.</p>
 <h2 id="limits">Gut zu wissen</h2>
 <ul>
 <li>Der Bildschirm des Mac kann während der Verbindung nicht ausgeblendet werden. Personen vor dem Mac können ihn sehen.</li>

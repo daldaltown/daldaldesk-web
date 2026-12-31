@@ -31,12 +31,19 @@
 <h1>Linux 미리보기</h1>
 <p class="note"><b>미리보기입니다.</b> 가상 컴퓨터의 자동 점검은 통과했지만, 사람이 실제 컴퓨터에서 확인한 버전이 아닙니다. 꼭 연결되어야 하는 컴퓨터에는 다른 연결 방법도 남겨 두십시오.</p>
 <p>Ubuntu 24.04 이상, 64비트 Intel·AMD 컴퓨터에서 쓸 수 있습니다. Ubuntu 22.04, Debian 12, Fedora, ARM 컴퓨터는 지원하지 않습니다.</p>
+<p>Xorg와 GNOME Wayland에서는 켤 권한이 없고, KDE Wayland에서는 처음 한 번 <b>[허용하기]</b>를 누릅니다. 이 컴퓨터에서 다른 컴퓨터를 보기만 한다면 그것도 필요 없습니다.</p>
+<h2 id="download">1. 받기</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Linux용 파일 받기 (0.9.39)</a></p>
-<h2 id="install">설치하기</h2>
+<h2 id="install">2. 설치하기</h2>
 <p>받은 파일을 두 번 클릭해 설치하고 앱 목록에서 <b>달달데스크</b>를 엽니다. 설치되지 않으면 파일이 있는 폴더에서 터미널을 열고 아래 명령을 실행하십시오.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">다른 컴퓨터에서 이 컴퓨터를 보려면</h2>
-<p>로그인할 때 고르는 화면 방식에 따라 할 수 있는 일이 다릅니다. 로그인 화면의 톱니바퀴에 <b>Ubuntu on Xorg</b>가 있으면 그것을 권합니다.</p>
+<h2 id="display">3. 권한 켜기</h2>
+<ol>
+<li>지금 쓰는 화면 방식은 터미널에서 <code>echo $XDG_SESSION_TYPE</code>을 실행하면 나옵니다. <code>x11</code>이면 Xorg, <code>wayland</code>이면 Wayland입니다.</li>
+<li>Xorg와 GNOME Wayland에서는 따로 허용할 것이 없습니다. KDE Wayland에서는 달달데스크 창의 <b>현재 컴퓨터</b>에서 <b>[허용하기]</b>를 누릅니다. 데스크톱이 묻는 창을 열면 화면 공유와 조작을 허용합니다. 보통 한 번만 하면 됩니다.</li>
+<li>로그인할 때 고르는 화면 방식에 따라 할 수 있는 일이 다릅니다. 로그인 화면의 톱니바퀴에 <b>Ubuntu on Xorg</b>가 있으면 그것을 권합니다.</li>
+</ol>
+<p>Xorg로 바꾸려면 로그아웃한 뒤 로그인 화면에서 이름을 고르고, 화면 구석의 톱니바퀴에서 <b>Ubuntu on Xorg</b>를 골라 로그인합니다. 이 항목이 없는 Ubuntu도 있습니다. 목록에 <b>Ubuntu on Wayland</b>가 있으면 <b>Ubuntu</b>가 Xorg이므로 그것을 고르면 됩니다.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">할 수 있는 일</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland(시험 중)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Google 계정으로 로그인</h2>
+<p>달달데스크 창에서 <b>Google 로그인</b>을 누르고 브라우저에서 계정을 고릅니다. 연결할 다른 컴퓨터에도 같은 계정으로 로그인하면 서로의 <b>내 컴퓨터</b> 목록에 나타납니다.</p>
+<h2 id="check">5. 연결되는지 확인</h2>
+<p>다른 컴퓨터의 <b>내 컴퓨터</b> 목록에서 현재 컴퓨터를 눌러 연결해 봅니다. 화면이 보이고 마우스와 키보드가 움직이면 설정이 끝난 것입니다. 안 되면 <a href="manual.html#trouble">7. 문제 해결</a>을 보십시오.</p>
+<p>자세한 설명과 문제 해결은 <a href="manual.html#install-linux">사용자 매뉴얼</a>에 있습니다.</p>
 <h2 id="limits">알아 둘 것</h2>
 <ul>
 <li>컴퓨터를 다시 시작하면 누군가 로그인한 뒤부터 연결할 수 있습니다. 자동 로그인을 켰다면 켜진 뒤 몇 초 동안 바탕 화면이 보였다가 잠깁니다.</li>

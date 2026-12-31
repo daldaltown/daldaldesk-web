@@ -31,8 +31,10 @@
 <h1>Mac önizlemesi</h1>
 <p class="note"><b>Bu bir önizlemedir.</b> Otomatik denetimlerden geçti, ancak her şey bir insan tarafından gerçek bir bilgisayarda denetlenmedi. Mutlaka erişmeniz gereken bilgisayarlar için başka bir bağlantı yolu da bulundurun.</p>
 <p>macOS 12.3 veya üzerinde açılır. Apple çipli ve Intel Mac bilgisayarlar aynı dosyayı kullanır.</p>
+<p>Bu Mac’i başka bir bilgisayardan görmek için iki izni açın: <b>Ekran Kaydı</b> ve <b>Erişilebilirlik</b>. Bu Mac’ten yalnızca başka bilgisayarları görüntüleyecekseniz bunlara gerek yoktur.</p>
+<h2 id="download">1. İndirme</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Mac için indir (0.9.39)</a></p>
-<h2 id="install">Yükleme ve ilk açılış</h2>
+<h2 id="install">2. Yükleme ve ilk açılış</h2>
 <ol>
 <li>İndirilen dosyayı açın ve <b>daldalDesk</b> simgesini çift tıklayın. macOS engellerse uygulamayı Çöp Sepeti’ne taşımadan uyarıyı kapatın.</li>
 <li><b>Sistem Ayarları → Gizlilik ve Güvenlik</b> bölümünün en altında, daldalDesk uygulamasının engellendiğini belirten iletinin yanındaki <b>[Yine de Aç]</b> düğmesine basın. Yeniden soran pencerede bir kez daha açmayı seçin ve Mac parolasını girin. Düğme yoksa uygulamayı bir kez daha açmayı deneyin.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Düğme adları macOS sürümüne göre biraz farklı olabilir. macOS 12’de <b>Sistem Tercihleri → Güvenlik ve Gizlilik → Genel</b> bölümüne gidin.</p>
 <p class="note">Bu uyarı, uygulama Apple tarafından denetlenmediği (onaylanmadığı) için görünür. Yalnızca dosyayı bu web sitesinden indirdiyseniz açın. Dosyanın hasarlı olduğu veya kötü amaçlı yazılım içerdiği belirtilirse açmayın; silip yeniden indirin.</p>
-<h2 id="permissions">Bu Mac’i başka bir bilgisayardan görmek için</h2>
-<p>daldalDesk’te <b>Geçerli bilgisayar</b> bölümünü açın, <b>Ekran Kaydı</b> ve <b>Erişilebilirlik</b> izinlerini etkinleştirin. Bu Mac’ten yalnızca başka bilgisayarları görüntülüyorsanız gerekmez.</p>
+<h2 id="permissions">3. İzinleri açma</h2>
+<ol>
+<li>daldalDesk penceresinde <b>Geçerli bilgisayar</b> altındaki <b>İzinler</b> bölümünde <b>Ekran Kaydı</b> için <b>[Ayarları aç]</b> düğmesine basın ve Sistem Ayarları’ndaki listede daldalDesk’i açın. Bu izin, bu bilgisayarın ekranını bağlanan bilgisayara gösterir.</li>
+<li>Ardından <b>Erişilebilirlik</b> iznini de aynı şekilde açın. Bu izin, bağlanan bilgisayarın kendi faresi ve klavyesiyle bu bilgisayarı kullanmasını sağlar. Açıldıktan sonra daldalDesk birkaç saniye içinde <b>İzin verildi</b> gösterir.</li>
+</ol>
+<p>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın.</p>
+<p>macOS, <b>Yerel Ağ</b> (aynı ağdaki bilgisayarlara doğrudan bağlanma ve onları açma), <b>Dosyalar ve Klasörler</b> (Masaüstü, Belgeler ve İndirilenler klasörlerindeki dosyaları alıp verme) ve <b>Otomasyon</b> (bu bilgisayarı başka bir bilgisayardan yeniden başlatma veya kapatma) izinlerini ilk kullanımda sorar. O sırada izin verin.</p>
 <p>macOS 15’ten itibaren sistem, uygulamanın yerel ağdaki aygıtları bulmasına ve ekran kaydına izin vermeyi sürdürmek isteyip istemediğinizi sorabilir. Bağlantının iyi çalışması için izin verin.</p>
+<h2 id="login">4. Google hesabıyla oturum açma</h2>
+<p>daldalDesk penceresinde <b>Google ile oturum aç</b> düğmesine basın ve tarayıcıda hesabınızı seçin. Diğer bilgisayarda da aynı hesapla oturum açın; her biri diğerinin <b>Bilgisayarlarım</b> listesinde görünür.</p>
+<h2 id="check">5. Bağlantının çalıştığını denetleme</h2>
+<p>Başka bir bilgisayarda <b>Bilgisayarlarım</b> listesinde bu bilgisayara basarak bağlanın. Ekranı görüyorsanız ve fare ile klavye çalışıyorsa kurulum tamamdır. Olmuyorsa <a href="manual.html#trouble">7. Sorun giderme</a> bölümüne bakın.</p>
+<p>Ayrıntılı açıklama ve sorun giderme <a href="manual.html#install-mac">Kullanım kılavuzu</a> içindedir.</p>
 <h2 id="limits">Bilmeniz gerekenler</h2>
 <ul>
 <li>Bağlantı sırasında Mac’in ekranı gizlenemez. Mac’in önündeki kişiler ekranı görebilir.</li>

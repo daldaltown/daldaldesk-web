@@ -47,10 +47,25 @@
 <ul>
 <li>daldalDesk'i hem <b>bağlantıyı alacak bilgisayara</b> hem de <b>bağlanacak bilgisayara</b> kurun. Bir kez kurduğunuzda bilgisayar iki rolü de üstlenir.</li>
 <li>Kurulumdan sonra daldalDesk bir Windows hizmeti olarak kaydedilir ve açılışta otomatik çalışır. Bilgisayar açık olduğu sürece oturum açmadan önceki ekranda bile bağlantı kabul edebilir.</li>
+<li>Mac ve Linux’ta bilgisayar ancak birisi oturum açtıktan sonra bağlantı kabul edebilir.</li>
 <li>Aynı Google hesabıyla oturum açmış bilgisayarlar birbirine otomatik olarak kaydedilir. Ayrı bir sunucu veya yönlendirici ayarı gerekmez.</li>
 <li>İki bilgisayar mümkünse doğrudan bağlanır, engellenen ağlarda ise otomatik olarak şifreli aktarmaya geçer. Aktarma, yurt dışındaki genel sunuculardan geçtiği için doğrudan bağlantıdan yavaş olabilir. Ekran ve girişler baştan sona şifrelenir.</li>
 </ul>
 <h3 id="install">Kurulum</h3>
+<p class="note">Bu bilgisayardan yalnızca başka bilgisayarları görüntüleyecekseniz hiçbir izni açmanız gerekmez. Mac’teki <b>Ekran Kaydı</b> ve <b>Erişilebilirlik</b> ile Linux’taki izin, yalnızca başka bir bilgisayarın bu bilgisayarı görmesi ve denetlemesi için gereklidir.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">İşletim sistemi</th><th scope="col">Açılması gerekenler</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Yok. Yükleme sırasında yönetici onay penceresinde bir kez onaylarsınız.</td></tr>
+<tr><th scope="row">Mac</th><td>İki izin: <b>Ekran Kaydı</b> ve <b>Erişilebilirlik</b>. <b>Yerel Ağ</b>, <b>Dosyalar ve Klasörler</b> ve <b>Otomasyon</b> için macOS sorduğunda izin verin.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Yok.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (deneniyor)</th><td>Bir izin. İlk seferde daldalDesk penceresinde bir kez <b>[İzin ver]</b> düğmesine basın.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="daldalDesk kurulum programının ilk ekranı" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Kurulum programı. Kur → Son'a tıklamanız yeterlidir.</figcaption></figure>
 <ol>
 <li><a href="./#download">Kurulum dosyasını</a> (<code>daldalDesk-Setup.exe</code>) çalıştırın ve yönetici izni isteyen pencerede <b>Evet</b>'e tıklayın.</li>
@@ -58,6 +73,38 @@
 <li><b>Kur → Son</b>'a tıkladığınızda daldalDesk penceresi açılır.</li>
 </ol>
 <p>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</p>
+<p>Windows’ta açılması gereken bir izin yoktur. Aşağıdaki <a href="#login">Google hesabıyla oturum açma</a> bölümüne geçin.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Mac uygulaması bir önizlemedir. Nereden indirileceği ve henüz denetlenmeyenler <a href="mac.html">Mac önizlemesi</a> sayfasındadır.</p>
+<ol>
+<li>İndirilen dosyayı açın ve <b>daldalDesk</b> simgesini çift tıklayın. macOS engellerse uygulamayı Çöp Sepeti’ne taşımadan uyarıyı kapatın.</li>
+<li><b>Sistem Ayarları → Gizlilik ve Güvenlik</b> bölümünün en altında, daldalDesk uygulamasının engellendiğini belirten iletinin yanındaki <b>[Yine de Aç]</b> düğmesine basın. Yeniden soran pencerede bir kez daha açmayı seçin ve Mac parolasını girin. Düğme yoksa uygulamayı bir kez daha açmayı deneyin.</li>
+<li><b>[Yükle]</b> düğmesine basın. Uygulama, Uygulamalar klasörüne yüklenir ve oradan yeniden açılır.</li>
+<li>daldalDesk penceresinde <b>Geçerli bilgisayar</b> altındaki <b>İzinler</b> bölümünde <b>Ekran Kaydı</b> için <b>[Ayarları aç]</b> düğmesine basın ve Sistem Ayarları’ndaki listede daldalDesk’i açın. Bu izin, bu bilgisayarın ekranını bağlanan bilgisayara gösterir.</li>
+<li>Ardından <b>Erişilebilirlik</b> iznini de aynı şekilde açın. Bu izin, bağlanan bilgisayarın kendi faresi ve klavyesiyle bu bilgisayarı kullanmasını sağlar. Açıldıktan sonra daldalDesk birkaç saniye içinde <b>İzin verildi</b> gösterir.</li>
+</ol>
+<p>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın.</p>
+<p>macOS, <b>Yerel Ağ</b> (aynı ağdaki bilgisayarlara doğrudan bağlanma ve onları açma), <b>Dosyalar ve Klasörler</b> (Masaüstü, Belgeler ve İndirilenler klasörlerindeki dosyaları alıp verme) ve <b>Otomasyon</b> (bu bilgisayarı başka bir bilgisayardan yeniden başlatma veya kapatma) izinlerini ilk kullanımda sorar. O sırada izin verin.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Linux uygulaması bir önizlemedir. Nereden indirileceği ve henüz denetlenmeyenler <a href="linux.html">Linux önizlemesi</a> sayfasındadır.</p>
+<ol>
+<li>İndirilen dosyayı çift tıklayarak yükleyin ve uygulama listesinden <b>daldalDesk</b> uygulamasını açın. Yüklenmezse dosyanın bulunduğu klasörde bir terminal açıp aşağıdaki komutu çalıştırın.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Yapabilecekleriniz, oturum açarken seçilen görüntü sistemine bağlıdır. Oturum açma ekranındaki dişli simgesinde <b>Ubuntu on Xorg</b> varsa onu öneririz.</li>
+<li>Xorg ve GNOME Wayland’da ayrıca izin verilecek bir şey yoktur. KDE Wayland’da daldalDesk penceresinin <b>Geçerli bilgisayar</b> bölümünde <b>[İzin ver]</b> düğmesine basın. Masaüstü soru soran bir pencere açarsa ekranın paylaşılmasına ve denetlenmesine izin verin. Bunu genellikle yalnızca bir kez yaparsınız.</li>
+</ol>
+<p>Xorg’a geçmek için oturumu kapatın, oturum açma ekranında adınızı seçin, ekranın köşesindeki dişli simgesinden <b>Ubuntu on Xorg</b> seçeneğini seçip oturum açın. Bazı Ubuntu sürümlerinde bu seçenek yoktur. Listede <b>Ubuntu on Wayland</b> varsa <b>Ubuntu</b> Xorg demektir; onu seçin.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Google hesabıyla oturum açma</h3>
 <ol>
 <li>Pencerenin sol alt köşesindeki <b>Google ile oturum aç</b>'a tıkladığınızda tarayıcı açılır.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</p>
 <p class="note">Google hesabı tüm bilgisayarlarınızın anahtarıdır. Google hesabınızda mutlaka 2 adımlı doğrulamayı açın. daldalDesk yalnızca Google Drive'daki gizli uygulama klasörünü kullanır, diğer dosyaları okumaz veya değiştirmez.</p>
+<h3 id="check">Bağlantının çalıştığını denetleme</h3>
+<p>Başka bir bilgisayarda <b>Bilgisayarlarım</b> listesinde bu bilgisayara basarak bağlanın. Ekranı görüyorsanız ve fare ile klavye çalışıyorsa kurulum tamamdır. Olmuyorsa <a href="#trouble">7. Sorun giderme</a> bölümüne bakın.</p>
 <h2 id="window">2. daldalDesk penceresini tanıma</h2>
 <p>Pencerenin solunda <b>Bilgisayarlarım · Geçerli bilgisayar · Kodla bağlan · Ayarlar</b> olmak üzere dört menü vardır, alt kısımda ise oturum açılan Google hesabı gösterilir.</p>
 <h3 id="pcs">Bilgisayarlarım</h3>
@@ -340,6 +389,9 @@
 <tr><td>Bağlantı yavaş</td><td><b>Görünüm → Bağlantı bilgisini göster</b>'i açıp bağlantı yolunu kontrol edin. Aktarmalı bağlantıysa şirket güvenlik duvarı doğrudan bağlantıyı engelliyor olabilir. <b>Kalite</b> ayarını <b>Hız</b> olarak değiştirirseniz gecikme azalır.</td></tr>
 <tr><td>Uzak ekran siyah görünüyor</td><td>Sanal monitörler açılıyor olabilir. En fazla 25 saniye bekleyin. Sorun sürerse <b>Monitörleri otomatik eşleştir</b>'i kapatıp yeniden bağlanmayı deneyin.</td></tr>
 <tr><td>Klavye ve fare uzak bilgisayara iletilmiyor</td><td>Yalnızca görüntülemenin açık olmadığını (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) ve fare ile klavye gönderiminin kapalı olmadığını (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) kontrol edin.</td></tr>
+<tr><td>Mac’e bağlanıldı ancak görüntü gelmiyor</td><td>O Mac’te daldalDesk’te <b>Ekran Kaydı</b> için <b>İzin verildi</b> gösterildiğini denetleyin. Sistem Ayarları’nda açık olduğu hâlde değişmiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın. Ekran yerine bir ileti görünüyorsa iletide yazanı yapın. Adımlar <a href="#install-mac">Kurulum</a> bölümünün Mac kısmındadır.</td></tr>
+<tr><td>Mac’in ekranı görünüyor ancak fare ve klavye çalışmıyor</td><td>O Mac’te daldalDesk’te <b>Erişilebilirlik</b> için <b>İzin verildi</b> gösterildiğini denetleyin. Sistem Ayarları’nda açık olduğu hâlde değişmiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın.</td></tr>
+<tr><td>Linux bilgisayara bağlanıldı ancak görüntü gelmiyor veya denetlenemiyor</td><td>KDE Wayland’da, o bilgisayardaki daldalDesk’te <b>[İzin ver]</b> düğmesine basıldığını denetleyin. GNOME Wayland’da ekran kilitliyken uzaktan görülemez. O bilgisayarda kilidi açın veya ayarlarında <b>Bağlanınca ekran kilidini aç</b> seçeneğini açın. Açıkken, bağlantı sırasında bilgisayarın başındaki kişiler de ekranı görebilir ve kullanabilir. Ayrıntılar <a href="linux.html#display">Linux önizlemesi</a> sayfasındadır.</td></tr>
 <tr><td>Sorun hâlâ çözülmedi</td><td>Bağlıysanız <b>Dosyalar → Sorun bildir</b>'e (iki bilgisayarın günlükleri), değilseniz <b>Ayarlar → Sorun bildir</b>'e tıklayın ve ardından <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> adresine bildirin. <a href="feedback.html">Geri bildirim ve yorumlar</a> sayfasından da gönderebilirsiniz.</td></tr>
 </tbody>
 </table>

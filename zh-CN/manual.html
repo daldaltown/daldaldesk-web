@@ -47,10 +47,25 @@
 <ul>
 <li>请在<b>被连接的电脑</b>和<b>发起连接的电脑</b>上都安装 daldalDesk。只需安装一次，即可兼任两种角色。</li>
 <li>安装后，它会注册为 Windows 服务，并在开机时自动运行。只要电脑处于开机状态，即使在登录之前的界面，也可以接受连接。</li>
+<li>在 Mac 和 Linux 上，需要有人登录那台电脑之后才能接受连接。</li>
 <li>使用同一个 Google 账号登录的电脑会自动相互注册，无需另设服务器或设置路由器。</li>
 <li>两台电脑会尽可能直接连接，在直接连接受阻的网络中则自动切换为加密中继。中继会经过海外的公共服务器，因此可能比直接连接慢。屏幕和输入全程加密。</li>
 </ul>
 <h3 id="install">安装</h3>
+<p class="note">如果只是用这台电脑查看其他电脑，则无需开启任何权限。Mac 的<b>屏幕录制</b>和<b>辅助功能</b>以及 Linux 的允许，仅在让其他电脑查看并操作这台电脑时才需要。</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">操作系统</th><th scope="col">需要开启的项目</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>无。安装时在管理员确认窗口中允许一次。</td></tr>
+<tr><th scope="row">Mac</th><td>2 项（<b>屏幕录制</b>、<b>辅助功能</b>）。<b>本地网络</b>、<b>文件和文件夹</b>、<b>自动化</b>在 macOS 询问时允许。</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>无。</td></tr>
+<tr><th scope="row">Linux, KDE Wayland（试验中）</th><td>1 项。首次在 daldalDesk 窗口中点击一次<b>[允许]</b>。</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="daldalDesk 安装程序的首个画面" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>安装程序。依次点击安装 → 完成即可。</figcaption></figure>
 <ol>
 <li>运行<a href="./#download">安装文件</a>（<code>daldalDesk-Setup.exe</code>），并在询问管理员权限的窗口中点击<b>是</b>。</li>
@@ -58,6 +73,38 @@
 <li>依次点击<b>安装 → 完成</b>，daldalDesk 窗口就会打开。</li>
 </ol>
 <p>如果在工作电脑上被阻止，请查看<a href="work-network.html">工作电脑上被阻止时</a>。其中有可发送给管理员的申请内容。</p>
+<p>在 Windows 上无需另外开启权限。请继续下方的<a href="#login">使用 Google 账号登录</a>。</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Mac 应用是预览版。下载位置和尚未确认的内容见<a href="mac.html">Mac 预览版</a>。</p>
+<ol>
+<li>打开下载的文件，双击 <b>daldalDesk</b>。如果 macOS 阻止打开，请不要移到废纸篓，直接关闭警告。</li>
+<li>在<b>系统设置 → 隐私与安全性</b>的最下方，点击 daldalDesk 已被阻止的提示旁边的<b>[仍要打开]</b>。在再次询问的窗口中再选择一次打开，并输入 Mac 的密码。如果没有该按钮，请再打开一次应用。</li>
+<li>点击<b>[安装]</b>。应用会安装到“应用程序”文件夹，并从那里重新打开。</li>
+<li>在 daldalDesk 窗口的<b>当前电脑</b>中的<b>权限</b>里，点击<b>屏幕录制</b>的<b>[打开设置]</b>，然后在系统设置的列表中开启 daldalDesk。这是向已连接的电脑显示这台电脑屏幕的权限。</li>
+<li>接着用同样的方法开启<b>辅助功能</b>。这是让已连接的电脑用其鼠标和键盘操作这台电脑的权限。开启后，几秒内 daldalDesk 会显示<b>已允许</b>。</li>
+</ol>
+<p>如果已在系统设置中开启，但 daldalDesk 仍未显示<b>已允许</b>，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>，然后重新开启。旧版本允许的权限残留时会出现这种情况。远程连接期间无法点击，请在那台 Mac 前操作。</p>
+<p><b>本地网络</b>（直接连接同一网络中的电脑以及唤醒已关机的电脑时）、<b>文件和文件夹</b>（收发桌面、文稿、下载文件夹中的文件时）、<b>自动化</b>（从其他电脑重新启动或关闭这台电脑时）会在首次使用时由 macOS 询问。届时允许即可。</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Linux 应用是预览版。下载位置和尚未确认的内容见<a href="linux.html">Linux 预览版</a>。</p>
+<ol>
+<li>双击下载的文件进行安装，然后从应用列表中打开 <b>daldalDesk</b>。如果无法安装，请在文件所在的文件夹中打开终端并运行以下命令。</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>可用的功能取决于登录时选择的显示方式。如果登录界面的齿轮中有 <b>Ubuntu on Xorg</b>，建议选择它。</li>
+<li>在 Xorg 和 GNOME Wayland 上无需另外允许。在 KDE Wayland 上，请在 daldalDesk 窗口的<b>当前电脑</b>中点击<b>[允许]</b>。如果桌面打开了询问窗口，请允许共享和操作屏幕。通常只需操作一次。</li>
+</ol>
+<p>要切换到 Xorg，请先注销，在登录界面选择用户名，再从屏幕角落的齿轮中选择 <b>Ubuntu on Xorg</b> 后登录。有些 Ubuntu 没有这一项。如果列表中有 <b>Ubuntu on Wayland</b>，那么 <b>Ubuntu</b> 就是 Xorg，选择它即可。</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">使用 Google 账号登录</h3>
 <ol>
 <li>点击窗口左下角的<b>使用 Google 登录</b>，浏览器就会打开。</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>如果在工作电脑上被阻止，请查看<a href="work-network.html">工作电脑上被阻止时</a>。其中有可发送给管理员的申请内容。</p>
 <p class="note">Google 账号就是所有电脑的钥匙。请务必为您的 Google 账号开启两步验证。daldalDesk 只使用 Google 云端硬盘的隐藏应用文件夹，不会读取或修改其他文件。</p>
+<h3 id="check">确认能否连接</h3>
+<p>在其他电脑的<b>我的电脑</b>列表中点击这台电脑进行连接。如果能看到屏幕，鼠标和键盘也能操作，设置就完成了。如果不行，请查看<a href="#trouble">7. 故障排除</a>。</p>
 <h2 id="window">2. 认识 daldalDesk 窗口</h2>
 <p>窗口左侧有<b>我的电脑 · 当前电脑 · 通过代码连接 · 设置</b>四个菜单，底部显示已登录的 Google 账号。</p>
 <h3 id="pcs">我的电脑</h3>
@@ -340,6 +389,9 @@
 <tr><td>连接缓慢</td><td>请开启<b>查看 → 显示连接信息</b>并确认连接方式。如果是中继连接，可能是公司防火墙阻止了直接连接。将<b>画质</b>改为<b>速度</b>可降低延迟。</td></tr>
 <tr><td>远程屏幕显示为黑屏</td><td>可能是虚拟显示器正在启动。请等待最长 25 秒。如果仍然如此，请关闭<b>自动匹配显示器</b>后重新连接。</td></tr>
 <tr><td>键盘和鼠标操作无法传送到远程电脑</td><td>请确认仅查看未开启（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>），且输入发送未关闭（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）。</td></tr>
+<tr><td>已连接到 Mac，但不显示画面</td><td>请确认那台 Mac 的 daldalDesk 中<b>屏幕录制</b>是否为<b>已允许</b>。如果系统设置中已开启却没有变化，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>。如果显示的不是画面而是提示，请按提示操作。步骤见<a href="#install-mac">安装</a>的 Mac 部分。</td></tr>
+<tr><td>能看到 Mac 的屏幕，但鼠标和键盘不起作用</td><td>请确认那台 Mac 的 daldalDesk 中<b>辅助功能</b>是否为<b>已允许</b>。如果系统设置中已开启却没有变化，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>。</td></tr>
+<tr><td>已连接到 Linux，但不显示画面或无法操作</td><td>如果是 KDE Wayland，请确认是否已在那台电脑的 daldalDesk 中点击<b>[允许]</b>。在 GNOME Wayland 上，屏幕锁定期间无法远程查看。请在那台电脑上解锁，或在设置中开启<b>连接时解除锁屏</b>。开启后，连接期间电脑前的人也能查看和使用屏幕。详情见<a href="linux.html#display">Linux 预览版</a>。</td></tr>
 <tr><td>仍未解决</td><td>如果正在连接，请点击<b>文件 → 报告问题</b>（两台电脑的日志），否则请点击<b>设置 → 报告问题</b>，然后发送邮件至 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 告知我们。您也可以通过<a href="feedback.html">意见与评价</a>页面发送。</td></tr>
 </tbody>
 </table>

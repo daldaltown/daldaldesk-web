@@ -47,10 +47,25 @@
 <ul>
 <li><b>接続を受けるコンピューター</b>と<b>接続元のコンピューター</b>の両方に daldalDesk をインストールします。一度インストールすれば、どちらの役割も果たします。</li>
 <li>インストールすると Windows サービスとして登録され、起動時に自動で実行されます。コンピューターの電源が入っていれば、サインイン前の画面でも接続を受け付けられます。</li>
+<li>Mac と Linux では、誰かがそのコンピューターにログインした後から接続を受けられます。</li>
 <li>同じ Google アカウントでサインインしたコンピューター同士は、互いに自動で登録されます。専用のサーバーやルーターの設定は必要ありません。</li>
 <li>2 台のコンピューターは可能な限り直接接続し、直接接続がブロックされるネットワークでは暗号化された中継に自動で切り替わります。中継は海外の公開サーバーを経由するため、直接接続より遅くなることがあります。画面と入力は最初から最後まで暗号化されます。</li>
 </ul>
 <h3 id="install">インストール</h3>
+<p class="note">このコンピューターからほかのコンピューターを見るだけなら、権限をオンにする必要はありません。Mac の<b>画面収録</b>と<b>アクセシビリティ</b>、Linux の許可は、ほかのコンピューターからこのコンピューターを見て操作できるようにするときだけ必要です。</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">OS</th><th scope="col">オンにするもの</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>ありません。インストール時に管理者の確認ウィンドウで一度許可します。</td></tr>
+<tr><th scope="row">Mac</th><td>2 つ (<b>画面収録</b>、<b>アクセシビリティ</b>) です。<b>ローカルネットワーク</b>、<b>ファイルとフォルダ</b>、<b>オートメーション</b>は macOS が確認を求めたときに許可します。</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>ありません。</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (試験中)</th><td>1 つです。最初に一度、daldalDesk のウィンドウで <b>[許可]</b> を押します。</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="daldalDesk インストーラーの最初の画面" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>インストーラー。インストール → 完了をクリックするだけです。</figcaption></figure>
 <ol>
 <li><a href="./#download">インストーラー</a> (<code>daldalDesk-Setup.exe</code>) を実行し、管理者権限の確認ウィンドウで<b>はい</b>をクリックします。</li>
@@ -58,6 +73,38 @@
 <li><b>インストール → 完了</b>をクリックすると、daldalDesk のウィンドウが開きます。</li>
 </ol>
 <p>職場のコンピューターでブロックされる場合は、<a href="work-network.html">職場のコンピューターでブロックされるとき</a>をご覧ください。管理者に送る依頼文があります。</p>
+<p>Windows では、別にオンにする権限はありません。下の<a href="#login">Google アカウントでサインイン</a>に進んでください。</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Mac アプリはプレビュー版です。ダウンロード先と確認できていないことは<a href="mac.html">Mac プレビュー版</a>にあります。</p>
+<ol>
+<li>ダウンロードしたファイルを開き、<b>daldalDesk</b> をダブルクリックします。macOS がブロックしたら、ゴミ箱に入れずに警告を閉じます。</li>
+<li><b>システム設定 → プライバシーとセキュリティ</b>の一番下で、daldalDesk がブロックされたという表示の横の <b>[このまま開く]</b> を押します。もう一度確認するウィンドウでも開くを選び、Mac のパスワードを入力します。ボタンがない場合は、アプリをもう一度開いてみてください。</li>
+<li><b>[インストール]</b> を押します。アプリケーション フォルダーにインストールされ、そこからもう一度開きます。</li>
+<li>daldalDesk のウィンドウの<b>このコンピューター</b>にある<b>権限</b>で、<b>画面収録</b>の <b>[設定を開く]</b> を押し、システム設定の一覧で daldalDesk をオンにします。接続したコンピューターにこのコンピューターの画面を見せるための権限です。</li>
+<li>続いて<b>アクセシビリティ</b>も同じ方法でオンにします。接続したコンピューターのマウスとキーボードでこのコンピューターを操作できるようにする権限です。オンにすると、数秒で daldalDesk に<b>許可済み</b>と表示されます。</li>
+</ol>
+<p>システム設定でオンにしても daldalDesk に<b>許可済み</b>と表示されない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してからもう一度オンにしてください。以前のバージョンで許可した権限が残っているとこうなります。リモート接続中は押せないので、その Mac の前で押してください。</p>
+<p><b>ローカルネットワーク</b> (同じネットワークのコンピューターに直接接続するときと、電源の切れたコンピューターを起動するとき)、<b>ファイルとフォルダ</b> (デスクトップ、書類、ダウンロードのフォルダーのファイルをやり取りするとき)、<b>オートメーション</b> (ほかのコンピューターからこのコンピューターを再起動または終了するとき) は、初めて使うときに macOS が確認を求めます。そのときに許可してください。</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Linux アプリはプレビュー版です。ダウンロード先と確認できていないことは<a href="linux.html">Linux プレビュー版</a>にあります。</p>
+<ol>
+<li>ダウンロードしたファイルをダブルクリックしてインストールし、アプリの一覧から <b>daldalDesk</b> を開きます。インストールできない場合は、ファイルのあるフォルダーで端末を開き、次のコマンドを実行してください。</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>ログイン時に選ぶ画面方式によって、できることが異なります。ログイン画面の歯車に <b>Ubuntu on Xorg</b> があれば、それをおすすめします。</li>
+<li>Xorg と GNOME Wayland では、別に許可するものはありません。KDE Wayland では、daldalDesk のウィンドウの<b>このコンピューター</b>で <b>[許可]</b> を押します。デスクトップが確認のウィンドウを開いたら、画面の共有と操作を許可します。通常は一度だけで済みます。</li>
+</ol>
+<p>Xorg に切り替えるには、ログアウトしてからログイン画面で名前を選び、画面の隅の歯車で <b>Ubuntu on Xorg</b> を選んでログインします。この項目がない Ubuntu もあります。一覧に <b>Ubuntu on Wayland</b> がある場合は、<b>Ubuntu</b> が Xorg なので、それを選んでください。</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Google アカウントでサインイン</h3>
 <ol>
 <li>ウィンドウ左下の<b>Google でサインイン</b>をクリックすると、ブラウザーが開きます。</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>職場のコンピューターでブロックされる場合は、<a href="work-network.html">職場のコンピューターでブロックされるとき</a>をご覧ください。管理者に送る依頼文があります。</p>
 <p class="note">Google アカウントはすべてのコンピューターの鍵になります。Google アカウントで必ず 2 段階認証プロセスを有効にしてください。daldalDesk が使用するのは Google ドライブの非表示のアプリ フォルダーのみで、その他のファイルを読み取ったり変更したりすることはありません。</p>
+<h3 id="check">接続できるか確認する</h3>
+<p>ほかのコンピューターの<b>マイコンピューター</b>の一覧でこのコンピューターを押して接続してみます。画面が見え、マウスとキーボードが動けば設定は完了です。うまくいかない場合は<a href="#trouble">7. トラブルシューティング</a>をご覧ください。</p>
 <h2 id="window">2. daldalDesk ウィンドウの紹介</h2>
 <p>ウィンドウの左側には<b>マイコンピューター · このコンピューター · コードで接続 · 設定</b>の 4 つのメニューがあり、下部にサインイン中の Google アカウントが表示されます。</p>
 <h3 id="pcs">マイコンピューター</h3>
@@ -340,6 +389,9 @@
 <tr><td>接続が遅い</td><td><b>表示 → 接続情報を表示</b>をオンにして、接続方式を確認してください。中継接続の場合は、会社のファイアウォールが直接接続をブロックしている可能性があります。<b>画質</b>を<b>速度優先</b>に変更すると、遅延が減ります。</td></tr>
 <tr><td>リモート画面が真っ暗になる</td><td>仮想モニターの起動中の可能性があります。最大 25 秒お待ちください。続く場合は、<b>モニターを自動調整</b>をオフにして、もう一度接続してみてください。</td></tr>
 <tr><td>キーボードとマウスの操作がリモートコンピューターに届かない</td><td>「表示のみ」がオンになっていないか (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>)、入力の送信がオフになっていないか (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) を確認してください。</td></tr>
+<tr><td>Mac に接続したが画面が表示されない</td><td>その Mac の daldalDesk で<b>画面収録</b>が<b>許可済み</b>になっているか確認してください。システム設定でオンなのに変わらない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してください。画面の代わりに案内が表示されたら、そのとおりにしてください。手順は<a href="#install-mac">インストール</a>の Mac の部分にあります。</td></tr>
+<tr><td>Mac の画面は見えるがマウスとキーボードが効かない</td><td>その Mac の daldalDesk で<b>アクセシビリティ</b>が<b>許可済み</b>になっているか確認してください。システム設定でオンなのに変わらない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してください。</td></tr>
+<tr><td>Linux に接続したが画面が表示されない、または操作できない</td><td>KDE Wayland の場合は、そのコンピューターの daldalDesk で <b>[許可]</b> を押したか確認してください。GNOME Wayland では、画面がロックされている間はリモートで見ることができません。そのコンピューターでロックを解除するか、設定の<b>接続時にロックを解除</b>をオンにしておいてください。オンにすると、接続中はその前にいる人も画面を見て操作できます。詳しくは<a href="linux.html#display">Linux プレビュー版</a>にあります。</td></tr>
 <tr><td>それでも解決しない</td><td>接続中の場合は<b>ファイル → 問題を報告</b> (両方のコンピューターのログ)、そうでない場合は<b>設定 → 問題を報告</b>を押してから、<a href="mailto:info@daldaltown.com">info@daldaltown.com</a> までご連絡ください。<a href="feedback.html">ご意見・レビュー</a>ページからお送りいただいてもかまいません。</td></tr>
 </tbody>
 </table>

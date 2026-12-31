@@ -47,10 +47,25 @@
 <ul>
 <li>Installeer daldalDesk op zowel de <b>computer die de verbinding accepteert</b> als de <b>computer die verbinding maakt</b>. Eén installatie vervult beide rollen.</li>
 <li>Na de installatie wordt daldalDesk als Windows-service geregistreerd en start het automatisch bij het opstarten. Zolang de computer aan staat, worden verbindingen ook geaccepteerd op het scherm vóór het aanmelden.</li>
+<li>Op Mac en Linux kan de computer pas verbindingen accepteren nadat iemand zich erop heeft aangemeld.</li>
 <li>Computers die met hetzelfde Google-account zijn aangemeld, registreren elkaar automatisch. U hebt geen aparte server nodig en hoeft uw router niet in te stellen.</li>
 <li>De twee computers maken waar mogelijk direct verbinding en schakelen in geblokkeerde netwerken automatisch over op een versleutelde relay. De relay loopt via openbare servers in het buitenland en kan daardoor trager zijn dan een directe verbinding. Beeld en invoer zijn van begin tot eind versleuteld.</li>
 </ul>
 <h3 id="install">Installatie</h3>
+<p class="note">Als u vanaf deze computer alleen andere computers bekijkt, hoeft u geen machtigingen in te schakelen. <b>Schermopname</b> en <b>Toegankelijkheid</b> op de Mac en het toestaan op Linux zijn alleen nodig om een andere computer deze computer te laten zien en bedienen.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Besturingssysteem</th><th scope="col">Wat u moet inschakelen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Niets. Tijdens de installatie bevestigt u één keer in het beheerdersvenster.</td></tr>
+<tr><th scope="row">Mac</th><td>Twee: <b>Schermopname</b> en <b>Toegankelijkheid</b>. Sta <b>Lokaal netwerk</b>, <b>Bestanden en mappen</b> en <b>Automatisering</b> toe wanneer macOS erom vraagt.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Niets.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (experimenteel)</th><td>Eén. Klik de eerste keer één keer op <b>[Toestaan]</b> in het venster van daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Eerste scherm van het daldalDesk-installatieprogramma" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Het installatieprogramma. Klik gewoon op Installeren → Voltooien.</figcaption></figure>
 <ol>
 <li>Voer het <a href="./#download">installatiebestand</a> (<code>daldalDesk-Setup.exe</code>) uit en klik op <b>Ja</b> in het venster dat om beheerdersrechten vraagt.</li>
@@ -58,6 +73,38 @@
 <li>Klik op <b>Installeren → Voltooien</b> en het daldalDesk-venster opent.</li>
 </ol>
 <p>Als het op een werkcomputer wordt geblokkeerd, zie <a href="work-network.html">Wanneer het op een werkcomputer wordt geblokkeerd</a>. Daar staat een verzoek dat u naar uw beheerder kunt sturen.</p>
+<p>Op Windows hoeft u geen machtigingen in te schakelen. Ga verder met <a href="#login">Aanmelden met een Google-account</a> hieronder.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>De Mac-app is een preview. Waar u die downloadt en wat nog niet is gecontroleerd, staat in <a href="mac.html">Preview voor Mac</a>.</p>
+<ol>
+<li>Open het gedownloade bestand en dubbelklik op <b>daldalDesk</b>. Als macOS de app blokkeert, sluit u de waarschuwing zonder de app naar de prullenmand te verplaatsen.</li>
+<li>Klik helemaal onderaan <b>Systeeminstellingen → Privacy en beveiliging</b> op <b>[Open toch]</b> naast de melding dat daldalDesk is geblokkeerd. Kies in het venster dat het nog eens vraagt opnieuw voor openen en voer het wachtwoord van de Mac in. Staat de knop er niet, probeer de app dan nog een keer te openen.</li>
+<li>Klik op <b>[Installeren]</b>. De app wordt in de map Apps geïnstalleerd en wordt van daaruit opnieuw geopend.</li>
+<li>Klik in het venster van daldalDesk onder <b>Huidige computer</b> bij <b>Toegangsrechten</b> op <b>[Instellingen openen]</b> voor <b>Schermopname</b> en schakel daldalDesk in de lijst in Systeeminstellingen in. Deze machtiging toont het scherm van deze computer aan de verbonden computer.</li>
+<li>Schakel daarna <b>Toegankelijkheid</b> op dezelfde manier in. Met deze machtiging kan de verbonden computer hier zijn muis en toetsenbord gebruiken. Na het inschakelen toont daldalDesk binnen enkele seconden <b>Toegestaan</b>.</li>
+</ol>
+<p>Toont daldalDesk niet <b>Toegestaan</b> terwijl de machtiging in Systeeminstellingen is ingeschakeld, klik dan op <b>[Instellingen openen]</b>, daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt, en schakel de machtiging opnieuw in. Dat gebeurt wanneer er een machtiging van een eerdere versie is achtergebleven. De knop werkt niet tijdens een externe verbinding, dus klik erop bij die Mac zelf.</p>
+<p>macOS vraagt om <b>Lokaal netwerk</b> (rechtstreeks verbinden met computers in hetzelfde netwerk en die aanzetten), <b>Bestanden en mappen</b> (bestanden uitwisselen in de mappen Bureaublad, Documenten en Downloads) en <b>Automatisering</b> (deze computer vanaf een andere opnieuw opstarten of uitschakelen) wanneer elk voor het eerst wordt gebruikt. Sta ze dan toe.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>De Linux-app is een preview. Waar u die downloadt en wat nog niet is gecontroleerd, staat in <a href="linux.html">Preview voor Linux</a>.</p>
+<ol>
+<li>Dubbelklik op het gedownloade bestand om het te installeren en open <b>daldalDesk</b> vanuit de lijst met apps. Lukt het installeren niet, open dan een terminal in de map met het bestand en voer de onderstaande opdracht uit.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Wat mogelijk is, hangt af van het weergavesysteem dat bij het aanmelden is gekozen. Als het tandwiel op het aanmeldscherm <b>Ubuntu on Xorg</b> biedt, raden we dat aan.</li>
+<li>Op Xorg en GNOME Wayland hoeft niets te worden toegestaan. Klik op KDE Wayland op <b>[Toestaan]</b> onder <b>Huidige computer</b> in het venster van daldalDesk. Opent het bureaublad een venster met een vraag, sta dan het delen en bedienen van het scherm toe. Meestal hoeft dit maar één keer.</li>
+</ol>
+<p>Om naar Xorg over te stappen meldt u zich af, kiest u uw naam op het aanmeldscherm, kiest u <b>Ubuntu on Xorg</b> via het tandwiel in de hoek van het scherm en meldt u zich aan. Sommige Ubuntu-versies hebben deze optie niet. Staat <b>Ubuntu on Wayland</b> in de lijst, dan is <b>Ubuntu</b> Xorg. Kies die optie.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Aanmelden met een Google-account</h3>
 <ol>
 <li>Klik linksonder in het venster op <b>Aanmelden met Google</b> en de browser opent.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Als het op een werkcomputer wordt geblokkeerd, zie <a href="work-network.html">Wanneer het op een werkcomputer wordt geblokkeerd</a>. Daar staat een verzoek dat u naar uw beheerder kunt sturen.</p>
 <p class="note">Uw Google-account is de sleutel tot al uw computers. Schakel daarom beslist tweestapsverificatie in voor uw Google-account. daldalDesk gebruikt alleen de verborgen app-map in Google Drive en leest of wijzigt geen andere bestanden.</p>
+<h3 id="check">Controleren of verbinden lukt</h3>
+<p>Klik op een andere computer in de lijst <b>Mijn computers</b> op deze computer om te verbinden. Ziet u het scherm en werken muis en toetsenbord, dan is de installatie klaar. Zo niet, zie dan <a href="#trouble">7. Problemen oplossen</a>.</p>
 <h2 id="window">2. Het daldalDesk-venster verkennen</h2>
 <p>Links in het venster staan vier menu's: <b>Mijn computers · Huidige computer · Verbinden met code · Instellingen</b>. Onderaan ziet u het Google-account waarmee u bent aangemeld.</p>
 <h3 id="pcs">Mijn computers</h3>
@@ -340,6 +389,9 @@
 <tr><td>De verbinding is traag</td><td>Schakel <b>Beeld → Verbindingsinfo weergeven</b> in en controleer het type verbinding. Bij een verbinding via relay blokkeert mogelijk de bedrijfsfirewall de directe verbinding. Als u <b>Kwaliteit</b> op <b>Snelheid</b> zet, neemt de vertraging af.</td></tr>
 <tr><td>Het externe scherm is zwart</td><td>Mogelijk worden de virtuele monitors nog ingeschakeld. Wacht maximaal 25 seconden. Blijft het scherm zwart, schakel dan <b>Monitors automatisch afstemmen</b> uit en maak opnieuw verbinding.</td></tr>
 <tr><td>Toetsenbord en muis werken niet op de externe computer</td><td>Controleer of Alleen weergave niet aan staat (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) en of het verzenden van invoer niet uit staat (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Verbonden met een Mac, maar er verschijnt geen beeld</td><td>Controleer op die Mac of <b>Schermopname</b> in daldalDesk <b>Toegestaan</b> toont. Is de machtiging in Systeeminstellingen ingeschakeld maar verandert er niets, klik dan op <b>[Instellingen openen]</b> en daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt. Verschijnt er een melding in plaats van het scherm, volg die dan. De stappen staan in het Mac-gedeelte van <a href="#install-mac">Installatie</a>.</td></tr>
+<tr><td>Het scherm van de Mac is zichtbaar, maar muis en toetsenbord werken niet</td><td>Controleer op die Mac of <b>Toegankelijkheid</b> in daldalDesk <b>Toegestaan</b> toont. Is de machtiging in Systeeminstellingen ingeschakeld maar verandert er niets, klik dan op <b>[Instellingen openen]</b> en daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt.</td></tr>
+<tr><td>Verbonden met een Linux-computer, maar er verschijnt geen beeld of bedienen lukt niet</td><td>Controleer op KDE Wayland of op die computer in daldalDesk op <b>[Toestaan]</b> is geklikt. Op GNOME Wayland is het scherm niet op afstand te zien zolang het vergrendeld is. Ontgrendel het op die computer of schakel in de instellingen ervan <b>Scherm ontgrendelen bij verbinden</b> in. Dan kunnen mensen bij de computer het scherm tijdens de verbinding ook zien en gebruiken. Details staan in <a href="linux.html#display">Preview voor Linux</a>.</td></tr>
 <tr><td>Het probleem is nog niet opgelost</td><td>Klik tijdens een verbinding op <b>Bestanden → Een probleem melden</b> (logbestanden van beide computers) en anders op <b>Instellingen → Een probleem melden</b>, en laat het ons daarna weten via <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. U kunt ook de pagina <a href="feedback.html">Feedback en reviews</a> gebruiken.</td></tr>
 </tbody>
 </table>

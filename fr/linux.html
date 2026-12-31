@@ -31,12 +31,19 @@
 <h1>Préversion pour Linux</h1>
 <p class="note"><b>Ceci est une préversion.</b> Elle a réussi les vérifications automatiques sur des ordinateurs virtuels, mais n'a pas été vérifiée par une personne sur un ordinateur réel. Pour un ordinateur auquel vous devez absolument accéder, gardez aussi un autre moyen de connexion.</p>
 <p>Pour Ubuntu 24.04 ou version ultérieure sur ordinateur Intel ou AMD 64 bits. Ubuntu 22.04, Debian 12, Fedora et les ordinateurs ARM ne sont pas pris en charge.</p>
+<p>Sous Xorg et GNOME Wayland, il n'y a aucune autorisation à activer, et sous KDE Wayland vous cliquez une fois sur <b>[Autoriser]</b> la première fois. Si vous ne faites que voir d'autres ordinateurs depuis celui-ci, ce n'est pas nécessaire non plus.</p>
+<h2 id="download">1. Télécharger</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Télécharger pour Linux (0.9.39)</a></p>
-<h2 id="install">Installer</h2>
+<h2 id="install">2. Installer</h2>
 <p>Double-cliquez sur le fichier téléchargé pour l'installer, puis ouvrez <b>daldalDesk</b> depuis la liste des applications. Si l'installation échoue, ouvrez un terminal dans le dossier du fichier et exécutez la commande ci-dessous.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Pour voir cet ordinateur depuis un autre ordinateur</h2>
-<p>Les possibilités dépendent du système d'affichage choisi à l'ouverture de session. Si la roue dentée de l'écran de connexion propose <b>Ubuntu on Xorg</b>, nous vous le recommandons.</p>
+<h2 id="display">3. Activer les autorisations</h2>
+<ol>
+<li>Pour savoir quel système d'affichage vous utilisez, exécutez <code>echo $XDG_SESSION_TYPE</code> dans un terminal. <code>x11</code> correspond à Xorg et <code>wayland</code> à Wayland.</li>
+<li>Sous Xorg et GNOME Wayland, il n'y a rien à autoriser. Sous KDE Wayland, cliquez sur <b>[Autoriser]</b> dans <b>Ordinateur actuel</b> de la fenêtre de daldalDesk. Si le bureau ouvre une fenêtre de demande, autorisez le partage et le contrôle de l'écran. En général, cela ne se fait qu'une fois.</li>
+<li>Les possibilités dépendent du système d'affichage choisi à l'ouverture de session. Si la roue dentée de l'écran de connexion propose <b>Ubuntu on Xorg</b>, nous vous le recommandons.</li>
+</ol>
+<p>Pour passer à Xorg, fermez la session, choisissez votre nom sur l'écran de connexion, sélectionnez <b>Ubuntu on Xorg</b> dans la roue dentée au coin de l'écran, puis ouvrez la session. Certaines versions d'Ubuntu n'ont pas cette option. Si la liste contient <b>Ubuntu on Wayland</b>, alors <b>Ubuntu</b> correspond à Xorg : choisissez cette option.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Possibilités</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (expérimental)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Se connecter avec un compte Google</h2>
+<p>Dans la fenêtre de daldalDesk, cliquez sur <b>Se connecter avec Google</b> et choisissez votre compte dans le navigateur. Connectez-vous avec le même compte sur l'autre ordinateur : chacun apparaît alors dans la liste <b>Mes ordinateurs</b> de l'autre.</p>
+<h2 id="check">5. Vérifier que la connexion fonctionne</h2>
+<p>Sur un autre ordinateur, cliquez sur cet ordinateur dans la liste <b>Mes ordinateurs</b> pour vous connecter. Si vous voyez l'écran et que la souris et le clavier fonctionnent, la configuration est terminée. Sinon, consultez <a href="manual.html#trouble">7. Dépannage</a>.</p>
+<p>Plus de détails et le dépannage se trouvent dans le <a href="manual.html#install-linux">Manuel d'utilisation</a>.</p>
 <h2 id="limits">Bon à savoir</h2>
 <ul>
 <li>Après un redémarrage, la connexion n'est possible qu'une fois que quelqu'un a ouvert une session. Avec l'ouverture de session automatique, le bureau est visible quelques secondes avant le verrouillage.</li>

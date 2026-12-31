@@ -47,10 +47,25 @@
 <ul>
 <li>Installa daldalDesk sia sul <b>computer che riceve la connessione</b> sia sul <b>computer che si connette</b>. Con una sola installazione ogni computer può svolgere entrambi i ruoli.</li>
 <li>Una volta installato, daldalDesk viene registrato come servizio di Windows e si avvia automaticamente all'accensione. Finché il computer è acceso, può accettare connessioni anche dalla schermata che precede l'accesso.</li>
+<li>Su Mac e Linux il computer può accettare connessioni solo dopo che qualcuno ha effettuato l'accesso.</li>
 <li>I computer con lo stesso account Google si registrano automaticamente tra loro. Non servono server dedicati né configurazioni del router.</li>
 <li>I due computer si connettono direttamente quando possibile; nelle reti che lo impediscono si passa automaticamente a un relay cifrato. Il relay passa per server pubblici all'estero, quindi può essere più lento della connessione diretta. Schermo e input sono cifrati end-to-end.</li>
 </ul>
 <h3 id="install">Installazione</h3>
+<p class="note">Se da questo computer si guardano soltanto altri computer, non occorre attivare alcuna autorizzazione. <b>Registrazione schermo</b> e <b>Accessibilità</b> su Mac, e il consenso su Linux, servono solo per consentire a un altro computer di vedere e controllare questo.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Sistema operativo</th><th scope="col">Cosa attivare</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Niente. Durante l'installazione si conferma una volta nella finestra di amministratore.</td></tr>
+<tr><th scope="row">Mac</th><td>Due: <b>Registrazione schermo</b> e <b>Accessibilità</b>. <b>Rete locale</b>, <b>File e cartelle</b> e <b>Automazione</b> si consentono quando macOS lo chiede.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Niente.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (sperimentale)</th><td>Una. La prima volta, fare clic una volta su <b>[Consenti]</b> nella finestra di daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Prima schermata del programma di installazione di daldalDesk" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Programma di installazione. Basta fare clic su Installa → Fine.</figcaption></figure>
 <ol>
 <li>Avvia il <a href="./#download">programma di installazione</a> (<code>daldalDesk-Setup.exe</code>) e fai clic su <b>Sì</b> nella finestra che richiede i privilegi di amministratore.</li>
@@ -58,6 +73,38 @@
 <li>Fai clic su <b>Installa → Fine</b> e si apre la finestra di daldalDesk.</li>
 </ol>
 <p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
+<p>Su Windows non ci sono autorizzazioni da attivare. Proseguire con <a href="#login">Accedere con l'account Google</a> qui sotto.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>L'app per Mac è un'anteprima. Dove scaricarla e cosa non è ancora stato verificato si trovano in <a href="mac.html">Anteprima per Mac</a>.</p>
+<ol>
+<li>Aprire il file scaricato e fare doppio clic su <b>daldalDesk</b>. Se macOS lo blocca, chiudere l'avviso senza spostare l'app nel Cestino.</li>
+<li>In fondo a <b>Impostazioni di Sistema → Privacy e sicurezza</b>, fare clic su <b>[Apri comunque]</b> accanto al messaggio che indica che daldalDesk è stato bloccato. Nella finestra che chiede di nuovo conferma, scegliere ancora una volta di aprire l'app e inserire la password del Mac. Se il pulsante non compare, provare ad aprire l'app ancora una volta.</li>
+<li>Fare clic su <b>[Installa]</b>. L'app viene installata nella cartella Applicazioni e si riapre da lì.</li>
+<li>In <b>Autorizzazioni</b>, sotto <b>Computer attuale</b> nella finestra di daldalDesk, fare clic su <b>[Apri impostazioni]</b> per <b>Registrazione schermo</b> e attivare daldalDesk nell'elenco di Impostazioni di Sistema. Questa autorizzazione mostra lo schermo di questo computer al computer connesso.</li>
+<li>Attivare poi <b>Accessibilità</b> allo stesso modo. Questa autorizzazione consente al computer connesso di usare qui il proprio mouse e la propria tastiera. Una volta attivata, daldalDesk mostra <b>Consentito</b> entro pochi secondi.</li>
+</ol>
+<p>Se daldalDesk non mostra <b>Consentito</b> anche se l'autorizzazione è attiva in Impostazioni di Sistema, fare clic su <b>[Apri impostazioni]</b>, poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto, e attivarla di nuovo. Succede quando resta un'autorizzazione di una versione precedente. Il pulsante non si può usare durante una connessione remota: fare clic davanti a quel Mac.</p>
+<p>macOS chiede di <b>Rete locale</b> (connettersi direttamente ai computer della stessa rete e accenderli), <b>File e cartelle</b> (scambiare file delle cartelle Scrivania, Documenti e Download) e <b>Automazione</b> (riavviare o spegnere questo computer da un altro) al primo utilizzo di ciascuna. Consentirle in quel momento.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>L'app per Linux è un'anteprima. Dove scaricarla e cosa non è ancora stato verificato si trovano in <a href="linux.html">Anteprima per Linux</a>.</p>
+<ol>
+<li>Fare doppio clic sul file scaricato per installarlo, quindi aprire <b>daldalDesk</b> dall'elenco delle app. Se non si installa, aprire un terminale nella cartella del file ed eseguire il comando seguente.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Ciò che si può fare dipende dal sistema grafico scelto all'accesso. Se l'ingranaggio nella schermata di accesso offre <b>Ubuntu on Xorg</b>, è la scelta consigliata.</li>
+<li>In Xorg e GNOME Wayland non c'è nulla da consentire. In KDE Wayland, fare clic su <b>[Consenti]</b> in <b>Computer attuale</b> nella finestra di daldalDesk. Se il desktop apre una finestra di richiesta, consentire la condivisione e il controllo dello schermo. Di solito basta farlo una volta.</li>
+</ol>
+<p>Per passare a Xorg, uscire dalla sessione, scegliere il proprio nome nella schermata di accesso, selezionare <b>Ubuntu on Xorg</b> dall'ingranaggio nell'angolo dello schermo ed effettuare l'accesso. Alcune versioni di Ubuntu non hanno questa voce. Se nell'elenco compare <b>Ubuntu on Wayland</b>, allora <b>Ubuntu</b> è Xorg: scegliere quella voce.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Accedere con l'account Google</h3>
 <ol>
 <li>Fai clic su <b>Accedi con Google</b> in basso a sinistra nella finestra: si apre il browser.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
 <p class="note">L'account Google è la chiave di tutti i tuoi computer. Attiva sempre la verifica in due passaggi sul tuo account Google. daldalDesk usa solo la cartella nascosta dell'app in Google Drive e non legge né modifica altri file.</p>
+<h3 id="check">Verificare che la connessione funzioni</h3>
+<p>Su un altro computer, fare clic su questo computer nell'elenco <b>I miei computer</b> per connettersi. Se si vede lo schermo e mouse e tastiera funzionano, la configurazione è terminata. Altrimenti, vedere <a href="#trouble">7. Risoluzione dei problemi</a>.</p>
 <h2 id="window">2. Panoramica della finestra di daldalDesk</h2>
 <p>A sinistra della finestra ci sono quattro menu, <b>I miei computer · Computer attuale · Connessione con codice · Impostazioni</b>, e in basso è indicato l'account Google con cui hai eseguito l'accesso.</p>
 <h3 id="pcs">I miei computer</h3>
@@ -340,6 +389,9 @@
 <tr><td>La connessione è lenta</td><td>Attiva <b>Visualizza → Mostra info connessione</b> e controlla il tipo di connessione. Se è una connessione tramite relay, il firewall aziendale potrebbe bloccare la connessione diretta. Impostando <b>Qualità</b> su <b>Velocità</b> la latenza si riduce.</td></tr>
 <tr><td>Lo schermo remoto è nero</td><td>I monitor virtuali potrebbero essere in fase di accensione. Attendi fino a 25 secondi. Se il problema continua, disattiva <b>Adatta i monitor automaticamente</b> e riprova a connetterti.</td></tr>
 <tr><td>Tastiera e mouse non arrivano al computer remoto</td><td>Verifica che Sola visualizzazione non sia attiva (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) e che l'invio dell'input non sia disattivato (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Connessi a un Mac, ma l'immagine non compare</td><td>Su quel Mac, controllare che <b>Registrazione schermo</b> mostri <b>Consentito</b> in daldalDesk. Se è attiva in Impostazioni di Sistema ma non cambia nulla, fare clic su <b>[Apri impostazioni]</b> e poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto. Se al posto dello schermo compare un avviso, seguirne le indicazioni. I passaggi si trovano nella parte Mac di <a href="#install-mac">Installazione</a>.</td></tr>
+<tr><td>Lo schermo del Mac si vede, ma mouse e tastiera non funzionano</td><td>Su quel Mac, controllare che <b>Accessibilità</b> mostri <b>Consentito</b> in daldalDesk. Se è attiva in Impostazioni di Sistema ma non cambia nulla, fare clic su <b>[Apri impostazioni]</b> e poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto.</td></tr>
+<tr><td>Connessi a un computer Linux, ma l'immagine non compare o non è possibile controllarlo</td><td>In KDE Wayland, controllare che su quel computer sia stato fatto clic su <b>[Consenti]</b> in daldalDesk. In GNOME Wayland lo schermo non si può vedere da remoto finché è bloccato. Sbloccarlo su quel computer oppure attivare <b>Sblocca lo schermo alla connessione</b> nelle sue impostazioni. Con questa opzione attiva, durante la connessione anche chi si trova davanti al computer può vedere e usare lo schermo. I dettagli si trovano in <a href="linux.html#display">Anteprima per Linux</a>.</td></tr>
 <tr><td>Il problema persiste</td><td>Se sei connesso, fai clic su <b>File → Segnala un problema</b> (registri di entrambi i computer), altrimenti su <b>Impostazioni → Segnala un problema</b>, poi scrivi a <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Puoi anche usare la pagina <a href="feedback.html">Feedback e recensioni</a>.</td></tr>
 </tbody>
 </table>

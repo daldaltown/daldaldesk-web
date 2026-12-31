@@ -47,10 +47,25 @@
 <ul>
 <li>Instale daldalDesk tanto en <b>el equipo que recibe la conexión</b> como en <b>el equipo que se conecta</b>. Con una sola instalación, cada equipo puede desempeñar ambas funciones.</li>
 <li>Al instalarse, se registra como servicio de Windows y se inicia automáticamente con el sistema. Mientras el equipo esté encendido, puede recibir conexiones incluso en la pantalla anterior al inicio de sesión.</li>
+<li>En Mac y Linux, el equipo solo puede aceptar conexiones después de que alguien haya iniciado sesión en él.</li>
 <li>Los equipos con la sesión iniciada con la misma cuenta de Google se registran entre sí automáticamente. No hace falta un servidor propio ni configurar el router.</li>
 <li>Los dos equipos se conectan directamente siempre que es posible y, en redes que lo bloquean, se pasa automáticamente a una retransmisión cifrada. La retransmisión pasa por servidores públicos en el extranjero, por lo que puede ser más lenta que la conexión directa. La pantalla y las entradas están cifradas de extremo a extremo.</li>
 </ul>
 <h3 id="install">Instalación</h3>
+<p class="note">Si solo va a ver otros equipos desde este, no necesita activar ningún permiso. <b>Grabación de pantalla</b> y <b>Accesibilidad</b> en Mac, y el permiso en Linux, solo hacen falta para que otro equipo pueda ver y controlar este.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Sistema operativo</th><th scope="col">Qué hay que activar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Nada. Durante la instalación se confirma una vez en la ventana de administrador.</td></tr>
+<tr><th scope="row">Mac</th><td>Dos: <b>Grabación de pantalla</b> y <b>Accesibilidad</b>. <b>Red local</b>, <b>Archivos y carpetas</b> y <b>Automatización</b> se permiten cuando macOS lo pregunta.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Nada.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (en pruebas)</th><td>Uno. La primera vez, pulse <b>[Permitir]</b> una vez en la ventana de daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Primera pantalla del instalador de daldalDesk" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Instalador. Solo tiene que pulsar Instalar → Finalizar.</figcaption></figure>
 <ol>
 <li>Ejecute el <a href="./#download">instalador</a> (<code>daldalDesk-Setup.exe</code>) y pulse <b>Sí</b> en la ventana que solicita permisos de administrador.</li>
@@ -58,6 +73,38 @@
 <li>Pulse <b>Instalar → Finalizar</b> y se abrirá la ventana de daldalDesk.</li>
 </ol>
 <p>Si se bloquea en un equipo del trabajo, consulte <a href="work-network.html">Cuando se bloquea en un equipo del trabajo</a>. Incluye una solicitud para enviar al administrador.</p>
+<p>En Windows no hay permisos que activar. Continúe con <a href="#login">Iniciar sesión con la cuenta de Google</a> más abajo.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>La aplicación para Mac es una versión preliminar. Dónde descargarla y qué no se ha comprobado está en <a href="mac.html">Versión preliminar para Mac</a>.</p>
+<ol>
+<li>Abra el archivo descargado y haga doble clic en <b>daldalDesk</b>. Si macOS lo bloquea, cierre el aviso sin mover la aplicación a la papelera.</li>
+<li>Al final de <b>Ajustes del Sistema → Privacidad y seguridad</b>, pulse <b>[Abrir igualmente]</b> junto al mensaje de que se ha bloqueado daldalDesk. En la ventana que vuelve a preguntar, elija abrirla otra vez e introduzca la contraseña del Mac. Si no ve el botón, intente abrir la aplicación otra vez.</li>
+<li>Pulse <b>[Instalar]</b>. La aplicación se instala en la carpeta Aplicaciones y se vuelve a abrir desde allí.</li>
+<li>En <b>Permisos</b>, dentro de <b>Este equipo</b> en la ventana de daldalDesk, pulse <b>[Abrir configuración]</b> en <b>Grabación de pantalla</b> y active daldalDesk en la lista de Ajustes del Sistema. Este permiso muestra la pantalla de este equipo al equipo conectado.</li>
+<li>Después active <b>Accesibilidad</b> del mismo modo. Este permiso deja que el equipo conectado use su ratón y su teclado en este equipo. Una vez activado, daldalDesk muestra <b>Permitido</b> en unos segundos.</li>
+</ol>
+<p>Si daldalDesk no muestra <b>Permitido</b> aunque esté activado en Ajustes del Sistema, pulse <b>[Abrir configuración]</b>, después pulse <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo, y actívelo de nuevo. Ocurre cuando queda un permiso de una versión anterior. No se puede pulsar durante una conexión remota, así que hágalo delante de ese Mac.</p>
+<p>macOS pregunta por <b>Red local</b> (conectarse directamente a equipos de la misma red y encenderlos), <b>Archivos y carpetas</b> (intercambiar archivos de las carpetas Escritorio, Documentos y Descargas) y <b>Automatización</b> (reiniciar o apagar este equipo desde otro) la primera vez que se usa cada uno. Permítalos entonces.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>La aplicación para Linux es una versión preliminar. Dónde descargarla y qué no se ha comprobado está en <a href="linux.html">Versión preliminar para Linux</a>.</p>
+<ol>
+<li>Haga doble clic en el archivo descargado para instalarlo y abra <b>daldalDesk</b> desde la lista de aplicaciones. Si no se instala, abra un terminal en la carpeta del archivo y ejecute el comando siguiente.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Lo que se puede hacer depende del sistema de pantalla elegido al iniciar sesión. Si el engranaje de la pantalla de inicio de sesión ofrece <b>Ubuntu on Xorg</b>, se lo recomendamos.</li>
+<li>En Xorg y GNOME Wayland no hay nada que permitir. En KDE Wayland, pulse <b>[Permitir]</b> en <b>Este equipo</b> de la ventana de daldalDesk. Si el escritorio abre una ventana que pregunta, permita compartir y controlar la pantalla. Normalmente solo hay que hacerlo una vez.</li>
+</ol>
+<p>Para cambiar a Xorg, cierre la sesión, elija su nombre en la pantalla de inicio de sesión, seleccione <b>Ubuntu on Xorg</b> en el engranaje de la esquina de la pantalla e inicie sesión. Algunas versiones de Ubuntu no tienen esta opción. Si en la lista aparece <b>Ubuntu on Wayland</b>, entonces <b>Ubuntu</b> es Xorg: elija esa opción.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Iniciar sesión con la cuenta de Google</h3>
 <ol>
 <li>Pulse <b>Iniciar sesión con Google</b> en la parte inferior izquierda de la ventana y se abrirá el navegador.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Si se bloquea en un equipo del trabajo, consulte <a href="work-network.html">Cuando se bloquea en un equipo del trabajo</a>. Incluye una solicitud para enviar al administrador.</p>
 <p class="note">Su cuenta de Google es la llave de todos sus equipos. Active siempre la verificación en dos pasos en su cuenta de Google. daldalDesk solo usa la carpeta oculta de aplicaciones de Google Drive y no lee ni modifica ningún otro archivo.</p>
+<h3 id="check">Comprobar que se conecta</h3>
+<p>En otro equipo, pulse este equipo en la lista <b>Mis equipos</b> para conectarse. Si ve la pantalla y el ratón y el teclado funcionan, la configuración ha terminado. Si no, consulte <a href="#trouble">7. Solución de problemas</a>.</p>
 <h2 id="window">2. Recorrido por la ventana de daldalDesk</h2>
 <p>A la izquierda de la ventana hay cuatro menús, <b>Mis equipos · Este equipo · Conectar con código · Configuración</b>, y en la parte inferior se muestra la cuenta de Google con la que ha iniciado sesión.</p>
 <h3 id="pcs">Mis equipos</h3>
@@ -340,6 +389,9 @@
 <tr><td>La conexión es lenta</td><td>Active <b>Ver → Mostrar información de conexión</b> y compruebe el tipo de conexión. Si es una conexión retransmitida, es posible que el firewall de la empresa esté bloqueando la conexión directa. Si cambia <b>Calidad</b> a <b>Velocidad</b>, la latencia se reduce.</td></tr>
 <tr><td>La pantalla remota aparece en negro</td><td>Es posible que los monitores virtuales se estén encendiendo. Espere hasta 25 segundos. Si continúa, desactive <b>Ajustar monitores automáticamente</b> y vuelva a conectarse.</td></tr>
 <tr><td>El teclado y el ratón no llegan al equipo remoto</td><td>Compruebe que Solo visualización no esté activado (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) y que el envío de entrada no esté desactivado (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Conectado a un Mac, pero no aparece la imagen</td><td>En ese Mac, compruebe que <b>Grabación de pantalla</b> muestra <b>Permitido</b> en daldalDesk. Si está activado en Ajustes del Sistema pero no cambia, pulse <b>[Abrir configuración]</b> y después <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo. Si en lugar de la pantalla aparece un mensaje, siga sus indicaciones. Los pasos están en la parte de Mac de <a href="#install-mac">Instalación</a>.</td></tr>
+<tr><td>Se ve la pantalla del Mac, pero el ratón y el teclado no funcionan</td><td>En ese Mac, compruebe que <b>Accesibilidad</b> muestra <b>Permitido</b> en daldalDesk. Si está activado en Ajustes del Sistema pero no cambia, pulse <b>[Abrir configuración]</b> y después <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo.</td></tr>
+<tr><td>Conectado a un equipo Linux, pero no aparece la imagen o no se puede controlar</td><td>En KDE Wayland, compruebe que se pulsó <b>[Permitir]</b> en daldalDesk en ese equipo. En GNOME Wayland no se puede ver la pantalla de forma remota mientras está bloqueada. Desbloquéela en ese equipo o active <b>Desbloquear la pantalla al conectar</b> en su configuración. Con esa opción activada, quien esté delante del equipo también podrá ver y usar la pantalla durante la conexión. Los detalles están en <a href="linux.html#display">Versión preliminar para Linux</a>.</td></tr>
 <tr><td>Sigue sin resolverse</td><td>Si está conectado, pulse <b>Archivos → Informar de un problema</b> (registros de ambos equipos); si no, <b>Configuración → Informar de un problema</b>. Después, escríbanos a <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. También puede enviarlo desde la página <a href="feedback.html">Comentarios y opiniones</a>.</td></tr>
 </tbody>
 </table>

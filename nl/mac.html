@@ -31,8 +31,10 @@
 <h1>Preview voor Mac</h1>
 <p class="note"><b>Dit is een preview.</b> Deze is door de automatische controles gekomen, maar niet alles is door een mens op een echte computer gecontroleerd. Houd voor een computer die u altijd moet kunnen bereiken ook een andere manier van verbinden achter de hand.</p>
 <p>Werkt op macOS 12.3 of nieuwer. Macs met een Apple-chip en met Intel gebruiken hetzelfde bestand.</p>
+<p>Om deze Mac vanaf een andere computer te zien, schakelt u twee machtigingen in: <b>Schermopname</b> en <b>Toegankelijkheid</b>. Als u vanaf deze Mac alleen andere computers bekijkt, hebt u ze niet nodig.</p>
+<h2 id="download">1. Downloaden</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Downloaden voor Mac (0.9.39)</a></p>
-<h2 id="install">Installeren en voor het eerst openen</h2>
+<h2 id="install">2. Installeren en voor het eerst openen</h2>
 <ol>
 <li>Open het gedownloade bestand en dubbelklik op <b>daldalDesk</b>. Als macOS de app blokkeert, sluit u de waarschuwing zonder de app naar de prullenmand te verplaatsen.</li>
 <li>Klik helemaal onderaan <b>Systeeminstellingen → Privacy en beveiliging</b> op <b>[Open toch]</b> naast de melding dat daldalDesk is geblokkeerd. Kies in het venster dat het nog eens vraagt opnieuw voor openen en voer het wachtwoord van de Mac in. Staat de knop er niet, probeer de app dan nog een keer te openen.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>De namen van de knoppen kunnen per macOS-versie iets verschillen. Ga in macOS 12 naar <b>Systeemvoorkeuren → Beveiliging en privacy → Algemeen</b>.</p>
 <p class="note">Deze waarschuwing verschijnt omdat de app niet door Apple is gecontroleerd (genotariseerd). Open de app alleen als u het bestand van deze website hebt gedownload. Als er staat dat het bestand beschadigd is of malware bevat, open het dan niet; verwijder het en download het opnieuw.</p>
-<h2 id="permissions">Deze Mac vanaf een andere computer bekijken</h2>
-<p>Open in daldalDesk <b>Huidige computer</b> en schakel <b>Schermopname</b> en <b>Toegankelijkheid</b> in. Dit is niet nodig als u vanaf deze Mac alleen andere computers bekijkt.</p>
+<h2 id="permissions">3. Machtigingen inschakelen</h2>
+<ol>
+<li>Klik in het venster van daldalDesk onder <b>Huidige computer</b> bij <b>Toegangsrechten</b> op <b>[Instellingen openen]</b> voor <b>Schermopname</b> en schakel daldalDesk in de lijst in Systeeminstellingen in. Deze machtiging toont het scherm van deze computer aan de verbonden computer.</li>
+<li>Schakel daarna <b>Toegankelijkheid</b> op dezelfde manier in. Met deze machtiging kan de verbonden computer hier zijn muis en toetsenbord gebruiken. Na het inschakelen toont daldalDesk binnen enkele seconden <b>Toegestaan</b>.</li>
+</ol>
+<p>Toont daldalDesk niet <b>Toegestaan</b> terwijl de machtiging in Systeeminstellingen is ingeschakeld, klik dan op <b>[Instellingen openen]</b>, daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt, en schakel de machtiging opnieuw in. Dat gebeurt wanneer er een machtiging van een eerdere versie is achtergebleven. De knop werkt niet tijdens een externe verbinding, dus klik erop bij die Mac zelf.</p>
+<p>macOS vraagt om <b>Lokaal netwerk</b> (rechtstreeks verbinden met computers in hetzelfde netwerk en die aanzetten), <b>Bestanden en mappen</b> (bestanden uitwisselen in de mappen Bureaublad, Documenten en Downloads) en <b>Automatisering</b> (deze computer vanaf een andere opnieuw opstarten of uitschakelen) wanneer elk voor het eerst wordt gebruikt. Sta ze dan toe.</p>
 <p>Vanaf macOS 15 kan worden gevraagd of de app apparaten in het lokale netwerk mag zoeken en of u schermopname wilt blijven toestaan. Sta dit toe zodat de verbinding goed werkt.</p>
+<h2 id="login">4. Aanmelden met een Google-account</h2>
+<p>Klik in het venster van daldalDesk op <b>Aanmelden met Google</b> en kies uw account in de browser. Meld u op de andere computer met hetzelfde account aan; elk van beide verschijnt dan in de lijst <b>Mijn computers</b> van de ander.</p>
+<h2 id="check">5. Controleren of verbinden lukt</h2>
+<p>Klik op een andere computer in de lijst <b>Mijn computers</b> op deze computer om te verbinden. Ziet u het scherm en werken muis en toetsenbord, dan is de installatie klaar. Zo niet, zie dan <a href="manual.html#trouble">7. Problemen oplossen</a>.</p>
+<p>Meer uitleg en het oplossen van problemen vindt u in de <a href="manual.html#install-mac">Gebruikershandleiding</a>.</p>
 <h2 id="limits">Goed om te weten</h2>
 <ul>
 <li>Het scherm van de Mac kan tijdens de verbinding niet worden verborgen. Mensen bij de Mac kunnen het zien.</li>

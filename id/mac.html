@@ -31,8 +31,10 @@
 <h1>Pratinjau untuk Mac</h1>
 <p class="note"><b>Ini adalah pratinjau.</b> Versi ini lulus pemeriksaan otomatis, tetapi tidak semuanya telah diperiksa orang di komputer sungguhan. Untuk komputer yang harus selalu dapat dijangkau, sediakan juga cara koneksi lain.</p>
 <p>Dapat dibuka di macOS 12.3 atau lebih baru. Mac dengan chip Apple dan Intel memakai file yang sama.</p>
+<p>Untuk melihat Mac ini dari komputer lain, aktifkan dua izin: <b>Perekaman Layar</b> dan <b>Aksesibilitas</b>. Jika Anda hanya melihat komputer lain dari Mac ini, izin itu tidak diperlukan.</p>
+<h2 id="download">1. Mengunduh</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Unduh untuk Mac (0.9.39)</a></p>
-<h2 id="install">Memasang dan membuka pertama kali</h2>
+<h2 id="install">2. Memasang dan membuka pertama kali</h2>
 <ol>
 <li>Buka file yang diunduh lalu klik dua kali <b>daldalDesk</b>. Jika macOS memblokirnya, tutup peringatan tanpa memindahkan aplikasi ke Tong Sampah.</li>
 <li>Di bagian paling bawah <b>Pengaturan Sistem → Privasi &amp; Keamanan</b>, tekan <b>[Tetap Buka]</b> di sebelah pesan bahwa daldalDesk diblokir. Di jendela yang bertanya lagi, pilih buka sekali lagi lalu masukkan kata sandi Mac. Jika tombolnya tidak ada, coba buka aplikasi sekali lagi.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Nama tombol mungkin sedikit berbeda bergantung pada versi macOS. Di macOS 12, buka <b>Preferensi Sistem → Keamanan &amp; Privasi → Umum</b>.</p>
 <p class="note">Peringatan ini muncul karena aplikasi belum diperiksa (dinotarisasi) oleh Apple. Buka hanya jika file diunduh dari situs web ini. Jika muncul pesan bahwa file rusak atau berisi malware, jangan dibuka; hapus lalu unduh lagi.</p>
-<h2 id="permissions">Untuk melihat Mac ini dari komputer lain</h2>
-<p>Di daldalDesk, buka <b>Komputer saat ini</b> lalu aktifkan <b>Perekaman Layar</b> dan <b>Aksesibilitas</b>. Tidak perlu diaktifkan jika Anda hanya melihat komputer lain dari Mac ini.</p>
+<h2 id="permissions">3. Mengaktifkan izin</h2>
+<ol>
+<li>Pada <b>Izin</b> di bagian <b>Komputer saat ini</b> jendela daldalDesk, tekan <b>[Buka pengaturan]</b> untuk <b>Perekaman Layar</b>, lalu aktifkan daldalDesk dalam daftar di Pengaturan Sistem. Izin ini menampilkan layar komputer ini kepada komputer yang terhubung.</li>
+<li>Kemudian aktifkan <b>Aksesibilitas</b> dengan cara yang sama. Izin ini memungkinkan komputer yang terhubung memakai mouse dan keyboardnya di sini. Setelah aktif, daldalDesk menampilkan <b>Diizinkan</b> dalam beberapa detik.</li>
+</ol>
+<p>Jika daldalDesk tidak menampilkan <b>Diizinkan</b> padahal sudah aktif di Pengaturan Sistem, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya dan aktifkan lagi. Ini terjadi bila masih ada izin dari versi sebelumnya. Tombol ini tidak dapat ditekan selama koneksi jarak jauh, jadi tekan langsung di Mac tersebut.</p>
+<p>macOS menanyakan <b>Jaringan Lokal</b> (terhubung langsung ke komputer di jaringan yang sama dan menyalakannya), <b>File dan Folder</b> (bertukar file di folder Desktop, Dokumen, dan Unduhan), serta <b>Otomatisasi</b> (memulai ulang atau mematikan komputer ini dari komputer lain) saat masing-masing pertama kali dipakai. Izinkan pada saat itu.</p>
 <p>Mulai macOS 15, sistem mungkin menanyakan apakah aplikasi boleh mencari perangkat di jaringan lokal dan apakah perekaman layar tetap diizinkan. Izinkan agar koneksi berjalan baik.</p>
+<h2 id="login">4. Masuk dengan akun Google</h2>
+<p>Di jendela daldalDesk, tekan <b>Masuk dengan Google</b> lalu pilih akun Anda di browser. Masuk dengan akun yang sama di komputer lainnya juga, dan masing-masing akan muncul dalam daftar <b>Komputer saya</b> milik yang lain.</p>
+<h2 id="check">5. Memastikan koneksi berhasil</h2>
+<p>Di komputer lain, tekan komputer ini dalam daftar <b>Komputer saya</b> untuk terhubung. Jika layar terlihat serta mouse dan keyboard berfungsi, penyiapan selesai. Jika tidak, lihat <a href="manual.html#trouble">7. Mengatasi masalah</a>.</p>
+<p>Penjelasan lengkap dan cara mengatasi masalah ada di <a href="manual.html#install-mac">Manual pengguna</a>.</p>
 <h2 id="limits">Yang perlu diketahui</h2>
 <ul>
 <li>Layar Mac tidak dapat disembunyikan selama koneksi. Orang di depan Mac dapat melihatnya.</li>

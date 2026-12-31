@@ -31,12 +31,19 @@
 <h1>Linux 預覽版</h1>
 <p class="note"><b>這是預覽版。</b>它通過了虛擬電腦上的自動檢查，但未由人在實際電腦上確認。對於必須能夠連線的電腦，請保留其他連線方式。</p>
 <p>適用於 Ubuntu 24.04 以上的 64 位元 Intel 或 AMD 電腦。不支援 Ubuntu 22.04、Debian 12、Fedora 和 ARM 電腦。</p>
+<p>在 Xorg 和 GNOME Wayland 上沒有需要開啟的權限，在 KDE Wayland 上首次按一次<b>[允許]</b>。如果只是用這台電腦查看其他電腦，這一步也不需要。</p>
+<h2 id="download">1. 下載</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">下載 Linux 版（0.9.39）</a></p>
-<h2 id="install">安裝</h2>
+<h2 id="install">2. 安裝</h2>
 <p>按兩下下載的檔案進行安裝，然後從應用程式清單中開啟 <b>daldalDesk</b>。如果無法安裝，請在檔案所在的資料夾中開啟終端機並執行以下命令。</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">從其他電腦查看這台電腦</h2>
-<p>可用的功能取決於登入時選擇的顯示方式。如果登入畫面的齒輪中有 <b>Ubuntu on Xorg</b>，建議選擇它。</p>
+<h2 id="display">3. 開啟權限</h2>
+<ol>
+<li>在終端機中執行 <code>echo $XDG_SESSION_TYPE</code> 可以看到目前的顯示方式。<code>x11</code> 表示 Xorg，<code>wayland</code> 表示 Wayland。</li>
+<li>在 Xorg 和 GNOME Wayland 上不需另外允許。在 KDE Wayland 上，請在 daldalDesk 視窗的<b>目前電腦</b>中按一下<b>[允許]</b>。如果桌面開啟了詢問視窗，請允許共享和操作螢幕。通常只需操作一次。</li>
+<li>可用的功能取決於登入時選擇的顯示方式。如果登入畫面的齒輪中有 <b>Ubuntu on Xorg</b>，建議選擇它。</li>
+</ol>
+<p>要切換到 Xorg，請先登出，在登入畫面選擇使用者名稱，再從螢幕角落的齒輪中選擇 <b>Ubuntu on Xorg</b> 後登入。有些 Ubuntu 沒有這一項。如果列表中有 <b>Ubuntu on Wayland</b>，那麼 <b>Ubuntu</b> 就是 Xorg，選擇它即可。</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">可以做的事</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland（試驗中）</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. 使用 Google 帳號登入</h2>
+<p>在 daldalDesk 視窗中按一下<b>使用 Google 登入</b>，然後在瀏覽器中選擇帳號。在要連線的另一台電腦上也用同一帳號登入後，它們會出現在彼此的<b>我的電腦</b>列表中。</p>
+<h2 id="check">5. 確認能否連線</h2>
+<p>在其他電腦的<b>我的電腦</b>列表中按一下這台電腦進行連線。如果能看到螢幕，滑鼠和鍵盤也能操作，設定就完成了。如果不行，請查看<a href="manual.html#trouble">7. 故障排除</a>。</p>
+<p>詳細說明和故障排除請見<a href="manual.html#install-linux">使用者手冊</a>。</p>
 <h2 id="limits">須知</h2>
 <ul>
 <li>電腦重新啟動後，需要有人登入才能連線。如果開啟了自動登入，啟動後桌面會顯示幾秒鐘，然後鎖定。</li>
