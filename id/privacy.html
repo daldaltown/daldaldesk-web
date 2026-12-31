@@ -29,9 +29,10 @@
 </header>
 <main class="wrap doc" id="main">
 <h1>Kebijakan privasi</h1>
-<p>Berlaku sejak: 29 Desember 2026 (31 Desember untuk penerimaan masukan dan ulasan)</p>
+<p>Berlaku sejak: 29 Desember 2026 (31 Desember untuk penerimaan masukan dan ulasan; untuk aplikasi Mac dan Linux, hari aplikasi tersebut dirilis)</p>
 <p class="note">Pemberitahuan tambahan 31 Desember 2026: Kami menambahkan bahwa program bertanya kepada server DNS publik ketika server DNS yang diatur di komputer gagal menjawab (Bagian 3). Ini bukan koneksi baru, melainkan sudah berlangsung sebelumnya tetapi belum tercantum dalam kebijakan ini. Tambahan ini berlaku sejak 31 Desember 2026.</p>
 <p class="note">Pemberitahuan tambahan 29 Desember 2026: Kami menambahkan bahwa koneksi dari halaman kontrol via web menghubungi server publik (STUN) milik Google dan Cloudflare (Bagian 3). Ini bukan koneksi baru, melainkan sudah berlangsung sebelumnya tetapi belum tercantum dalam kebijakan ini. Tambahan ini berlaku sejak 29 Desember 2026.</p>
+<p class="note">Pemberitahuan perubahan tentang aplikasi Mac dan Linux: kami menambahkan tempat daldalDesk di Mac dan Linux menyimpan token masuk Google (bagian 2), tempat laporan masalah disimpan (bagian 4), dan cara menghapus informasi (bagian 8). Bagian ini berlaku sejak hari aplikasi tersebut dirilis. Informasi yang disimpan atau dikirim di Windows tidak berubah.</p>
 <p class="note">Pemberitahuan revisi 29 Desember 2026: Tanggal berlaku perubahan yang direncanakan pada 5 dan 8 Januari 2027 dimajukan menjadi 29 Desember 2026. Alasannya, layanan ini masih dalam tahap awal. Selain itu, perubahan kebijakan kini diberitahukan sebelum berlaku, bukan lagi 7 hari sebelumnya.</p>
 <p class="note">Pemberitahuan revisi yang berlaku sejak 29 Desember 2026: Kami menambahkan catatan konfirmasi dan pemblokiran komputer pada akun yang sama serta daftar komputer yang diizinkan atau Anda tambahkan sendiri (Bagian 2), server pencarian alamat dan pemeriksaan pembaruan (Bagian 3), tempat laporan masalah disimpan (Bagian 4), serta informasi yang tetap ada setelah keluar dari akun (Bagian 8). Kunci publik komputer yang sedang terhubung atau yang koneksinya diakhiri di komputer ini disimpan mulai versi yang membedakan komputer mana yang dapat melanjutkan koneksi yang terputus, sedangkan catatan konfirmasi dan pemblokiran disimpan mulai versi yang memuat pemberitahuan komputer baru. Kami juga menambahkan koneksi untuk memeriksa apakah sertifikat telah dicabut (Bagian 3), yang dapat terjadi mulai versi yang mengizinkan koneksi yang diperiksa. Selebihnya menjelaskan lebih rinci hal yang sudah berlaku pada versi saat ini.</p>
 <p class="note">Pemberitahuan revisi 28 Desember 2026: Kami menambahkan versi program dan alamat adaptor jaringan yang disimpan di folder aplikasi tersembunyi (Bagian 2), serta informasi yang dapat terlihat saat tempat kerja atau sekolah memeriksa koneksi aman (Bagian 3). Revisi ini berlaku sejak 29 Desember 2026. Versi saat ini sudah menyimpan versi program dan alamat adaptor jaringan.</p>
@@ -47,7 +48,7 @@
 <thead><tr><th scope="col">Informasi</th><th scope="col">Lokasi penyimpanan</th><th scope="col">Tujuan</th></tr></thead>
 <tbody>
 <tr><td>Alamat email akun Google</td><td>Komputer pengguna</td><td>Menampilkan akun yang sedang masuk</td></tr>
-<tr><td>Token masuk Google, pengenal (SID) pengguna Windows yang masuk</td><td>Folder khusus administrator di komputer pengguna</td><td>Akses ke folder aplikasi Google Drive, mengenali pengguna Windows yang masuk</td></tr>
+<tr><td>Token masuk Google, pengenal (SID) pengguna Windows yang masuk</td><td>Folder khusus administrator di komputer pengguna. Di Mac dan Linux, folder pribadi yang dibuka dengan akun pengguna tersebut (SID tidak disimpan)</td><td>Akses ke folder aplikasi Google Drive, mengenali pengguna Windows yang masuk</td></tr>
 <tr><td>Nama komputer, kunci publik perangkat, alamat adaptor jaringan (alamat MAC), versi program, waktu koneksi terakhir</td><td>Folder aplikasi tersembunyi di Google Drive pengguna dan komputer pengguna (dihapus saat keluar dari akun)</td><td>Pendaftaran timbal balik antar komputer pada akun yang sama, menyalakan komputer yang mati dari jarak jauh</td></tr>
 <tr><td>Nama atau alamat dan kunci publik komputer yang Anda tambahkan sendiri, nama yang Anda berikan pada komputer</td><td>Komputer pengguna</td><td>Menampilkan daftar komputer</td></tr>
 <tr><td>Catatan konfirmasi komputer pada akun yang sama: nama komputer, kunci publik perangkat, status dikonfirmasi atau diblokir, waktu pertama kali terlihat, waktu catatan berubah</td><td>Komputer pengguna</td><td>Pemberitahuan komputer baru, pemblokiran komputer yang tidak dikenal</td></tr>
@@ -71,6 +72,7 @@
 <h2>4. Laporan masalah</h2>
 <p>Saat pengguna menekan <b>Laporkan masalah</b>, catatan program disimpan di Google Drive milik pengguna sendiri. Catatan tersebut tidak dikirim otomatis ke Perusahaan. Hanya jika pengguna mengirimkannya sendiri, Perusahaan memeriksanya untuk menyelesaikan masalah dan menghapusnya segera setelah masalah selesai.</p>
 <p>Namun, jika Google Drive untuk desktop tidak terpasang atau akun tujuan penyimpanan tidak dapat ditentukan, catatan disimpan di desktop. Jika ditekan di jendela yang terhubung ke komputer jarak jauh, catatan program komputer jarak jauh juga ikut disimpan. Folder ini tetap ada meskipun daldalDesk dihapus instalasinya; hapus sendiri jika sudah tidak diperlukan.</p>
+<p>Di Mac dan Linux, catatan selalu disimpan di desktop, bukan di Google Drive, dan disimpan di folder home jika tidak dapat disimpan di desktop.</p>
 <h2>5. Situs web</h2>
 <p>Situs web ini disediakan melalui GitHub Pages, dan GitHub dapat memproses catatan akses seperti alamat IP pengunjung untuk keperluan keamanan dan operasional. Perusahaan tidak menggunakan cookie. Jika di masa mendatang iklan (misalnya Google AdSense) ditayangkan, penyedia iklan dapat menggunakan cookie, dan kebijakan ini akan direvisi serta diumumkan terlebih dahulu.</p>
 <h2 id="feedback">6. Masukan dan ulasan</h2>
@@ -88,6 +90,7 @@
 <p>Pengguna dapat menghapus informasi kapan saja dengan cara berikut.</p>
 <ul>
 <li>Keluar dari daldalDesk, atau hapus juga pengaturan saat melakukan penghapusan instalasi. Riwayat koneksi, catatan program, catatan konfirmasi komputer pada akun yang sama, dan daftar komputer yang Anda izinkan atau tambahkan sendiri, serta nama yang Anda berikan pada komputer tetap ada setelah keluar; untuk menghapusnya, hapus juga pengaturan saat melakukan penghapusan instalasi.</li>
+<li>Mac dan Linux: tekan <b>[Hapus…]</b> di bagian paling bawah pengaturan daldalDesk lalu pilih <b>[Hapus semuanya]</b>. Jika Anda hanya memindahkan aplikasi ke Tempat Sampah atau hanya menghapus instalasi program, token masuk, pengaturan, dan catatan tetap ada. Meskipun memilih <b>[Hapus semuanya]</b>, file yang diterima dan folder laporan masalah tetap ada.</li>
 <li>File riwayat koneksi yang dibuat versi Windows sebelumnya di folder sementara (<code>%TEMP%\daldalDesk</code>): mungkin tetap ada setelah penghapusan instalasi, jadi buka jendela riwayat koneksi satu kali sebelum menghapus instalasi, atau hapus sendiri foldernya</li>
 <li>Nama dan catatan komputer Anda yang masih ada di komputer lain: hapus di komputer tersebut</li>
 <li>Hapus izin akses daldalDesk di Akun Google → Keamanan → Aplikasi dan layanan pihak ketiga</li>

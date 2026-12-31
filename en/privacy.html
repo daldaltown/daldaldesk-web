@@ -29,9 +29,10 @@
 </header>
 <main class="wrap doc" id="main">
 <h1>Privacy policy</h1>
-<p>Effective date: December 29, 2026 (December 31 for receiving feedback and reviews)</p>
+<p>Effective date: December 29, 2026 (December 31 for receiving feedback and reviews; for the Mac and Linux apps, the day each app is released)</p>
 <p class="note">Additional notice (December 31, 2026): We added that the program asks public DNS servers when the DNS server set on the computer fails to answer (Section 3). This is not a new connection. It was already being made, but was missing from this policy. This addition takes effect on December 31, 2026.</p>
 <p class="note">Additional notice (December 29, 2026): We added that connecting from the web control page contacts public servers (STUN) run by Google and Cloudflare (Section 3). This is not a new connection. It was already being made, but was missing from this policy. This addition takes effect on December 29, 2026.</p>
+<p class="note">Notice of changes for the Mac and Linux apps: we added where daldalDesk on Mac and Linux keeps the Google sign-in token (section 2), where problem reports are saved (section 4) and how to delete the information (section 8). These parts take effect on the day each app is released. The information stored or sent on Windows does not change.</p>
 <p class="note">Revision notice (December 29, 2026): We moved the effective date of the changes planned for January 5 and January 8, 2027 forward to December 29, 2026. We did this because the service is still at an early stage. We also changed how policy changes are announced: before they take effect, instead of 7 days before.</p>
 <p class="note">Revision notice, effective December 29, 2026: We added the confirmation and blocking records for computers in the same account and the list of computers you allowed or added yourself (Section 2), the address lookup server and update checks (Section 3), where problem reports are saved (Section 4), and the information that remains after signing out (Section 8). The device public key of the connected computer or of a computer whose connection was ended at this computer is stored starting with the version that identifies which computer may resume a dropped connection, and the confirmation and blocking records are stored starting with the version that includes new computer notifications. We also added the connection that checks whether a certificate has been revoked (Section 3), which may be made starting with the version that allows inspected connections. The rest describes in more detail what already applies to the current version.</p>
 <p class="note">Revision notice (December 28, 2026): We added the program version and network adapter addresses stored in the hidden app folder (Section 2), and the information that can be seen when a workplace or school inspects secure connections (Section 3). These additions take effect on December 29, 2026. The current version already stores the program version and network adapter addresses.</p>
@@ -47,7 +48,7 @@
 <thead><tr><th scope="col">Information</th><th scope="col">Where it is stored</th><th scope="col">Purpose</th></tr></thead>
 <tbody>
 <tr><td>Google account e-mail address</td><td>Your computer</td><td>Showing the signed-in account</td></tr>
-<tr><td>Google sign-in token, identifier (SID) of the Windows user who signed in</td><td>An administrator-only folder on your computer</td><td>Access to the Google Drive app folder, recognizing the Windows user who signed in</td></tr>
+<tr><td>Google sign-in token, identifier (SID) of the Windows user who signed in</td><td>An administrator-only folder on your computer. On Mac and Linux, a private folder opened with that user's account (the SID is not stored)</td><td>Access to the Google Drive app folder, recognizing the Windows user who signed in</td></tr>
 <tr><td>Computer name, device public key, network adapter addresses (MAC addresses), program version, last connection time</td><td>The hidden app folder in your Google Drive, and your computer (deleted when you sign out)</td><td>Registering computers in the same account with each other, turning on a computer remotely</td></tr>
 <tr><td>Names or addresses and device public keys of computers you added yourself, names you gave to computers</td><td>Your computer</td><td>Showing the computer list</td></tr>
 <tr><td>Confirmation records for computers in the same account: computer name, device public key, whether it is confirmed or blocked, the time it was first seen, the time the record changed</td><td>Your computer</td><td>Notifying you of new computers, blocking unknown computers</td></tr>
@@ -71,6 +72,7 @@
 <h2>4. Problem reports</h2>
 <p>When you press <b>Report a problem</b>, the program logs are saved to your own Google Drive. They are not sent to the Company automatically. Only when you send them to us yourself does the Company review them for troubleshooting, and the Company deletes them without delay once the problem is resolved.</p>
 <p>However, if Google Drive for desktop is not installed or the account to save to cannot be determined, they are saved to the desktop. If you press it in the window connected to a remote computer, the program logs of the remote computer are saved as well. This folder remains even after daldalDesk is uninstalled, so please delete it yourself when you no longer need it.</p>
+<p>On Mac and Linux, they are always saved to the desktop, not to Google Drive, and to the home folder if they cannot be saved to the desktop.</p>
 <h2>5. Website</h2>
 <p>This website is served from GitHub Pages, and GitHub may process access records such as visitors' IP addresses for security and operations. The Company does not use cookies. If advertising (for example, Google AdSense) is placed in the future, the advertising provider may use cookies, and we will revise this policy and notify you in advance.</p>
 <h2 id="feedback">6. Feedback and reviews</h2>
@@ -88,6 +90,7 @@
 <p>You can delete your information at any time in the following ways.</p>
 <ul>
 <li>Sign out of daldalDesk, or delete the settings as well when uninstalling. The connection history, program logs, confirmation records for computers in the same account and the list of computers you allowed or added yourself and the names you gave to computers remain after signing out; to delete them, delete the settings as well when uninstalling.</li>
+<li>Mac and Linux: press <b>[Remove…]</b> at the bottom of the daldalDesk settings and choose <b>[Remove everything]</b>. If you only move the app to the Trash or uninstall the program, the sign-in token, settings and logs remain. Even with <b>[Remove everything]</b>, received files and problem report folders remain.</li>
 <li>Connection history files that earlier Windows versions created in the temporary folder (<code>%TEMP%\daldalDesk</code>): these may remain after uninstalling, so open the connection history window once before uninstalling, or delete the folder yourself</li>
 <li>The name and records of your computer that remain on other computers: delete them on those computers</li>
 <li>Remove daldalDesk's access under Google Account → Security → Third-party apps and services</li>
