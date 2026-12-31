@@ -56,7 +56,7 @@ if (LANG !== "ko") {
 }
 // Links back to the website go to its pages in this language.
 if (LANG !== "ko") {
-  for (const el of document.querySelectorAll('.site-header a[href^="../"]')) {
+  for (const el of document.querySelectorAll('.site-header a[href^="../"], .site-footer a[href^="../"]')) {
     el.setAttribute("href", "../" + LANG + "/" + el.getAttribute("href").slice(3));
   }
 }
