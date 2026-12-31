@@ -1127,10 +1127,14 @@ const kbd = $("kbd");
 const SENTINEL = "  ";
 function resetKbd() { kbd.value = SENTINEL; kbd.setSelectionRange(2, 2); }
 
+let byTouch = matchMedia("(pointer: coarse)").matches; // how the page was last pressed
+addEventListener("pointerdown", (e) => { byTouch = e.pointerType !== "mouse"; }, true);
 function showKeyboard() {
   $("keys").hidden = false;
   resetKbd();
-  kbd.focus({ preventScroll: true });
+  // A computer's own keys go to the remote computer as they are. In a text field this
+  // computer's input method would take 한/영 and others first.
+  if (byTouch || !COMPUTER) kbd.focus({ preventScroll: true });
   $("tb-keyboard").setAttribute("aria-pressed", "true");
 }
 function hideKeyboard() {
@@ -1172,21 +1176,57 @@ kbd.addEventListener("compositionend", (e) => {
 
 /** The key to send. Where the right Alt or Ctrl is 한/영 or 한자, the browser names what it
  *  does in `key` and where it is in `code`. On a Mac, Print Screen, Scroll Lock and Pause of
- *  a PC keyboard are F13 to F15. */
+ *  a PC keyboard are F13 to F15, and Safari calls 한/영 KanaMode. */
 const KOREAN_KEYS = { HangulMode: "Lang1", HanjaMode: "Lang2" };
-const PC_KEYS_ON_MAC = { F13: "PrintScreen", F14: "ScrollLock", F15: "Pause" };
-const keyCodeOf = (e) => KOREAN_KEYS[e.key] || (APPLE && PC_KEYS_ON_MAC[e.code]) || e.code;
+// An input method that takes the key hides what it does; none takes a plain Alt or Ctrl.
+const KOREAN_TAKEN = { AltRight: "Lang1", ControlRight: "Lang2" };
+const PC_KEYS_ON_MAC = { KanaMode: "Lang1", F13: "PrintScreen", F14: "ScrollLock", F15: "Pause" };
+// (Firefox on Linux does not name them, but numbers them. On a Japanese keyboard those are others.)
+const KOREAN_NUMBERS = { 21: "Lang1", 25: "Lang2" };
+const keyCodeOf = (e) => KOREAN_KEYS[e.key] || (!/^Kan/.test(e.key) && KOREAN_NUMBERS[e.keyCode]) || (e.key === "Process" && KOREAN_TAKEN[e.code])
+  || (APPLE && PC_KEYS_ON_MAC[e.code]) || e.code || codeless(e);
+/** `code` is empty for a key whose place the browser does not know: in Chrome and Edge on
+ *  Windows the right Shift (not the left, and `location` does not tell either), 한/영, 한자,
+ *  and keys that another program pressed. */
+function codeless(e) {
+  if (e.key === "Shift") return e.location === 1 ? "ShiftLeft" : "ShiftRight";
+  if (/^(Control|Alt|Meta)$/.test(e.key)) return e.key + (e.location === 2 ? "Right" : "Left");
+  if (e.keyCode >= 65 && e.keyCode <= 90) return "Key" + String.fromCharCode(e.keyCode);
+  if (e.keyCode >= 48 && e.keyCode <= 57) return "Digit" + String.fromCharCode(e.keyCode);
+  // The others are named after what they do: Enter, CapsLock, ArrowUp.
+  return e.key?.length > 1 && !/^(Process|Unidentified|Dead)$/.test(e.key) ? e.key : "";
+}
+
+// 한/영 and 한자 are pressed once however long they are held. On the right Alt or Ctrl they
+// repeat, and are let go. A key of its own only tells of its press: to Windows it stays down,
+// and the browser calls every press a repeat. Where this computer's input method took the
+// press, only the release comes.
+const korean = { down: new Set(), letGo: new Set(), at: 0 };
+/** Whether this event presses `code` ("Lang1" or "Lang2"). */
+function koreanPress(e, code, down) {
+  const now = performance.now(), quick = now - korean.at < 100;
+  korean.at = now;
+  if (!down) {
+    korean.letGo.add(e.code);
+    return !korean.down.delete(code);
+  }
+  korean.down.add(code);
+  return !e.repeat || (WINDOWS && !KOREAN_TAKEN[e.code] && !korean.letGo.has(e.code) && !quick);
+}
 
 // Physical keyboards (computers, tablets with a keyboard): send keys as they are.
 function physical(e, down) {
   if (!S || $("session").hidden) return;
-  if (document.activeElement === kbd && (!e.code || e.key === "Unidentified" || e.key === "Process")) return;
   if (document.activeElement && document.activeElement.closest?.(".menu, dialog")) return;
   const code = keyCodeOf(e);
   if (!code) return;
-  if (code === "Lang1" || code === "Lang2") {
-    // Held down it is still pressed once. Some keyboards never tell of its release.
-    if (down && !e.repeat) { sendKey(code, true); sendKey(code, false); }
+  const isKorean = code === "Lang1" || code === "Lang2";
+  // In the text field this computer's input method types: its 한/영 is its own on Windows, and
+  // letters come from the field. (The right Shift has no code: see codeless.)
+  if (document.activeElement === kbd && (isKorean ? WINDOWS : !(WINDOWS && e.key === "Shift")
+    && (!e.code || e.key === "Unidentified" || e.key === "Process"))) return;
+  if (isKorean) {
+    if (koreanPress(e, code, down)) { sendKey(code, true); sendKey(code, false); }
     e.preventDefault();
     return;
   }
@@ -1199,11 +1239,11 @@ function physical(e, down) {
   }
   if (APPLE && commandKey(e, down)) return;
   if (down && e.ctrlKey && !e.altKey && !e.metaKey) {
-    if (e.code === "KeyC" || e.code === "KeyX" || e.code === "Insert") copyPressed();
+    if (code === "KeyC" || code === "KeyX" || code === "Insert") copyPressed();
     // (On a Mac the browser pastes with Command only: Ctrl+V is just a key there.)
-    if (e.code === "KeyV" && !APPLE) return pastePressed([["KeyV", true]]);
+    if (code === "KeyV" && !APPLE) return pastePressed([["KeyV", true]]);
   }
-  if (down && e.code === "Insert" && e.shiftKey && !e.ctrlKey && !e.altKey && !APPLE) return pastePressed([["Insert", true]]);
+  if (down && code === "Insert" && e.shiftKey && !e.ctrlKey && !e.altKey && !APPLE) return pastePressed([["Insert", true]]);
   if (sendKey(code, down)) e.preventDefault();
 }
 
@@ -1245,6 +1285,7 @@ addEventListener("keyup", (e) => physical(e, false));
 addEventListener("blur", releaseKeys);
 function releaseKeys() {
   command = null;
+  korean.down.clear();
   if (!S) return;
   if (keyQueue.length) keyQueue.push({ release: true });
   else S.release_all();
@@ -1255,6 +1296,8 @@ function releaseKeys() {
 // no permission. The text goes to the remote clipboard first, and the keys wait until the
 // computer says it is there: they travel by another way and would overtake it.
 const APPLE = /^(Mac|iP)/.test(navigator.platform);
+const WINDOWS = /^Win/.test(navigator.platform);
+const COMPUTER = WINDOWS || (/^Linux/.test(navigator.platform) && !/Android/.test(navigator.userAgent)); // and not a Mac
 const MAX_TEXT = 1024 * 1024; // bytes; the computer ignores more
 const ctrlWith = (code) => [["ControlLeft", true], [code, true], [code, false], ["ControlLeft", false]];
 const CTRL_V = ctrlWith("KeyV");
