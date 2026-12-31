@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Neueste</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Bricht die Verbindung ab, zeigt das Remotefenster das an und verbindet sich von selbst neu. Haben beide Computer 0.9.39 oder neuer, versucht es das bis zu 2 Minuten lang (bisher 25 Sekunden). Gelingt es nicht, bleibt das Fenster offen und zeigt die Schaltfläche <b>[Erneut verbinden]</b>.</li>
+<li>Ein Fenster, das sich von selbst neu verbindet, trennt keinen anderen Computer mehr, der sich inzwischen verbunden hat. Es übernimmt nur, wenn Sie auf <b>[Hier verbinden]</b> klicken. Beendet jemand am Remotecomputer die Verbindung, verbindet sich der zuvor verbundene Computer nicht von selbst neu. Auf beiden Computern ist 0.9.39 oder neuer erforderlich.</li>
+<li>Wenn eine Verbindung endet oder nicht zustande kommt, zeigt das Remotefenster den Grund und was Sie tun können. Scheint der Computer ausgeschaltet zu sein, können Sie direkt dort auf <b>[Aus der Ferne einschalten]</b> klicken.</li>
+<li>Bevor eine Verbindung mangels Eingabe endet, werden Sie 1 Minute vorher benachrichtigt. Während Dateien übertragen werden, wird das Ende um bis zu 4 Stunden aufgeschoben.</li>
+<li>Wird der Bildschirm des Remotecomputers während einer Verbindung nicht mehr verborgen, wird die verbundene Seite benachrichtigt. Auf dem Remotecomputer ist 0.9.39 oder neuer erforderlich.</li>
+<li>Wenn Sie während des Empfangs eine weitere Datei vom Remotebildschirm herüberziehen, werden die bereits laufenden Dateien nicht mehr abgebrochen. Die neue Datei wird nicht geholt; ziehen Sie sie nach dem Empfang erneut herüber.</li>
+<li>Im Remote-Dateibrowser können Sie andere Ordner öffnen, auch wenn ein Ordner lange zum Öffnen braucht. Auf dem Remotecomputer ist 0.9.39 oder neuer erforderlich.</li>
+<li>Das daldalDesk-Fenster und das Symbol im Infobereich, die ein automatisches Update schließt, erscheinen nach dem Update wieder. Das gilt ab dem Update von 0.9.39 auf die nächste Version.</li>
+<li>Ein Problem wurde behoben, durch das nach einem Update allein das daldalDesk-Fenster auf der alten Version bleiben konnte. Lassen sich nicht alle Programmdateien ersetzen, bleibt die bisherige Version erhalten.</li>
+<li>Behoben: Die rechte Shift-Taste funktionierte beim Tippen auf einem entfernten Windows-Computer nicht. Auf dem entfernten Computer ist Version 0.9.39 oder neuer erforderlich.</li>
+<li>Aus den Protokollen eines Problemberichts werden E-Mail-Adressen und Anmeldedaten entfernt. Einzelne können übersehen werden; prüfen Sie den Inhalt, bevor Sie ihn senden.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Installationsdatei 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Neueste</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Wenn Sie Dateien auf dem Remotebildschirm aus dem Fenster ziehen, folgt dem Mauszeiger wie im Datei-Explorer ein Bild der Dateien. Legen Sie sie in einem Ordner oder auf dem Desktop dieses Computers ab, werden sie dorthin übertragen. Ziehen Sie während des Empfangs keine weiteren Dateien herüber; möglicherweise kommt dann keine der beiden Übertragungen an. In das Upload-Feld eines Webbrowsers lassen sich Dateien mitunter nicht direkt ablegen. Legen Sie sie zuerst in einem Ordner im Datei-Explorer ab und laden Sie sie dann hoch.</li>
 <li>In der Websteuerung werden bei einer direkten Verbindung auch Dateien direkt und nicht über einen Relay-Server übertragen (auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich). Während der Verbindung werden auch die Monitore des Remotecomputers verdeckt; dies können Sie unter <b>Mehr → Remotebildschirm verbergen</b> ausschalten.</li>

@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Ultima</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Se la connessione cade, la finestra remota lo segnala e si riconnette da sola. Se entrambi i computer hanno la versione 0.9.39 o successiva, riprova per un massimo di 2 minuti (prima 25 secondi). Se non riesce, la finestra resta aperta e mostra il pulsante <b>[Riconnetti]</b>.</li>
+<li>Una finestra che si riconnette da sola non interrompe più un altro computer che nel frattempo si è connesso. Subentra solo se si fa clic su <b>[Connetti qui]</b>. Se qualcuno termina la connessione davanti al computer remoto, il computer che era connesso non si riconnette da solo. Entrambi i computer devono avere la versione 0.9.39 o successiva.</li>
+<li>Quando una connessione termina o non riesce, la finestra remota mostra il motivo e che cosa si può fare. Se il computer sembra spento, si può fare clic direttamente su <b>[Accendi da remoto]</b>.</li>
+<li>Prima che la connessione termini per mancanza di input si riceve un avviso con 1 minuto di anticipo. Durante il trasferimento di file la chiusura viene rimandata fino a 4 ore.</li>
+<li>Se durante una connessione lo schermo del computer remoto non è più nascosto, chi è connesso riceve un avviso. Il computer remoto deve avere la versione 0.9.39 o successiva.</li>
+<li>Se durante la ricezione si trascina un altro file dallo schermo remoto, i file già in arrivo non vengono più interrotti. Il nuovo file non viene prelevato: trascinarlo di nuovo al termine della ricezione.</li>
+<li>In Esplora file remoto si possono aprire altre cartelle anche se una impiega molto ad aprirsi. Il computer remoto deve avere la versione 0.9.39 o successiva.</li>
+<li>La finestra di daldalDesk e l'icona nell'area di notifica chiuse da un aggiornamento automatico ricompaiono dopo l'aggiornamento. Questo vale a partire dall'aggiornamento dalla 0.9.39 alla versione successiva.</li>
+<li>Corretto un problema per cui, dopo un aggiornamento, la sola finestra di daldalDesk poteva restare alla vecchia versione. Se non è possibile sostituire tutti i file del programma, resta la versione precedente.</li>
+<li>Corretto il problema per cui il tasto Shift destro non funzionava durante la digitazione su un computer Windows remoto. Il computer remoto richiede la versione 0.9.39 o successiva.</li>
+<li>Dai registri di una segnalazione di problemi vengono rimossi gli indirizzi e-mail e i dati di accesso. Qualcosa può sfuggire: controllare il contenuto prima di inviarlo.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Programma di installazione 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Ultima</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Quando trascini i file dello schermo remoto fuori dalla finestra, un'immagine dei file segue il puntatore come in Esplora file; rilasciali in una cartella o sul desktop di questo computer per trasferirli lì. Durante la ricezione non trascinare altri file: potrebbero non arrivare né gli uni né gli altri. A volte non è possibile rilasciare i file direttamente nel riquadro di caricamento di un browser web. Rilasciali prima in una cartella di Esplora file, poi caricali.</li>
 <li>Nel controllo web, con una connessione diretta anche i file passano direttamente, senza server relay (il computer remoto deve avere la versione 0.9.38 o successiva). Durante la connessione vengono oscurati anche i monitor del computer remoto; è possibile disattivare questa opzione in <b>Altro → Nascondi lo schermo remoto</b>.</li>

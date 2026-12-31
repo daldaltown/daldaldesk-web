@@ -101,6 +101,7 @@
 <li><b>Nomor sekali pakai</b>: buat nomor 6 digit dan beritahukan kepada pihak lain. Koneksi diizinkan cukup dengan mereka memasukkannya bersama kode. Nomor dapat dimasukkan hingga 3 kali dalam 5 menit.</li>
 <li><b>Hubungkan ke komputer lain</b>: masukkan kode (dan nomor sekali pakai) komputer lain, lalu klik <b>Tambahkan ke daftar</b>.</li>
 <li>Nomor pemeriksa harus sama di kedua layar. Jika berbeda, kode tidak tersampaikan dengan benar.</li>
+<li>Orang yang mengendalikan komputer ini dari jarak jauh dapat mengizinkan komputer lain terhubung atau membuat nomor sekali pakai di jendela daldalDesk. Izinkan koneksi hanya dari orang yang Anda percayai.</li>
 </ul>
 <h3 id="tray">Ikon area notifikasi</h3>
 <figure class="mshot"><img alt="Menu daldalDesk di area notifikasi" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu ikon daldalDesk di area notifikasi bilah tugas.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Info koneksi</h3>
 <figure class="mshot"><img alt="Layar jarak jauh dengan info koneksi ditampilkan" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Info koneksi: rute koneksi, frame rate, bandwidth, dan waktu dari input hingga tampil di layar.</figcaption></figure>
 <p>Jika <b>Tampilan → Tampilkan info koneksi</b> diaktifkan, sudut layar menampilkan rute koneksi (langsung atau melalui relai), frame per detik, bandwidth, latensi <b>input→layar</b> (waktu sejak mouse digerakkan hingga terlihat di layar), waktu bolak-balik, tingkat kehilangan, dan waktu terhubung. Jika terasa lambat, periksa nilai-nilai ini.</p>
+<h3 id="lost">Saat koneksi terputus atau berakhir</h3>
+<ul>
+<li><b>Jika koneksi terputus</b>: jendela jarak jauh memberi tahu dan mencoba terhubung kembali dengan sendirinya hingga 2 menit (25 detik jika komputer jarak jauh memakai versi 0.9.38 atau lebih lama). Sementara itu, gambar lama ditutup, dan keyboard serta mouse dapat dipakai di komputer ini. Jika gagal, <b>[Hubungkan kembali]</b> dan <b>[Tutup]</b> muncul.</li>
+<li><b>Jika komputer lain sedang memakainya</b>: jendela tidak mengambil alih dengan sendirinya. Klik <b>[Hubungkan di sini]</b> untuk mengakhiri koneksi itu dan terhubung dari komputer ini. Jika komputer jarak jauh memakai versi 0.9.38 atau lebih lama, penghubungan kembali otomatis dapat memutus koneksi lain itu.</li>
+<li><b>Jika koneksi berakhir atau gagal</b>: alasan dan apa yang dapat Anda lakukan akan muncul. Jika komputer tampaknya mati, Anda dapat mengeklik <b>[Nyalakan dari jauh]</b>. Jika seseorang mengakhiri koneksi di depan komputer jarak jauh, jendela tidak terhubung kembali dengan sendirinya. Untuk memakainya lagi, klik <b>[Hubungkan kembali]</b>.</li>
+</ul>
 <h3 id="keys">Pintasan</h3>
 <table>
 <thead><tr><th scope="col">Pintasan</th><th scope="col">Tindakan</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Kirim</b>: seret file dari komputer ini ke layar jarak jauh, atau pilih <b>Kirim file dari komputer ini</b> di menu File. Anda juga dapat menyalin (Ctrl+C) di File Explorer lalu menempel (Ctrl+V) di layar jarak jauh.</li>
 <li><b>Terima</b>: salin file (Ctrl+C) di komputer jarak jauh dan file langsung mulai diambil. Setelah ada pemberitahuan bahwa file bisa ditempel, tekan Ctrl+V di folder komputer ini. Jika lebih dari 1 GB, pilih <b>Terima file yang disalin di komputer jarak jauh</b> di menu File; file akan disimpan di folder file yang diterima.</li>
-<li><b>Menerima dengan menyeret</b>: biarkan jendela jarak jauh dalam mode jendela, seret file di layar jarak jauh ke luar jendela, lalu lepaskan di folder atau desktop komputer ini. File diambil setelah dilepaskan; untuk membatalkan, tekan Esc sebelum melepaskannya. Saat file sedang diterima, jangan menyeret dan melepaskan file lain; keduanya mungkin tidak diterima. Kadang file tidak dapat dilepaskan langsung di kotak unggah file pada browser web. Lepaskan dahulu di folder File Explorer, lalu unggah.</li>
+<li><b>Menerima dengan menyeret</b>: biarkan jendela jarak jauh dalam mode jendela, seret file di layar jarak jauh ke luar jendela, lalu lepaskan di folder atau desktop komputer ini. File diambil setelah dilepaskan; untuk membatalkan, tekan Esc sebelum melepaskannya. File yang Anda seret saat file lain sedang diterima tidak diambil. Seret lagi setelah penerimaan selesai. Kadang file tidak dapat dilepaskan langsung di kotak unggah file pada browser web. Lepaskan dahulu di folder File Explorer, lalu unggah.</li>
 <li><b>Ukuran file</b>: antaraplikasi tidak ada batas ukuran. File yang disalin di komputer jarak jauh dan melebihi 1 GB tidak diambil secara otomatis; terima melalui menu. Kontrol web dapat mengirim hingga 4 GB (5.000 file) dan menerima hingga 1 GB (300 MB di ponsel dan tablet) sekaligus. Untuk file yang lebih besar, gunakan aplikasi.</li>
 <li><b>Kecepatan file di Kontrol via web</b>: dengan koneksi langsung, file juga dikirim langsung tanpa melewati server relai (komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru). Tanpa koneksi langsung, file melewati server relai dan bisa lambat; layar akan menampilkan pemberitahuan dan sisa waktu.</li>
 <li>File yang diterima dapat langsung ditemukan dengan <b>Buka folder file yang diterima</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Kirim mikrofon</td><td>Mengirim suara mikrofon komputer ini ke komputer jarak jauh (misalnya untuk rapat video).</td></tr>
 <tr><td>Bagikan clipboard</td><td>Teks, gambar, dan file yang disalin dibagikan di kedua komputer.</td></tr>
 <tr><td rowspan="3">Keamanan &amp; privasi</td><td>Sembunyikan layar jarak jauh</td><td>Saat terhubung, menutupi monitor komputer jarak jauh dan memblokir keyboard serta mousenya. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Pada versi hingga 0.9.37, layar <a href="#private">dapat terlihat selama beberapa detik</a> saat Anda membuka kunci dari jarak jauh.</td></tr>
-<tr><td>Putuskan saat tidak aktif</td><td>Jika tidak ada input selama waktu yang ditentukan (15, 30, atau 60 menit), koneksi diakhiri dan komputer jarak jauh dikunci.</td></tr>
+<tr><td>Putuskan saat tidak aktif</td><td>Jika tidak ada input selama waktu yang ditentukan (15, 30, atau 60 menit; bawaan 60), koneksi diakhiri dan komputer jarak jauh dikunci. Anda diberi tahu 1 menit sebelumnya, dan koneksi berlanjut jika Anda menggerakkan mouse di jendela jarak jauh. Koneksi tidak diakhiri selama file ditransfer. Namun, jika transfer terhenti, pengakhiran tidak ditunda lagi, dan total penundaan paling lama 4 jam.</td></tr>
 <tr><td>Riwayat koneksi</td><td>Membuka seluruh riwayat tentang komputer mana yang terhubung dan kapan.</td></tr>
-<tr><td rowspan="5">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder.</td></tr>
+<tr><td rowspan="5">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder. Alamat email dan informasi masuk dihapus, tetapi mungkin ada yang terlewat; nama komputer, alamat IP, dan jalur file tetap ada. Periksa isinya sebelum mengirim.</td></tr>
 <tr><td>Pemberitahuan sumber terbuka</td><td>Menampilkan hak cipta dan lisensi perangkat lunak sumber terbuka yang digunakan.</td></tr>
 <tr><td>Pembaruan</td><td><b>Pasang otomatis</b> (bawaan) atau <b>Tanya sebelum memasang</b>. Mengubahnya memerlukan konfirmasi administrator.</td></tr>
-<tr><td>Versi saat ini</td><td>Versi yang digunakan dan hasil pemeriksaan terakhir. <b>[Periksa]</b> langsung mencari versi baru tanpa menunggu pemeriksaan otomatis (setiap 30 menit).</td></tr>
+<tr><td>Versi saat ini</td><td>Versi yang digunakan, hasil pemeriksaan terakhir, dan waktunya. Jika versi yang sudah diunduh menunggu dipasang, alasannya juga ditampilkan. <b>[Periksa]</b> langsung mencari versi baru tanpa menunggu pemeriksaan otomatis (setiap 30 menit).</td></tr>
 <tr><td>Versi baru siap</td><td>Tombol [Pasang] yang muncul setelah versi baru diunduh. Meskipun diatur untuk memasang otomatis, mengekliknya akan memasang tanpa menunggu.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">Pada versi hingga 0.9.37, meskipun layar disembunyikan, desktop dan jendela yang terbuka dapat terlihat di monitor komputer jarak jauh selama beberapa detik saat Anda membuka kuncinya dari jarak jauh. Di komputer yang kami periksa, lamanya 7–8 detik. Selama itu, keyboard dan mouse di komputer tersebut mungkin juga tidak diblokir.</p>
 <p class="note">Mulai versi 0.9.38, waktu ini lebih singkat tetapi belum hilang, sehingga layar masih dapat terlihat sesaat ketika kunci dibuka. Di komputer yang kami periksa, sekitar 1–3 detik. Selama itu, keyboard dan mouse di komputer tersebut juga tidak diblokir.</p>
+<p class="note">Jika layar tidak lagi disembunyikan selama koneksi, jendela jarak jauh memberi tahu. Komputer jarak jauh memerlukan versi 0.9.39 atau lebih baru. Saat pemberitahuan ini muncul, orang di depan komputer jarak jauh mungkin dapat melihat layar.</p>
 <p class="note">Jika daya monitor komputer jarak jauh dimatikan terlebih dahulu, layarnya tidak terlihat. Jika monitor tidak dapat dimatikan sendiri, seperti pada laptop, jangan membuka kunci dari jarak jauh saat ada orang di dekatnya yang dapat melihat layar.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Jika perlu memulai ulang, misalnya setelah memasang program, klik <b>Keamanan → Mulai ulang komputer jarak jauh</b>.</li>
 <li>Setelah komputer jarak jauh menyala lagi, layar jarak jauh terhubung kembali secara otomatis (menunggu hingga 5 menit).</li>
+<li>Jika Windows diatur untuk masuk otomatis, komputer yang dimulai ulang dari jarak jauh dapat menyala dengan desktop terbuka tanpa meminta kata sandi. Di tempat yang ada orang lain, kami sarankan mematikan masuk otomatis. Jika Anda tidak menggunakannya, hal ini tidak berlaku.</li>
 <li>Berhati-hatilah dengan <b>Matikan komputer jarak jauh</b>, karena Anda baru dapat terhubung lagi setelah menyalakannya langsung di komputer tersebut atau dengan <a href="#wol">Nyalakan dari jarak jauh</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Klik <b>[Periksa]</b> di <b>Pengaturan → Dukungan → Versi saat ini</b>. Di tempat yang sama ditampilkan apakah versi Anda sudah terbaru, apakah ada versi baru, atau mengapa pemeriksaan gagal.</li>
 <li>Jika ada versi baru, daldalDesk mengunduhnya, memeriksa tanda tangannya, lalu menampilkan <b>Versi baru siap</b>. Klik <b>[Pasang]</b>, lalu <b>Ya</b> di jendela konfirmasi administrator, dan pemasangan segera dimulai.</li>
 <li>Jika komputer ini sedang digunakan dari jarak jauh atau layar jarak jauh terbuka di sana, Anda akan ditanya dahulu apakah koneksi diputus dan dipasang sekarang, atau dipasang setelah koneksi berakhir.</li>
-<li>Jendela daldalDesk ditutup selama pemasangan. Buka lagi setelah satu atau dua menit.</li>
+<li>Jendela daldalDesk ditutup selama pemasangan dan dibuka lagi setelah selesai. Ini memerlukan satu atau dua menit. Saat memperbarui ke 0.9.39, jendela tidak dibuka lagi, jadi buka sendiri. Jendela jarak jauh yang tadinya terbuka tidak dibuka lagi.</li>
 </ol>
 <p>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</p>
 <h3>Menyetujui sendiri pembaruan sebelum dipasang</h3>

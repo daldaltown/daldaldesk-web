@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Novedades de cada versión</h1>
 <p>Novedades de cada versión de daldalDesk. El daldalDesk instalado recibe automáticamente las versiones nuevas (a partir de la 0.9.16). También puede descargar todos los instaladores en <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Última</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Si se corta la conexión, la ventana remota le avisa y se vuelve a conectar por sí sola. Si los dos equipos tienen la versión 0.9.39 o posterior, lo intenta durante un máximo de 2 minutos (antes, 25 segundos). Si no lo consigue, la ventana no se cierra y muestra el botón <b>[Reconectar]</b>.</li>
+<li>Una ventana que se reconecta por sí sola ya no corta a otro equipo que se haya conectado entretanto. Solo toma el control si pulsa <b>[Conectar aquí]</b>. Si alguien finaliza la conexión delante del equipo remoto, el equipo que estaba conectado no se reconecta por sí solo. Ambos equipos necesitan la versión 0.9.39 o posterior.</li>
+<li>Cuando la conexión termina o no se puede establecer, la ventana remota muestra el motivo y lo que puede hacer. Si el equipo parece estar apagado, puede pulsar <b>[Encender a distancia]</b> allí mismo.</li>
+<li>Se le avisa 1 minuto antes de finalizar la conexión por falta de actividad. Mientras se transfieren archivos, se aplaza hasta 4 horas.</li>
+<li>Si la pantalla del equipo remoto deja de estar oculta durante una conexión, se avisa a quien está conectado. El equipo remoto necesita la versión 0.9.39 o posterior.</li>
+<li>Si arrastra otro archivo desde la pantalla remota mientras se reciben archivos, los que ya se estaban recibiendo no se interrumpen. El archivo nuevo no se trae: vuelva a arrastrarlo cuando termine la recepción.</li>
+<li>En el explorador de archivos remoto puede abrir otras carpetas aunque una tarde en abrirse. El equipo remoto necesita la versión 0.9.39 o posterior.</li>
+<li>La ventana de daldalDesk y el icono del área de notificación que cierra una actualización automática vuelven a aparecer después. Esto ocurre a partir de la actualización de 0.9.39 a la versión siguiente.</li>
+<li>Se ha corregido un problema por el que, tras una actualización, solo la ventana de daldalDesk podía quedarse en la versión anterior. Si no se pueden sustituir todos los archivos del programa, se conserva la versión que tenía.</li>
+<li>Se ha corregido que la tecla Shift derecha no funcionara al escribir en un equipo Windows remoto. El equipo remoto necesita la versión 0.9.39 o posterior.</li>
+<li>Los registros de un informe de problemas se guardan sin direcciones de correo ni datos de inicio de sesión. Puede quedar alguno, así que revise el contenido antes de enviarlo.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Instalador de la 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Última</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Al arrastrar archivos de la pantalla remota fuera de la ventana, una imagen de los archivos sigue al puntero como en el Explorador de archivos; al soltarlos en una carpeta o en el escritorio de este equipo, se traen a ese lugar. Mientras se reciben archivos, no arrastre ni suelte otros: es posible que no se reciba ninguno de los dos. A veces no se pueden soltar directamente en el cuadro de carga de archivos de un navegador web. Suéltelos primero en una carpeta del Explorador de archivos y después cárguelos.</li>
 <li>En el control web, con conexión directa, los archivos también van directamente, sin pasar por un servidor de retransmisión (el equipo remoto necesita la versión 0.9.38 o posterior). Además, los monitores del equipo remoto se ocultan mientras está conectado; puede desactivarlo en <b>Más → Ocultar la pantalla remota</b>.</li>

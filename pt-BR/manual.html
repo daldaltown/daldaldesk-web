@@ -101,6 +101,7 @@
 <li><b>Número de uso único</b>: gere um número de 6 dígitos e informe-o à outra pessoa; basta que ela o digite junto com o código para que a conexão seja permitida. O número pode ser inserido até 3 vezes em 5 minutos.</li>
 <li><b>Conectar a outro computador</b>: insira o código do outro computador (e o número de uso único) e clique em <b>Adicionar à lista</b>.</li>
 <li>O número de verificação deve ser igual nas duas telas. Se for diferente, o código foi transmitido incorretamente.</li>
+<li>Quem controla este computador remotamente pode permitir a conexão de outros computadores ou criar um número de uso único na janela do daldalDesk. Permita a conexão apenas a pessoas em quem você confia.</li>
 </ul>
 <h3 id="tray">Ícone da área de notificação</h3>
 <figure class="mshot"><img alt="Menu do daldalDesk na área de notificação" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu do ícone do daldalDesk na área de notificação da barra de tarefas.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Informações da conexão</h3>
 <figure class="mshot"><img alt="Tela remota com as informações da conexão" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Informações da conexão: tipo de conexão, quadros, largura de banda e tempo entre a entrada e a tela.</figcaption></figure>
 <p>Ative <b>Exibir → Mostrar informações da conexão</b> para ver em um canto da tela o tipo de conexão (direta ou retransmitida), os quadros por segundo, a largura de banda, a latência <b>entrada→tela</b> (o tempo entre mover o mouse e o movimento aparecer na tela), o tempo de ida e volta, a taxa de perda e o tempo de conexão. Se a conexão parecer lenta, verifique esses valores.</p>
+<h3 id="lost">Quando a conexão cai ou termina</h3>
+<ul>
+<li><b>Se a conexão cair</b>: a janela remota avisa e tenta se reconectar sozinha por até 2 minutos (25 segundos se o computador remoto tiver a versão 0.9.38 ou anterior). Enquanto isso, a imagem antiga fica coberta, e o teclado e o mouse funcionam neste computador. Se não conseguir, aparecem <b>[Reconectar]</b> e <b>[Fechar]</b>.</li>
+<li><b>Se outro computador estiver usando</b>: a janela não assume sozinha. Clique em <b>[Conectar aqui]</b> para encerrar a outra conexão e se conectar deste computador. Se o computador remoto tiver a versão 0.9.38 ou anterior, a reconexão automática pode derrubar a outra conexão.</li>
+<li><b>Se a conexão terminou ou não pôde ser feita</b>: aparecem o motivo e o que você pode fazer. Se o computador parecer desligado, você pode clicar em <b>[Ligar remotamente]</b>. Se alguém encerrou a conexão no próprio computador remoto, a janela não se reconecta sozinha. Para usá-lo de novo, clique em <b>[Reconectar]</b>.</li>
+</ul>
 <h3 id="keys">Atalhos</h3>
 <table>
 <thead><tr><th scope="col">Atalhos</th><th scope="col">Ação</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Enviar</b>: arraste arquivos deste computador e solte-os na tela remota ou escolha <b>Enviar arquivos deste computador</b> no menu Arquivos. Também é possível copiar (Ctrl+C) no Explorador de Arquivos e colar (Ctrl+V) na tela remota.</li>
 <li><b>Receber</b>: copie (Ctrl+C) arquivos no computador remoto e eles começam a ser obtidos imediatamente. Quando for avisado de que já pode colar, pressione Ctrl+V em uma pasta deste computador. Acima de 1 GB, escolha <b>Receber arquivos copiados no computador remoto</b> no menu Arquivos; nesse caso, eles são salvos na pasta de arquivos recebidos.</li>
-<li><b>Receber arrastando</b>: mantenha a janela remota no modo de janela, arraste os arquivos da tela remota para fora dela e solte-os em uma pasta ou na área de trabalho deste computador. Os arquivos são trazidos depois de soltos; para cancelar, pressione Esc antes de soltar. Durante o recebimento, não arraste e solte outros arquivos: talvez nenhum dos dois seja recebido. Às vezes não é possível soltar os arquivos diretamente na caixa de envio de arquivos de um navegador. Solte-os primeiro em uma pasta do Explorador de Arquivos e depois envie-os.</li>
+<li><b>Receber arrastando</b>: mantenha a janela remota no modo de janela, arraste os arquivos da tela remota para fora dela e solte-os em uma pasta ou na área de trabalho deste computador. Os arquivos são trazidos depois de soltos; para cancelar, pressione Esc antes de soltar. Os arquivos que você arrastar enquanto outros são recebidos não são trazidos. Arraste-os de novo quando o recebimento terminar. Às vezes não é possível soltar os arquivos diretamente na caixa de envio de arquivos de um navegador. Solte-os primeiro em uma pasta do Explorador de Arquivos e depois envie-os.</li>
 <li><b>Tamanho dos arquivos</b>: entre aplicativos não há limite de tamanho. Arquivos copiados no computador remoto com mais de 1 GB não são trazidos automaticamente; receba-os pelo menu. O controle pela web pode enviar até 4 GB (5.000 arquivos) e receber até 1 GB (300 MB em celulares e tablets) por vez. Para arquivos maiores, use o aplicativo.</li>
 <li><b>Velocidade dos arquivos no controle pela web</b>: com conexão direta, os arquivos também vão diretamente, sem passar por um servidor de retransmissão (o computador remoto precisa da versão 0.9.38 ou posterior). Sem conexão direta, eles passam por um servidor de retransmissão e podem ser lentos; nesse caso, a tela mostra um aviso e o tempo restante.</li>
 <li>Para encontrar rapidamente os arquivos recebidos, use <b>Abrir pasta de arquivos recebidos</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Enviar microfone</td><td>Envia o som do microfone deste computador para o computador remoto (para videoconferências, por exemplo).</td></tr>
 <tr><td>Compartilhar área de transferência</td><td>Os dois computadores compartilham textos, imagens e arquivos copiados.</td></tr>
 <tr><td rowspan="3">Segurança e privacidade</td><td>Ocultar tela remota</td><td>Durante a conexão, cobre os monitores do computador remoto e bloqueia o teclado e o mouse dele. Os gestos de deslizar com três ou mais dedos no touchpad (como alternar janelas ou mostrar a área de trabalho) podem não ser bloqueados. As entradas da tela sensível ao toque e da caneta também podem não ser bloqueadas. Nas versões até a 0.9.37, a tela <a href="#private">pode ficar visível por alguns segundos</a> quando você desbloqueia o computador remotamente.</td></tr>
-<tr><td>Desconectar por inatividade</td><td>Quando o tempo definido (15, 30 ou 60 minutos) passa sem nenhuma entrada, encerra a conexão e bloqueia o computador remoto.</td></tr>
+<tr><td>Desconectar por inatividade</td><td>Quando o tempo definido (15, 30 ou 60 minutos; o padrão é 60) passa sem nenhuma entrada, encerra a conexão e bloqueia o computador remoto. Você é avisado 1 minuto antes e, se mover o mouse na janela remota, a conexão continua. Ela não é encerrada durante a transferência de arquivos. Porém, se a transferência parar, não há mais adiamento, e o adiamento total é de no máximo 4 horas.</td></tr>
 <tr><td>Histórico de conexões</td><td>Abre o histórico completo de quando e qual computador se conectou.</td></tr>
-<tr><td rowspan="5">Suporte</td><td>Relatar um problema</td><td>Reúne em uma pasta os registros do daldalDesk deste computador.</td></tr>
+<tr><td rowspan="5">Suporte</td><td>Relatar um problema</td><td>Reúne em uma pasta os registros do daldalDesk deste computador. Endereços de e-mail e dados de login são removidos, mas algum pode passar despercebido; nomes de computadores, endereços IP e caminhos de arquivos são mantidos. Confira o conteúdo antes de enviar.</td></tr>
 <tr><td>Avisos de código aberto</td><td>Mostra os direitos autorais e as licenças do software de código aberto utilizado.</td></tr>
 <tr><td>Atualizações</td><td><b>Instalar automaticamente</b> (padrão) ou <b>Perguntar antes de instalar</b>. Para alterar, é necessária a confirmação do administrador.</td></tr>
-<tr><td>Versão atual</td><td>A versão em uso e o resultado da última verificação. <b>[Verificar]</b> procura uma nova versão na hora, sem esperar a verificação automática (a cada 30 minutos).</td></tr>
+<tr><td>Versão atual</td><td>A versão em uso, o resultado da última verificação e quando ela foi feita. Se uma versão baixada estiver aguardando a instalação, o motivo também aparece. <b>[Verificar]</b> procura uma nova versão na hora, sem esperar a verificação automática (a cada 30 minutos).</td></tr>
 <tr><td>Nova versão pronta</td><td>O botão [Instalar] que aparece quando uma nova versão foi baixada. Mesmo com a instalação automática, clicar nele instala sem esperar.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">Nas versões até a 0.9.37, mesmo com a tela oculta, a área de trabalho e as janelas abertas podem ficar visíveis no monitor do computador remoto por alguns segundos quando você o desbloqueia remotamente. No computador que verificamos, foram de 7 a 8 segundos. Durante esse tempo, o teclado e o mouse dele também podem não estar bloqueados.</p>
 <p class="note">A partir da versão 0.9.38, esse tempo é menor, mas não deixou de existir: a tela ainda pode aparecer por um instante ao desbloquear o computador. No computador que verificamos, são cerca de 1 a 3 segundos. Durante esse tempo, o teclado e o mouse dele também não estão bloqueados.</p>
+<p class="note">Se a tela deixar de ficar oculta durante uma conexão, a janela remota avisa. O computador remoto precisa da versão 0.9.39 ou posterior. Quando esse aviso aparece, quem estiver diante do computador remoto pode ver a tela.</p>
 <p class="note">Se você desligar antes o monitor do computador remoto, a tela não ficará visível. Se não for possível desligar o monitor separadamente, como em um notebook, não desbloqueie o computador remotamente quando houver alguém por perto que possa ver a tela.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Se for preciso reiniciar, por exemplo após instalar um programa, clique em <b>Segurança → Reiniciar computador remoto</b>.</li>
 <li>Quando o computador remoto ligar de novo, a tela remota se reconecta automaticamente (espera de até 5 minutos).</li>
+<li>Se o Windows estiver configurado para entrar automaticamente, o computador reiniciado remotamente pode ligar com a área de trabalho aberta, sem pedir senha. Em locais com outras pessoas, recomendamos desativar a entrada automática. Se você não a usa, isso não se aplica.</li>
 <li>Tenha cuidado com <b>Desligar computador remoto</b>: para se conectar de novo, será preciso ligá-lo pessoalmente ou usar <a href="#wol">Ligar remotamente</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Clique em <b>[Verificar]</b> em <b>Configurações → Suporte → Versão atual</b>. No mesmo lugar aparece se você está com a versão mais recente, se há uma nova versão ou por que a verificação falhou.</li>
 <li>Se houver uma nova versão, o daldalDesk a baixa, verifica a assinatura e mostra <b>Nova versão pronta</b>. Clique em <b>[Instalar]</b> e depois em <b>Sim</b> na janela de confirmação do administrador, e a instalação começa em instantes.</li>
 <li>Se este computador estiver sendo usado remotamente ou tiver uma tela remota aberta, primeiro será perguntado se você quer encerrar a conexão e instalar agora ou instalar quando a conexão terminar.</li>
-<li>A janela do daldalDesk é fechada durante a instalação. Abra-a de novo depois de um ou dois minutos.</li>
+<li>A janela do daldalDesk é fechada durante a instalação e aberta de novo no final. Isso leva um ou dois minutos. Na atualização para a 0.9.39 ela não é aberta de novo; abra-a você mesmo. As janelas remotas que estavam abertas não são abertas de novo.</li>
 </ol>
 <p>Se for bloqueado em um computador do trabalho, consulte <a href="work-network.html">Quando é bloqueado em um computador do trabalho</a>. Há uma solicitação para enviar ao administrador.</p>
 <h3>Autorizar e instalar as atualizações por conta própria</h3>

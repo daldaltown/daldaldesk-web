@@ -1111,9 +1111,6 @@ block2 0.6.2 (Mac)
 bytemuck 1.25.2 (Linux)
     Zlib OR Apache-2.0 OR MIT
     https://github.com/Lokathor/bytemuck
-byteorder 1.5.1 (Windows, Mac, Linux, Web)
-    Unlicense OR MIT
-    https://github.com/BurntSushi/byteorder
 byteorder-lite 0.1.0 (Linux)
     Unlicense OR MIT
     https://github.com/image-rs/byteorder-lite
@@ -1438,18 +1435,12 @@ h2 0.4.21 (Windows, Mac, Linux)
 harfrust 0.5.2 (Linux)
     MIT
     https://github.com/harfbuzz/harfrust
-hash32 0.2.1 (Windows, Mac, Linux, Web)
-    MIT OR Apache-2.0
-    https://github.com/japaric/hash32
 hashbrown 0.15.5 (Linux)
     MIT OR Apache-2.0
     https://github.com/rust-lang/hashbrown
 hashbrown 0.17.2 (Windows, Mac, Linux, Web)
     MIT OR Apache-2.0
     https://github.com/rust-lang/hashbrown
-heapless 0.7.17 (Windows, Mac, Linux, Web)
-    MIT OR Apache-2.0
-    https://github.com/japaric/heapless
 hex 0.4.3 (Windows, Mac, Linux, Web)
     MIT OR Apache-2.0
     https://github.com/KokaKiwi/rust-hex
@@ -2095,9 +2086,6 @@ socket2 0.6.7 (Windows, Mac, Linux)
 spin 0.10.1 (Windows, Mac, Linux, Web)
     MIT
     https://github.com/mvdnes/spin-rs.git
-spin 0.9.9 (Windows, Mac, Linux)
-    MIT
-    https://github.com/mvdnes/spin-rs.git
 spki 0.8.1 (Windows, Mac, Linux, Web)
     Apache-2.0 OR MIT
     https://github.com/RustCrypto/formats
@@ -2585,7 +2573,7 @@ block2 0.6.2, objc2 0.6.5, objc2-encode 4.1.0:
     Copyright (c) Mads Marquart
     (https://github.com/madsmtm/objc2)
 
-byteorder 1.5.1, byteorder-lite 0.1.0, memchr 2.8.4:
+byteorder-lite 0.1.0, memchr 2.8.4:
     Copyright (c) 2015 Andrew Gallant
 
 bytes 1.12.2:
@@ -2769,14 +2757,8 @@ harfrust 0.5.2:
     Copyright (c) the harfrust authors
     (https://github.com/harfbuzz/harfrust)
 
-hash32 0.2.1:
-    Copyright (c) 2018 Jorge Aparicio
-
 hashbrown 0.15.5, hashbrown 0.17.2:
     Copyright (c) 2016 Amanieu d'Antras
-
-heapless 0.7.17:
-    Copyright (c) 2017 Jorge Aparicio
 
 hex 0.4.3:
     Copyright (c) 2013-2014 The Rust Project Developers.
@@ -3161,7 +3143,7 @@ slab 0.4.12:
 smallvec 1.16.6:
     Copyright (c) 2018 The Servo Project Developers
 
-spin 0.10.1, spin 0.9.9, tracing-core 0.1.37:
+spin 0.10.1, tracing-core 0.1.37:
     Copyright (c) 2014 Mathijs van de Nes
 
 stable_deref_trait 1.2.1:
@@ -3313,7 +3295,7 @@ SOFTWARE.
 4. Libraries under the Apache License 2.0
 ========================================================================================
 
-ab_glyph 0.2.33, ab_glyph_rasterizer 0.1.10, aead 0.6.1, aes 0.9.4, aes-gcm 0.11.1, ahash 0.8.17, anyhow 1.0.105, arboard 3.7.0, arc-swap 1.9.5, arrayvec 0.7.9, as-raw-xcb-connection 1.0.1, async-compression 0.4.55, atomic-waker 1.1.2, atomic_refcell 0.1.14, base16ct 1.0.0, base64 0.22.1, base64 0.23.1, base64ct 1.8.3, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, block-buffer 0.12.2, block-padding 0.4.2, bytemuck 1.25.2, cbc 0.2.1, ccm 0.6.1, cfg-if 1.0.5, chacha20 0.10.2, chacha20poly1305 0.11.0, cipher 0.5.2, cmov 0.5.4, cobs 0.3.0, compression-codecs 0.4.50, compression-core 0.4.34, const-oid 0.10.3, constant_time_eq 0.6.2, core-foundation 0.10.1, core-foundation-sys 0.8.7, cosmic-text 0.19.0, cpubits 0.1.1, cpufeatures 0.2.17, cpufeatures 0.3.2, crc 3.4.0, crc32fast 1.5.6, crypto-bigint 0.7.12, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.10.1, ctutils 0.4.9, der 0.8.3, diatomic-waker 0.2.3, digest 0.10.7, digest 0.11.3, dimpl 0.9.0, downcast-rs 1.2.1, dpi 0.1.2, either 1.19.0, elliptic-curve 0.14.3, equivalent 1.0.3, errno 0.3.15, fastrand 2.5.0, fdeflate 0.3.7, ff 0.14.0, fixedbitset 0.5.9, flagset 0.4.7, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, gethostname 1.1.0, getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.4, ghash 0.6.0, glow 0.18.0, group 0.14.0, gstreamer 0.25.4, gstreamer-app 0.25.2, gstreamer-base 0.25.4, gstreamer-video 0.25.4, hash32 0.2.1, hashbrown 0.15.5, hashbrown 0.17.2, heapless 0.7.17, hex 0.4.3, hkdf 0.13.0, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.4, hybrid-array 0.4.16, hyper-rustls 0.27.11, identity-hash 0.1.0, idna 1.1.0, idna_adapter 1.2.2, image 0.25.10, indexmap 2.15.0, inout 0.2.6, ipconfig 0.3.5, itertools 0.15.0, itoa 1.0.19, jpeg-decoder 0.3.2, jpeg-encoder 0.6.1, js-sys 0.3.107, kstring 2.0.5, lazy_static 1.5.1, libc 0.2.191, linebender_resource_handle 0.1.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6, num-conv 0.2.2, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, num_enum 0.7.6, once_cell 1.21.4, openssl-probe 0.2.2, option-operations 0.6.1, opus 0.3.1, ordered-stream 0.2.1, owned_ttf_parser 0.25.3, p256 0.14.0, p384 0.14.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, pem-rfc7468 1.0.0, percent-encoding 2.3.2, petgraph 0.8.3, pin-project 1.2.0, pin-project-lite 0.2.19, pkcs8 0.11.0, png 0.17.16, png 0.18.1, polling 3.12.0, pollster 1.0.3, poly1305 0.9.1, polyval 0.7.3, portable-atomic 1.15.0, postcard 1.2.0, primefield 0.14.0, primeorder 0.14.0, rand 0.10.5, rand 0.9.5, rand_chacha 0.9.0, rand_core 0.10.1, rand_core 0.9.5, rand_pcg 0.10.3, raw-window-handle 0.6.2, regex-automata 0.4.19, regex-syntax 0.8.12, ring 0.17.14, roxmltree 0.21.3, rustc-hash 2.1.4, rustix 0.38.44, rustix 1.1.6, rustls 0.23.49, rustls-native-certs 0.8.5, rustls-platform-verifier 0.7.1, ryu 1.0.23, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.8.1, secret-service 6.0.0, security-framework 3.7.0, security-framework-sys 2.17.0, self_cell 1.3.0, send_wrapper 0.6.0, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_json 1.0.157, serde_path_to_error 0.1.20, serde_spanned 0.6.9, serde_urlencoded 0.7.1, serdect 0.4.3, sha1 0.11.0, sha2 0.10.9, sha2 0.11.3, signal-hook-registry 1.4.9, signature 3.0.0, simdutf8 0.1.5, smallvec 1.16.6, smol_str 0.2.2, smol_str 0.3.7, socket2 0.6.7, spki 0.8.1, stable_deref_trait 1.2.1, static_assertions 1.1.0, str0m 0.26.0, swash 0.2.11, sync_wrapper 1.0.3, sys-locale 0.3.2, system-configuration 0.8.0, system-configuration-sys 0.6.0, thiserror 1.0.69, thiserror 2.0.21, thread_local 1.1.10, time 0.3.55, time-core 0.1.9, tinyvec 1.13.3, toml 0.8.23, toml_datetime 0.6.11, toml_edit 0.22.27, toml_write 0.1.2, ttf-parser 0.25.1, unicode-bidi 0.3.18, unicode-ident 1.0.27, unicode-linebreak 0.1.5, unicode-segmentation 1.14.0, universal-hash 0.6.1, url 2.5.9, utf8_iter 1.1.0, utf_types 1.0.0, uuid 1.30.0, wasm-bindgen 0.2.130, wasm-bindgen-futures 0.4.80, wasm-bindgen-shared 0.2.130, wasm-streams 0.5.0, web-sys 0.3.107, widestring 1.2.1, winit 0.30.13, wl-clipboard-rs 0.9.5, wmi 0.18.4, wnaf 0.14.1, x11rb 0.13.2, x11rb 0.14.0, x11rb-protocol 0.13.2, x11rb-protocol 0.14.0, x509-cert 0.3.2, yasna 0.6.0, yazi 0.2.2, zeno 0.3.3, zeroize 1.9.2:
+ab_glyph 0.2.33, ab_glyph_rasterizer 0.1.10, aead 0.6.1, aes 0.9.4, aes-gcm 0.11.1, ahash 0.8.17, anyhow 1.0.105, arboard 3.7.0, arc-swap 1.9.5, arrayvec 0.7.9, as-raw-xcb-connection 1.0.1, async-compression 0.4.55, atomic-waker 1.1.2, atomic_refcell 0.1.14, base16ct 1.0.0, base64 0.22.1, base64 0.23.1, base64ct 1.8.3, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, block-buffer 0.12.2, block-padding 0.4.2, bytemuck 1.25.2, cbc 0.2.1, ccm 0.6.1, cfg-if 1.0.5, chacha20 0.10.2, chacha20poly1305 0.11.0, cipher 0.5.2, cmov 0.5.4, cobs 0.3.0, compression-codecs 0.4.50, compression-core 0.4.34, const-oid 0.10.3, constant_time_eq 0.6.2, core-foundation 0.10.1, core-foundation-sys 0.8.7, cosmic-text 0.19.0, cpubits 0.1.1, cpufeatures 0.2.17, cpufeatures 0.3.2, crc 3.4.0, crc32fast 1.5.6, crypto-bigint 0.7.12, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.10.1, ctutils 0.4.9, der 0.8.3, diatomic-waker 0.2.3, digest 0.10.7, digest 0.11.3, dimpl 0.9.0, downcast-rs 1.2.1, dpi 0.1.2, either 1.19.0, elliptic-curve 0.14.3, equivalent 1.0.3, errno 0.3.15, fastrand 2.5.0, fdeflate 0.3.7, ff 0.14.0, fixedbitset 0.5.9, flagset 0.4.7, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, gethostname 1.1.0, getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.4, ghash 0.6.0, glow 0.18.0, group 0.14.0, gstreamer 0.25.4, gstreamer-app 0.25.2, gstreamer-base 0.25.4, gstreamer-video 0.25.4, hashbrown 0.15.5, hashbrown 0.17.2, hex 0.4.3, hkdf 0.13.0, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.4, hybrid-array 0.4.16, hyper-rustls 0.27.11, identity-hash 0.1.0, idna 1.1.0, idna_adapter 1.2.2, image 0.25.10, indexmap 2.15.0, inout 0.2.6, ipconfig 0.3.5, itertools 0.15.0, itoa 1.0.19, jpeg-decoder 0.3.2, jpeg-encoder 0.6.1, js-sys 0.3.107, kstring 2.0.5, lazy_static 1.5.1, libc 0.2.191, linebender_resource_handle 0.1.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6, num-conv 0.2.2, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, num_enum 0.7.6, once_cell 1.21.4, openssl-probe 0.2.2, option-operations 0.6.1, opus 0.3.1, ordered-stream 0.2.1, owned_ttf_parser 0.25.3, p256 0.14.0, p384 0.14.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, pem-rfc7468 1.0.0, percent-encoding 2.3.2, petgraph 0.8.3, pin-project 1.2.0, pin-project-lite 0.2.19, pkcs8 0.11.0, png 0.17.16, png 0.18.1, polling 3.12.0, pollster 1.0.3, poly1305 0.9.1, polyval 0.7.3, portable-atomic 1.15.0, postcard 1.2.0, primefield 0.14.0, primeorder 0.14.0, rand 0.10.5, rand 0.9.5, rand_chacha 0.9.0, rand_core 0.10.1, rand_core 0.9.5, rand_pcg 0.10.3, raw-window-handle 0.6.2, regex-automata 0.4.19, regex-syntax 0.8.12, ring 0.17.14, roxmltree 0.21.3, rustc-hash 2.1.4, rustix 0.38.44, rustix 1.1.6, rustls 0.23.49, rustls-native-certs 0.8.5, rustls-platform-verifier 0.7.1, ryu 1.0.23, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.8.1, secret-service 6.0.0, security-framework 3.7.0, security-framework-sys 2.17.0, self_cell 1.3.0, send_wrapper 0.6.0, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_json 1.0.157, serde_path_to_error 0.1.20, serde_spanned 0.6.9, serde_urlencoded 0.7.1, serdect 0.4.3, sha1 0.11.0, sha2 0.10.9, sha2 0.11.3, signal-hook-registry 1.4.9, signature 3.0.0, simdutf8 0.1.5, smallvec 1.16.6, smol_str 0.2.2, smol_str 0.3.7, socket2 0.6.7, spki 0.8.1, stable_deref_trait 1.2.1, static_assertions 1.1.0, str0m 0.26.0, swash 0.2.11, sync_wrapper 1.0.3, sys-locale 0.3.2, system-configuration 0.8.0, system-configuration-sys 0.6.0, thiserror 1.0.69, thiserror 2.0.21, thread_local 1.1.10, time 0.3.55, time-core 0.1.9, tinyvec 1.13.3, toml 0.8.23, toml_datetime 0.6.11, toml_edit 0.22.27, toml_write 0.1.2, ttf-parser 0.25.1, unicode-bidi 0.3.18, unicode-ident 1.0.27, unicode-linebreak 0.1.5, unicode-segmentation 1.14.0, universal-hash 0.6.1, url 2.5.9, utf8_iter 1.1.0, utf_types 1.0.0, uuid 1.30.0, wasm-bindgen 0.2.130, wasm-bindgen-futures 0.4.80, wasm-bindgen-shared 0.2.130, wasm-streams 0.5.0, web-sys 0.3.107, widestring 1.2.1, winit 0.30.13, wl-clipboard-rs 0.9.5, wmi 0.18.4, wnaf 0.14.1, x11rb 0.13.2, x11rb 0.14.0, x11rb-protocol 0.13.2, x11rb-protocol 0.14.0, x509-cert 0.3.2, yasna 0.6.0, yazi 0.2.2, zeno 0.3.3, zeroize 1.9.2:
     (no copyright line given)
 
 anthropic 0.5.0:
@@ -3931,7 +3913,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ----------------------------------------------------------------------------------------
 
-Used by: async_io_stream 0.3.3, byteorder 1.5.1, byteorder-lite 0.1.0, memchr 2.8.4, ws_stream_wasm 0.7.5
+Used by: async_io_stream 0.3.3, byteorder-lite 0.1.0, memchr 2.8.4, ws_stream_wasm 0.7.5
 
 This is free and unencumbered software released into the public domain.
 
@@ -4773,14 +4755,6 @@ Permission is granted to anyone to use this software for any purpose, including 
 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.
 
 3. This notice may not be removed or altered from any source distribution.
-
-----------------------------------------------------------------------------------------
-
-Used by: byteorder 1.5.1, memchr 2.8.4
-
-This project is dual-licensed under the Unlicense and MIT licenses.
-
-You may use this code under the terms of either license.
 
 ----------------------------------------------------------------------------------------
 
@@ -5992,6 +5966,14 @@ the following restrictions:
    misrepresented as being the original software.
 
 3. This notice may not be removed or altered from any source distribution.
+
+----------------------------------------------------------------------------------------
+
+Used by: memchr 2.8.4
+
+This project is dual-licensed under the Unlicense and MIT licenses.
+
+You may use this code under the terms of either license.
 
 ----------------------------------------------------------------------------------------
 

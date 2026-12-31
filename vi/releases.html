@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Nhật ký thay đổi</h1>
 <p>Nhật ký thay đổi theo từng phiên bản daldalDesk. daldalDesk đã cài đặt tự động nhận phiên bản mới (từ 0.9.16). Bạn cũng có thể tải mọi tệp cài đặt tại <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Mới nhất</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Khi kết nối bị ngắt, cửa sổ từ xa sẽ báo và tự kết nối lại. Nếu cả hai máy tính đều có phiên bản 0.9.39 trở lên, việc thử lại kéo dài tối đa 2 phút (trước đây là 25 giây). Nếu không được, cửa sổ vẫn mở và hiện nút <b>[Kết nối lại]</b>.</li>
+<li>Cửa sổ tự kết nối lại không còn ngắt máy tính khác đã kết nối trong lúc đó. Cửa sổ chỉ tiếp quản khi bạn nhấn <b>[Kết nối tại đây]</b>. Nếu có người kết thúc kết nối ngay tại máy tính từ xa, máy tính đã kết nối sẽ không tự kết nối lại. Cả hai máy tính cần phiên bản 0.9.39 trở lên.</li>
+<li>Khi kết nối kết thúc hoặc không kết nối được, cửa sổ từ xa cho biết lý do và việc bạn có thể làm. Nếu máy tính có vẻ đang tắt, bạn có thể nhấn <b>[Bật từ xa]</b> ngay tại đó.</li>
+<li>Bạn được báo trước 1 phút khi kết nối sắp kết thúc vì không có thao tác. Trong khi truyền tệp, việc kết thúc được hoãn tối đa 4 giờ.</li>
+<li>Nếu màn hình của máy tính từ xa không còn được che trong khi kết nối, bên kết nối sẽ được báo. Máy tính từ xa cần phiên bản 0.9.39 trở lên.</li>
+<li>Nếu bạn kéo một tệp khác từ màn hình từ xa trong khi đang nhận tệp, các tệp đang nhận không còn bị ngắt. Tệp mới kéo sẽ không được lấy về; hãy kéo lại sau khi nhận xong.</li>
+<li>Trong trình duyệt tệp từ xa, bạn có thể mở thư mục khác ngay cả khi một thư mục mở chậm. Máy tính từ xa cần phiên bản 0.9.39 trở lên.</li>
+<li>Cửa sổ daldalDesk và biểu tượng ở vùng thông báo bị đóng do cập nhật tự động sẽ xuất hiện lại sau khi cập nhật. Điều này áp dụng từ lần cập nhật từ 0.9.39 lên phiên bản tiếp theo.</li>
+<li>Đã sửa lỗi sau khi cập nhật, riêng cửa sổ daldalDesk có thể vẫn ở phiên bản cũ. Nếu không thay được toàn bộ tệp chương trình, phiên bản trước đó được giữ nguyên.</li>
+<li>Đã sửa lỗi phím Shift phải không có tác dụng khi gõ chữ trên máy tính Windows từ xa. Máy tính từ xa cần phiên bản 0.9.39 trở lên.</li>
+<li>Địa chỉ email và thông tin đăng nhập được xóa khỏi nhật ký trong báo cáo sự cố. Có thể vẫn còn sót, nên hãy kiểm tra nội dung trước khi gửi.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Tệp cài đặt 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Mới nhất</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Khi kéo tệp trên màn hình từ xa ra ngoài cửa sổ, hình ảnh của tệp sẽ đi theo con trỏ như trong File Explorer; thả vào một thư mục hoặc màn hình nền của máy tính này để nhận tệp tại đó. Trong khi đang nhận, đừng kéo thả tệp khác; có thể cả hai đều không nhận được. Đôi khi không thể thả trực tiếp vào ô tải tệp lên của trình duyệt web. Hãy thả vào một thư mục trong File Explorer trước rồi tải lên.</li>
 <li>Khi điều khiển qua web có kết nối trực tiếp, tệp cũng được truyền trực tiếp, không qua máy chủ chuyển tiếp (máy tính từ xa cần phiên bản 0.9.38 trở lên). Màn hình của máy tính từ xa cũng được che trong khi kết nối; bạn có thể tắt trong <b>Thêm → Ẩn màn hình từ xa</b>.</li>

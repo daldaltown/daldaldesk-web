@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Notes de version</h1>
 <p>Historique des modifications de chaque version de daldalDesk. daldalDesk installé récupère automatiquement les nouvelles versions (à partir de la 0.9.16). Tous les programmes d'installation sont également disponibles dans les <a href="https://github.com/daldaltown/daldaldesk-web/releases">versions GitHub</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Dernière</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Si la connexion est coupée, la fenêtre distante vous prévient et se reconnecte d'elle-même. Si les deux ordinateurs ont la version 0.9.39 ou ultérieure, elle réessaie pendant 2 minutes au maximum (25 secondes auparavant). En cas d'échec, la fenêtre reste ouverte et affiche le bouton <b>[Se reconnecter]</b>.</li>
+<li>Une fenêtre qui se reconnecte d'elle-même ne coupe plus un autre ordinateur connecté entre-temps. Elle ne prend le relais que si vous cliquez sur <b>[Se connecter ici]</b>. Si quelqu'un met fin à la connexion devant l'ordinateur distant, l'ordinateur qui était connecté ne se reconnecte pas de lui-même. Les deux ordinateurs doivent avoir la version 0.9.39 ou ultérieure.</li>
+<li>Lorsqu'une connexion se termine ou ne peut pas être établie, la fenêtre distante indique la raison et ce que vous pouvez faire. Si l'ordinateur semble éteint, vous pouvez cliquer directement sur <b>[Allumer à distance]</b>.</li>
+<li>Vous êtes prévenu 1 minute avant qu'une connexion prenne fin faute de saisie. Pendant un transfert de fichiers, la fin est repoussée de 4 heures au maximum.</li>
+<li>Si l'écran de l'ordinateur distant cesse d'être masqué pendant une connexion, la personne connectée est prévenue. L'ordinateur distant doit avoir la version 0.9.39 ou ultérieure.</li>
+<li>Si vous faites glisser un autre fichier depuis l'écran distant pendant une réception, les fichiers en cours ne sont plus interrompus. Le nouveau fichier n'est pas récupéré : faites-le glisser de nouveau une fois la réception terminée.</li>
+<li>Dans l'explorateur de fichiers distant, vous pouvez ouvrir d'autres dossiers même si l'un d'eux tarde à s'ouvrir. L'ordinateur distant doit avoir la version 0.9.39 ou ultérieure.</li>
+<li>La fenêtre daldalDesk et l'icône de la zone de notification fermées par une mise à jour automatique réapparaissent après celle-ci. Cela commence avec la mise à jour de 0.9.39 vers la version suivante.</li>
+<li>Correction d'un problème : après une mise à jour, la fenêtre daldalDesk pouvait à elle seule rester à l'ancienne version. Si tous les fichiers du programme ne peuvent pas être remplacés, la version précédente est conservée.</li>
+<li>Correction de la touche Shift droite qui ne fonctionnait pas lors de la saisie sur un ordinateur Windows distant. L'ordinateur distant doit disposer de la version 0.9.39 ou ultérieure.</li>
+<li>Les adresses e-mail et les informations de connexion au compte sont retirées des journaux d'un signalement de problème. Certaines peuvent subsister : vérifiez le contenu avant de l'envoyer.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Programme d'installation 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Dernière</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Lorsque vous faites glisser des fichiers de l'écran distant hors de la fenêtre, une image des fichiers suit le pointeur comme dans l'Explorateur de fichiers ; déposez-les dans un dossier ou sur le bureau de cet ordinateur pour les récupérer à cet endroit. Pendant la réception, ne faites pas glisser d'autres fichiers : il se peut qu'aucun des deux envois n'aboutisse. Il n'est pas toujours possible de déposer les fichiers directement dans la zone d'envoi de fichiers d'un navigateur web. Déposez-les d'abord dans un dossier de l'Explorateur de fichiers, puis envoyez-les.</li>
 <li>Dans le contrôle web, avec une connexion directe, les fichiers passent eux aussi directement, sans serveur relais (l'ordinateur distant doit avoir la version 0.9.38 ou ultérieure). Les écrans de l'ordinateur distant sont également masqués pendant la connexion ; vous pouvez désactiver cette option dans <b>Plus → Masquer l'écran distant</b>.</li>

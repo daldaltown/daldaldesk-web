@@ -101,6 +101,7 @@
 <li><b>Numer jednorazowy</b>: utwórz 6-cyfrowy numer i podaj go drugiej osobie. Wystarczy, że wpisze go razem z kodem, a połączenie zostanie dozwolone. Numer można wpisać do 3 razy w ciągu 5 minut.</li>
 <li><b>Połącz z innym komputerem</b>: wpisz kod drugiego komputera (i numer jednorazowy), a następnie kliknij <b>Dodaj do listy</b>.</li>
 <li>Numer kontrolny musi być taki sam na obu ekranach. Jeśli się różni, kod został przekazany błędnie.</li>
+<li>Osoba, która zdalnie steruje tym komputerem, może w oknie daldalDesk zezwolić na połączenie innym komputerom lub utworzyć numer jednorazowy. Zezwalaj na połączenie tylko zaufanym osobom.</li>
 </ul>
 <h3 id="tray">Ikona w obszarze powiadomień</h3>
 <figure class="mshot"><img alt="Menu daldalDesk w obszarze powiadomień" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu ikony daldalDesk w obszarze powiadomień paska zadań.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Informacje o połączeniu</h3>
 <figure class="mshot"><img alt="Ekran zdalny z informacjami o połączeniu" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Informacje o połączeniu: rodzaj połączenia, liczba klatek, przepustowość i czas od wprowadzenia do wyświetlenia na ekranie.</figcaption></figure>
 <p>Po włączeniu opcji <b>Widok → Pokaż informacje o połączeniu</b> w rogu ekranu widać rodzaj połączenia (bezpośrednie lub przez przekaźnik), liczbę klatek na sekundę, przepustowość, opóźnienie <b>wejście→ekran</b> (czas od poruszenia myszą do pokazania ruchu na ekranie), czas podróży w obie strony, wskaźnik utraty i czas połączenia. Jeśli połączenie wydaje się wolne, sprawdź te wartości.</p>
+<h3 id="lost">Gdy połączenie zostanie przerwane lub się zakończy</h3>
+<ul>
+<li><b>Gdy połączenie zostanie przerwane</b>: okno zdalne informuje o tym i samo próbuje połączyć się ponownie do 2 minut (25 sekund, jeśli komputer zdalny ma wersję 0.9.38 lub starszą). W tym czasie stary obraz jest zasłonięty, a klawiatura i mysz działają na tym komputerze. Jeśli się nie uda, pojawią się <b>[Połącz ponownie]</b> i <b>[Zamknij]</b>.</li>
+<li><b>Gdy używa go inny komputer</b>: okno nie przejmuje połączenia samo. Kliknij <b>[Połącz tutaj]</b>, aby zakończyć tamto połączenie i połączyć się z tego komputera. Jeśli komputer zdalny ma wersję 0.9.38 lub starszą, automatyczne ponowne łączenie może przerwać tamto połączenie.</li>
+<li><b>Gdy połączenie się zakończyło lub nie udało się go nawiązać</b>: widać przyczynę i to, co można zrobić. Jeśli komputer wydaje się wyłączony, można kliknąć <b>[Włącz zdalnie]</b>. Jeśli ktoś przy komputerze zdalnym zakończył połączenie, okno nie łączy się ponownie samo. Aby używać go dalej, kliknij <b>[Połącz ponownie]</b>.</li>
+</ul>
 <h3 id="keys">Skróty</h3>
 <table>
 <thead><tr><th scope="col">Skróty</th><th scope="col">Działanie</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Wysyłanie</b>: przeciągnij pliki z tego komputera na ekran zdalny lub wybierz w menu Pliki opcję <b>Wyślij pliki z tego komputera</b>. Możesz też skopiować pliki w Eksploratorze plików (Ctrl+C) i wkleić je na ekranie zdalnym (Ctrl+V).</li>
 <li><b>Odbieranie</b>: skopiuj pliki na komputerze zdalnym (Ctrl+C), a ich pobieranie rozpocznie się od razu. Gdy pojawi się informacja, że można wkleić, naciśnij Ctrl+V w folderze na tym komputerze. Jeśli pliki przekraczają 1 GB, wybierz w menu Pliki opcję <b>Odbierz pliki skopiowane na komputerze zdalnym</b>; zostaną wtedy zapisane w folderze odebranych plików.</li>
-<li><b>Odbieranie przez przeciąganie</b>: pozostaw okno zdalne w trybie okna, przeciągnij pliki z ekranu zdalnego poza okno i upuść je w folderze lub na pulpicie tego komputera. Pliki są pobierane po upuszczeniu; aby anulować, naciśnij Esc przed upuszczeniem. Podczas odbierania nie przeciągaj i nie upuszczaj innych plików: może się nie udać odebrać ani jednych, ani drugich. Czasami plików nie można upuścić bezpośrednio w polu przesyłania plików w przeglądarce internetowej. Najpierw upuść je w folderze w Eksploratorze plików, a potem prześlij.</li>
+<li><b>Odbieranie przez przeciąganie</b>: pozostaw okno zdalne w trybie okna, przeciągnij pliki z ekranu zdalnego poza okno i upuść je w folderze lub na pulpicie tego komputera. Pliki są pobierane po upuszczeniu; aby anulować, naciśnij Esc przed upuszczeniem. Pliki przeciągnięte podczas odbierania innych nie są pobierane. Przeciągnij je ponownie po zakończeniu odbierania. Czasami plików nie można upuścić bezpośrednio w polu przesyłania plików w przeglądarce internetowej. Najpierw upuść je w folderze w Eksploratorze plików, a potem prześlij.</li>
 <li><b>Rozmiar plików</b>: między aplikacjami nie ma limitu rozmiaru. Pliki skopiowane na komputerze zdalnym, które przekraczają 1 GB, nie są pobierane automatycznie; odbierz je z menu. Sterowanie przez przeglądarkę może jednorazowo wysłać do 4 GB (5000 plików) i odebrać do 1 GB (300 MB na telefonach i tabletach). Do większych plików użyj aplikacji.</li>
 <li><b>Szybkość plików w sterowaniu przez przeglądarkę</b>: przy połączeniu bezpośrednim pliki też są przesyłane bezpośrednio, bez serwera pośredniczącego (komputer zdalny musi mieć wersję 0.9.38 lub nowszą). Bez połączenia bezpośredniego przechodzą przez serwer pośredniczący i mogą przesyłać się wolno; ekran pokazuje wtedy informację i pozostały czas.</li>
 <li>Odebrane pliki szybko znajdziesz za pomocą opcji <b>Otwórz folder odebranych plików</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Wysyłaj mikrofon</td><td>Wysyła dźwięk z mikrofonu tego komputera na komputer zdalny (np. podczas wideokonferencji).</td></tr>
 <tr><td>Udostępnij schowek</td><td>Oba komputery wspólnie korzystają ze skopiowanego tekstu, obrazów i plików.</td></tr>
 <tr><td rowspan="3">Zabezpieczenia i prywatność</td><td>Ukryj ekran zdalny</td><td>Podczas połączenia zasłania monitory komputera zdalnego i blokuje jego klawiaturę oraz mysz. Gesty przesuwania trzema lub większą liczbą palców na płytce dotykowej (np. przełączanie okien lub pokazywanie pulpitu) mogą nie być blokowane. Wprowadzanie z ekranu dotykowego i piórem również może nie być blokowane. W wersjach do 0.9.37 włącznie podczas zdalnego odblokowywania ekran <a href="#private">może być widoczny przez kilka sekund</a>.</td></tr>
-<tr><td>Rozłącz przy bezczynności</td><td>Po upływie ustawionego czasu (15, 30 lub 60 minut) bez żadnego wprowadzania kończy połączenie i blokuje komputer zdalny.</td></tr>
+<tr><td>Rozłącz przy bezczynności</td><td>Po upływie ustawionego czasu (15, 30 lub 60 minut, domyślnie 60) bez żadnego wprowadzania kończy połączenie i blokuje komputer zdalny. Powiadomienie pojawia się 1 minutę wcześniej; poruszenie myszą w oknie zdalnym podtrzymuje połączenie. Podczas przesyłania plików połączenie nie jest przerywane. Jeśli jednak przesyłanie się zatrzyma, zakończenie nie jest dalej odkładane, a łącznie można je odłożyć najwyżej o 4 godziny.</td></tr>
 <tr><td>Historia połączeń</td><td>Otwiera pełną historię: kiedy i który komputer się łączył.</td></tr>
-<tr><td rowspan="5">Pomoc</td><td>Zgłoś problem</td><td>Zbiera dzienniki daldalDesk z tego komputera w jednym folderze.</td></tr>
+<tr><td rowspan="5">Pomoc</td><td>Zgłoś problem</td><td>Zbiera dzienniki daldalDesk z tego komputera w jednym folderze. Adresy e-mail i dane logowania są usuwane, ale coś może zostać pominięte; nazwy komputerów, adresy IP i ścieżki plików pozostają. Sprawdź zawartość przed wysłaniem.</td></tr>
 <tr><td>Informacje o open source</td><td>Pokazuje prawa autorskie i licencje używanego oprogramowania open source.</td></tr>
 <tr><td>Aktualizacje</td><td><b>Instaluj automatycznie</b> (domyślnie) lub <b>Pytaj przed instalacją</b>. Zmiana wymaga potwierdzenia administratora.</td></tr>
-<tr><td>Bieżąca wersja</td><td>Używana wersja i wynik ostatniego sprawdzenia. <b>[Sprawdź]</b> od razu szuka nowej wersji, bez czekania na automatyczne sprawdzenie (co 30 minut).</td></tr>
+<tr><td>Bieżąca wersja</td><td>Używana wersja, wynik ostatniego sprawdzenia i jego czas. Jeśli pobrana wersja czeka na instalację, widać też przyczynę. <b>[Sprawdź]</b> od razu szuka nowej wersji, bez czekania na automatyczne sprawdzenie (co 30 minut).</td></tr>
 <tr><td>Nowa wersja gotowa</td><td>Przycisk [Zainstaluj], który pojawia się po pobraniu nowej wersji. Nawet przy instalacji automatycznej kliknięcie instaluje ją bez czekania.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">W wersjach do 0.9.37 włącznie, nawet gdy ekran jest ukryty, podczas zdalnego odblokowywania pulpit i otwarte okna mogą być widoczne na monitorze komputera zdalnego przez kilka sekund. Na sprawdzonym komputerze trwało to 7–8 sekund. W tym czasie jego klawiatura i mysz również mogą nie być zablokowane.</p>
 <p class="note">Od wersji 0.9.38 ten czas jest krótszy, ale nie zniknął całkowicie: podczas odblokowywania ekran nadal może być przez chwilę widoczny. Na sprawdzonym komputerze to około 1–3 sekund. W tym czasie jego klawiatura i mysz również nie są zablokowane.</p>
+<p class="note">Jeśli podczas połączenia ekran przestanie być ukryty, okno zdalne o tym informuje. Komputer zdalny musi mieć wersję 0.9.39 lub nowszą. Gdy pojawi się to powiadomienie, osoby przy komputerze zdalnym mogą widzieć ekran.</p>
 <p class="note">Jeśli wcześniej wyłączysz zasilanie monitora komputera zdalnego, ekran nie będzie widoczny. Jeśli monitora nie można wyłączyć osobno, jak w laptopie, nie odblokowuj komputera zdalnie, gdy w pobliżu jest ktoś, kto może zobaczyć ekran.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Jeśli potrzebne jest ponowne uruchomienie, np. po instalacji programu, kliknij <b>Bezpieczeństwo → Uruchom ponownie komputer zdalny</b>.</li>
 <li>Gdy komputer zdalny znów się włączy, ekran zdalny połączy się automatycznie (czeka do 5 minut).</li>
+<li>Jeśli w systemie Windows ustawiono automatyczne logowanie, komputer uruchomiony ponownie zdalnie może włączyć się z otwartym pulpitem, bez pytania o hasło. Tam, gdzie przebywają inne osoby, zalecamy wyłączenie automatycznego logowania. Jeśli z niego nie korzystasz, nie dotyczy to Ciebie.</li>
 <li>Uważaj na opcję <b>Wyłącz komputer zdalny</b>: aby połączyć się ponownie, trzeba włączyć ten komputer na miejscu lub użyć opcji <a href="#wol">Włącz zdalnie</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Kliknij <b>[Sprawdź]</b> w <b>Ustawienia → Pomoc → Bieżąca wersja</b>. W tym samym miejscu zobaczysz, czy masz najnowszą wersję, czy jest nowa wersja albo dlaczego sprawdzenie się nie powiodło.</li>
 <li>Jeśli jest nowa wersja, daldalDesk ją pobiera, sprawdza podpis i pokazuje <b>Nowa wersja gotowa</b>. Kliknij <b>[Zainstaluj]</b>, a następnie <b>Tak</b> w oknie potwierdzenia administratora, a instalacja wkrótce się rozpocznie.</li>
 <li>Jeśli ten komputer jest używany zdalnie lub jest na nim otwarty ekran zdalny, najpierw pojawi się pytanie, czy zakończyć połączenie i zainstalować teraz, czy zainstalować po zakończeniu połączenia.</li>
-<li>Podczas instalacji okno daldalDesk się zamyka. Otwórz je ponownie po minucie lub dwóch.</li>
+<li>Podczas instalacji okno daldalDesk się zamyka, a po jej zakończeniu otwiera ponownie. Trwa to minutę lub dwie. Przy aktualizacji do 0.9.39 okno nie otworzy się ponownie, więc otwórz je samodzielnie. Otwarte wcześniej okna zdalne nie otwierają się ponownie.</li>
 </ol>
 <p>Jeśli program jest blokowany na komputerze służbowym, zobacz <a href="work-network.html">Gdy program jest blokowany na komputerze służbowym</a>. Znajdziesz tam prośbę do wysłania administratorowi.</p>
 <h3>Samodzielne zatwierdzanie i instalowanie aktualizacji</h3>

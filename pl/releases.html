@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Najnowsza</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Gdy połączenie zostanie przerwane, okno zdalne informuje o tym i samo łączy się ponownie. Jeśli oba komputery mają wersję 0.9.39 lub nowszą, próby trwają do 2 minut (wcześniej 25 sekund). Jeśli się nie uda, okno pozostaje otwarte i pokazuje przycisk <b>[Połącz ponownie]</b>.</li>
+<li>Okno, które samo łączy się ponownie, nie rozłącza już innego komputera, który połączył się w tym czasie. Przejmuje połączenie tylko po kliknięciu <b>[Połącz tutaj]</b>. Jeśli ktoś przy komputerze zdalnym zakończy połączenie, komputer, który był połączony, nie łączy się ponownie sam. Oba komputery muszą mieć wersję 0.9.39 lub nowszą.</li>
+<li>Gdy połączenie się zakończy lub nie uda się go nawiązać, okno zdalne pokazuje przyczynę i to, co można zrobić. Jeśli komputer wydaje się wyłączony, można od razu kliknąć <b>[Włącz zdalnie]</b>.</li>
+<li>Na 1 minutę przed zakończeniem połączenia z powodu braku aktywności pojawia się powiadomienie. Podczas przesyłania plików zakończenie jest odkładane maksymalnie o 4 godziny.</li>
+<li>Jeśli podczas połączenia ekran komputera zdalnego przestanie być ukryty, osoba połączona otrzyma powiadomienie. Komputer zdalny musi mieć wersję 0.9.39 lub nowszą.</li>
+<li>Jeśli podczas odbierania plików przeciągniesz z ekranu zdalnego kolejny plik, już odbierane pliki nie zostaną przerwane. Nowy plik nie zostanie pobrany; przeciągnij go ponownie po zakończeniu odbierania.</li>
+<li>W eksploratorze plików komputera zdalnego można otwierać inne foldery, nawet gdy jeden otwiera się długo. Komputer zdalny musi mieć wersję 0.9.39 lub nowszą.</li>
+<li>Okno daldalDesk i ikona w obszarze powiadomień zamknięte przez automatyczną aktualizację pojawiają się po niej ponownie. Działa to od aktualizacji z 0.9.39 do następnej wersji.</li>
+<li>Naprawiono problem, przez który po aktualizacji samo okno daldalDesk mogło pozostać w starej wersji. Jeśli nie da się zastąpić wszystkich plików programu, pozostaje poprzednia wersja.</li>
+<li>Naprawiono problem, przez który prawy klawisz Shift nie działał podczas pisania na zdalnym komputerze z systemem Windows. Zdalny komputer wymaga wersji 0.9.39 lub nowszej.</li>
+<li>Z dzienników w zgłoszeniu problemu usuwane są adresy e-mail i dane logowania. Coś może zostać pominięte, dlatego sprawdź zawartość przed wysłaniem.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Instalator 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Najnowsza</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Gdy przeciągasz pliki z ekranu zdalnego poza okno, za wskaźnikiem podąża obraz plików, jak w Eksploratorze plików; po upuszczeniu ich w folderze lub na pulpicie tego komputera zostaną tam pobrane. Podczas odbierania nie przeciągaj i nie upuszczaj innych plików: może się nie udać odebrać ani jednych, ani drugich. Czasami plików nie można upuścić bezpośrednio w polu przesyłania plików w przeglądarce internetowej. Najpierw upuść je w folderze w Eksploratorze plików, a potem prześlij.</li>
 <li>W sterowaniu przez przeglądarkę przy połączeniu bezpośrednim pliki też są przesyłane bezpośrednio, bez serwera pośredniczącego (komputer zdalny musi mieć wersję 0.9.38 lub nowszą). Podczas połączenia zasłaniane są też monitory komputera zdalnego; możesz to wyłączyć w menu <b>Więcej → Ukryj ekran zdalny</b>.</li>
