@@ -101,6 +101,7 @@
 <li><b>Eenmalig nummer</b>: maak een nummer van 6 cijfers en geef het door aan de andere persoon. Die hoeft het alleen samen met de code in te voeren en de verbinding is toegestaan. Het nummer kan binnen 5 minuten maximaal 3 keer worden ingevoerd.</li>
 <li><b>Verbinden met een andere computer</b>: voer de code van de andere computer (en het eenmalige nummer) in en klik op <b>Aan lijst toevoegen</b>.</li>
 <li>Het controlenummer moet op beide schermen gelijk zijn. Is het verschillend, dan is de code niet goed doorgegeven.</li>
+<li>Wie deze computer op afstand bedient, kan in het venster van daldalDesk andere computers toestaan verbinding te maken of een eenmalig nummer aanmaken. Sta alleen verbindingen toe van mensen die u vertrouwt.</li>
 </ul>
 <h3 id="tray">Pictogram in het systeemvak</h3>
 <figure class="mshot"><img alt="Menu van daldalDesk in het systeemvak" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Het menu van het daldalDesk-pictogram in het systeemvak van de taakbalk.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Verbindingsinfo</h3>
 <figure class="mshot"><img alt="Extern scherm met verbindingsinfo" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Verbindingsinfo: type verbinding, frames, bandbreedte en de tijd tussen invoer en beeld.</figcaption></figure>
 <p>Schakel <b>Beeld → Verbindingsinfo weergeven</b> in en u ziet in een hoek van het scherm het type verbinding (direct of via relay), het aantal frames per seconde, de bandbreedte, de vertraging <b>invoer→scherm</b> (de tijd tussen het bewegen van de muis en het zichtbaar worden op het scherm), de retourtijd, het verliespercentage en de verbindingsduur. Controleer deze waarden als de verbinding traag aanvoelt.</p>
+<h3 id="lost">Als de verbinding wegvalt of eindigt</h3>
+<ul>
+<li><b>Als de verbinding wegvalt</b>: het externe venster meldt dat en probeert maximaal 2 minuten vanzelf opnieuw verbinding te maken (25 seconden als de externe computer 0.9.38 of ouder heeft). Intussen is het oude beeld afgedekt en werken toetsenbord en muis op deze computer. Lukt het niet, dan verschijnen <b>[Opnieuw verbinden]</b> en <b>[Sluiten]</b>.</li>
+<li><b>Als een andere computer hem gebruikt</b>: het venster neemt niet vanzelf over. Klik op <b>[Hier verbinden]</b> om de andere verbinding te beëindigen en vanaf deze computer verbinding te maken. Heeft de externe computer 0.9.38 of ouder, dan kan het automatisch opnieuw verbinden de andere verbinding verbreken.</li>
+<li><b>Als de verbinding is beëindigd of niet is gelukt</b>: u ziet de reden en wat u kunt doen. Lijkt de computer uit te staan, dan kunt u op <b>[Op afstand inschakelen]</b> klikken. Heeft iemand achter de externe computer de verbinding beëindigd, dan maakt het venster niet vanzelf opnieuw verbinding. Klik op <b>[Opnieuw verbinden]</b> om hem weer te gebruiken.</li>
+</ul>
 <h3 id="keys">Sneltoetsen</h3>
 <table>
 <thead><tr><th scope="col">Sneltoetsen</th><th scope="col">Actie</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Verzenden</b>: sleep bestanden van deze computer naar het externe scherm of kies <b>Bestanden van deze computer verzenden</b> in het menu Bestanden. U kunt ook in Verkenner kopiëren (Ctrl+C) en op het externe scherm plakken (Ctrl+V).</li>
 <li><b>Ontvangen</b>: kopieer bestanden op de externe computer (Ctrl+C); ze worden meteen opgehaald. Zodra u de melding krijgt dat u kunt plakken, drukt u op Ctrl+V in een map op deze computer. Kies bij meer dan 1 GB in het menu Bestanden <b>Bestanden ontvangen die op de externe computer zijn gekopieerd</b>; de bestanden worden dan opgeslagen in de map met ontvangen bestanden.</li>
-<li><b>Ontvangen door te slepen</b>: houd het externe venster in venstermodus, sleep bestanden op het externe scherm uit het venster en zet ze neer in een map of op het bureaublad van deze computer. De bestanden worden opgehaald nadat u ze hebt neergezet; druk op Esc voordat u ze neerzet om te annuleren. Sleep tijdens het ontvangen geen andere bestanden; mogelijk komen ze dan geen van beide aan. Soms kunt u bestanden niet rechtstreeks neerzetten in het uploadvak van een webbrowser. Zet ze eerst neer in een map in Verkenner en upload ze daarna.</li>
+<li><b>Ontvangen door te slepen</b>: houd het externe venster in venstermodus, sleep bestanden op het externe scherm uit het venster en zet ze neer in een map of op het bureaublad van deze computer. De bestanden worden opgehaald nadat u ze hebt neergezet; druk op Esc voordat u ze neerzet om te annuleren. Bestanden die u sleept terwijl andere worden ontvangen, worden niet opgehaald. Sleep ze opnieuw als het ontvangen klaar is. Soms kunt u bestanden niet rechtstreeks neerzetten in het uploadvak van een webbrowser. Zet ze eerst neer in een map in Verkenner en upload ze daarna.</li>
 <li><b>Bestandsgrootte</b>: tussen apps geldt geen limiet. Bestanden groter dan 1 GB die op de externe computer zijn gekopieerd, worden niet automatisch opgehaald; ontvang ze via het menu. Webbediening kan per keer tot 4 GB (5.000 bestanden) verzenden en tot 1 GB (300 MB op telefoons en tablets) ontvangen. Gebruik voor grotere bestanden de app.</li>
 <li><b>Bestandssnelheid in Webbediening</b>: bij een directe verbinding gaan ook bestanden rechtstreeks, niet via een relayserver (op de externe computer is 0.9.38 of nieuwer nodig). Zonder directe verbinding lopen ze via een relayserver en kan het traag zijn; het scherm toont dan een melding en de resterende tijd.</li>
 <li>Ontvangen bestanden vindt u direct met <b>Map met ontvangen bestanden openen</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Microfoon verzenden</td><td>Verzendt het microfoongeluid van deze computer naar de externe computer (bijvoorbeeld voor videovergaderingen).</td></tr>
 <tr><td>Klembord delen</td><td>Beide computers delen gekopieerde tekst, afbeeldingen en bestanden.</td></tr>
 <tr><td rowspan="3">Beveiliging en privacy</td><td>Extern scherm verbergen</td><td>Bedekt tijdens de verbinding de monitors van de externe computer en blokkeert het toetsenbord en de muis ervan. Veegbewegingen met drie of meer vingers op het touchpad (zoals van venster wisselen of het bureaublad tonen) worden mogelijk niet geblokkeerd. Invoer via het aanraakscherm en met de pen wordt mogelijk ook niet geblokkeerd. In versies tot en met 0.9.37 <a href="#private">kan het scherm een paar seconden zichtbaar zijn</a> wanneer u de computer op afstand ontgrendelt.</td></tr>
-<tr><td>Verbreken bij inactiviteit</td><td>Als er gedurende de ingestelde tijd (15, 30 of 60 minuten) geen invoer is, wordt de verbinding verbroken en de externe computer vergrendeld.</td></tr>
+<tr><td>Verbreken bij inactiviteit</td><td>Als er gedurende de ingestelde tijd (15, 30 of 60 minuten; standaard 60) geen invoer is, wordt de verbinding verbroken en de externe computer vergrendeld. U krijgt 1 minuut van tevoren een melding; beweegt u de muis in het externe venster, dan blijft de verbinding bestaan. Tijdens bestandsoverdracht wordt de verbinding niet verbroken. Stokt de overdracht, dan wordt er niet verder uitgesteld, en in totaal is het uitstel hoogstens 4 uur.</td></tr>
 <tr><td>Verbindingsgeschiedenis</td><td>Opent de volledige geschiedenis van wanneer welke computer verbinding heeft gemaakt.</td></tr>
-<tr><td rowspan="5">Ondersteuning</td><td>Een probleem melden</td><td>Verzamelt de daldalDesk-logbestanden van deze computer in één map.</td></tr>
+<tr><td rowspan="5">Ondersteuning</td><td>Een probleem melden</td><td>Verzamelt de daldalDesk-logbestanden van deze computer in één map. E-mailadressen en aanmeldgegevens worden verwijderd, maar er kan iets worden gemist; computernamen, IP-adressen en bestandspaden blijven staan. Controleer de inhoud voordat u die verstuurt.</td></tr>
 <tr><td>Opensourcevermeldingen</td><td>Toont de auteursrechten en licenties van de gebruikte opensourcesoftware.</td></tr>
 <tr><td>Updates</td><td><b>Automatisch installeren</b> (standaard) of <b>Vragen voor installeren</b>. Om dit te wijzigen is bevestiging van een beheerder nodig.</td></tr>
-<tr><td>Huidige versie</td><td>De gebruikte versie en het resultaat van de laatste controle. <b>[Controleren]</b> zoekt meteen naar een nieuwe versie, zonder op de automatische controle (elke 30 minuten) te wachten.</td></tr>
+<tr><td>Huidige versie</td><td>De gebruikte versie, het resultaat van de laatste controle en wanneer die is gedaan. Wacht een gedownloade versie op installatie, dan ziet u ook de reden. <b>[Controleren]</b> zoekt meteen naar een nieuwe versie, zonder op de automatische controle (elke 30 minuten) te wachten.</td></tr>
 <tr><td>Nieuwe versie klaar</td><td>De knop [Installeren] die verschijnt zodra een nieuwe versie is gedownload. Ook als updates automatisch worden geïnstalleerd, installeert een klik zonder te wachten.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">In versies tot en met 0.9.37 kunnen het bureaublad en geopende vensters, ook als het scherm verborgen is, een paar seconden zichtbaar zijn op de monitor van de externe computer wanneer u die op afstand ontgrendelt. Op de gecontroleerde computer was dat 7 tot 8 seconden. In die tijd zijn het toetsenbord en de muis daar mogelijk ook niet geblokkeerd.</p>
 <p class="note">Vanaf 0.9.38 is deze tijd korter, maar niet helemaal weg: bij het ontgrendelen kan het scherm nog heel even zichtbaar zijn. Op de gecontroleerde computer is dat ongeveer 1 tot 3 seconden. In die tijd zijn het toetsenbord en de muis daar ook niet geblokkeerd.</p>
+<p class="note">Als het scherm tijdens een verbinding niet meer verborgen is, meldt het externe venster dat. Op de externe computer is 0.9.39 of nieuwer nodig. Als deze melding verschijnt, kunnen mensen bij de externe computer het scherm mogelijk zien.</p>
 <p class="note">Als u de monitor van de externe computer vooraf uitzet, is het scherm niet zichtbaar. Kan de monitor niet apart worden uitgezet, zoals bij een laptop, ontgrendel de computer dan niet op afstand als er iemand in de buurt is die het scherm kan zien.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Is opnieuw opstarten nodig, bijvoorbeeld na het installeren van een programma, klik dan op <b>Beveiliging → Externe computer opnieuw opstarten</b>.</li>
 <li>Zodra de externe computer weer aan staat, maakt het externe scherm automatisch opnieuw verbinding (wacht maximaal 5 minuten).</li>
+<li>Als Windows is ingesteld op automatisch aanmelden, kan de computer na opnieuw opstarten op afstand met een geopend bureaublad starten zonder om een wachtwoord te vragen. Waar andere mensen in de buurt zijn, raden we aan automatisch aanmelden uit te zetten. Gebruikt u het niet, dan geldt dit niet voor u.</li>
 <li>Wees voorzichtig met <b>Externe computer afsluiten</b>: om opnieuw te kunnen verbinden moet iemand de computer ter plaatse aanzetten of moet u <a href="#wol">Op afstand inschakelen</a> gebruiken.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Klik op <b>[Controleren]</b> onder <b>Instellingen → Ondersteuning → Huidige versie</b>. Op dezelfde plek ziet u of u de nieuwste versie hebt, of er een nieuwe versie is of waarom de controle is mislukt.</li>
 <li>Als er een nieuwe versie is, downloadt daldalDesk die, controleert de handtekening en toont <b>Nieuwe versie klaar</b>. Klik op <b>[Installeren]</b> en daarna op <b>Ja</b> in het bevestigingsvenster voor beheerders; de installatie begint dan zo.</li>
 <li>Als deze computer op afstand wordt gebruikt of er een extern scherm op openstaat, wordt eerst gevraagd of de verbinding moet worden verbroken en nu geïnstalleerd, of dat er na afloop van de verbinding wordt geïnstalleerd.</li>
-<li>Het venster van daldalDesk sluit tijdens de installatie. Open het na een of twee minuten opnieuw.</li>
+<li>Het venster van daldalDesk sluit tijdens de installatie en opent daarna weer. Dit duurt een of twee minuten. Bij de update naar 0.9.39 opent het niet vanzelf weer; open het dan zelf. Externe vensters die open waren, worden niet opnieuw geopend.</li>
 </ol>
 <p>Als het op een werkcomputer wordt geblokkeerd, zie <a href="work-network.html">Wanneer het op een werkcomputer wordt geblokkeerd</a>. Daar staat een verzoek dat u naar uw beheerder kunt sturen.</p>
 <h3>Updates zelf toestaan en installeren</h3>

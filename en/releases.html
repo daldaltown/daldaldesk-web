@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Latest</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>If the connection drops, the remote window tells you and reconnects by itself. If both computers have 0.9.39 or later, it keeps trying for up to 2 minutes (25 seconds before). If it cannot reconnect, the window stays open and shows a <b>[Reconnect]</b> button.</li>
+<li>A window that reconnects by itself no longer cuts off another computer that has connected in the meantime. It takes over only when you click <b>[Connect here]</b>. If someone at the remote computer ends the connection, the computer that was connected does not reconnect by itself. Both computers need 0.9.39 or later.</li>
+<li>When a connection ends or cannot be made, the remote window shows why and what you can do. If the computer appears to be off, you can click <b>[Turn on remotely]</b> right there.</li>
+<li>You are told 1 minute before a connection ends because there was no input. While files are being transferred, the end is put off for up to 4 hours.</li>
+<li>If the remote computer's screen stops being hidden during a connection, the connected side is told. The remote computer needs 0.9.39 or later.</li>
+<li>If you drag another file from the remote screen while files are being received, the ones already on their way are no longer cut off. The newly dragged file is not fetched, so drag it again when the others have arrived.</li>
+<li>In the remote file browser, you can open other folders even if one folder is slow to open. The remote computer needs 0.9.39 or later.</li>
+<li>The daldalDesk window and notification area icon closed by an automatic update come back after the update. This starts with the update from 0.9.39 to the version after it.</li>
+<li>Fixed a problem where the daldalDesk window alone could stay on the old version after an update. If not all program files can be replaced, the version you had stays in place.</li>
+<li>Fixed the right Shift key not working when typing on a remote Windows computer. The remote computer needs 0.9.39 or later.</li>
+<li>E-mail addresses and sign-in information are removed from the logs in a problem report. Some may be missed, so check the contents before you send them.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">0.9.39 installer</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Latest</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>When you drag files on the remote screen out of the window, a picture of the files follows the pointer as in File Explorer, and dropping them on a folder or the desktop of this computer brings them there. Do not drag and drop other files while files are being received; both transfers may fail. You may not be able to drop files directly on a file upload box in a web browser. Drop them in a folder in File Explorer first, then upload them.</li>
 <li>In Web control, files also go directly, not through a relay server, when there is a direct connection (the remote computer needs 0.9.38 or later). The remote computer's monitors are also covered while you are connected; you can turn this off under <b>More → Hide the remote screen</b>.</li>

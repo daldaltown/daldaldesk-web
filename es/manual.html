@@ -101,6 +101,7 @@
 <li><b>Obtener número</b>: genere un número de un solo uso de 6 dígitos y comuníqueselo a la otra persona; bastará con que lo introduzca junto con el código para que la conexión quede permitida. Se puede introducir hasta 3 veces durante 5 minutos.</li>
 <li><b>Conectar con otro equipo</b>: introduzca el código del otro equipo (y el número de un solo uso) y pulse <b>Añadir a la lista</b>.</li>
 <li>El número de verificación debe ser el mismo en las dos pantallas. Si es distinto, el código no se ha transmitido correctamente.</li>
+<li>Quien controla este equipo de forma remota puede permitir la conexión de otros equipos o crear un número de un solo uso en la ventana de daldalDesk. Permita la conexión solo a personas de confianza.</li>
 </ul>
 <h3 id="tray">Icono del área de notificación</h3>
 <figure class="mshot"><img alt="Menú de daldalDesk en el área de notificación" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menú del icono de daldalDesk en el área de notificación de la barra de tareas.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Información de conexión</h3>
 <figure class="mshot"><img alt="Pantalla remota con la información de conexión" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Información de conexión: tipo de conexión, fotogramas, ancho de banda y tiempo desde la entrada hasta la pantalla.</figcaption></figure>
 <p>Si activa <b>Ver → Mostrar información de conexión</b>, en una esquina de la pantalla aparecen el tipo de conexión (directa o retransmitida), los fotogramas por segundo, el ancho de banda, la latencia <b>entrada→pantalla</b> (el tiempo desde que mueve el ratón hasta que se refleja en la pantalla), el tiempo de ida y vuelta, la tasa de pérdida y el tiempo de conexión. Si nota lentitud, consulte estos valores.</p>
+<h3 id="lost">Si la conexión se corta o termina</h3>
+<ul>
+<li><b>Si se corta la conexión</b>: la ventana remota le avisa e intenta reconectarse por sí sola durante un máximo de 2 minutos (25 segundos si el equipo remoto tiene la versión 0.9.38 o anterior). Mientras tanto, la imagen antigua se tapa y el teclado y el ratón funcionan en este equipo. Si no lo consigue, aparecen <b>[Reconectar]</b> y <b>[Cerrar]</b>.</li>
+<li><b>Si otro equipo lo está usando</b>: la ventana no toma el control por sí sola. Al pulsar <b>[Conectar aquí]</b>, la otra conexión termina y se conecta desde este equipo. Si el equipo remoto tiene la versión 0.9.38 o anterior, la reconexión automática puede cortar la otra conexión.</li>
+<li><b>Si la conexión ha terminado o no se ha podido establecer</b>: aparecen el motivo y lo que puede hacer. Si el equipo parece estar apagado, puede pulsar <b>[Encender a distancia]</b>. Si alguien finalizó la conexión delante del equipo remoto, la ventana no se reconecta por sí sola. Para volver a usarlo, pulse <b>[Reconectar]</b>.</li>
+</ul>
 <h3 id="keys">Métodos abreviados</h3>
 <table>
 <thead><tr><th scope="col">Métodos abreviados</th><th scope="col">Acción</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Enviar</b>: arrastre archivos de este equipo a la pantalla remota o elija <b>Enviar archivos desde este equipo</b> en el menú Archivos. También puede copiarlos en el Explorador de archivos (Ctrl+C) y pegarlos en la pantalla remota (Ctrl+V).</li>
 <li><b>Recibir</b>: copie los archivos en el equipo remoto (Ctrl+C) y se empezarán a obtener de inmediato. Cuando se le avise de que ya puede pegar, pulse Ctrl+V en una carpeta de este equipo. Si superan 1 GB, elija <b>Recibir archivos copiados en el equipo remoto</b> en el menú Archivos; en ese caso se guardan en la carpeta de archivos recibidos.</li>
-<li><b>Recibir arrastrando</b>: mantenga la ventana remota en modo de ventana, arrastre los archivos de la pantalla remota fuera de ella y suéltelos en una carpeta o en el escritorio de este equipo. Los archivos se traen después de soltarlos; para cancelar, pulse Esc antes de soltarlos. Mientras se reciben archivos, no arrastre ni suelte otros: es posible que no se reciba ninguno de los dos. A veces no se pueden soltar directamente en el cuadro de carga de archivos de un navegador web. Suéltelos primero en una carpeta del Explorador de archivos y después cárguelos.</li>
+<li><b>Recibir arrastrando</b>: mantenga la ventana remota en modo de ventana, arrastre los archivos de la pantalla remota fuera de ella y suéltelos en una carpeta o en el escritorio de este equipo. Los archivos se traen después de soltarlos; para cancelar, pulse Esc antes de soltarlos. Los archivos que arrastre mientras se reciben otros no se traen. Vuelva a arrastrarlos cuando termine la recepción. A veces no se pueden soltar directamente en el cuadro de carga de archivos de un navegador web. Suéltelos primero en una carpeta del Explorador de archivos y después cárguelos.</li>
 <li><b>Tamaño de los archivos</b>: entre aplicaciones no hay límite de tamaño. Los archivos copiados en el equipo remoto que superan 1 GB no se traen automáticamente; recíbalos desde el menú. El control web puede enviar hasta 4 GB (5.000 archivos) y recibir hasta 1 GB (300 MB en teléfonos y tabletas) cada vez. Para archivos más grandes, use la aplicación.</li>
 <li><b>Velocidad de los archivos en el control web</b>: con conexión directa, los archivos también van directamente, sin pasar por un servidor de retransmisión (el equipo remoto necesita la versión 0.9.38 o posterior). Sin conexión directa pasan por un servidor de retransmisión y pueden ir despacio; en ese caso la pantalla muestra un aviso y el tiempo restante.</li>
 <li>Puede encontrar enseguida los archivos recibidos con <b>Abrir la carpeta de archivos recibidos</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Enviar micrófono</td><td>Envía el sonido del micrófono de este equipo al equipo remoto (para videoconferencias, etc.).</td></tr>
 <tr><td>Compartir portapapeles</td><td>El texto, las imágenes y los archivos copiados se comparten entre ambos equipos.</td></tr>
 <tr><td rowspan="3">Seguridad y privacidad</td><td>Ocultar pantalla remota</td><td>Durante la conexión, cubre los monitores del equipo remoto y bloquea su teclado y su ratón. Es posible que no se bloqueen los deslizamientos con tres o más dedos en el panel táctil (como cambiar de ventana o mostrar el escritorio). Tampoco es seguro que se bloqueen las entradas de la pantalla táctil y del lápiz. En las versiones hasta la 0.9.37, la pantalla <a href="#private">puede verse durante unos segundos</a> al desbloquear el equipo de forma remota.</td></tr>
-<tr><td>Desconectar por inactividad</td><td>Si transcurre el tiempo elegido (15, 30 o 60 minutos) sin actividad, finaliza la conexión y bloquea el equipo remoto.</td></tr>
+<tr><td>Desconectar por inactividad</td><td>Si transcurre el tiempo elegido (15, 30 o 60 minutos; 60 de forma predeterminada) sin actividad, finaliza la conexión y bloquea el equipo remoto. Se le avisa 1 minuto antes y, si mueve el ratón en la ventana remota, la conexión continúa. No se corta mientras se transfieren archivos. Sin embargo, si la transferencia se detiene, no se aplaza más, y el aplazamiento total es de 4 horas como máximo.</td></tr>
 <tr><td>Historial de conexiones</td><td>Abre el historial completo de qué equipo se conectó y cuándo.</td></tr>
-<tr><td rowspan="5">Soporte</td><td>Informar de un problema</td><td>Reúne los registros de daldalDesk de este equipo en una carpeta.</td></tr>
+<tr><td rowspan="5">Soporte</td><td>Informar de un problema</td><td>Reúne los registros de daldalDesk de este equipo en una carpeta. Se eliminan las direcciones de correo y los datos de inicio de sesión, aunque puede quedar alguno; los nombres de los equipos, las direcciones IP y las rutas de archivos se conservan. Revise el contenido antes de enviarlo.</td></tr>
 <tr><td>Avisos de código abierto</td><td>Muestra los derechos de autor y las licencias del software de código abierto utilizado.</td></tr>
 <tr><td>Actualizaciones</td><td><b>Instalar automáticamente</b> (predeterminado) o <b>Preguntar antes de instalar</b>. Para cambiarlo se necesita la confirmación del administrador.</td></tr>
-<tr><td>Versión actual</td><td>La versión en uso y el resultado de la última comprobación. <b>[Buscar]</b> busca una versión nueva al momento, sin esperar a la comprobación automática (cada 30 minutos).</td></tr>
+<tr><td>Versión actual</td><td>La versión en uso, el resultado de la última comprobación y cuándo se hizo. Si una versión descargada está pendiente de instalarse, también se muestra el motivo. <b>[Buscar]</b> busca una versión nueva al momento, sin esperar a la comprobación automática (cada 30 minutos).</td></tr>
 <tr><td>Nueva versión lista</td><td>El botón [Instalar] que aparece cuando se ha descargado una versión nueva. Aunque las actualizaciones se instalen automáticamente, al pulsarlo se instala sin esperar.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">En las versiones hasta la 0.9.37, aunque la pantalla esté oculta, al desbloquear el equipo de forma remota el escritorio y las ventanas abiertas pueden verse en su monitor durante unos segundos. En el equipo que comprobamos fueron de 7 a 8 segundos. Durante ese tiempo, es posible que su teclado y su ratón tampoco estén bloqueados.</p>
 <p class="note">Desde la versión 0.9.38 este tiempo es más corto, pero no ha desaparecido: la pantalla aún puede verse un instante al desbloquear el equipo. En el equipo que comprobamos es de 1 a 3 segundos aproximadamente. Durante ese tiempo, su teclado y su ratón tampoco están bloqueados.</p>
+<p class="note">Si la pantalla deja de estar oculta durante una conexión, la ventana remota le avisa. El equipo remoto necesita la versión 0.9.39 o posterior. Cuando aparece este aviso, las personas que estén delante del equipo remoto pueden ver la pantalla.</p>
 <p class="note">Si apaga antes el monitor del equipo remoto, no se verá la pantalla. Si el monitor no se puede apagar por separado, como en un portátil, no desbloquee el equipo de forma remota cuando haya cerca alguien que pueda verlo.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Si es necesario reiniciar, por ejemplo tras instalar un programa, pulse <b>Seguridad → Reiniciar equipo remoto</b>.</li>
 <li>Cuando el equipo remoto vuelve a encenderse, la pantalla remota se reconecta automáticamente (espera hasta 5 minutos).</li>
+<li>Si Windows está configurado para iniciar sesión automáticamente, al reiniciar el equipo de forma remota es posible que arranque con el escritorio abierto y sin pedir contraseña. En lugares donde haya otras personas, recomendamos desactivar el inicio de sesión automático. Si no lo usa, esto no le afecta.</li>
 <li>Tenga cuidado con <b>Apagar equipo remoto</b>: para volver a conectarse, tendrá que encenderlo en persona o usar <a href="#wol">Encender de forma remota</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Pulse <b>[Buscar]</b> en <b>Configuración → Soporte → Versión actual</b>. En el mismo lugar se muestra si está actualizado, si hay una versión nueva o por qué falló la comprobación.</li>
 <li>Si hay una versión nueva, daldalDesk la descarga, verifica su firma y muestra <b>Nueva versión lista</b>. Pulse <b>[Instalar]</b> y después <b>Sí</b> en la ventana de confirmación del administrador, y la instalación empezará enseguida.</li>
 <li>Si este equipo se está usando de forma remota o tiene abierta una pantalla remota, primero se le pregunta si quiere cortar la conexión e instalar ahora o instalar cuando termine la conexión.</li>
-<li>La ventana de daldalDesk se cierra durante la instalación. Vuelva a abrirla después de uno o dos minutos.</li>
+<li>La ventana de daldalDesk se cierra durante la instalación y se vuelve a abrir al terminar. Tarda uno o dos minutos. Al actualizar a 0.9.39 no se vuelve a abrir, así que ábrala usted. Las ventanas remotas que tuviera abiertas no se vuelven a abrir.</li>
 </ol>
 <p>Si se bloquea en un equipo del trabajo, consulte <a href="work-network.html">Cuando se bloquea en un equipo del trabajo</a>. Incluye una solicitud para enviar al administrador.</p>
 <h3>Autorizar e instalar las actualizaciones personalmente</h3>

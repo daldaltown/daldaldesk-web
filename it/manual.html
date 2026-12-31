@@ -101,6 +101,7 @@
 <li><b>Ottieni numero</b>: crea un numero monouso di 6 cifre e comunicalo all'altra persona; le basterà inserirlo insieme al codice perché la connessione sia consentita. Può essere inserito fino a 3 volte entro 5 minuti.</li>
 <li><b>Connetti a un altro computer</b>: inserisci il codice dell'altro computer (e il numero monouso) e fai clic su <b>Aggiungi all'elenco</b>.</li>
 <li>Il numero di verifica deve essere uguale sui due schermi. Se è diverso, il codice non è stato trasmesso correttamente.</li>
+<li>Chi controlla questo computer da remoto può consentire la connessione di altri computer o creare un numero monouso nella finestra di daldalDesk. Consentire la connessione solo a persone fidate.</li>
 </ul>
 <h3 id="tray">Icona dell'area di notifica</h3>
 <figure class="mshot"><img alt="Menu daldalDesk nell'area di notifica" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu dell'icona di daldalDesk nell'area di notifica della barra delle applicazioni.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Info connessione</h3>
 <figure class="mshot"><img alt="Schermo remoto con le info connessione visualizzate" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Info connessione: tipo di connessione, fotogrammi, larghezza di banda e tempo dall'input allo schermo.</figcaption></figure>
 <p>Se attivi <b>Visualizza → Mostra info connessione</b>, in un angolo dello schermo compaiono il tipo di connessione (diretta o tramite relay), i fotogrammi al secondo, la larghezza di banda, la latenza <b>input→schermo</b> (il tempo che passa da quando muovi il mouse a quando il movimento appare sullo schermo), il tempo di andata e ritorno, il tasso di perdita e la durata della connessione. Se la connessione ti sembra lenta, controlla questi valori.</p>
+<h3 id="lost">Se la connessione cade o termina</h3>
+<ul>
+<li><b>Se la connessione cade</b>: la finestra remota lo segnala e prova a riconnettersi da sola per un massimo di 2 minuti (25 secondi se il computer remoto ha la versione 0.9.38 o precedente). Nel frattempo la vecchia immagine è coperta e tastiera e mouse funzionano su questo computer. Se non riesce, compaiono <b>[Riconnetti]</b> e <b>[Chiudi]</b>.</li>
+<li><b>Se un altro computer lo sta usando</b>: la finestra non subentra da sola. Facendo clic su <b>[Connetti qui]</b> l'altra connessione termina e ci si connette da questo computer. Se il computer remoto ha la versione 0.9.38 o precedente, la riconnessione automatica può interrompere l'altra connessione.</li>
+<li><b>Se la connessione è terminata o non è riuscita</b>: compaiono il motivo e che cosa si può fare. Se il computer sembra spento, si può fare clic su <b>[Accendi da remoto]</b>. Se qualcuno ha terminato la connessione davanti al computer remoto, la finestra non si riconnette da sola. Per usarlo di nuovo, fare clic su <b>[Riconnetti]</b>.</li>
+</ul>
 <h3 id="keys">Scorciatoie</h3>
 <table>
 <thead><tr><th scope="col">Scorciatoie</th><th scope="col">Azione</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Inviare</b>: trascina i file di questo computer sullo schermo remoto oppure scegli <b>Invia file da questo computer</b> nel menu File. Puoi anche copiarli in Esplora file (Ctrl+C) e incollarli nello schermo remoto (Ctrl+V).</li>
 <li><b>Ricevere</b>: copia i file sul computer remoto (Ctrl+C) e il recupero inizia subito. Quando vieni avvisato che puoi incollare, premi Ctrl+V in una cartella di questo computer. Oltre 1 GB, scegli <b>Ricevi i file copiati sul computer remoto</b> nel menu File; in tal caso i file vengono salvati nella cartella dei file ricevuti.</li>
-<li><b>Ricevere trascinando</b>: tieni la finestra remota in modalità finestra, trascina i file dello schermo remoto fuori dalla finestra e rilasciali in una cartella o sul desktop di questo computer. I file vengono trasferiti dopo il rilascio; per annullare, premi Esc prima di rilasciarli. Durante la ricezione non trascinare altri file: potrebbero non arrivare né gli uni né gli altri. A volte non è possibile rilasciare i file direttamente nel riquadro di caricamento di un browser web. Rilasciali prima in una cartella di Esplora file, poi caricali.</li>
+<li><b>Ricevere trascinando</b>: tieni la finestra remota in modalità finestra, trascina i file dello schermo remoto fuori dalla finestra e rilasciali in una cartella o sul desktop di questo computer. I file vengono trasferiti dopo il rilascio; per annullare, premi Esc prima di rilasciarli. I file trascinati mentre se ne ricevono altri non vengono prelevati. Trascinarli di nuovo al termine della ricezione. A volte non è possibile rilasciare i file direttamente nel riquadro di caricamento di un browser web. Rilasciali prima in una cartella di Esplora file, poi caricali.</li>
 <li><b>Dimensione dei file</b>: tra le app non ci sono limiti di dimensione. I file copiati sul computer remoto che superano 1 GB non vengono recuperati automaticamente: riceverli dal menu. Il controllo web può inviare fino a 4 GB (5.000 file) e ricevere fino a 1 GB (300 MB su telefoni e tablet) alla volta. Per i file più grandi usare l'app.</li>
 <li><b>Velocità dei file nel controllo web</b>: con una connessione diretta anche i file passano direttamente, senza server relay (il computer remoto deve avere la versione 0.9.38 o successiva). Senza connessione diretta passano da un server relay e possono essere lenti; in questo caso lo schermo mostra un avviso e il tempo rimanente.</li>
 <li>Puoi trovare subito i file ricevuti con <b>Apri la cartella dei file ricevuti</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Invia microfono</td><td>Invia l'audio del microfono di questo computer al computer remoto (ad esempio per le videoconferenze).</td></tr>
 <tr><td>Condividi appunti</td><td>Testo, immagini e file copiati sono condivisi da entrambi i computer.</td></tr>
 <tr><td rowspan="3">Sicurezza e privacy</td><td>Nascondi schermo remoto</td><td>Durante la connessione, copre i monitor del computer remoto e blocca la sua tastiera e il suo mouse. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. Nelle versioni fino alla 0.9.37, lo schermo <a href="#private">può essere visibile per alcuni secondi</a> quando si sblocca il computer da remoto.</td></tr>
-<tr><td>Disconnetti se inattivo</td><td>Dopo il tempo scelto (15, 30 o 60 minuti) senza input, termina la connessione e blocca il computer remoto.</td></tr>
+<tr><td>Disconnetti se inattivo</td><td>Dopo il tempo scelto (15, 30 o 60 minuti; 60 per impostazione predefinita) senza input, termina la connessione e blocca il computer remoto. Un avviso compare 1 minuto prima; muovendo il mouse nella finestra remota la connessione continua. Durante il trasferimento di file la connessione non viene interrotta. Se però il trasferimento si blocca, non viene più rimandata, e il rinvio complessivo è al massimo di 4 ore.</td></tr>
 <tr><td>Cronologia connessioni</td><td>Apre la cronologia completa che indica quale computer si è connesso e quando.</td></tr>
-<tr><td rowspan="5">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella.</td></tr>
+<tr><td rowspan="5">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella. Gli indirizzi e-mail e i dati di accesso vengono rimossi, ma qualcosa può sfuggire; i nomi dei computer, gli indirizzi IP e i percorsi dei file restano. Controllare il contenuto prima di inviarlo.</td></tr>
 <tr><td>Note open source</td><td>Mostra i diritti d'autore e le licenze del software open source utilizzato.</td></tr>
 <tr><td>Aggiornamenti</td><td><b>Installa automaticamente</b> (predefinito) o <b>Chiedi prima di installare</b>. Per cambiarlo serve la conferma dell'amministratore.</td></tr>
-<tr><td>Versione attuale</td><td>La versione in uso e il risultato dell'ultimo controllo. <b>[Controlla]</b> cerca subito una nuova versione, senza attendere il controllo automatico (ogni 30 minuti).</td></tr>
+<tr><td>Versione attuale</td><td>La versione in uso, il risultato dell'ultimo controllo e quando è stato eseguito. Se una versione scaricata è in attesa di installazione, viene mostrato anche il motivo. <b>[Controlla]</b> cerca subito una nuova versione, senza attendere il controllo automatico (ogni 30 minuti).</td></tr>
 <tr><td>Nuova versione pronta</td><td>Il pulsante [Installa] che appare quando una nuova versione è stata scaricata. Anche con l'installazione automatica, facendo clic si installa senza attendere.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">Nelle versioni fino alla 0.9.37, anche con lo schermo nascosto, il desktop e le finestre aperte possono essere visibili sul monitor del computer remoto per alcuni secondi quando lo si sblocca da remoto. Sul computer controllato sono stati 7-8 secondi. In quel lasso di tempo anche la tastiera e il mouse del computer potrebbero non essere bloccati.</p>
 <p class="note">Dalla versione 0.9.38 questo tempo è più breve ma non è scomparso: lo schermo può ancora essere visibile per un istante durante lo sblocco. Sul computer controllato è di circa 1-3 secondi. In quel lasso di tempo anche la tastiera e il mouse del computer non sono bloccati.</p>
+<p class="note">Se durante una connessione lo schermo non è più nascosto, la finestra remota lo segnala. Il computer remoto deve avere la versione 0.9.39 o successiva. Quando compare questo avviso, chi si trova davanti al computer remoto potrebbe vedere lo schermo.</p>
 <p class="note">Se si spegne prima il monitor del computer remoto, lo schermo non è visibile. Se il monitor non può essere spento separatamente, come in un portatile, non sbloccare il computer da remoto quando nelle vicinanze c'è qualcuno che può vedere lo schermo.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Se serve un riavvio, ad esempio dopo l'installazione di un programma, fai clic su <b>Sicurezza → Riavvia computer remoto</b>.</li>
 <li>Quando il computer remoto si riaccende, lo schermo remoto si riconnette automaticamente (attesa massima 5 minuti).</li>
+<li>Se Windows è impostato per l'accesso automatico, dopo un riavvio da remoto il computer può accendersi con il desktop aperto senza chiedere la password. Dove sono presenti altre persone, consigliamo di disattivare l'accesso automatico. Se non lo si usa, questo non vale.</li>
 <li>Fai attenzione con <b>Spegni computer remoto</b>: per riconnetterti dovrai accenderlo sul posto o usare <a href="#wol">Accendi da remoto</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Faccia clic su <b>[Controlla]</b> in <b>Impostazioni → Assistenza → Versione attuale</b>. Nello stesso punto viene mostrato se è aggiornato, se c'è una nuova versione o perché il controllo non è riuscito.</li>
 <li>Se c'è una nuova versione, daldalDesk la scarica, ne verifica la firma e mostra <b>Nuova versione pronta</b>. Faccia clic su <b>[Installa]</b> e poi su <b>Sì</b> nella finestra di conferma dell'amministratore: l'installazione inizia a breve.</li>
 <li>Se questo computer è usato da remoto o ha una schermata remota aperta, viene prima chiesto se interrompere la connessione e installare ora oppure installare al termine della connessione.</li>
-<li>La finestra di daldalDesk si chiude durante l'installazione. La riapra dopo uno o due minuti.</li>
+<li>La finestra di daldalDesk si chiude durante l'installazione e si riapre al termine. Servono uno o due minuti. Con l'aggiornamento alla 0.9.39 non si riapre: va aperta manualmente. Le finestre remote che erano aperte non si riaprono.</li>
 </ol>
 <p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
 <h3>Autorizzare e installare personalmente gli aggiornamenti</h3>

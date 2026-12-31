@@ -101,6 +101,7 @@
 <li><b>Nummer abrufen</b>: Erstellen Sie eine 6-stellige Einmalnummer und teilen Sie sie der anderen Person mit. Gibt diese sie zusammen mit dem Code ein, ist die Verbindung bereits zugelassen. Die Nummer kann innerhalb von 5 Minuten bis zu 3-mal eingegeben werden.</li>
 <li><b>Mit anderem Computer verbinden</b>: Geben Sie den Code des anderen Computers (und die Einmalnummer) ein und klicken Sie auf <b>Zur Liste hinzufügen</b>.</li>
 <li>Die Prüfnummer muss auf beiden Bildschirmen gleich sein. Weicht sie ab, wurde der Code falsch übermittelt.</li>
+<li>Wer diesen Computer fernsteuert, kann im daldalDesk-Fenster anderen Computern die Verbindung erlauben oder eine Einmalnummer erstellen. Erlauben Sie Verbindungen nur Personen, denen Sie vertrauen.</li>
 </ul>
 <h3 id="tray">Symbol im Infobereich</h3>
 <figure class="mshot"><img alt="daldalDesk-Menü im Infobereich" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menü des daldalDesk-Symbols im Infobereich der Taskleiste.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Verbindungsinfo</h3>
 <figure class="mshot"><img alt="Remotebildschirm mit eingeblendeter Verbindungsinfo" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Verbindungsinfo: Verbindungsart, Bildrate, Bandbreite und Zeit von der Eingabe bis zum Bildschirm.</figcaption></figure>
 <p>Wenn Sie <b>Ansicht → Verbindungsinfo anzeigen</b> einschalten, erscheinen in einer Bildschirmecke die Verbindungsart (direkt oder über Relay), die Bilder pro Sekunde, die Bandbreite, die Latenz <b>Eingabe→Bildschirm</b> (die Zeit von der Mausbewegung bis zur Anzeige auf dem Bildschirm), die Umlaufzeit, die Verlustrate und die Verbindungsdauer. Wenn Ihnen die Verbindung langsam vorkommt, prüfen Sie diese Werte.</p>
+<h3 id="lost">Wenn die Verbindung abbricht oder endet</h3>
+<ul>
+<li><b>Wenn die Verbindung abbricht</b>: Das Remotefenster zeigt das an und versucht bis zu 2 Minuten lang, sich von selbst neu zu verbinden (25 Sekunden, wenn der Remotecomputer 0.9.38 oder älter hat). Währenddessen ist das alte Bild verdeckt, und Tastatur und Maus wirken auf diesem Computer. Gelingt es nicht, erscheinen <b>[Erneut verbinden]</b> und <b>[Schließen]</b>.</li>
+<li><b>Wenn ein anderer Computer ihn verwendet</b>: Das Fenster übernimmt nicht von selbst. Mit <b>[Hier verbinden]</b> beenden Sie die andere Verbindung und verbinden sich von diesem Computer aus. Hat der Remotecomputer 0.9.38 oder älter, kann das automatische Neuverbinden die andere Verbindung trennen.</li>
+<li><b>Wenn die Verbindung beendet ist oder nicht zustande kam</b>: Sie sehen den Grund und was Sie tun können. Scheint der Computer ausgeschaltet zu sein, können Sie auf <b>[Aus der Ferne einschalten]</b> klicken. Hat jemand am Remotecomputer die Verbindung beendet, verbindet sich das Fenster nicht von selbst neu. Klicken Sie auf <b>[Erneut verbinden]</b>, um ihn wieder zu verwenden.</li>
+</ul>
 <h3 id="keys">Tastenkombinationen</h3>
 <table>
 <thead><tr><th scope="col">Tastenkombinationen</th><th scope="col">Aktion</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Senden</b>: Ziehen Sie Dateien dieses Computers auf den Remotebildschirm oder wählen Sie im Menü Dateien den Eintrag <b>Dateien von diesem Computer senden</b>. Sie können sie auch im Datei-Explorer kopieren (Ctrl+C) und auf dem Remotebildschirm einfügen (Ctrl+V).</li>
 <li><b>Empfangen</b>: Kopieren Sie Dateien auf dem Remotecomputer (Ctrl+C); sie werden sofort abgerufen. Sobald der Hinweis erscheint, dass Sie einfügen können, drücken Sie Ctrl+V in einem Ordner dieses Computers. Bei mehr als 1 GB wählen Sie im Menü Dateien <b>Auf dem Remotecomputer kopierte Dateien empfangen</b>; die Dateien werden dann im Ordner für empfangene Dateien gespeichert.</li>
-<li><b>Empfangen durch Ziehen</b>: Lassen Sie das Remotefenster im Fenstermodus, ziehen Sie Dateien auf dem Remotebildschirm aus dem Fenster heraus und legen Sie sie in einem Ordner oder auf dem Desktop dieses Computers ab. Die Dateien werden nach dem Ablegen übertragen; zum Abbrechen drücken Sie vor dem Ablegen Esc. Ziehen Sie während des Empfangs keine weiteren Dateien herüber; möglicherweise kommt dann keine der beiden Übertragungen an. In das Upload-Feld eines Webbrowsers lassen sich Dateien mitunter nicht direkt ablegen. Legen Sie sie zuerst in einem Ordner im Datei-Explorer ab und laden Sie sie dann hoch.</li>
+<li><b>Empfangen durch Ziehen</b>: Lassen Sie das Remotefenster im Fenstermodus, ziehen Sie Dateien auf dem Remotebildschirm aus dem Fenster heraus und legen Sie sie in einem Ordner oder auf dem Desktop dieses Computers ab. Die Dateien werden nach dem Ablegen übertragen; zum Abbrechen drücken Sie vor dem Ablegen Esc. Dateien, die Sie während des Empfangs herüberziehen, werden nicht geholt. Ziehen Sie sie nach dem Empfang erneut herüber. In das Upload-Feld eines Webbrowsers lassen sich Dateien mitunter nicht direkt ablegen. Legen Sie sie zuerst in einem Ordner im Datei-Explorer ab und laden Sie sie dann hoch.</li>
 <li><b>Dateigröße</b>: Zwischen den Apps gibt es keine Größenbeschränkung. Auf dem Remotecomputer kopierte Dateien über 1 GB werden nicht automatisch abgerufen; empfangen Sie sie über das Menü. Die Websteuerung kann auf einmal bis zu 4 GB (5.000 Dateien) senden und bis zu 1 GB (300 MB auf Smartphones und Tablets) empfangen. Verwenden Sie für größere Dateien die App.</li>
 <li><b>Dateigeschwindigkeit in der Websteuerung</b>: Bei einer direkten Verbindung werden auch Dateien direkt und nicht über einen Relay-Server übertragen (auf dem Remotecomputer ist 0.9.38 oder neuer erforderlich). Ohne direkte Verbindung laufen sie über einen Relay-Server und können langsam sein; dann werden ein Hinweis und die verbleibende Zeit angezeigt.</li>
 <li>Empfangene Dateien finden Sie sofort über <b>Ordner für empfangene Dateien öffnen</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Mikrofon senden</td><td>Sendet den Ton des Mikrofons dieses Computers an den Remotecomputer (z. B. für Videokonferenzen).</td></tr>
 <tr><td>Zwischenablage teilen</td><td>Kopierte Texte, Bilder und Dateien werden von beiden Computern gemeinsam genutzt.</td></tr>
 <tr><td rowspan="3">Sicherheit und Datenschutz</td><td>Remotebildschirm ausblenden</td><td>Deckt während der Verbindung die Monitore des Remotecomputers ab und sperrt seine Tastatur und Maus. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. In Versionen bis 0.9.37 <a href="#private">kann der Bildschirm einige Sekunden lang sichtbar sein</a>, wenn Sie den Computer aus der Ferne entsperren.</td></tr>
-<tr><td>Bei Inaktivität trennen</td><td>Beendet nach der gewählten Zeit (15, 30 oder 60 Minuten) ohne Eingabe die Verbindung und sperrt den Remotecomputer.</td></tr>
+<tr><td>Bei Inaktivität trennen</td><td>Beendet nach der gewählten Zeit (15, 30 oder 60 Minuten, standardmäßig 60) ohne Eingabe die Verbindung und sperrt den Remotecomputer. Sie werden 1 Minute vorher benachrichtigt; wenn Sie die Maus im Remotefenster bewegen, bleibt die Verbindung bestehen. Während Dateien übertragen werden, wird sie nicht getrennt. Stockt die Übertragung, wird das Ende jedoch nicht weiter aufgeschoben, insgesamt um höchstens 4 Stunden.</td></tr>
 <tr><td>Verbindungsverlauf</td><td>Öffnet den vollständigen Verlauf, der zeigt, wann sich welcher Computer verbunden hat.</td></tr>
-<tr><td rowspan="5">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner.</td></tr>
+<tr><td rowspan="5">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner. E-Mail-Adressen und Anmeldedaten werden entfernt, einzelne können aber übersehen werden; Computernamen, IP-Adressen und Dateipfade bleiben erhalten. Prüfen Sie den Inhalt, bevor Sie ihn senden.</td></tr>
 <tr><td>Open-Source-Hinweise</td><td>Zeigt die Urheberrechte und Lizenzen der verwendeten Open-Source-Software an.</td></tr>
 <tr><td>Updates</td><td><b>Automatisch installieren</b> (Standard) oder <b>Vor der Installation fragen</b>. Zum Ändern ist eine Bestätigung durch den Administrator erforderlich.</td></tr>
-<tr><td>Aktuelle Version</td><td>Die verwendete Version und das Ergebnis der letzten Prüfung. <b>[Jetzt prüfen]</b> sucht sofort nach einer neuen Version, ohne auf die automatische Prüfung (alle 30 Minuten) zu warten.</td></tr>
+<tr><td>Aktuelle Version</td><td>Die verwendete Version sowie Ergebnis und Zeitpunkt der letzten Prüfung. Wartet eine heruntergeladene Version auf die Installation, wird auch der Grund angezeigt. <b>[Jetzt prüfen]</b> sucht sofort nach einer neuen Version, ohne auf die automatische Prüfung (alle 30 Minuten) zu warten.</td></tr>
 <tr><td>Neue Version bereit</td><td>Die Schaltfläche [Installieren], die erscheint, sobald eine neue Version heruntergeladen wurde. Auch bei automatischer Installation wird nach einem Klick ohne Warten installiert.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">In Versionen bis 0.9.37 können der Desktop und geöffnete Fenster auch bei verborgenem Bildschirm einige Sekunden lang auf dem Monitor des Remotecomputers sichtbar sein, wenn Sie ihn aus der Ferne entsperren. Auf dem geprüften Computer waren es 7 bis 8 Sekunden. In dieser Zeit sind möglicherweise auch Tastatur und Maus dort nicht gesperrt.</p>
 <p class="note">Ab 0.9.38 ist diese Zeit kürzer, aber nicht ganz verschwunden: Beim Entsperren kann der Bildschirm noch kurz sichtbar sein. Auf dem geprüften Computer sind es etwa 1 bis 3 Sekunden. In dieser Zeit sind auch Tastatur und Maus dort nicht gesperrt.</p>
+<p class="note">Wird der Bildschirm während einer Verbindung nicht mehr verborgen, zeigt das Remotefenster das an. Auf dem Remotecomputer ist 0.9.39 oder neuer erforderlich. Erscheint dieser Hinweis, können Personen am Remotecomputer den Bildschirm möglicherweise sehen.</p>
 <p class="note">Wenn Sie den Monitor des Remotecomputers vorher ausschalten, ist nichts zu sehen. Lässt sich der Monitor nicht einzeln ausschalten, wie bei einem Notebook, entsperren Sie den Computer nicht aus der Ferne, solange jemand in der Nähe ist, der den Bildschirm sehen kann.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Wenn ein Neustart erforderlich ist, etwa nach der Installation eines Programms, klicken Sie auf <b>Sicherheit → Remotecomputer neu starten</b>.</li>
 <li>Sobald der Remotecomputer wieder eingeschaltet ist, verbindet sich der Remotebildschirm automatisch neu (Wartezeit bis zu 5 Minuten).</li>
+<li>Ist Windows für die automatische Anmeldung eingerichtet, kann der Computer nach einem Neustart aus der Ferne ohne Kennwortabfrage mit geöffnetem Desktop starten. Wo sich andere Personen aufhalten, empfehlen wir, die automatische Anmeldung auszuschalten. Wenn Sie sie nicht verwenden, betrifft Sie das nicht.</li>
 <li>Vorsicht bei <b>Remotecomputer herunterfahren</b>: Sie können sich erst wieder verbinden, wenn der Computer vor Ort eingeschaltet wird oder Sie <a href="#wol">Aus der Ferne einschalten</a> verwenden.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Klicken Sie unter <b>Einstellungen → Support → Aktuelle Version</b> auf <b>[Jetzt prüfen]</b>. An derselben Stelle wird angezeigt, ob Sie auf dem neuesten Stand sind, ob es eine neue Version gibt oder warum die Prüfung fehlgeschlagen ist.</li>
 <li>Gibt es eine neue Version, lädt daldalDesk sie herunter, prüft ihre Signatur und zeigt <b>Neue Version bereit</b> an. Klicken Sie auf <b>[Installieren]</b> und im Bestätigungsfenster für Administratoren auf <b>Ja</b>. Die Installation beginnt dann in Kürze.</li>
 <li>Wird dieser Computer gerade remote verwendet oder ist auf ihm ein Remotebildschirm geöffnet, werden Sie zuerst gefragt, ob die Verbindung getrennt und sofort installiert oder erst nach dem Ende der Verbindung installiert werden soll.</li>
-<li>Das daldalDesk-Fenster wird während der Installation geschlossen. Öffnen Sie es nach ein bis zwei Minuten erneut.</li>
+<li>Das daldalDesk-Fenster wird während der Installation geschlossen und danach wieder geöffnet. Das dauert ein bis zwei Minuten. Beim Update auf 0.9.39 öffnet es sich nicht wieder; öffnen Sie es dann selbst. Remotefenster, die offen waren, werden nicht wieder geöffnet.</li>
 </ol>
 <p>Wenn es auf einem Firmencomputer blockiert wird, lesen Sie <a href="work-network.html">Wenn es auf einem Firmencomputer blockiert wird</a>. Dort finden Sie eine Anfrage für den Administrator.</p>
 <h3>Updates selbst genehmigen und installieren</h3>

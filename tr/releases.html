@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Sürüm notları</h1>
 <p>daldalDesk'in sürümlere göre değişiklik notları. Kurulu daldalDesk yeni sürümleri otomatik alır (0.9.16'dan itibaren). Tüm kurulum dosyalarını <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub sürümlerinden</a> de indirebilirsiniz.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">En son</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Bağlantı koparsa uzak pencere bunu bildirir ve kendiliğinden yeniden bağlanır. İki bilgisayarda da 0.9.39 veya sonrası varsa en fazla 2 dakika dener (önceden 25 saniye). Bağlanamazsa pencere kapanmaz ve <b>[Yeniden bağlan]</b> düğmesini gösterir.</li>
+<li>Kendiliğinden yeniden bağlanan pencere, bu arada bağlanan başka bir bilgisayarı artık koparmaz. Yalnızca <b>[Buradan bağlan]</b> düğmesine tıklarsanız devralır. Uzak bilgisayarın başındaki biri bağlantıyı sonlandırırsa, bağlı olan bilgisayar kendiliğinden yeniden bağlanmaz. İki bilgisayarda da 0.9.39 veya sonrası gerekir.</li>
+<li>Bağlantı sona erdiğinde veya kurulamadığında uzak pencere nedenini ve yapabileceklerinizi gösterir. Bilgisayar kapalı görünüyorsa hemen orada <b>[Uzaktan aç]</b> düğmesine tıklayabilirsiniz.</li>
+<li>Giriş olmadığı için bağlantı sonlandırılmadan 1 dakika önce bildirilir. Dosya aktarılırken sonlandırma en fazla 4 saat ertelenir.</li>
+<li>Bağlantı sırasında uzak bilgisayarın ekranı artık gizlenmiyorsa bağlanan tarafa bildirilir. Uzak bilgisayarda 0.9.39 veya sonrası gerekir.</li>
+<li>Dosya alırken uzak ekrandan başka bir dosya sürüklerseniz alınmakta olan dosyalar artık kesilmez. Yeni sürüklenen dosya getirilmez; alma işlemi bitince yeniden sürükleyin.</li>
+<li>Uzak dosya tarayıcısında bir klasör geç açılsa bile başka klasörleri açabilirsiniz. Uzak bilgisayarda 0.9.39 veya sonrası gerekir.</li>
+<li>Otomatik güncellemenin kapattığı daldalDesk penceresi ve bildirim alanı simgesi güncellemeden sonra yeniden görünür. Bu, 0.9.39'dan bir sonraki sürüme yapılan güncellemeyle başlar.</li>
+<li>Güncellemeden sonra yalnızca daldalDesk penceresinin eski sürümde kalabildiği sorun giderildi. Program dosyalarının tümü değiştirilemezse önceki sürüm olduğu gibi kalır.</li>
+<li>Uzak bir Windows bilgisayarda yazarken sağ Shift tuşunun çalışmaması sorunu düzeltildi. Uzak bilgisayarda 0.9.39 veya üzeri gerekir.</li>
+<li>Sorun bildirimindeki günlüklerden e-posta adresleri ve oturum açma bilgileri çıkarılır. Gözden kaçan olabilir; göndermeden önce içeriği kontrol edin.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">0.9.39 kurulum dosyası</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">En son</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Uzak ekrandaki dosyaları pencerenin dışına sürüklediğinizde, Dosya Gezgini'nde olduğu gibi dosyaların resmi işaretçiyi izler; bu bilgisayardaki bir klasöre veya masaüstüne bıraktığınızda dosyalar oraya alınır. Dosyalar alınırken başka dosya sürükleyip bırakmayın; ikisi de alınamayabilir. Dosyalar bazen web tarayıcısındaki dosya yükleme alanına doğrudan bırakılamaz. Önce Dosya Gezgini'nde bir klasöre bırakın, sonra yükleyin.</li>
 <li>Web denetiminde doğrudan bağlantı olduğunda dosyalar da aktarma sunucusundan geçmeden doğrudan gider (uzak bilgisayarda 0.9.38 veya sonrası gerekir). Bağlantı sırasında uzak bilgisayarın monitörleri de örtülür; bunu <b>Diğer → Uzak ekranı gizle</b> seçeneğinden kapatabilirsiniz.</li>

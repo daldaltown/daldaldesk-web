@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Catatan perubahan</h1>
 <p>Catatan perubahan daldalDesk untuk setiap versi. daldalDesk yang terpasang menerima versi baru secara otomatis (mulai 0.9.16). Semua file instalasi juga tersedia di <a href="https://github.com/daldaltown/daldaldesk-web/releases">rilis GitHub</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Terbaru</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Jika koneksi terputus, jendela jarak jauh memberi tahu dan menghubungkan kembali dengan sendirinya. Jika kedua komputer memakai versi 0.9.39 atau lebih baru, percobaan berlangsung hingga 2 menit (sebelumnya 25 detik). Jika gagal, jendela tetap terbuka dan menampilkan tombol <b>[Hubungkan kembali]</b>.</li>
+<li>Jendela yang terhubung kembali dengan sendirinya tidak lagi memutus komputer lain yang terhubung sementara itu. Jendela hanya mengambil alih jika Anda mengeklik <b>[Hubungkan di sini]</b>. Jika seseorang mengakhiri koneksi di depan komputer jarak jauh, komputer yang tadinya terhubung tidak terhubung kembali dengan sendirinya. Kedua komputer memerlukan versi 0.9.39 atau lebih baru.</li>
+<li>Saat koneksi berakhir atau gagal, jendela jarak jauh menampilkan alasannya dan apa yang dapat Anda lakukan. Jika komputer tampaknya mati, Anda dapat langsung mengeklik <b>[Nyalakan dari jauh]</b>.</li>
+<li>Anda diberi tahu 1 menit sebelum koneksi berakhir karena tidak ada input. Selama file ditransfer, pengakhiran ditunda hingga 4 jam.</li>
+<li>Jika layar komputer jarak jauh tidak lagi disembunyikan selama koneksi, pihak yang terhubung diberi tahu. Komputer jarak jauh memerlukan versi 0.9.39 atau lebih baru.</li>
+<li>Jika Anda menyeret file lain dari layar jarak jauh saat sedang menerima file, file yang sedang diterima tidak lagi terputus. File yang baru diseret tidak diambil; seret lagi setelah penerimaan selesai.</li>
+<li>Di penjelajah file jarak jauh, Anda dapat membuka folder lain meskipun satu folder lambat terbuka. Komputer jarak jauh memerlukan versi 0.9.39 atau lebih baru.</li>
+<li>Jendela daldalDesk dan ikon area notifikasi yang ditutup oleh pembaruan otomatis muncul kembali setelah pembaruan. Ini berlaku mulai pembaruan dari 0.9.39 ke versi berikutnya.</li>
+<li>Memperbaiki masalah ketika hanya jendela daldalDesk yang dapat tetap memakai versi lama setelah pembaruan. Jika tidak semua file program dapat diganti, versi sebelumnya dipertahankan.</li>
+<li>Memperbaiki masalah tombol Shift kanan yang tidak berfungsi saat mengetik di komputer Windows jarak jauh. Komputer jarak jauh memerlukan versi 0.9.39 atau lebih baru.</li>
+<li>Alamat email dan informasi masuk dihapus dari log dalam laporan masalah. Mungkin ada yang terlewat, jadi periksa isinya sebelum mengirim.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">File instalasi 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Terbaru</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Saat Anda menyeret file di layar jarak jauh ke luar jendela, gambar file mengikuti penunjuk seperti di File Explorer; lepaskan di folder atau desktop komputer ini untuk mengambilnya ke sana. Saat file sedang diterima, jangan menyeret dan melepaskan file lain; keduanya mungkin tidak diterima. Kadang file tidak dapat dilepaskan langsung di kotak unggah file pada browser web. Lepaskan dahulu di folder File Explorer, lalu unggah.</li>
 <li>Di Kontrol via web, dengan koneksi langsung, file juga dikirim langsung tanpa melewati server relai (komputer jarak jauh memerlukan versi 0.9.38 atau lebih baru). Monitor komputer jarak jauh juga ditutupi selama terhubung; Anda dapat mematikannya di <b>Lainnya → Sembunyikan layar jarak jauh</b>.</li>

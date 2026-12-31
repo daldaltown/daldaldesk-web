@@ -31,8 +31,25 @@
 <main class="wrap doc" id="main">
 <h1>Wijzigingslogboek</h1>
 <p>Wijzigingen per daldalDesk-versie. Geïnstalleerde daldalDesk-versies ontvangen nieuwe versies automatisch (vanaf 0.9.16). Alle installatiebestanden zijn ook beschikbaar op <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.39">
+<h2>0.9.39 <span class="tag">Nieuwste</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<ul>
+<li>Als de verbinding wegvalt, meldt het externe venster dat en maakt het vanzelf opnieuw verbinding. Hebben beide computers 0.9.39 of nieuwer, dan probeert het dit maximaal 2 minuten (voorheen 25 seconden). Lukt het niet, dan blijft het venster open met de knop <b>[Opnieuw verbinden]</b>.</li>
+<li>Een venster dat vanzelf opnieuw verbinding maakt, verbreekt niet langer de verbinding van een andere computer die intussen verbinding heeft gemaakt. Het neemt alleen over als u op <b>[Hier verbinden]</b> klikt. Beëindigt iemand achter de externe computer de verbinding, dan maakt de computer die verbonden was niet vanzelf opnieuw verbinding. Op beide computers is 0.9.39 of nieuwer nodig.</li>
+<li>Als een verbinding eindigt of niet lukt, toont het externe venster de reden en wat u kunt doen. Lijkt de computer uit te staan, dan kunt u daar meteen op <b>[Op afstand inschakelen]</b> klikken.</li>
+<li>U krijgt 1 minuut van tevoren een melding als de verbinding wordt beëindigd omdat er geen invoer is. Tijdens bestandsoverdracht wordt dat maximaal 4 uur uitgesteld.</li>
+<li>Als het scherm van de externe computer tijdens een verbinding niet meer verborgen is, krijgt de verbonden kant een melding. Op de externe computer is 0.9.39 of nieuwer nodig.</li>
+<li>Als u tijdens het ontvangen nog een bestand van het externe scherm sleept, worden de bestanden die al onderweg zijn niet meer afgebroken. Het nieuwe bestand wordt niet opgehaald; sleep het opnieuw als het ontvangen klaar is.</li>
+<li>In de externe bestandsbrowser kunt u andere mappen openen, ook als één map traag opent. Op de externe computer is 0.9.39 of nieuwer nodig.</li>
+<li>Het venster van daldalDesk en het pictogram in het systeemvak die een automatische update sluit, verschijnen na de update weer. Dit geldt vanaf de update van 0.9.39 naar de volgende versie.</li>
+<li>Een probleem is verholpen waardoor na een update alleen het venster van daldalDesk op de oude versie kon blijven. Kunnen niet alle programmabestanden worden vervangen, dan blijft de vorige versie staan.</li>
+<li>Opgelost: de rechter Shift-toets werkte niet bij het typen op een externe Windows-computer. Op de externe computer is versie 0.9.39 of nieuwer vereist.</li>
+<li>E-mailadressen en aanmeldgegevens worden uit de logbestanden van een probleemrapport verwijderd. Er kan iets worden gemist, dus controleer de inhoud voordat u die verstuurt.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.39">Installatiebestand 0.9.39</a></p>
+</section>
 <section class="release" id="v0.9.38">
-<h2>0.9.38 <span class="tag">Nieuwste</span> <time datetime="2026-12-29">2026-12-29</time></h2>
+<h2>0.9.38 <time datetime="2026-12-29">2026-12-29</time></h2>
 <ul>
 <li>Als u bestanden op het externe scherm uit het venster sleept, volgt een afbeelding van de bestanden de aanwijzer, net als in Verkenner. Zet ze neer in een map of op het bureaublad van deze computer om ze daar op te halen. Sleep tijdens het ontvangen geen andere bestanden; mogelijk komen ze dan geen van beide aan. Soms kunt u bestanden niet rechtstreeks neerzetten in het uploadvak van een webbrowser. Zet ze eerst neer in een map in Verkenner en upload ze daarna.</li>
 <li>In Webbediening gaan bij een directe verbinding ook bestanden rechtstreeks, niet via een relayserver (op de externe computer is 0.9.38 of nieuwer nodig). Tijdens de verbinding worden ook de monitoren van de externe computer bedekt; u kunt dit uitschakelen via <b>Meer → Extern scherm verbergen</b>.</li>

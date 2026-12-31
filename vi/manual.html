@@ -101,6 +101,7 @@
 <li><b>Số dùng một lần</b>: tạo một số gồm 6 chữ số và báo cho người kia. Họ chỉ cần nhập số này cùng với mã là kết nối được cho phép. Có thể nhập tối đa 3 lần trong vòng 5 phút.</li>
 <li><b>Kết nối tới máy tính khác</b>: nhập mã (và số dùng một lần) của máy tính kia rồi nhấn <b>Thêm vào danh sách</b>.</li>
 <li>Số xác nhận trên hai màn hình phải giống nhau. Nếu khác nhau, mã đã được chuyển sai.</li>
+<li>Người điều khiển máy tính này từ xa có thể cho phép máy tính khác kết nối hoặc tạo số dùng một lần trong cửa sổ daldalDesk. Chỉ cho phép những người bạn tin tưởng kết nối.</li>
 </ul>
 <h3 id="tray">Biểu tượng ở khu vực thông báo</h3>
 <figure class="mshot"><img alt="Menu daldalDesk ở khu vực thông báo" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu của biểu tượng daldalDesk ở khu vực thông báo trên thanh tác vụ.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Thông tin kết nối</h3>
 <figure class="mshot"><img alt="Màn hình từ xa có hiện thông tin kết nối" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Thông tin kết nối: tuyến kết nối, tốc độ khung hình, băng thông và thời gian từ khi nhập liệu đến khi hiện trên màn hình.</figcaption></figure>
 <p>Khi bật <b>Xem → Hiện thông tin kết nối</b>, một góc màn hình sẽ hiển thị tuyến kết nối (trực tiếp hoặc chuyển tiếp), số khung hình mỗi giây, băng thông, độ trễ <b>nhập→màn hình</b> (thời gian từ khi di chuyển chuột đến khi thấy trên màn hình), thời gian khứ hồi, tỷ lệ mất gói và thời gian đã kết nối. Nếu thấy chậm, hãy kiểm tra các giá trị này.</p>
+<h3 id="lost">Khi kết nối bị ngắt hoặc kết thúc</h3>
+<ul>
+<li><b>Khi kết nối bị ngắt</b>: cửa sổ từ xa sẽ báo và tự kết nối lại trong tối đa 2 phút (25 giây nếu máy tính từ xa có phiên bản 0.9.38 trở về trước). Trong lúc đó, hình ảnh cũ được che đi, còn bàn phím và chuột dùng được trên máy tính này. Nếu không được, <b>[Kết nối lại]</b> và <b>[Đóng]</b> sẽ hiện ra.</li>
+<li><b>Khi máy tính khác đang sử dụng</b>: cửa sổ không tự tiếp quản. Nhấn <b>[Kết nối tại đây]</b> để kết thúc kết nối kia và kết nối từ máy tính này. Nếu máy tính từ xa có phiên bản 0.9.38 trở về trước, việc tự kết nối lại có thể ngắt kết nối kia.</li>
+<li><b>Khi kết nối đã kết thúc hoặc không kết nối được</b>: lý do và việc bạn có thể làm sẽ hiện ra. Nếu máy tính có vẻ đang tắt, bạn có thể nhấn <b>[Bật từ xa]</b>. Nếu có người đã kết thúc kết nối ngay tại máy tính từ xa, cửa sổ không tự kết nối lại. Để dùng lại, hãy nhấn <b>[Kết nối lại]</b>.</li>
+</ul>
 <h3 id="keys">Phím tắt</h3>
 <table>
 <thead><tr><th scope="col">Phím tắt</th><th scope="col">Thao tác</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Gửi</b>: kéo tệp từ máy tính này thả vào màn hình từ xa, hoặc chọn <b>Gửi tệp từ máy tính này</b> trong menu Tệp. Bạn cũng có thể sao chép (Ctrl+C) trong File Explorer rồi dán (Ctrl+V) trên màn hình từ xa.</li>
 <li><b>Nhận</b>: sao chép tệp (Ctrl+C) trên máy tính từ xa và tệp sẽ được lấy về ngay. Khi có thông báo rằng có thể dán, hãy nhấn Ctrl+V trong một thư mục trên máy tính này. Nếu lớn hơn 1 GB, hãy chọn <b>Nhận các tệp đã sao chép trên máy tính từ xa</b> trong menu Tệp; khi đó tệp được lưu trong thư mục tệp đã nhận.</li>
-<li><b>Nhận bằng cách kéo</b>: để cửa sổ từ xa ở chế độ cửa sổ, kéo tệp trên màn hình từ xa ra ngoài cửa sổ rồi thả vào một thư mục hoặc màn hình nền của máy tính này. Tệp được nhận sau khi bạn thả; để hủy, hãy nhấn Esc trước khi thả. Trong khi đang nhận, đừng kéo thả tệp khác; có thể cả hai đều không nhận được. Đôi khi không thể thả trực tiếp vào ô tải tệp lên của trình duyệt web. Hãy thả vào một thư mục trong File Explorer trước rồi tải lên.</li>
+<li><b>Nhận bằng cách kéo</b>: để cửa sổ từ xa ở chế độ cửa sổ, kéo tệp trên màn hình từ xa ra ngoài cửa sổ rồi thả vào một thư mục hoặc màn hình nền của máy tính này. Tệp được nhận sau khi bạn thả; để hủy, hãy nhấn Esc trước khi thả. Tệp bạn kéo trong khi đang nhận tệp khác sẽ không được lấy về. Hãy kéo lại sau khi nhận xong. Đôi khi không thể thả trực tiếp vào ô tải tệp lên của trình duyệt web. Hãy thả vào một thư mục trong File Explorer trước rồi tải lên.</li>
 <li><b>Kích thước tệp</b>: giữa các ứng dụng không giới hạn kích thước. Tệp sao chép trên máy tính từ xa lớn hơn 1 GB không được tự động tải về; hãy nhận từ menu. Điều khiển qua web có thể gửi tối đa 4 GB (5.000 tệp) và nhận tối đa 1 GB (300 MB trên điện thoại và máy tính bảng) mỗi lần. Hãy dùng ứng dụng cho tệp lớn hơn.</li>
 <li><b>Tốc độ tệp khi điều khiển qua web</b>: khi có kết nối trực tiếp, tệp cũng được truyền trực tiếp, không qua máy chủ chuyển tiếp (máy tính từ xa cần phiên bản 0.9.38 trở lên). Nếu không có kết nối trực tiếp, tệp đi qua máy chủ chuyển tiếp và có thể chậm; khi đó màn hình hiển thị thông báo và thời gian còn lại.</li>
 <li>Bạn có thể tìm ngay các tệp đã nhận bằng <b>Mở thư mục tệp đã nhận</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Gửi micrô</td><td>Gửi âm thanh micrô của máy tính này tới máy tính từ xa (ví dụ khi họp trực tuyến).</td></tr>
 <tr><td>Chia sẻ bảng nhớ tạm</td><td>Văn bản, hình ảnh và tệp đã sao chép được dùng chung giữa hai máy tính.</td></tr>
 <tr><td rowspan="3">Bảo mật &amp; quyền riêng tư</td><td>Ẩn màn hình từ xa</td><td>Khi đang kết nối, che các màn hình của máy tính từ xa và chặn bàn phím, chuột của máy đó. Thao tác vuốt bằng ba ngón tay trở lên trên bàn di chuột (như chuyển cửa sổ, hiện màn hình nền) có thể không bị chặn. Thao tác trên màn hình cảm ứng và bằng bút cũng có thể không bị chặn. Trong các phiên bản đến 0.9.37, màn hình <a href="#private">có thể hiện ra trong vài giây</a> khi bạn mở khóa từ xa.</td></tr>
-<tr><td>Ngắt kết nối khi không hoạt động</td><td>Khi không có thao tác nào trong khoảng thời gian đã chọn (15, 30 hoặc 60 phút), kết nối sẽ kết thúc và máy tính từ xa bị khóa.</td></tr>
+<tr><td>Ngắt kết nối khi không hoạt động</td><td>Khi không có thao tác nào trong khoảng thời gian đã chọn (15, 30 hoặc 60 phút, mặc định 60 phút), kết nối sẽ kết thúc và máy tính từ xa bị khóa. Bạn được báo trước 1 phút; di chuyển chuột trong cửa sổ từ xa thì kết nối tiếp tục. Kết nối không bị ngắt trong khi truyền tệp. Tuy nhiên, nếu việc truyền bị dừng thì không hoãn thêm, và tổng thời gian hoãn tối đa là 4 giờ.</td></tr>
 <tr><td>Lịch sử kết nối</td><td>Mở toàn bộ lịch sử cho biết máy tính nào đã kết nối và khi nào.</td></tr>
-<tr><td rowspan="5">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục.</td></tr>
+<tr><td rowspan="5">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục. Địa chỉ email và thông tin đăng nhập được xóa nhưng có thể còn sót; tên máy tính, địa chỉ IP và đường dẫn tệp vẫn được giữ lại. Hãy kiểm tra nội dung trước khi gửi.</td></tr>
 <tr><td>Thông báo mã nguồn mở</td><td>Hiển thị bản quyền và giấy phép của phần mềm mã nguồn mở được sử dụng.</td></tr>
 <tr><td>Cập nhật</td><td><b>Tự động cài</b> (mặc định) hoặc <b>Hỏi trước khi cài</b>. Khi thay đổi cần có xác nhận của quản trị viên.</td></tr>
-<tr><td>Phiên bản hiện tại</td><td>Phiên bản đang dùng và kết quả lần kiểm tra gần nhất. <b>[Kiểm tra]</b> tìm phiên bản mới ngay mà không cần chờ kiểm tra tự động (30 phút một lần).</td></tr>
+<tr><td>Phiên bản hiện tại</td><td>Phiên bản đang dùng, kết quả và thời điểm của lần kiểm tra gần nhất. Nếu phiên bản đã tải về đang chờ cài đặt, lý do cũng được hiển thị. <b>[Kiểm tra]</b> tìm phiên bản mới ngay mà không cần chờ kiểm tra tự động (30 phút một lần).</td></tr>
 <tr><td>Đã có phiên bản mới</td><td>Nút [Cài] xuất hiện khi phiên bản mới đã được tải xuống. Ngay cả khi đặt cài đặt tự động, nhấn nút này sẽ cài đặt ngay mà không cần chờ.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">Trong các phiên bản đến 0.9.37, dù đã bật ẩn màn hình, màn hình nền và các cửa sổ đang mở vẫn có thể hiện trên màn hình của máy tính từ xa trong vài giây khi bạn mở khóa từ xa. Trên máy tính chúng tôi đã kiểm tra là 7–8 giây. Trong lúc đó, bàn phím và chuột của máy đó cũng có thể không bị chặn.</p>
 <p class="note">Từ phiên bản 0.9.38, thời gian này ngắn hơn nhưng chưa hết hẳn, nên màn hình vẫn có thể hiện ra trong chốc lát khi mở khóa. Trên máy tính chúng tôi đã kiểm tra, khoảng 1–3 giây. Trong lúc đó, bàn phím và chuột của máy đó cũng không bị chặn.</p>
+<p class="note">Nếu màn hình không còn được che trong khi kết nối, cửa sổ từ xa sẽ báo. Máy tính từ xa cần phiên bản 0.9.39 trở lên. Khi thông báo này hiện ra, người ở trước máy tính từ xa có thể nhìn thấy màn hình.</p>
 <p class="note">Nếu bạn tắt nguồn màn hình của máy tính từ xa từ trước thì sẽ không ai nhìn thấy. Nếu không thể tắt riêng màn hình, chẳng hạn như máy tính xách tay, đừng mở khóa từ xa khi có người ở gần có thể nhìn thấy màn hình.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Nếu cần khởi động lại, chẳng hạn sau khi cài chương trình, hãy nhấn <b>Bảo mật → Khởi động lại máy tính từ xa</b>.</li>
 <li>Khi máy tính từ xa bật lại, màn hình từ xa sẽ tự động kết nối lại (chờ tối đa 5 phút).</li>
+<li>Nếu Windows được đặt tự động đăng nhập, sau khi khởi động lại từ xa, máy tính có thể bật lên với màn hình nền đang mở mà không hỏi mật khẩu. Ở nơi có nhiều người, bạn nên tắt tự động đăng nhập. Nếu bạn không dùng tự động đăng nhập thì điều này không áp dụng.</li>
 <li>Hãy cẩn thận với <b>Tắt máy tính từ xa</b>, vì bạn chỉ kết nối lại được khi bật nguồn trực tiếp tại máy đó hoặc dùng <a href="#wol">Bật từ xa</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Nhấn <b>[Kiểm tra]</b> trong <b>Cài đặt → Hỗ trợ → Phiên bản hiện tại</b>. Bạn đang dùng bản mới nhất hay chưa, có phiên bản mới hay không, hoặc lý do thất bại sẽ hiển thị ngay tại đó.</li>
 <li>Nếu có phiên bản mới, daldalDesk tải xuống, xác minh chữ ký rồi hiển thị <b>Đã có phiên bản mới</b>. Nhấn <b>[Cài]</b>, sau đó nhấn <b>Có</b> trong cửa sổ xác nhận của quản trị viên, việc cài đặt sẽ sớm bắt đầu.</li>
 <li>Nếu máy tính này đang được sử dụng từ xa hoặc đang mở màn hình từ xa, bạn sẽ được hỏi trước là ngắt kết nối và cài đặt ngay hay cài đặt sau khi kết nối kết thúc.</li>
-<li>Cửa sổ daldalDesk sẽ đóng trong khi cài đặt. Hãy mở lại sau một hoặc hai phút.</li>
+<li>Cửa sổ daldalDesk sẽ đóng trong khi cài đặt rồi mở lại khi xong. Việc này mất một đến hai phút. Khi cập nhật lên 0.9.39, cửa sổ không tự mở lại, nên hãy tự mở. Các cửa sổ từ xa đã mở trước đó không được mở lại.</li>
 </ol>
 <p>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</p>
 <h3>Tự cho phép rồi mới cài bản cập nhật</h3>

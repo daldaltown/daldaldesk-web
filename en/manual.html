@@ -101,6 +101,7 @@
 <li><b>Get number</b>: create a 6-digit one-time number and tell it to the other person. The connection is allowed as soon as they enter it together with the code. It can be entered up to 3 times within 5 minutes.</li>
 <li><b>Connect to another computer</b>: enter the other computer's code (and one-time number) and click <b>Add to list</b>.</li>
 <li>The check number must be the same on both screens. If it differs, the code was not passed on correctly.</li>
+<li>Someone who controls this computer remotely can allow other computers to connect or create a one-time number in the daldalDesk window. Allow connections only from people you trust.</li>
 </ul>
 <h3 id="tray">Notification area icon</h3>
 <figure class="mshot"><img alt="daldalDesk menu in the notification area" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>The menu of the daldalDesk icon in the taskbar notification area.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Connection info</h3>
 <figure class="mshot"><img alt="Remote screen showing connection info" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Connection info: connection type, frame rate, bandwidth, and the time from input to screen.</figcaption></figure>
 <p>Turn on <b>View → Show connection info</b> to see, in a corner of the screen, the connection type (direct connection or relay), frames per second, bandwidth, <b>input→screen</b> latency (the time from moving the mouse until it shows on the screen), round trip time, loss rate and time connected. If the connection feels slow, check these values.</p>
+<h3 id="lost">When the connection drops or ends</h3>
+<ul>
+<li><b>If the connection drops</b>: the remote window tells you and tries to reconnect by itself for up to 2 minutes (25 seconds if the remote computer has 0.9.38 or earlier). Meanwhile the old picture is covered, and the keyboard and mouse work on this computer. If it cannot reconnect, <b>[Reconnect]</b> and <b>[Close]</b> appear.</li>
+<li><b>If another computer is using it</b>: the window does not take over by itself. Click <b>[Connect here]</b> to end that connection and connect from this computer. If the remote computer has 0.9.38 or earlier, reconnecting by itself may cut off the other connection.</li>
+<li><b>If the connection has ended or could not be made</b>: you see why and what you can do. If the computer appears to be off, you can click <b>[Turn on remotely]</b>. If someone at the remote computer ended the connection, the window does not reconnect by itself. Click <b>[Reconnect]</b> to use it again.</li>
+</ul>
 <h3 id="keys">Shortcuts</h3>
 <table>
 <thead><tr><th scope="col">Shortcuts</th><th scope="col">Action</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Sending</b>: drag files from this computer onto the remote screen, or choose <b>Send files from this computer</b> in the Files menu. You can also copy them in File Explorer (Ctrl+C) and paste them on the remote screen (Ctrl+V).</li>
 <li><b>Receiving</b>: copy files on the remote computer (Ctrl+C) and they are fetched right away. When you are told that you can paste, press Ctrl+V in a folder on this computer. For more than 1 GB, choose <b>Receive files copied on the remote computer</b> in the Files menu; the files are then saved in the received-files folder.</li>
-<li><b>Receiving by dragging</b>: keep the remote window in windowed mode, drag files on the remote screen out of the window, and drop them on a folder or the desktop of this computer. The files are brought over after you drop them; press Esc before dropping to cancel. Do not drag and drop other files while files are being received; both transfers may fail. You may not be able to drop files directly on a file upload box in a web browser. Drop them in a folder in File Explorer first, then upload them.</li>
+<li><b>Receiving by dragging</b>: keep the remote window in windowed mode, drag files on the remote screen out of the window, and drop them on a folder or the desktop of this computer. The files are brought over after you drop them; press Esc before dropping to cancel. Files you drag while others are being received are not fetched. Drag them again when the others have arrived. You may not be able to drop files directly on a file upload box in a web browser. Drop them in a folder in File Explorer first, then upload them.</li>
 <li><b>File size</b>: between apps there is no size limit. Files copied on the remote computer that exceed 1 GB are not fetched automatically, so receive them from the menu. Web control can send up to 4 GB (5,000 files) and receive up to 1 GB (300 MB on phones and tablets) at a time. For larger files, use the app.</li>
 <li><b>File speed in Web control</b>: with a direct connection, files also go directly, not through a relay server (the remote computer needs 0.9.38 or later). Without a direct connection they go through a relay server and may be slow; the screen then shows a notice and the time left.</li>
 <li>You can find received files right away with <b>Open received files folder</b>.</li>
@@ -174,12 +181,12 @@
 <tr><td>Send microphone</td><td>Sends this computer's microphone to the remote computer (for video meetings and so on).</td></tr>
 <tr><td>Share clipboard</td><td>Copied text, images and files are shared by both computers.</td></tr>
 <tr><td rowspan="3">Security &amp; privacy</td><td>Hide remote screen</td><td>While connected, covers the remote computer's monitors and blocks its keyboard and mouse. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. In versions up to 0.9.37, the screen <a href="#private">can be visible for a few seconds</a> when you unlock the computer remotely.</td></tr>
-<tr><td>Disconnect when idle</td><td>When the set time (15, 30 or 60 minutes) passes without any input, ends the connection and locks the remote computer.</td></tr>
+<tr><td>Disconnect when idle</td><td>When the set time (15, 30 or 60 minutes; 60 by default) passes without any input, ends the connection and locks the remote computer. You are told 1 minute before, and moving the mouse in the remote window keeps the connection. The connection is not ended while files are being transferred. However, it is not put off any longer once the transfer stalls, and for no more than 4 hours in all.</td></tr>
 <tr><td>Connection history</td><td>Opens the full record of which computer connected and when.</td></tr>
-<tr><td rowspan="5">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder.</td></tr>
+<tr><td rowspan="5">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder. E-mail addresses and sign-in information are removed, but some may be missed, and computer names, IP addresses and file paths remain. Check the contents before you send them.</td></tr>
 <tr><td>Open source notices</td><td>Shows the copyrights and licenses of the open source software used.</td></tr>
 <tr><td>Updates</td><td><b>Install automatically</b> (default) or <b>Ask before installing</b>. Changing it needs administrator approval.</td></tr>
-<tr><td>Current version</td><td>The version in use and the result of the last check. <b>[Check now]</b> looks for a new version right away instead of waiting for the automatic check (every 30 minutes).</td></tr>
+<tr><td>Current version</td><td>The version in use, the result of the last check and when it was made. If a downloaded version is waiting to be installed, the reason is shown too. <b>[Check now]</b> looks for a new version right away instead of waiting for the automatic check (every 30 minutes).</td></tr>
 <tr><td>New version ready</td><td>The [Install] button that appears once a new version has been downloaded. Even when updates install automatically, clicking it installs without waiting.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">In versions up to 0.9.37, even with the screen hidden, the desktop and open windows can be visible on the remote computer's monitor for a few seconds when you unlock it remotely. On the computer we checked, it was 7 to 8 seconds. During that time, the keyboard and mouse at that computer may not be blocked either.</p>
 <p class="note">From 0.9.38 this time is shorter but not gone, so the screen can still be visible for a moment as the computer unlocks. On the computer we checked, it is about 1 to 3 seconds. During that time, the keyboard and mouse at that computer are not blocked either.</p>
+<p class="note">If the screen stops being hidden during a connection, the remote window tells you. The remote computer needs 0.9.39 or later. When you see this notice, people at the remote computer may be able to see the screen.</p>
 <p class="note">If you turn off the power of the remote computer's monitor beforehand, nothing can be seen. If the monitor cannot be turned off separately, as on a laptop, do not unlock the computer remotely while someone who could see it is nearby.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>If a restart is needed, for example after installing a program, click <b>Security → Restart remote computer</b>.</li>
 <li>When the remote computer is back on, the remote screen reconnects automatically (it waits up to 5 minutes).</li>
+<li>If Windows is set to sign in automatically, the computer may start with its desktop open and no password asked after you restart it remotely. Where other people are around, we recommend turning automatic sign-in off. This does not apply if you do not use automatic sign-in.</li>
 <li>Be careful with <b>Shut down remote computer</b>: to connect again, you have to turn the power on at that computer or use <a href="#wol">Turn on remotely</a>.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li>Click <b>[Check now]</b> under <b>Settings → Support → Current version</b>. Whether you are up to date, whether there is a new version, or why the check failed is shown in the same place.</li>
 <li>If there is a new version, daldalDesk downloads it, verifies its signature and shows <b>New version ready</b>. Click <b>[Install]</b>, then <b>Yes</b> in the administrator approval window, and the installation starts shortly.</li>
 <li>If this computer is being used remotely or a remote screen is open on it, you are first asked whether to end the connection and install now, or install after the connection ends.</li>
-<li>The daldalDesk window closes during the installation. Open it again after a minute or two.</li>
+<li>The daldalDesk window closes during the installation and opens again when it is done. This takes a minute or two. It does not open again when you update to 0.9.39, so open it yourself. Remote windows you had open are not opened again.</li>
 </ol>
 <p>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</p>
 <h3>Approving and installing updates yourself</h3>

@@ -101,6 +101,7 @@
 <li><b>Tek kullanımlık numara</b>: 6 haneli bir numara oluşturup karşı tarafa bildirin. Karşı tarafın bunu kodla birlikte girmesi bağlantıya izin verilmesi için yeterlidir. Numara 5 dakika içinde en fazla 3 kez girilebilir.</li>
 <li><b>Başka bir bilgisayara bağlan</b>: diğer bilgisayarın kodunu (ve tek kullanımlık numarasını) girip <b>Listeye ekle</b>'ye tıklayın.</li>
 <li>Doğrulama numarası iki ekranda da aynı olmalıdır. Farklıysa kod yanlış iletilmiştir.</li>
+<li>Bu bilgisayarı uzaktan denetleyen kişi, daldalDesk penceresinde başka bilgisayarların bağlanmasına izin verebilir veya tek kullanımlık numara oluşturabilir. Yalnızca güvendiğiniz kişilerin bağlanmasına izin verin.</li>
 </ul>
 <h3 id="tray">Bildirim alanı simgesi</h3>
 <figure class="mshot"><img alt="Bildirim alanındaki daldalDesk menüsü" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Görev çubuğunun bildirim alanındaki daldalDesk simgesinin menüsü.</figcaption></figure>
@@ -132,6 +133,12 @@
 <h3 id="stats">Bağlantı bilgisi</h3>
 <figure class="mshot"><img alt="Bağlantı bilgisinin gösterildiği uzak ekran" height="867" loading="lazy" src="../assets/manual/en-17-stats.webp" width="1484"/><figcaption>Bağlantı bilgisi: bağlantı yolu, kare hızı, bant genişliği ve girişten ekrana kadar geçen süre.</figcaption></figure>
 <p><b>Görünüm → Bağlantı bilgisini göster</b> açıldığında ekranın bir köşesinde bağlantı yolu (doğrudan veya aktarmalı), saniyedeki kare sayısı, bant genişliği, <b>giriş→ekran</b> gecikmesi (fareyi hareket ettirdikten sonra bunun ekrana yansımasına kadar geçen süre), gidiş geliş süresi, kayıp oranı ve bağlantı süresi görünür. Yavaşlık hissederseniz bu değerleri kontrol edin.</p>
+<h3 id="lost">Bağlantı koptuğunda veya sona erdiğinde</h3>
+<ul>
+<li><b>Bağlantı koparsa</b>: uzak pencere bunu bildirir ve en fazla 2 dakika boyunca kendiliğinden yeniden bağlanmayı dener (uzak bilgisayarda 0.9.38 veya öncesi varsa 25 saniye). Bu sırada eski görüntü örtülür, klavye ve fare bu bilgisayarda çalışır. Bağlanamazsa <b>[Yeniden bağlan]</b> ve <b>[Kapat]</b> görünür.</li>
+<li><b>Başka bir bilgisayar kullanıyorsa</b>: pencere kendiliğinden devralmaz. <b>[Buradan bağlan]</b> düğmesine tıklarsanız diğer bağlantı sona erer ve bu bilgisayardan bağlanılır. Uzak bilgisayarda 0.9.38 veya öncesi varsa kendiliğinden yeniden bağlanma diğer bağlantıyı koparabilir.</li>
+<li><b>Bağlantı sona erdiyse veya kurulamadıysa</b>: nedeni ve yapabilecekleriniz görünür. Bilgisayar kapalı görünüyorsa <b>[Uzaktan aç]</b> düğmesine tıklayabilirsiniz. Uzak bilgisayarın başındaki biri bağlantıyı sonlandırdıysa pencere kendiliğinden yeniden bağlanmaz. Yeniden kullanmak için <b>[Yeniden bağlan]</b> düğmesine tıklayın.</li>
+</ul>
 <h3 id="keys">Kısayollar</h3>
 <table>
 <thead><tr><th scope="col">Kısayollar</th><th scope="col">Eylem</th></tr></thead>
@@ -149,7 +156,7 @@
 <ul>
 <li><b>Gönderme</b>: bu bilgisayardaki dosyaları uzak ekrana sürükleyip bırakın veya Dosyalar menüsünden <b>Bu bilgisayardan dosya gönder</b>'i seçin. Dosya Gezgini'nde kopyalayıp (Ctrl+C) uzak ekranda yapıştırabilirsiniz de (Ctrl+V).</li>
 <li><b>Alma</b>: uzak bilgisayarda dosyaları kopyalayın (Ctrl+C); dosyalar hemen alınmaya başlar. Yapıştırabileceğiniz bildirilince bu bilgisayardaki bir klasörde Ctrl+V'ye basın. 1 GB'tan büyükse Dosyalar menüsünden <b>Uzak bilgisayarda kopyalanan dosyaları al</b>'ı seçin; bu durumda dosyalar alınan dosyalar klasörüne kaydedilir.</li>
-<li><b>Sürükleyerek alma</b>: Uzak pencereyi pencere modunda tutun, uzak ekrandaki dosyaları pencerenin dışına sürükleyin ve bu bilgisayardaki bir klasöre veya masaüstüne bırakın. Dosyalar bırakıldıktan sonra alınır; iptal etmek için bırakmadan önce Esc tuşuna basın. Dosyalar alınırken başka dosya sürükleyip bırakmayın; ikisi de alınamayabilir. Dosyalar bazen web tarayıcısındaki dosya yükleme alanına doğrudan bırakılamaz. Önce Dosya Gezgini'nde bir klasöre bırakın, sonra yükleyin.</li>
+<li><b>Sürükleyerek alma</b>: Uzak pencereyi pencere modunda tutun, uzak ekrandaki dosyaları pencerenin dışına sürükleyin ve bu bilgisayardaki bir klasöre veya masaüstüne bırakın. Dosyalar bırakıldıktan sonra alınır; iptal etmek için bırakmadan önce Esc tuşuna basın. Başka dosyalar alınırken sürüklediğiniz dosyalar getirilmez. Alma işlemi bitince yeniden sürükleyin. Dosyalar bazen web tarayıcısındaki dosya yükleme alanına doğrudan bırakılamaz. Önce Dosya Gezgini'nde bir klasöre bırakın, sonra yükleyin.</li>
 <li><b>Dosya boyutu</b>: Uygulamalar arasında boyut sınırı yoktur. Uzak bilgisayarda kopyalanan ve 1 GB'ı aşan dosyalar otomatik alınmaz; menüden alın. Web denetimi tek seferde en fazla 4 GB (5.000 dosya) gönderebilir ve en fazla 1 GB (telefon ve tabletlerde 300 MB) alabilir. Daha büyük dosyalar için uygulamayı kullanın.</li>
 <li><b>Web denetiminde dosya hızı</b>: Doğrudan bağlantıda dosyalar da aktarma sunucusundan geçmeden doğrudan gider (uzak bilgisayarda 0.9.38 veya sonrası gerekir). Doğrudan bağlantı yoksa aktarma sunucusundan geçer ve yavaş olabilir; bu durumda ekranda bir bildirim ve kalan süre gösterilir.</li>
 <li>Alınan dosyaları <b>Alınan dosyalar klasörünü aç</b> ile hemen bulabilirsiniz.</li>
@@ -174,12 +181,12 @@
 <tr><td>Mikrofonu gönder</td><td>Bu bilgisayarın mikrofon sesini uzak bilgisayara gönderir (görüntülü toplantı vb. için).</td></tr>
 <tr><td>Panoyu paylaş</td><td>Kopyalanan metin, resim ve dosyalar iki bilgisayar arasında paylaşılır.</td></tr>
 <tr><td rowspan="3">Güvenlik ve gizlilik</td><td>Uzak ekranı gizle</td><td>Bağlıyken uzak bilgisayarın monitörlerini örter ve klavyesi ile faresini engeller. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. 0.9.37 ve önceki sürümlerde, kilidi uzaktan açtığınızda ekran <a href="#private">birkaç saniye görünebilir</a>.</td></tr>
-<tr><td>Boşta kalınca bağlantıyı kes</td><td>Belirlenen süre (15, 30 veya 60 dakika) boyunca giriş olmazsa bağlantıyı sonlandırır ve uzak bilgisayarı kilitler.</td></tr>
+<tr><td>Boşta kalınca bağlantıyı kes</td><td>Belirlenen süre (15, 30 veya 60 dakika; varsayılan 60) boyunca giriş olmazsa bağlantıyı sonlandırır ve uzak bilgisayarı kilitler. 1 dakika önce bildirilir; uzak pencerede fareyi hareket ettirirseniz bağlantı sürer. Dosya aktarılırken bağlantı kesilmez. Ancak aktarım durursa daha fazla ertelenmez ve toplam erteleme en fazla 4 saattir.</td></tr>
 <tr><td>Bağlantı geçmişi</td><td>Hangi bilgisayarın ne zaman bağlandığını gösteren tüm geçmişi açar.</td></tr>
-<tr><td rowspan="5">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar.</td></tr>
+<tr><td rowspan="5">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar. E-posta adresleri ve oturum açma bilgileri çıkarılır ancak gözden kaçan olabilir; bilgisayar adları, IP adresleri ve dosya yolları kalır. Göndermeden önce içeriği kontrol edin.</td></tr>
 <tr><td>Açık kaynak bildirimleri</td><td>Kullanılan açık kaynak yazılımların telif haklarını ve lisanslarını gösterir.</td></tr>
 <tr><td>Güncellemeler</td><td><b>Otomatik yükle</b> (varsayılan) veya <b>Yüklemeden önce sor</b>. Değiştirmek için yönetici onayı gerekir.</td></tr>
-<tr><td>Geçerli sürüm</td><td>Kullanılan sürüm ve son denetimin sonucu. <b>[Denetle]</b>, otomatik denetimi (30 dakikada bir) beklemeden hemen yeni sürüm arar.</td></tr>
+<tr><td>Geçerli sürüm</td><td>Kullanılan sürüm, son denetimin sonucu ve zamanı. İndirilen bir sürüm yüklenmeyi bekliyorsa nedeni de gösterilir. <b>[Denetle]</b>, otomatik denetimi (30 dakikada bir) beklemeden hemen yeni sürüm arar.</td></tr>
 <tr><td>Yeni sürüm hazır</td><td>Yeni sürüm indirildiğinde görünen [Yükle] düğmesi. Otomatik yükleme seçiliyken de tıklandığında beklemeden yükler.</td></tr>
 </tbody>
 </table>
@@ -228,6 +235,7 @@
 </ol>
 <p class="note">0.9.37 ve önceki sürümlerde, ekran gizli olsa bile kilidi uzaktan açtığınızda masaüstü ve açık pencereler uzak bilgisayarın monitöründe birkaç saniye görünebilir. Kontrol ettiğimiz bilgisayarda bu süre 7-8 saniyeydi. Bu sırada o bilgisayarın klavyesi ve faresi de engellenmemiş olabilir.</p>
 <p class="note">0.9.38 sürümünden itibaren bu süre daha kısa, ancak tamamen ortadan kalkmadı; kilit açılırken ekran yine de bir an görünebilir. Kontrol ettiğimiz bilgisayarda yaklaşık 1-3 saniye. Bu sırada o bilgisayarın klavyesi ve faresi de engellenmez.</p>
+<p class="note">Bağlantı sırasında ekran artık gizlenmiyorsa uzak pencere bunu bildirir. Uzak bilgisayarda 0.9.39 veya sonrası gerekir. Bu bildirim çıktığında uzak bilgisayarın başındaki kişiler ekranı görebilir.</p>
 <p class="note">Uzak bilgisayarın monitörünü önceden kapatırsanız ekran görünmez. Dizüstü bilgisayarlarda olduğu gibi monitör ayrı kapatılamıyorsa, yakında ekranı görebilecek biri varken kilidi uzaktan açmayın.</p>
 </section>
 <section class="scenario" id="multi-monitor">
@@ -302,6 +310,7 @@
 <ol>
 <li>Program kurulumu gibi nedenlerle yeniden başlatma gerekirse <b>Güvenlik → Uzak bilgisayarı yeniden başlat</b>'a tıklayın.</li>
 <li>Uzak bilgisayar yeniden açıldığında uzak ekran otomatik olarak yeniden bağlanır (en fazla 5 dakika bekler).</li>
+<li>Windows otomatik oturum açacak şekilde ayarlanmışsa, uzaktan yeniden başlatılan bilgisayar parola sormadan masaüstü açık olarak başlayabilir. Başkalarının bulunduğu yerlerde otomatik oturum açmayı kapatmanızı öneririz. Otomatik oturum açmayı kullanmıyorsanız bu sizin için geçerli değildir.</li>
 <li><b>Uzak bilgisayarı kapat</b> seçeneğini dikkatli kullanın. Yeniden bağlanabilmek için bilgisayarı başına geçip açmanız veya <a href="#wol">Uzaktan aç</a>'ı kullanmanız gerekir.</li>
 </ol>
 </section>
@@ -311,7 +320,7 @@
 <li><b>Ayarlar → Destek → Geçerli sürüm</b> altında <b>[Denetle]</b> düğmesine tıklayın. Güncel olup olmadığınız, yeni sürüm bulunup bulunmadığı veya denetimin neden başarısız olduğu aynı yerde gösterilir.</li>
 <li>Yeni sürüm varsa daldalDesk onu indirir, imzasını doğrular ve <b>Yeni sürüm hazır</b> seçeneğini gösterir. <b>[Yükle]</b> düğmesine, ardından yönetici onay penceresinde <b>Evet</b> düğmesine tıklayın; yükleme kısa süre içinde başlar.</li>
 <li>Bu bilgisayar uzaktan kullanılıyorsa veya üzerinde bir uzak ekran açıksa, önce bağlantının kesilip hemen mi yoksa bağlantı bittikten sonra mı yükleneceği sorulur.</li>
-<li>Yükleme sırasında daldalDesk penceresi kapanır. Bir iki dakika sonra yeniden açın.</li>
+<li>Yükleme sırasında daldalDesk penceresi kapanır ve bitince yeniden açılır. Bu bir iki dakika sürer. 0.9.39'a güncellerken yeniden açılmaz; pencereyi kendiniz açın. Açık olan uzak pencereler yeniden açılmaz.</li>
 </ol>
 <p>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</p>
 <h3>Güncellemeleri kendiniz onaylayarak yükleme</h3>
