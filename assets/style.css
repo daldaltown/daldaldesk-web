@@ -186,7 +186,10 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .panel ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; color: #a9cdc7; }
 
 /* Download */
-.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+/* Three to a row, then two. */
+.downloads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.downloads .dl { grid-column: span 2; }
+.downloads .dl.half { grid-column: span 3; }
 .dl { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .dl.main { border: 2px solid var(--accent); box-shadow: 0 20px 40px -24px rgb(20 179 163 / .45); }
 .dl p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
@@ -231,6 +234,7 @@ kbd { font: inherit; font-size: .9em; padding: 1px 7px; border: 1px solid var(--
   .hero .wrap, .split { grid-template-columns: 1fr; }
   .hero .wrap { padding-block: 56px 64px; }
   .steps, .downloads { grid-template-columns: minmax(0, 1fr); }
+  .downloads .dl, .downloads .dl.half { grid-column: auto; }
   .nav { display: none; }
   .site-header .btn { margin-left: auto; }
   section { padding-block: 64px; }
