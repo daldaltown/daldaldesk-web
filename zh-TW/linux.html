@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Linux 預覽版 — daldalDesk</title>
+<meta content="介紹如何下載和安裝 Linux 版 daldalDesk 預覽版，以及尚未確認的內容。" name="description"/>
+<link href="https://desk.daldaltown.com/zh-TW/linux.html" rel="canonical"/>
+<link href="../assets/logo.svg?v=0923" rel="icon" type="image/svg+xml"/>
+<link href="../assets/peerdesk-256.png?v=0923" rel="apple-touch-icon"/>
+<link href="../assets/pretendard.css?v=9c4e11e545" rel="stylesheet"/>
+<link href="../assets/style.css?v=dca5c40822" rel="stylesheet"/>
+<link href="https://desk.daldaltown.com/linux.html" hreflang="ko" rel="alternate"/><link href="https://desk.daldaltown.com/en/linux.html" hreflang="en" rel="alternate"/><link href="https://desk.daldaltown.com/ja/linux.html" hreflang="ja" rel="alternate"/><link href="https://desk.daldaltown.com/zh-CN/linux.html" hreflang="zh-CN" rel="alternate"/><link href="https://desk.daldaltown.com/zh-TW/linux.html" hreflang="zh-TW" rel="alternate"/><link href="https://desk.daldaltown.com/es/linux.html" hreflang="es" rel="alternate"/><link href="https://desk.daldaltown.com/fr/linux.html" hreflang="fr" rel="alternate"/><link href="https://desk.daldaltown.com/de/linux.html" hreflang="de" rel="alternate"/><link href="https://desk.daldaltown.com/pt-BR/linux.html" hreflang="pt-BR" rel="alternate"/><link href="https://desk.daldaltown.com/it/linux.html" hreflang="it" rel="alternate"/><link href="https://desk.daldaltown.com/ru/linux.html" hreflang="ru" rel="alternate"/><link href="https://desk.daldaltown.com/vi/linux.html" hreflang="vi" rel="alternate"/><link href="https://desk.daldaltown.com/th/linux.html" hreflang="th" rel="alternate"/><link href="https://desk.daldaltown.com/id/linux.html" hreflang="id" rel="alternate"/><link href="https://desk.daldaltown.com/tr/linux.html" hreflang="tr" rel="alternate"/><link href="https://desk.daldaltown.com/pl/linux.html" hreflang="pl" rel="alternate"/><link href="https://desk.daldaltown.com/nl/linux.html" hreflang="nl" rel="alternate"/><link href="https://desk.daldaltown.com/linux.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+<div class="wrap">
+<a aria-label="daldalDesk" class="brand" href="./"><img alt="" height="32" src="../assets/logo.svg?v=0923" width="32"/><img alt="daldalDesk" class="wordmark" height="19" src="../assets/wordmark.svg?v=0923" width="144"/></a>
+<nav aria-label="主選單" class="nav">
+<a href="./#features">功能</a>
+<a href="./#security">安全</a>
+<a href="guide.html">使用指南</a>
+<a href="manual.html">手冊</a>
+<a href="../app/?lang=zh-TW">網頁控制</a>
+</nav><select aria-label="Language" class="lang-select" data-keep="" onchange="try{localStorage.setItem('peerdesk.lang',JSON.stringify(this.selectedOptions[0].dataset.lang))}catch(e){}location.href=this.value"><option data-lang="ko" value="../linux.html">한국어</option><option data-lang="en" value="../en/linux.html">English</option><option data-lang="ja" value="../ja/linux.html">日本語</option><option data-lang="zh-CN" value="../zh-CN/linux.html">简体中文</option><option data-lang="zh-TW" selected="" value="../zh-TW/linux.html">繁體中文</option><option data-lang="es" value="../es/linux.html">Español</option><option data-lang="fr" value="../fr/linux.html">Français</option><option data-lang="de" value="../de/linux.html">Deutsch</option><option data-lang="pt-BR" value="../pt-BR/linux.html">Português (Brasil)</option><option data-lang="it" value="../it/linux.html">Italiano</option><option data-lang="ru" value="../ru/linux.html">Русский</option><option data-lang="vi" value="../vi/linux.html">Tiếng Việt</option><option data-lang="th" value="../th/linux.html">ไทย</option><option data-lang="id" value="../id/linux.html">Bahasa Indonesia</option><option data-lang="tr" value="../tr/linux.html">Türkçe</option><option data-lang="pl" value="../pl/linux.html">Polski</option><option data-lang="nl" value="../nl/linux.html">Nederlands</option></select>
+<a class="btn btn-primary btn-small" href="./#download">免費下載</a>
+</div>
+</header>
+<main class="wrap doc" id="main">
+<h1>Linux 預覽版</h1>
+<p class="note"><b>這是預覽版。</b>它通過了虛擬電腦上的自動檢查，但未由人在實際電腦上確認。對於必須能夠連線的電腦，請保留其他連線方式。</p>
+<p>適用於 Ubuntu 24.04 以上的 64 位元 Intel 或 AMD 電腦。不支援 Ubuntu 22.04、Debian 12、Fedora 和 ARM 電腦。</p>
+<p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">下載 Linux 版（0.9.39）</a></p>
+<h2 id="install">安裝</h2>
+<p>按兩下下載的檔案進行安裝，然後從應用程式清單中開啟 <b>daldalDesk</b>。如果無法安裝，請在檔案所在的資料夾中開啟終端機並執行以下命令。</p>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<h2 id="display">從其他電腦查看這台電腦</h2>
+<p>可用的功能取決於登入時選擇的顯示方式。如果登入畫面的齒輪中有 <b>Ubuntu on Xorg</b>，建議選擇它。</p>
+<div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
+<table style="min-width:560px;overflow-wrap:normal;word-break:normal">
+<thead><tr><th scope="col">可以做的事</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland（試驗中）</th></tr></thead>
+<tbody>
+<tr><th scope="row">電腦前無人時也能連線</th><td>可以</td><td>可以</td><td>首次需在該電腦上允許一次</td></tr>
+<tr><th scope="row">查看並解鎖已鎖定的螢幕</th><td>尚未確認</td><td>不可以</td><td>尚未確認</td></tr>
+<tr><th scope="row">遮蔽螢幕</th><td>可以</td><td>不可以</td><td>不可以</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="limits">須知</h2>
+<ul>
+<li>電腦重新啟動後，需要有人登入才能連線。如果開啟了自動登入，啟動後桌面會顯示幾秒鐘，然後鎖定。</li>
+<li>在 GNOME Wayland 上，連線結束且螢幕鎖定後，即使重新連線，在鎖定期間也看不到螢幕。在設定中開啟<b>連線時解除螢幕鎖定</b>後可以看到，但連線期間電腦前的人也能查看和使用螢幕。</li>
+<li>在沒有螢幕鎖定功能的桌面環境中，連線結束後可能不會鎖定。首次連線後，請確認是否鎖定。</li>
+<li>在 Wayland 上，不會讓遠端電腦的顯示器與連線一方的顯示器保持一致，也不能從遠端螢幕把檔案拖出來直接放下。</li>
+<li>在 Xorg 上，如果有程式抓住鍵盤或滑鼠不放（部分遊戲、虛擬機器視窗），連線結束後可能不會鎖定。</li>
+</ul>
+<h2 id="unchecked">已確認和尚未確認的內容</h2>
+<ul>
+<li><b>在虛擬電腦上確認：</b>在 Ubuntu 上安裝、連線結束或中斷後的鎖定、Linux 之間的連線、從網頁瀏覽器（Chromium）連線（畫面、滑鼠、鍵盤、複製文字、傳送檔案）。</li>
+<li><b>尚未確認：</b>與實際 Windows 電腦的連線（Windows 版應用程式只在測試用的副本中確認了滑鼠、鍵盤、複製文字和傳送檔案，未能看到畫面）、與 Mac 的連線、手機、經過實際網際網路的連線、實際的 Google 帳號、實際的顯示器、顯示卡和鍵盤、筆記型電腦睡眠、KDE Wayland 的畫面和輸入。</li>
+</ul>
+<h2 id="update">更新、移除和問題報告</h2>
+<p>應用程式會自行檢查並安裝新版本。不過，只有在該電腦前登入或自動登入時，才會不需密碼安裝。透過其他遠端桌面或 SSH 開啟的登入會要求輸入管理員密碼，如果無人輸入，就不會更新。這時請從本頁下載新檔案並以相同方式安裝。設定會保留。</p>
+<p>要移除應用程式，請按一下 daldalDesk 設定最下方的<b>[移除…]</b>，然後在終端機中執行 <code>sudo apt remove daldaldesk</code>。如果只移除程式，登入資訊和設定會保留。</p>
+<p>如有問題，請在設定中按一下<b>[儲存記錄檔]</b>，檢查所產生資料夾的內容後傳送至 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>。</p>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<img alt="Daldaltown" height="26" src="../assets/daldaltown.png" width="173"/>
+<p>daldalDesk © 2026 Daldaltown Co., Ltd. 免費提供。</p>
+<p>聯絡我們 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a></p>
+</div>
+<nav aria-label="頁尾選單">
+<a href="guide.html">使用指南</a>
+<a href="manual.html">使用者手冊</a>
+<a href="releases.html">更新記錄檔</a>
+<a href="../app/?lang=zh-TW">網頁控制</a>
+<a href="feedback.html">意見與評價</a>
+<a href="terms.html">使用條款</a>
+<a href="privacy.html">隱私政策</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
