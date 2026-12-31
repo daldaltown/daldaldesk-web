@@ -1098,7 +1098,7 @@ function codeFor(ch) {
 
 function tap(code, shift = false) {
   if (!S) return;
-  const held = [...mods];
+  const held = [...mods].filter((m) => m !== code);
   if (mods.has("ControlLeft") && (code === "KeyC" || code === "KeyX")) copyPressed();
   for (const m of held) sendKey(m, true);
   if (shift && !mods.has("ShiftLeft")) sendKey("ShiftLeft", true);
@@ -1106,10 +1106,11 @@ function tap(code, shift = false) {
   sendKey(code, false);
   if (shift && !mods.has("ShiftLeft")) sendKey("ShiftLeft", false);
   for (const m of held.reverse()) sendKey(m, false);
-  if (held.length) {
-    mods.clear();
-    document.querySelectorAll("#keys [data-mod]").forEach((b) => b.setAttribute("aria-pressed", "false"));
-  }
+  letModsGo();
+}
+function letModsGo() {
+  mods.clear();
+  document.querySelectorAll("#keys [data-mod]").forEach((b) => b.setAttribute("aria-pressed", "false"));
 }
 
 function typeText(text) {
@@ -1139,6 +1140,7 @@ function showKeyboard() {
 }
 function hideKeyboard() {
   $("keys").hidden = true;
+  letModsGo(); // nobody sees them any more
   kbd.blur();
   $("tb-keyboard").setAttribute("aria-pressed", "false");
 }
@@ -1238,6 +1240,14 @@ function physical(e, down) {
     return;
   }
   if (APPLE && commandKey(e, down)) return;
+  if (keptHere(e, code, down)) return;
+  if (down && mods.size && !NOT_TAPPED.test(code)) {
+    // With the keys held on the screen, as when it is typed on a touch keyboard.
+    here.add(code);
+    tap(code);
+    e.preventDefault();
+    return;
+  }
   if (down && e.ctrlKey && !e.altKey && !e.metaKey) {
     if (code === "KeyC" || code === "KeyX" || code === "Insert") copyPressed();
     // (On a Mac the browser pastes with Command only: Ctrl+V is just a key there.)
@@ -1245,6 +1255,35 @@ function physical(e, down) {
   }
   if (down && code === "Insert" && e.shiftKey && !e.ctrlKey && !e.altKey && !APPLE) return pastePressed([["Insert", true]]);
   if (sendKey(code, down)) e.preventDefault();
+}
+
+// The Windows key opens this computer's Start menu whatever the page does, unless the browser
+// holds the keyboard for it (keyLock). It is pressed on one computer only: on the remote one
+// then, and otherwise here, with the keys pressed together with it.
+const here = new Set(); // keys held that the remote computer is not told of
+const winThere = new Set(); // the Windows keys held there
+let winHinted = false;
+function keptHere(e, code, down) {
+  if (!down && here.delete(code)) return true;
+  if (down && e.repeat && here.has(code)) return true;
+  here.delete(code);
+  if (!COMPUTER) return false;
+  if (/^Meta/.test(code)) {
+    if (!down) return !winThere.delete(code);
+    if (keyLock && fsElement()) winThere.add(code);
+    else {
+      here.add(code);
+      if (!winHinted) hintWindowsKey();
+      winHinted = true;
+    }
+  } else if (down && !e.repeat && e.metaKey && (here.has("MetaLeft") || here.has("MetaRight"))) here.add(code);
+  return here.has(code);
+}
+function hintWindowsKey() {
+  const can = fsSupported() && !fsElement() && navigator.keyboard?.lock;
+  toast(can
+    ? L("Windows 키를 원격 컴퓨터에서 쓰려면 [전체 화면]을 누르십시오. [키보드]를 열고 [Win]을 두 번 눌러도 됩니다.", "To use the Windows key on the remote computer, press [Full screen]. Or open [Keyboard] and press [Win] twice.")
+    : L("이 브라우저에서는 Windows 키가 이 컴퓨터에서만 동작합니다. 원격 컴퓨터에서 쓰려면 [키보드]를 열고 [Win]을 두 번 누르십시오.", "In this browser the Windows key works on this computer only. For the remote computer, open [Keyboard] and press [Win] twice."), null, null, 8000);
 }
 
 // Command on a Mac keyboard. Command+C, X and V are the remote computer's Ctrl+C, X and V.
@@ -1286,6 +1325,8 @@ addEventListener("blur", releaseKeys);
 function releaseKeys() {
   command = null;
   korean.down.clear();
+  here.clear();
+  winThere.clear();
   if (!S) return;
   if (keyQueue.length) keyQueue.push({ release: true });
   else S.release_all();
@@ -1987,6 +2028,8 @@ $("keys").addEventListener("click", (e) => {
   if (!b) return;
   if (b.dataset.mod) {
     const on = !mods.has(b.dataset.mod);
+    // Pressed again with nothing in between, the Windows key is meant for itself.
+    if (!on && b.dataset.mod === "MetaLeft" && mods.size === 1) return tap("MetaLeft");
     on ? mods.add(b.dataset.mod) : mods.delete(b.dataset.mod);
     b.setAttribute("aria-pressed", String(on));
   } else if (b.dataset.key) {
@@ -2070,6 +2113,7 @@ $("more-menu").addEventListener("click", async (e) => {
 const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
 const fsSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const coarse = matchMedia("(pointer: coarse)").matches;
+let keyLock = false; // the browser gives the page the keys of the system too
 async function enterFullscreen() {
   const el = $("session");
   try {
@@ -2081,7 +2125,8 @@ async function enterFullscreen() {
     return;
   }
   // Keeps Esc, Alt+Tab and the like for the remote computer where the browser allows it.
-  navigator.keyboard?.lock?.().catch(() => {});
+  keyLock = false;
+  navigator.keyboard?.lock?.().then(() => { keyLock = true; }, () => {});
   toast(coarse
     ? L("전체 화면입니다. 도구 막대의 단추로 나갑니다.", "Full screen. Use the toolbar button to leave.")
     : L("전체 화면입니다. Esc 키를 길게 누르거나 도구 막대의 단추로 나갑니다.", "Full screen. Hold Esc or use the toolbar button to leave."));
@@ -2097,6 +2142,12 @@ async function exitFullscreen() {
 }
 function markFullscreen() {
   const on = !!fsElement();
+  if (!on) {
+    // A key held now is let go outside, where it is this computer's.
+    keyLock = false;
+    for (const code of winThere) { sendKey(code, false); here.add(code); }
+    winThere.clear();
+  }
   const b = $("tb-full");
   b.setAttribute("aria-pressed", String(on));
   const label = on ? L("전체 화면 끝내기", "Exit full screen") : L("전체 화면", "Full screen");
