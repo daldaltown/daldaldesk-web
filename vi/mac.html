@@ -31,8 +31,10 @@
 <h1>Bản xem trước cho Mac</h1>
 <p class="note"><b>Đây là bản xem trước.</b> Bản này đã qua các bước kiểm tra tự động, nhưng chưa được con người kiểm tra toàn bộ trên máy tính thật. Với máy tính nhất định phải kết nối được, hãy giữ thêm một cách kết nối khác.</p>
 <p>Mở được trên macOS 12.3 trở lên. Máy Mac dùng chip Apple và Intel dùng chung một tệp.</p>
+<p>Để xem máy Mac này từ máy tính khác, hãy bật hai quyền: <b>Ghi màn hình</b> và <b>Trợ năng</b>. Nếu bạn chỉ xem các máy tính khác từ máy Mac này thì không cần bật.</p>
+<h2 id="download">1. Tải về</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Tải cho Mac (0.9.39)</a></p>
-<h2 id="install">Cài đặt và mở lần đầu</h2>
+<h2 id="install">2. Cài đặt và mở lần đầu</h2>
 <ol>
 <li>Mở tệp đã tải và nhấp đúp vào <b>daldalDesk</b>. Nếu macOS chặn, hãy đóng cảnh báo mà không chuyển ứng dụng vào Thùng rác.</li>
 <li>Ở cuối <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b>, nhấn <b>[Vẫn mở]</b> bên cạnh thông báo daldalDesk đã bị chặn. Trong cửa sổ hỏi lại, hãy chọn mở thêm một lần nữa rồi nhập mật khẩu của máy Mac. Nếu không thấy nút này, hãy thử mở ứng dụng một lần nữa.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Tên các nút có thể hơi khác tùy theo phiên bản macOS. Trên macOS 12, hãy vào <b>Tùy chọn hệ thống → Bảo mật &amp; Quyền riêng tư → Cài đặt chung</b>.</p>
 <p class="note">Cảnh báo này xuất hiện vì ứng dụng chưa được Apple kiểm tra (công chứng). Chỉ mở nếu bạn tải tệp từ trang web này. Nếu có thông báo tệp bị hỏng hoặc chứa phần mềm độc hại, đừng mở; hãy xóa rồi tải lại.</p>
-<h2 id="permissions">Để xem máy Mac này từ máy tính khác</h2>
-<p>Trong daldalDesk, mở <b>Máy tính hiện tại</b> rồi bật <b>Ghi màn hình</b> và <b>Trợ năng</b>. Không cần bật nếu bạn chỉ xem máy tính khác từ máy Mac này.</p>
+<h2 id="permissions">3. Bật quyền</h2>
+<ol>
+<li>Trong <b>Quyền</b> ở mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk, nhấn <b>[Mở cài đặt]</b> của <b>Ghi màn hình</b> rồi bật daldalDesk trong danh sách của Cài đặt hệ thống. Quyền này cho máy tính đã kết nối thấy màn hình của máy này.</li>
+<li>Tiếp theo, bật <b>Trợ năng</b> theo cách tương tự. Quyền này cho máy tính đã kết nối dùng chuột và bàn phím của họ để điều khiển máy này. Sau khi bật, daldalDesk sẽ hiện <b>Đã cho phép</b> trong vài giây.</li>
+</ol>
+<p>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó.</p>
+<p>macOS sẽ hỏi về <b>Mạng cục bộ</b> (khi kết nối trực tiếp với máy tính cùng mạng và bật máy tính đang tắt), <b>Tệp và thư mục</b> (khi trao đổi tệp trong thư mục Màn hình nền, Tài liệu và Tải về) và <b>Tự động hóa</b> (khi khởi động lại hoặc tắt máy này từ máy khác) ở lần dùng đầu tiên. Khi đó hãy cho phép.</p>
 <p>Từ macOS 15, hệ thống có thể hỏi có cho phép tìm thiết bị trên mạng cục bộ và có tiếp tục cho phép ghi màn hình hay không. Hãy cho phép để kết nối hoạt động tốt.</p>
+<h2 id="login">4. Đăng nhập bằng tài khoản Google</h2>
+<p>Trong cửa sổ daldalDesk, nhấn <b>Đăng nhập bằng Google</b> rồi chọn tài khoản trong trình duyệt. Đăng nhập bằng cùng tài khoản đó trên máy tính còn lại, và mỗi máy sẽ xuất hiện trong danh sách <b>Máy tính của tôi</b> của máy kia.</p>
+<h2 id="check">5. Kiểm tra xem có kết nối được không</h2>
+<p>Trên máy tính khác, nhấn vào máy này trong danh sách <b>Máy tính của tôi</b> để kết nối. Nếu thấy màn hình, chuột và bàn phím hoạt động thì việc thiết lập đã xong. Nếu không, hãy xem <a href="manual.html#trouble">7. Khắc phục sự cố</a>.</p>
+<p>Giải thích chi tiết và cách khắc phục sự cố có trong <a href="manual.html#install-mac">Hướng dẫn sử dụng</a>.</p>
 <h2 id="limits">Điều cần biết</h2>
 <ul>
 <li>Không thể che màn hình máy Mac trong khi kết nối. Người ngồi trước máy Mac có thể nhìn thấy màn hình.</li>

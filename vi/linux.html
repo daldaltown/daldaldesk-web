@@ -31,12 +31,19 @@
 <h1>Bản xem trước cho Linux</h1>
 <p class="note"><b>Đây là bản xem trước.</b> Bản này đã qua các bước kiểm tra tự động trên máy tính ảo, nhưng chưa được con người kiểm tra trên máy tính thật. Với máy tính nhất định phải kết nối được, hãy giữ thêm một cách kết nối khác.</p>
 <p>Dành cho Ubuntu 24.04 trở lên trên máy tính Intel hoặc AMD 64 bit. Không hỗ trợ Ubuntu 22.04, Debian 12, Fedora và máy tính ARM.</p>
+<p>Trên Xorg và GNOME Wayland không có quyền nào cần bật, còn trên KDE Wayland thì lần đầu nhấn <b>[Cho phép]</b> một lần. Nếu bạn chỉ xem các máy tính khác từ máy này thì cũng không cần bước đó.</p>
+<h2 id="download">1. Tải về</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Tải cho Linux (0.9.39)</a></p>
-<h2 id="install">Cài đặt</h2>
+<h2 id="install">2. Cài đặt</h2>
 <p>Nhấp đúp vào tệp đã tải để cài đặt rồi mở <b>daldalDesk</b> từ danh sách ứng dụng. Nếu không cài được, hãy mở cửa sổ dòng lệnh trong thư mục chứa tệp và chạy lệnh dưới đây.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Để xem máy tính này từ máy tính khác</h2>
-<p>Những việc có thể làm tùy thuộc vào hệ thống hiển thị được chọn khi đăng nhập. Nếu biểu tượng bánh răng ở màn hình đăng nhập có <b>Ubuntu on Xorg</b>, chúng tôi khuyên bạn chọn mục đó.</p>
+<h2 id="display">3. Bật quyền</h2>
+<ol>
+<li>Để biết bạn đang dùng hệ thống hiển thị nào, hãy chạy <code>echo $XDG_SESSION_TYPE</code> trong cửa sổ dòng lệnh. <code>x11</code> là Xorg, còn <code>wayland</code> là Wayland.</li>
+<li>Trên Xorg và GNOME Wayland không cần cho phép gì thêm. Trên KDE Wayland, nhấn <b>[Cho phép]</b> trong mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk. Nếu môi trường máy tính mở cửa sổ hỏi, hãy cho phép chia sẻ và điều khiển màn hình. Thông thường chỉ cần làm một lần.</li>
+<li>Những việc có thể làm tùy thuộc vào hệ thống hiển thị được chọn khi đăng nhập. Nếu biểu tượng bánh răng ở màn hình đăng nhập có <b>Ubuntu on Xorg</b>, chúng tôi khuyên bạn chọn mục đó.</li>
+</ol>
+<p>Để chuyển sang Xorg, hãy đăng xuất, chọn tên của bạn ở màn hình đăng nhập, chọn <b>Ubuntu on Xorg</b> trong biểu tượng bánh răng ở góc màn hình rồi đăng nhập. Một số phiên bản Ubuntu không có mục này. Nếu trong danh sách có <b>Ubuntu on Wayland</b> thì <b>Ubuntu</b> chính là Xorg, hãy chọn mục đó.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Việc có thể làm</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (đang thử nghiệm)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Đăng nhập bằng tài khoản Google</h2>
+<p>Trong cửa sổ daldalDesk, nhấn <b>Đăng nhập bằng Google</b> rồi chọn tài khoản trong trình duyệt. Đăng nhập bằng cùng tài khoản đó trên máy tính còn lại, và mỗi máy sẽ xuất hiện trong danh sách <b>Máy tính của tôi</b> của máy kia.</p>
+<h2 id="check">5. Kiểm tra xem có kết nối được không</h2>
+<p>Trên máy tính khác, nhấn vào máy này trong danh sách <b>Máy tính của tôi</b> để kết nối. Nếu thấy màn hình, chuột và bàn phím hoạt động thì việc thiết lập đã xong. Nếu không, hãy xem <a href="manual.html#trouble">7. Khắc phục sự cố</a>.</p>
+<p>Giải thích chi tiết và cách khắc phục sự cố có trong <a href="manual.html#install-linux">Hướng dẫn sử dụng</a>.</p>
 <h2 id="limits">Điều cần biết</h2>
 <ul>
 <li>Sau khi máy tính khởi động lại, chỉ có thể kết nối khi đã có người đăng nhập. Nếu bật tự động đăng nhập, màn hình nền sẽ hiện trong vài giây rồi mới khóa.</li>

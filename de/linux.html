@@ -31,12 +31,19 @@
 <h1>Linux-Vorschau</h1>
 <p class="note"><b>Dies ist eine Vorschau.</b> Sie hat die automatischen Prüfungen auf virtuellen Computern bestanden, wurde aber nicht von einem Menschen auf einem echten Computer geprüft. Behalten Sie für Computer, die Sie unbedingt erreichen müssen, auch einen anderen Verbindungsweg.</p>
 <p>Für Ubuntu ab 24.04 auf 64-Bit-Computern mit Intel oder AMD. Ubuntu 22.04, Debian 12, Fedora und ARM-Computer werden nicht unterstützt.</p>
+<p>Unter Xorg und GNOME Wayland sind keine Berechtigungen einzuschalten, unter KDE Wayland klicken Sie beim ersten Mal einmal auf <b>[Zulassen]</b>. Wenn Sie von diesem Computer aus nur andere Computer ansehen, ist auch das nicht nötig.</p>
+<h2 id="download">1. Herunterladen</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Für Linux herunterladen (0.9.39)</a></p>
-<h2 id="install">Installieren</h2>
+<h2 id="install">2. Installieren</h2>
 <p>Doppelklicken Sie auf die heruntergeladene Datei, um sie zu installieren, und öffnen Sie <b>daldalDesk</b> aus der App-Liste. Klappt die Installation nicht, öffnen Sie im Ordner der Datei ein Terminal und führen Sie den folgenden Befehl aus.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Diesen Computer von einem anderen Computer aus sehen</h2>
-<p>Was möglich ist, hängt vom Anzeigesystem ab, das beim Anmelden gewählt wird. Bietet das Zahnrad auf dem Anmeldebildschirm <b>Ubuntu on Xorg</b> an, empfehlen wir dies.</p>
+<h2 id="display">3. Berechtigungen einschalten</h2>
+<ol>
+<li>Welches Anzeigesystem Sie gerade verwenden, zeigt <code>echo $XDG_SESSION_TYPE</code> im Terminal. <code>x11</code> bedeutet Xorg, <code>wayland</code> bedeutet Wayland.</li>
+<li>Unter Xorg und GNOME Wayland muss nichts erlaubt werden. Unter KDE Wayland klicken Sie im daldalDesk-Fenster unter <b>Aktueller Computer</b> auf <b>[Zulassen]</b>. Öffnet der Desktop ein Fenster mit einer Rückfrage, erlauben Sie das Freigeben und Steuern des Bildschirms. In der Regel ist das nur einmal nötig.</li>
+<li>Was möglich ist, hängt vom Anzeigesystem ab, das beim Anmelden gewählt wird. Bietet das Zahnrad auf dem Anmeldebildschirm <b>Ubuntu on Xorg</b> an, empfehlen wir dies.</li>
+</ol>
+<p>Um zu Xorg zu wechseln, melden Sie sich ab, wählen auf dem Anmeldebildschirm Ihren Namen, wählen über das Zahnrad in der Bildschirmecke <b>Ubuntu on Xorg</b> und melden sich an. In manchen Ubuntu-Versionen gibt es diesen Eintrag nicht. Steht in der Liste <b>Ubuntu on Wayland</b>, dann ist <b>Ubuntu</b> Xorg. Wählen Sie diesen Eintrag.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Was möglich ist</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (experimentell)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Mit dem Google-Konto anmelden</h2>
+<p>Klicken Sie im daldalDesk-Fenster auf <b>Mit Google anmelden</b> und wählen Sie im Browser Ihr Konto. Melden Sie sich auch auf dem anderen Computer mit demselben Konto an, dann erscheinen beide gegenseitig in der Liste <b>Meine Computer</b>.</p>
+<h2 id="check">5. Prüfen, ob die Verbindung klappt</h2>
+<p>Klicken Sie auf einem anderen Computer in der Liste <b>Meine Computer</b> auf diesen Computer, um sich zu verbinden. Wenn Sie den Bildschirm sehen und Maus und Tastatur funktionieren, ist die Einrichtung abgeschlossen. Andernfalls lesen Sie <a href="manual.html#trouble">7. Fehlerbehebung</a>.</p>
+<p>Weitere Einzelheiten und die Fehlerbehebung finden Sie im <a href="manual.html#install-linux">Benutzerhandbuch</a>.</p>
 <h2 id="limits">Gut zu wissen</h2>
 <ul>
 <li>Nach einem Neustart ist eine Verbindung erst möglich, wenn sich jemand angemeldet hat. Bei automatischer Anmeldung ist der Desktop einige Sekunden lang sichtbar, bevor er gesperrt wird.</li>

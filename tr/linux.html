@@ -31,12 +31,19 @@
 <h1>Linux önizlemesi</h1>
 <p class="note"><b>Bu bir önizlemedir.</b> Sanal bilgisayarlardaki otomatik denetimlerden geçti, ancak bir insan tarafından gerçek bir bilgisayarda denetlenmedi. Mutlaka erişmeniz gereken bilgisayarlar için başka bir bağlantı yolu da bulundurun.</p>
 <p>64 bit Intel veya AMD bilgisayarlarda Ubuntu 24.04 veya üzeri içindir. Ubuntu 22.04, Debian 12, Fedora ve ARM bilgisayarlar desteklenmez.</p>
+<p>Xorg ve GNOME Wayland’da açılacak bir izin yoktur, KDE Wayland’da ise ilk seferde bir kez <b>[İzin ver]</b> düğmesine basarsınız. Bu bilgisayardan yalnızca başka bilgisayarları görüntüleyecekseniz buna da gerek yoktur.</p>
+<h2 id="download">1. İndirme</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Linux için indir (0.9.39)</a></p>
-<h2 id="install">Yükleme</h2>
+<h2 id="install">2. Yükleme</h2>
 <p>İndirilen dosyayı çift tıklayarak yükleyin ve uygulama listesinden <b>daldalDesk</b> uygulamasını açın. Yüklenmezse dosyanın bulunduğu klasörde bir terminal açıp aşağıdaki komutu çalıştırın.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Bu bilgisayarı başka bir bilgisayardan görmek için</h2>
-<p>Yapabilecekleriniz, oturum açarken seçilen görüntü sistemine bağlıdır. Oturum açma ekranındaki dişli simgesinde <b>Ubuntu on Xorg</b> varsa onu öneririz.</p>
+<h2 id="display">3. İzinleri açma</h2>
+<ol>
+<li>Hangi görüntü sistemini kullandığınızı görmek için terminalde <code>echo $XDG_SESSION_TYPE</code> komutunu çalıştırın. <code>x11</code> Xorg, <code>wayland</code> ise Wayland demektir.</li>
+<li>Xorg ve GNOME Wayland’da ayrıca izin verilecek bir şey yoktur. KDE Wayland’da daldalDesk penceresinin <b>Geçerli bilgisayar</b> bölümünde <b>[İzin ver]</b> düğmesine basın. Masaüstü soru soran bir pencere açarsa ekranın paylaşılmasına ve denetlenmesine izin verin. Bunu genellikle yalnızca bir kez yaparsınız.</li>
+<li>Yapabilecekleriniz, oturum açarken seçilen görüntü sistemine bağlıdır. Oturum açma ekranındaki dişli simgesinde <b>Ubuntu on Xorg</b> varsa onu öneririz.</li>
+</ol>
+<p>Xorg’a geçmek için oturumu kapatın, oturum açma ekranında adınızı seçin, ekranın köşesindeki dişli simgesinden <b>Ubuntu on Xorg</b> seçeneğini seçip oturum açın. Bazı Ubuntu sürümlerinde bu seçenek yoktur. Listede <b>Ubuntu on Wayland</b> varsa <b>Ubuntu</b> Xorg demektir; onu seçin.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Yapılabilecekler</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (deneniyor)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Google hesabıyla oturum açma</h2>
+<p>daldalDesk penceresinde <b>Google ile oturum aç</b> düğmesine basın ve tarayıcıda hesabınızı seçin. Diğer bilgisayarda da aynı hesapla oturum açın; her biri diğerinin <b>Bilgisayarlarım</b> listesinde görünür.</p>
+<h2 id="check">5. Bağlantının çalıştığını denetleme</h2>
+<p>Başka bir bilgisayarda <b>Bilgisayarlarım</b> listesinde bu bilgisayara basarak bağlanın. Ekranı görüyorsanız ve fare ile klavye çalışıyorsa kurulum tamamdır. Olmuyorsa <a href="manual.html#trouble">7. Sorun giderme</a> bölümüne bakın.</p>
+<p>Ayrıntılı açıklama ve sorun giderme <a href="manual.html#install-linux">Kullanım kılavuzu</a> içindedir.</p>
 <h2 id="limits">Bilmeniz gerekenler</h2>
 <ul>
 <li>Bilgisayar yeniden başlatıldıktan sonra ancak birisi oturum açınca bağlanılabilir. Otomatik oturum açma etkinse masaüstü birkaç saniye görünür, sonra kilitlenir.</li>

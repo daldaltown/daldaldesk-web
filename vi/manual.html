@@ -47,10 +47,25 @@
 <ul>
 <li>Cài đặt daldalDesk trên cả <b>máy tính nhận kết nối</b> và <b>máy tính thực hiện kết nối</b>. Chỉ cần cài một lần là máy đảm nhận được cả hai vai trò.</li>
 <li>Sau khi cài đặt, daldalDesk được đăng ký làm dịch vụ Windows và tự động chạy khi khởi động. Chỉ cần máy tính đang bật, bạn có thể nhận kết nối ngay cả ở màn hình trước khi đăng nhập.</li>
+<li>Trên Mac và Linux, máy tính chỉ nhận được kết nối sau khi có người đăng nhập vào máy.</li>
 <li>Các máy tính đăng nhập cùng một tài khoản Google sẽ tự động được đăng ký với nhau. Không cần máy chủ riêng hay thiết lập bộ định tuyến.</li>
 <li>Hai máy tính sẽ kết nối trực tiếp nếu có thể, còn trong mạng bị chặn thì tự động chuyển sang máy chủ chuyển tiếp được mã hóa. Đường chuyển tiếp đi qua máy chủ công cộng ở nước ngoài nên có thể chậm hơn kết nối trực tiếp. Màn hình và thao tác nhập liệu được mã hóa từ đầu đến cuối.</li>
 </ul>
 <h3 id="install">Cài đặt</h3>
+<p class="note">Nếu bạn chỉ xem các máy tính khác từ máy này thì không cần bật quyền nào. <b>Ghi màn hình</b> và <b>Trợ năng</b> trên Mac, cùng việc cho phép trên Linux, chỉ cần khi cho phép máy tính khác xem và điều khiển máy này.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Hệ điều hành</th><th scope="col">Những gì cần bật</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Không có. Khi cài đặt, bạn xác nhận một lần trong cửa sổ hỏi quyền quản trị.</td></tr>
+<tr><th scope="row">Mac</th><td>2 quyền (<b>Ghi màn hình</b>, <b>Trợ năng</b>). <b>Mạng cục bộ</b>, <b>Tệp và thư mục</b> và <b>Tự động hóa</b> thì cho phép khi macOS hỏi.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Không có.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (đang thử nghiệm)</th><td>1 quyền. Lần đầu, nhấn <b>[Cho phép]</b> một lần trong cửa sổ daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Màn hình đầu tiên của trình cài đặt daldalDesk" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Trình cài đặt. Chỉ cần nhấn Cài đặt → Hoàn tất.</figcaption></figure>
 <ol>
 <li>Chạy <a href="./#download">tệp cài đặt</a> (<code>daldalDesk-Setup.exe</code>) và nhấn <b>Có</b> trong cửa sổ yêu cầu quyền quản trị.</li>
@@ -58,6 +73,38 @@
 <li>Nhấn <b>Cài đặt → Hoàn tất</b> và cửa sổ daldalDesk sẽ mở ra.</li>
 </ol>
 <p>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</p>
+<p>Trên Windows không có quyền nào cần bật. Hãy chuyển sang <a href="#login">Đăng nhập bằng tài khoản Google</a> bên dưới.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Ứng dụng cho Mac là bản xem trước. Nơi tải và những gì chưa được kiểm tra có trong <a href="mac.html">Bản xem trước cho Mac</a>.</p>
+<ol>
+<li>Mở tệp đã tải và nhấp đúp vào <b>daldalDesk</b>. Nếu macOS chặn, hãy đóng cảnh báo mà không chuyển ứng dụng vào Thùng rác.</li>
+<li>Ở cuối <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b>, nhấn <b>[Vẫn mở]</b> bên cạnh thông báo daldalDesk đã bị chặn. Trong cửa sổ hỏi lại, hãy chọn mở thêm một lần nữa rồi nhập mật khẩu của máy Mac. Nếu không thấy nút này, hãy thử mở ứng dụng một lần nữa.</li>
+<li>Nhấn <b>[Cài đặt]</b>. Ứng dụng được cài vào thư mục Ứng dụng và mở lại từ đó.</li>
+<li>Trong <b>Quyền</b> ở mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk, nhấn <b>[Mở cài đặt]</b> của <b>Ghi màn hình</b> rồi bật daldalDesk trong danh sách của Cài đặt hệ thống. Quyền này cho máy tính đã kết nối thấy màn hình của máy này.</li>
+<li>Tiếp theo, bật <b>Trợ năng</b> theo cách tương tự. Quyền này cho máy tính đã kết nối dùng chuột và bàn phím của họ để điều khiển máy này. Sau khi bật, daldalDesk sẽ hiện <b>Đã cho phép</b> trong vài giây.</li>
+</ol>
+<p>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó.</p>
+<p>macOS sẽ hỏi về <b>Mạng cục bộ</b> (khi kết nối trực tiếp với máy tính cùng mạng và bật máy tính đang tắt), <b>Tệp và thư mục</b> (khi trao đổi tệp trong thư mục Màn hình nền, Tài liệu và Tải về) và <b>Tự động hóa</b> (khi khởi động lại hoặc tắt máy này từ máy khác) ở lần dùng đầu tiên. Khi đó hãy cho phép.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Ứng dụng cho Linux là bản xem trước. Nơi tải và những gì chưa được kiểm tra có trong <a href="linux.html">Bản xem trước cho Linux</a>.</p>
+<ol>
+<li>Nhấp đúp vào tệp đã tải để cài đặt rồi mở <b>daldalDesk</b> từ danh sách ứng dụng. Nếu không cài được, hãy mở cửa sổ dòng lệnh trong thư mục chứa tệp và chạy lệnh dưới đây.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Những việc có thể làm tùy thuộc vào hệ thống hiển thị được chọn khi đăng nhập. Nếu biểu tượng bánh răng ở màn hình đăng nhập có <b>Ubuntu on Xorg</b>, chúng tôi khuyên bạn chọn mục đó.</li>
+<li>Trên Xorg và GNOME Wayland không cần cho phép gì thêm. Trên KDE Wayland, nhấn <b>[Cho phép]</b> trong mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk. Nếu môi trường máy tính mở cửa sổ hỏi, hãy cho phép chia sẻ và điều khiển màn hình. Thông thường chỉ cần làm một lần.</li>
+</ol>
+<p>Để chuyển sang Xorg, hãy đăng xuất, chọn tên của bạn ở màn hình đăng nhập, chọn <b>Ubuntu on Xorg</b> trong biểu tượng bánh răng ở góc màn hình rồi đăng nhập. Một số phiên bản Ubuntu không có mục này. Nếu trong danh sách có <b>Ubuntu on Wayland</b> thì <b>Ubuntu</b> chính là Xorg, hãy chọn mục đó.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Đăng nhập bằng tài khoản Google</h3>
 <ol>
 <li>Nhấn <b>Đăng nhập bằng Google</b> ở góc dưới bên trái cửa sổ và trình duyệt sẽ mở ra.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</p>
 <p class="note">Tài khoản Google là chìa khóa của mọi máy tính. Hãy nhớ bật xác minh 2 bước cho tài khoản Google. daldalDesk chỉ sử dụng thư mục ứng dụng ẩn trên Google Drive, không đọc hay thay đổi các tệp khác.</p>
+<h3 id="check">Kiểm tra xem có kết nối được không</h3>
+<p>Trên máy tính khác, nhấn vào máy này trong danh sách <b>Máy tính của tôi</b> để kết nối. Nếu thấy màn hình, chuột và bàn phím hoạt động thì việc thiết lập đã xong. Nếu không, hãy xem <a href="#trouble">7. Khắc phục sự cố</a>.</p>
 <h2 id="window">2. Tìm hiểu cửa sổ daldalDesk</h2>
 <p>Bên trái cửa sổ có bốn menu <b>Máy tính của tôi · Máy tính hiện tại · Kết nối bằng mã · Cài đặt</b>, còn phía dưới hiển thị tài khoản Google đã đăng nhập.</p>
 <h3 id="pcs">Máy tính của tôi</h3>
@@ -340,6 +389,9 @@
 <tr><td>Kết nối chậm</td><td>Bật <b>Xem → Hiện thông tin kết nối</b> và kiểm tra tuyến kết nối. Nếu là kết nối chuyển tiếp, có thể tường lửa công ty đang chặn kết nối trực tiếp. Đổi <b>Chất lượng</b> thành <b>Tốc độ</b> sẽ giảm độ trễ.</td></tr>
 <tr><td>Màn hình từ xa bị đen</td><td>Có thể màn hình ảo đang được bật. Hãy đợi tối đa 25 giây. Nếu vẫn vậy, hãy tắt <b>Tự động khớp màn hình</b> rồi kết nối lại.</td></tr>
 <tr><td>Bàn phím và chuột không truyền tới máy tính từ xa</td><td>Hãy kiểm tra xem chế độ chỉ xem có đang bật không (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) và việc gửi chuột và bàn phím có đang tắt không (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Đã kết nối với máy Mac nhưng không hiện hình ảnh</td><td>Trên máy Mac đó, hãy kiểm tra xem <b>Ghi màn hình</b> có hiện <b>Đã cho phép</b> trong daldalDesk không. Nếu đã bật trong Cài đặt hệ thống mà không thay đổi, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới. Nếu thay cho màn hình là một thông báo, hãy làm theo thông báo đó. Các bước có trong phần Mac của <a href="#install-mac">Cài đặt</a>.</td></tr>
+<tr><td>Thấy màn hình của máy Mac nhưng chuột và bàn phím không hoạt động</td><td>Trên máy Mac đó, hãy kiểm tra xem <b>Trợ năng</b> có hiện <b>Đã cho phép</b> trong daldalDesk không. Nếu đã bật trong Cài đặt hệ thống mà không thay đổi, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới.</td></tr>
+<tr><td>Đã kết nối với máy Linux nhưng không hiện hình ảnh hoặc không điều khiển được</td><td>Với KDE Wayland, hãy kiểm tra xem đã nhấn <b>[Cho phép]</b> trong daldalDesk trên máy đó chưa. Trên GNOME Wayland, không thể xem màn hình từ xa trong khi màn hình đang khóa. Hãy mở khóa tại máy đó, hoặc bật <b>Mở khóa màn hình khi kết nối</b> trong phần cài đặt của máy. Khi bật, người ngồi trước máy cũng có thể xem và dùng màn hình trong khi kết nối. Chi tiết có trong <a href="linux.html#display">Bản xem trước cho Linux</a>.</td></tr>
 <tr><td>Vẫn chưa khắc phục được</td><td>Nếu đang kết nối, hãy nhấn <b>Tệp → Báo cáo sự cố</b> (nhật ký của cả hai máy tính), nếu không thì nhấn <b>Cài đặt → Báo cáo sự cố</b>, rồi thông báo cho chúng tôi tại <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Bạn cũng có thể gửi qua trang <a href="feedback.html">Góp ý &amp; đánh giá</a>.</td></tr>
 </tbody>
 </table>

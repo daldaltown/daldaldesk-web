@@ -31,8 +31,10 @@
 <h1>Prévia para Mac</h1>
 <p class="note"><b>Esta é uma prévia.</b> Ela passou nas verificações automáticas, mas nem tudo foi verificado por uma pessoa em um computador real. Para um computador que você precisa conseguir acessar, mantenha também outra forma de conexão.</p>
 <p>Abre no macOS 12.3 ou posterior. Macs com chip da Apple e com Intel usam o mesmo arquivo.</p>
+<p>Para ver este Mac a partir de outro computador, ative duas permissões: <b>Gravação de Tela</b> e <b>Acessibilidade</b>. Se você só vai ver outros computadores a partir deste Mac, não precisa delas.</p>
+<h2 id="download">1. Baixar</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Baixar para Mac (0.9.39)</a></p>
-<h2 id="install">Instalar e abrir pela primeira vez</h2>
+<h2 id="install">2. Instalar e abrir pela primeira vez</h2>
 <ol>
 <li>Abra o arquivo baixado e clique duas vezes em <b>daldalDesk</b>. Se o macOS bloquear, feche o aviso sem mover o aplicativo para o Lixo.</li>
 <li>No final de <b>Ajustes do Sistema → Privacidade e Segurança</b>, clique em <b>[Abrir Mesmo Assim]</b> ao lado da mensagem de que o daldalDesk foi bloqueado. Na janela que pergunta de novo, escolha abrir mais uma vez e digite a senha do Mac. Se o botão não aparecer, tente abrir o aplicativo mais uma vez.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Os nomes dos botões podem variar um pouco conforme a versão do macOS. No macOS 12, vá a <b>Preferências do Sistema → Segurança e Privacidade → Geral</b>.</p>
 <p class="note">Este aviso aparece porque o aplicativo não foi verificado (notarizado) pela Apple. Abra-o somente se tiver baixado o arquivo deste site. Se for informado que o arquivo está danificado ou contém malware, não o abra: apague-o e baixe de novo.</p>
-<h2 id="permissions">Para ver este Mac em outro computador</h2>
-<p>No daldalDesk, abra <b>Este computador</b> e ative <b>Gravação de Tela</b> e <b>Acessibilidade</b>. Isso não é necessário se você só vê outros computadores a partir deste Mac.</p>
+<h2 id="permissions">3. Ativar as permissões</h2>
+<ol>
+<li>Em <b>Permissões</b>, dentro de <b>Este computador</b> na janela do daldalDesk, clique em <b>[Abrir ajustes]</b> em <b>Gravação de Tela</b> e ative o daldalDesk na lista dos Ajustes do Sistema. Essa permissão mostra a tela deste computador ao computador conectado.</li>
+<li>Depois ative <b>Acessibilidade</b> da mesma forma. Essa permissão permite que o computador conectado use o mouse e o teclado dele aqui. Depois de ativada, o daldalDesk mostra <b>Permitido</b> em alguns segundos.</li>
+</ol>
+<p>Se o daldalDesk não mostrar <b>Permitido</b> mesmo com a permissão ativada nos Ajustes do Sistema, clique em <b>[Abrir ajustes]</b>, depois em <b>[Redefinir e permitir de novo]</b>, que aparece abaixo, e ative de novo. Isso acontece quando sobra uma permissão de uma versão anterior. O botão não pode ser usado durante uma conexão remota; clique nele diante desse Mac.</p>
+<p>O macOS pergunta sobre <b>Rede Local</b> (conectar diretamente a computadores da mesma rede e ligá-los), <b>Arquivos e Pastas</b> (trocar arquivos das pastas Mesa, Documentos e Transferências) e <b>Automação</b> (reiniciar ou desligar este computador a partir de outro) na primeira vez em que cada uma é usada. Permita nesse momento.</p>
 <p>A partir do macOS 15, o sistema pode perguntar se o aplicativo pode procurar dispositivos na rede local e se você continua permitindo a gravação de tela. Permita para que a conexão funcione bem.</p>
+<h2 id="login">4. Fazer login com a conta do Google</h2>
+<p>Na janela do daldalDesk, clique em <b>Fazer login com o Google</b> e escolha sua conta no navegador. Faça login com a mesma conta também no outro computador, e cada um aparecerá na lista <b>Meus computadores</b> do outro.</p>
+<h2 id="check">5. Verificar se conecta</h2>
+<p>Em outro computador, clique neste computador na lista <b>Meus computadores</b> para conectar. Se você vir a tela e o mouse e o teclado funcionarem, a configuração terminou. Caso contrário, consulte <a href="manual.html#trouble">7. Solução de problemas</a>.</p>
+<p>Mais detalhes e a solução de problemas estão no <a href="manual.html#install-mac">Manual do usuário</a>.</p>
 <h2 id="limits">Bom saber</h2>
 <ul>
 <li>Não é possível ocultar a tela do Mac durante a conexão. Quem estiver na frente do Mac pode vê-la.</li>

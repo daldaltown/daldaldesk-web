@@ -31,12 +31,19 @@
 <h1>Pratinjau untuk Linux</h1>
 <p class="note"><b>Ini adalah pratinjau.</b> Versi ini lulus pemeriksaan otomatis di komputer virtual, tetapi belum diperiksa orang di komputer sungguhan. Untuk komputer yang harus selalu dapat dijangkau, sediakan juga cara koneksi lain.</p>
 <p>Untuk Ubuntu 24.04 atau lebih baru di komputer Intel atau AMD 64-bit. Ubuntu 22.04, Debian 12, Fedora, dan komputer ARM tidak didukung.</p>
+<p>Di Xorg dan GNOME Wayland tidak ada izin yang perlu diaktifkan, dan di KDE Wayland Anda menekan <b>[Izinkan]</b> sekali pada kali pertama. Jika Anda hanya melihat komputer lain dari komputer ini, itu pun tidak diperlukan.</p>
+<h2 id="download">1. Mengunduh</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Unduh untuk Linux (0.9.39)</a></p>
-<h2 id="install">Memasang</h2>
+<h2 id="install">2. Memasang</h2>
 <p>Klik dua kali file yang diunduh untuk memasangnya, lalu buka <b>daldalDesk</b> dari daftar aplikasi. Jika tidak terpasang, buka terminal di folder tempat file berada dan jalankan perintah di bawah ini.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Untuk melihat komputer ini dari komputer lain</h2>
-<p>Hal yang dapat dilakukan bergantung pada sistem tampilan yang dipilih saat masuk. Jika ikon roda gigi di layar masuk menyediakan <b>Ubuntu on Xorg</b>, kami menyarankan pilihan itu.</p>
+<h2 id="display">3. Mengaktifkan izin</h2>
+<ol>
+<li>Untuk mengetahui sistem tampilan yang sedang dipakai, jalankan <code>echo $XDG_SESSION_TYPE</code> di terminal. <code>x11</code> berarti Xorg dan <code>wayland</code> berarti Wayland.</li>
+<li>Di Xorg dan GNOME Wayland tidak ada yang perlu diizinkan. Di KDE Wayland, tekan <b>[Izinkan]</b> di bagian <b>Komputer saat ini</b> jendela daldalDesk. Jika desktop membuka jendela pertanyaan, izinkan berbagi dan mengendalikan layar. Biasanya ini hanya dilakukan sekali.</li>
+<li>Hal yang dapat dilakukan bergantung pada sistem tampilan yang dipilih saat masuk. Jika ikon roda gigi di layar masuk menyediakan <b>Ubuntu on Xorg</b>, kami menyarankan pilihan itu.</li>
+</ol>
+<p>Untuk beralih ke Xorg, keluar dari sesi, pilih nama Anda di layar masuk, pilih <b>Ubuntu on Xorg</b> dari ikon roda gigi di sudut layar, lalu masuk. Beberapa versi Ubuntu tidak memiliki pilihan ini. Jika dalam daftar ada <b>Ubuntu on Wayland</b>, berarti <b>Ubuntu</b> adalah Xorg, jadi pilih itu.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Yang dapat dilakukan</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (uji coba)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Masuk dengan akun Google</h2>
+<p>Di jendela daldalDesk, tekan <b>Masuk dengan Google</b> lalu pilih akun Anda di browser. Masuk dengan akun yang sama di komputer lainnya juga, dan masing-masing akan muncul dalam daftar <b>Komputer saya</b> milik yang lain.</p>
+<h2 id="check">5. Memastikan koneksi berhasil</h2>
+<p>Di komputer lain, tekan komputer ini dalam daftar <b>Komputer saya</b> untuk terhubung. Jika layar terlihat serta mouse dan keyboard berfungsi, penyiapan selesai. Jika tidak, lihat <a href="manual.html#trouble">7. Mengatasi masalah</a>.</p>
+<p>Penjelasan lengkap dan cara mengatasi masalah ada di <a href="manual.html#install-linux">Manual pengguna</a>.</p>
 <h2 id="limits">Yang perlu diketahui</h2>
 <ul>
 <li>Setelah komputer dimulai ulang, koneksi baru dapat dibuat setelah seseorang masuk. Jika login otomatis aktif, desktop terlihat selama beberapa detik sebelum terkunci.</li>

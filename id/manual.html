@@ -47,10 +47,25 @@
 <ul>
 <li>Pasang daldalDesk di <b>komputer yang menerima koneksi</b> dan <b>komputer yang akan terhubung</b>. Sekali dipasang, komputer dapat menjalankan kedua peran.</li>
 <li>Setelah terpasang, daldalDesk terdaftar sebagai layanan Windows dan berjalan otomatis saat komputer dinyalakan. Selama komputer menyala, koneksi dapat diterima bahkan di layar sebelum masuk.</li>
+<li>Di Mac dan Linux, komputer baru dapat menerima koneksi setelah seseorang masuk ke komputer tersebut.</li>
 <li>Komputer yang masuk dengan akun Google yang sama saling terdaftar secara otomatis. Tidak perlu server terpisah atau pengaturan router.</li>
 <li>Kedua komputer terhubung langsung jika memungkinkan, dan di jaringan yang diblokir otomatis beralih ke relay terenkripsi. Relay melewati server publik di luar negeri sehingga mungkin lebih lambat daripada koneksi langsung. Layar dan input dienkripsi sepenuhnya dari ujung ke ujung.</li>
 </ul>
 <h3 id="install">Pemasangan</h3>
+<p class="note">Jika Anda hanya melihat komputer lain dari komputer ini, tidak ada izin yang perlu diaktifkan. <b>Perekaman Layar</b> dan <b>Aksesibilitas</b> di Mac, serta izin di Linux, hanya diperlukan agar komputer lain dapat melihat dan mengendalikan komputer ini.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Sistem operasi</th><th scope="col">Yang perlu diaktifkan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Tidak ada. Saat pemasangan, Anda mengonfirmasi sekali di jendela izin administrator.</td></tr>
+<tr><th scope="row">Mac</th><td>Dua: <b>Perekaman Layar</b> dan <b>Aksesibilitas</b>. Izinkan <b>Jaringan Lokal</b>, <b>File dan Folder</b>, dan <b>Otomatisasi</b> saat macOS menanyakannya.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Tidak ada.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (uji coba)</th><td>Satu. Pertama kali, tekan <b>[Izinkan]</b> sekali di jendela daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Layar pertama program penyiapan daldalDesk" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Program penyiapan. Cukup klik Instal → Selesai.</figcaption></figure>
 <ol>
 <li>Jalankan <a href="./#download">file instalasi</a> (<code>daldalDesk-Setup.exe</code>), lalu klik <b>Ya</b> di jendela yang meminta izin administrator.</li>
@@ -58,6 +73,38 @@
 <li>Klik <b>Instal → Selesai</b>, dan jendela daldalDesk terbuka.</li>
 </ol>
 <p>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</p>
+<p>Di Windows tidak ada izin yang perlu diaktifkan. Lanjutkan ke <a href="#login">Masuk dengan akun Google</a> di bawah.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Aplikasi untuk Mac adalah pratinjau. Tempat mengunduh dan hal yang belum diperiksa ada di <a href="mac.html">Pratinjau untuk Mac</a>.</p>
+<ol>
+<li>Buka file yang diunduh lalu klik dua kali <b>daldalDesk</b>. Jika macOS memblokirnya, tutup peringatan tanpa memindahkan aplikasi ke Tong Sampah.</li>
+<li>Di bagian paling bawah <b>Pengaturan Sistem → Privasi &amp; Keamanan</b>, tekan <b>[Tetap Buka]</b> di sebelah pesan bahwa daldalDesk diblokir. Di jendela yang bertanya lagi, pilih buka sekali lagi lalu masukkan kata sandi Mac. Jika tombolnya tidak ada, coba buka aplikasi sekali lagi.</li>
+<li>Tekan <b>[Pasang]</b>. Aplikasi dipasang di folder Aplikasi dan dibuka lagi dari sana.</li>
+<li>Pada <b>Izin</b> di bagian <b>Komputer saat ini</b> jendela daldalDesk, tekan <b>[Buka pengaturan]</b> untuk <b>Perekaman Layar</b>, lalu aktifkan daldalDesk dalam daftar di Pengaturan Sistem. Izin ini menampilkan layar komputer ini kepada komputer yang terhubung.</li>
+<li>Kemudian aktifkan <b>Aksesibilitas</b> dengan cara yang sama. Izin ini memungkinkan komputer yang terhubung memakai mouse dan keyboardnya di sini. Setelah aktif, daldalDesk menampilkan <b>Diizinkan</b> dalam beberapa detik.</li>
+</ol>
+<p>Jika daldalDesk tidak menampilkan <b>Diizinkan</b> padahal sudah aktif di Pengaturan Sistem, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya dan aktifkan lagi. Ini terjadi bila masih ada izin dari versi sebelumnya. Tombol ini tidak dapat ditekan selama koneksi jarak jauh, jadi tekan langsung di Mac tersebut.</p>
+<p>macOS menanyakan <b>Jaringan Lokal</b> (terhubung langsung ke komputer di jaringan yang sama dan menyalakannya), <b>File dan Folder</b> (bertukar file di folder Desktop, Dokumen, dan Unduhan), serta <b>Otomatisasi</b> (memulai ulang atau mematikan komputer ini dari komputer lain) saat masing-masing pertama kali dipakai. Izinkan pada saat itu.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Aplikasi untuk Linux adalah pratinjau. Tempat mengunduh dan hal yang belum diperiksa ada di <a href="linux.html">Pratinjau untuk Linux</a>.</p>
+<ol>
+<li>Klik dua kali file yang diunduh untuk memasangnya, lalu buka <b>daldalDesk</b> dari daftar aplikasi. Jika tidak terpasang, buka terminal di folder tempat file berada dan jalankan perintah di bawah ini.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Hal yang dapat dilakukan bergantung pada sistem tampilan yang dipilih saat masuk. Jika ikon roda gigi di layar masuk menyediakan <b>Ubuntu on Xorg</b>, kami menyarankan pilihan itu.</li>
+<li>Di Xorg dan GNOME Wayland tidak ada yang perlu diizinkan. Di KDE Wayland, tekan <b>[Izinkan]</b> di bagian <b>Komputer saat ini</b> jendela daldalDesk. Jika desktop membuka jendela pertanyaan, izinkan berbagi dan mengendalikan layar. Biasanya ini hanya dilakukan sekali.</li>
+</ol>
+<p>Untuk beralih ke Xorg, keluar dari sesi, pilih nama Anda di layar masuk, pilih <b>Ubuntu on Xorg</b> dari ikon roda gigi di sudut layar, lalu masuk. Beberapa versi Ubuntu tidak memiliki pilihan ini. Jika dalam daftar ada <b>Ubuntu on Wayland</b>, berarti <b>Ubuntu</b> adalah Xorg, jadi pilih itu.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Masuk dengan akun Google</h3>
 <ol>
 <li>Klik <b>Masuk dengan Google</b> di kiri bawah jendela, dan browser terbuka.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</p>
 <p class="note">Akun Google adalah kunci bagi semua komputer Anda. Pastikan Anda mengaktifkan verifikasi 2 langkah pada akun Google Anda. daldalDesk hanya menggunakan folder aplikasi tersembunyi di Google Drive dan tidak membaca atau mengubah file lain.</p>
+<h3 id="check">Memastikan koneksi berhasil</h3>
+<p>Di komputer lain, tekan komputer ini dalam daftar <b>Komputer saya</b> untuk terhubung. Jika layar terlihat serta mouse dan keyboard berfungsi, penyiapan selesai. Jika tidak, lihat <a href="#trouble">7. Mengatasi masalah</a>.</p>
 <h2 id="window">2. Mengenal jendela daldalDesk</h2>
 <p>Di sisi kiri jendela terdapat empat menu, <b>Komputer saya · Komputer saat ini · Hubungkan dengan kode · Pengaturan</b>, dan di bagian bawah ditampilkan akun Google yang sedang masuk.</p>
 <h3 id="pcs">Komputer saya</h3>
@@ -340,6 +389,9 @@
 <tr><td>Koneksi lambat</td><td>Aktifkan <b>Tampilan → Tampilkan info koneksi</b> dan periksa rute koneksinya. Jika melalui relai, firewall kantor mungkin memblokir koneksi langsung. Mengubah <b>Kualitas</b> ke <b>Kecepatan</b> akan mengurangi latensi.</td></tr>
 <tr><td>Layar jarak jauh tampil hitam</td><td>Monitor virtual mungkin sedang dinyalakan. Tunggu hingga 25 detik. Jika terus terjadi, nonaktifkan <b>Cocokkan monitor secara otomatis</b>, lalu coba hubungkan lagi.</td></tr>
 <tr><td>Keyboard dan mouse tidak diteruskan ke komputer jarak jauh</td><td>Pastikan mode hanya lihat tidak aktif (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) dan pengiriman mouse serta keyboard tidak dinonaktifkan (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Terhubung ke Mac, tetapi gambar tidak muncul</td><td>Di Mac tersebut, pastikan <b>Perekaman Layar</b> menampilkan <b>Diizinkan</b> di daldalDesk. Jika sudah aktif di Pengaturan Sistem tetapi tidak berubah, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya. Jika yang muncul bukan layar melainkan sebuah pesan, ikuti pesan itu. Langkahnya ada di bagian Mac pada <a href="#install-mac">Pemasangan</a>.</td></tr>
+<tr><td>Layar Mac terlihat, tetapi mouse dan keyboard tidak berfungsi</td><td>Di Mac tersebut, pastikan <b>Aksesibilitas</b> menampilkan <b>Diizinkan</b> di daldalDesk. Jika sudah aktif di Pengaturan Sistem tetapi tidak berubah, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya.</td></tr>
+<tr><td>Terhubung ke komputer Linux, tetapi gambar tidak muncul atau tidak dapat dikendalikan</td><td>Di KDE Wayland, pastikan <b>[Izinkan]</b> sudah ditekan di daldalDesk pada komputer tersebut. Di GNOME Wayland, layar tidak dapat dilihat dari jarak jauh selama terkunci. Buka kuncinya di komputer tersebut, atau aktifkan <b>Buka kunci layar saat terhubung</b> di pengaturannya. Jika aktif, orang di depan komputer juga dapat melihat dan memakai layar selama koneksi. Rinciannya ada di <a href="linux.html#display">Pratinjau untuk Linux</a>.</td></tr>
 <tr><td>Masih belum teratasi</td><td>Jika sedang terhubung, klik <b>File → Laporkan masalah</b> (log dari kedua komputer). Jika tidak, klik <b>Pengaturan → Laporkan masalah</b>. Lalu beri tahu kami di <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Anda juga dapat mengirimkannya melalui halaman <a href="feedback.html">Masukan &amp; ulasan</a>.</td></tr>
 </tbody>
 </table>

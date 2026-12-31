@@ -31,8 +31,10 @@
 <h1>Mac preview</h1>
 <p class="note"><b>This is a preview.</b> It passed automated checks, but not everything has been checked by a person on a real computer. If you must be able to reach a computer, keep another way to connect to it.</p>
 <p>Opens on macOS 12.3 or later. Macs with Apple silicon and Intel use the same file.</p>
+<p>To see this Mac from another computer, turn on two permissions: <b>Screen Recording</b> and <b>Accessibility</b>. If you only view other computers from this Mac, you do not need them.</p>
+<h2 id="download">1. Download</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Download for Mac (0.9.39)</a></p>
-<h2 id="install">Install and open for the first time</h2>
+<h2 id="install">2. Install and open for the first time</h2>
 <ol>
 <li>Open the downloaded file and double-click <b>daldalDesk</b>. If macOS blocks it, close the warning without moving the app to the Trash.</li>
 <li>At the bottom of <b>System Settings → Privacy &amp; Security</b>, press <b>[Open Anyway]</b> next to the message that daldalDesk was blocked. In the window that asks again, choose to open it once more and enter your Mac password. If the button is not there, try opening the app once more.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>Button names may differ slightly depending on the macOS version. On macOS 12, go to <b>System Preferences → Security &amp; Privacy → General</b>.</p>
 <p class="note">This warning appears because the app has not been checked (notarized) by Apple. Open it only if you downloaded the file from this website. If macOS says the file is damaged or contains malware, do not open it; delete it and download it again.</p>
-<h2 id="permissions">To see this Mac from another computer</h2>
-<p>In daldalDesk, open <b>Current computer</b> and turn on <b>Screen Recording</b> and <b>Accessibility</b>. You do not need them if you only view other computers from this Mac.</p>
+<h2 id="permissions">3. Turn on permissions</h2>
+<ol>
+<li>Under <b>Permissions</b> in <b>Current computer</b> of the daldalDesk window, press <b>[Open Settings]</b> for <b>Screen Recording</b> and turn on daldalDesk in the list in System Settings. This permission shows this computer's screen to the connected computer.</li>
+<li>Then turn on <b>Accessibility</b> the same way. This permission lets the connected computer use its mouse and keyboard here. Once it is on, daldalDesk shows <b>Allowed</b> within seconds.</li>
+</ol>
+<p>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac.</p>
+<p>macOS asks about <b>Local Network</b> (connecting directly to computers on the same network and turning them on), <b>Files and Folders</b> (exchanging files in Desktop, Documents and Downloads) and <b>Automation</b> (restarting or shutting down this computer from another one) the first time each is used. Allow them then.</p>
 <p>From macOS 15, you may be asked whether the app may find devices on your local network and whether to keep allowing screen recording. Allow both for connections to work well.</p>
+<h2 id="login">4. Sign in with your Google account</h2>
+<p>In the daldalDesk window, press <b>Sign in with Google</b> and choose your account in the browser. Sign in with the same account on the other computer too, and each appears in the other's <b>My computers</b> list.</p>
+<h2 id="check">5. Check that it connects</h2>
+<p>On another computer, press this computer in the <b>My computers</b> list to connect. If you see the screen and the mouse and keyboard work, setup is finished. If not, see <a href="manual.html#trouble">7. Troubleshooting</a>.</p>
+<p>More details and troubleshooting are in the <a href="manual.html#install-mac">User manual</a>.</p>
 <h2 id="limits">Good to know</h2>
 <ul>
 <li>The Mac's screen cannot be hidden during a connection. People in front of the Mac can see it.</li>

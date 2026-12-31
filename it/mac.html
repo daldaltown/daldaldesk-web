@@ -31,8 +31,10 @@
 <h1>Anteprima per Mac</h1>
 <p class="note"><b>Questa è un'anteprima.</b> Ha superato i controlli automatici, ma non tutto è stato verificato da una persona su un computer reale. Per un computer che deve essere sempre raggiungibile, mantenere anche un altro modo di collegarsi.</p>
 <p>Si apre su macOS 12.3 o successivo. I Mac con chip Apple e con Intel usano lo stesso file.</p>
+<p>Per vedere questo Mac da un altro computer, attivare due autorizzazioni: <b>Registrazione schermo</b> e <b>Accessibilità</b>. Se da questo Mac si guardano soltanto altri computer, non servono.</p>
+<h2 id="download">1. Scaricare</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldalDesk-0.9.39-mac.dmg">Scarica per Mac (0.9.39)</a></p>
-<h2 id="install">Installare e aprire per la prima volta</h2>
+<h2 id="install">2. Installare e aprire per la prima volta</h2>
 <ol>
 <li>Aprire il file scaricato e fare doppio clic su <b>daldalDesk</b>. Se macOS lo blocca, chiudere l'avviso senza spostare l'app nel Cestino.</li>
 <li>In fondo a <b>Impostazioni di Sistema → Privacy e sicurezza</b>, fare clic su <b>[Apri comunque]</b> accanto al messaggio che indica che daldalDesk è stato bloccato. Nella finestra che chiede di nuovo conferma, scegliere ancora una volta di aprire l'app e inserire la password del Mac. Se il pulsante non compare, provare ad aprire l'app ancora una volta.</li>
@@ -40,9 +42,19 @@
 </ol>
 <p>I nomi dei pulsanti possono variare leggermente a seconda della versione di macOS. Su macOS 12, andare in <b>Preferenze di Sistema → Sicurezza e Privacy → Generali</b>.</p>
 <p class="note">Questo avviso compare perché l'app non è stata verificata (autenticata) da Apple. Aprirla solo se il file è stato scaricato da questo sito. Se viene indicato che il file è danneggiato o contiene malware, non aprirlo: eliminarlo e scaricarlo di nuovo.</p>
-<h2 id="permissions">Per vedere questo Mac da un altro computer</h2>
-<p>In daldalDesk, aprire <b>Computer attuale</b> e attivare <b>Registrazione schermo</b> e <b>Accessibilità</b>. Non serve se da questo Mac si vedono soltanto altri computer.</p>
+<h2 id="permissions">3. Attivare le autorizzazioni</h2>
+<ol>
+<li>In <b>Autorizzazioni</b>, sotto <b>Computer attuale</b> nella finestra di daldalDesk, fare clic su <b>[Apri impostazioni]</b> per <b>Registrazione schermo</b> e attivare daldalDesk nell'elenco di Impostazioni di Sistema. Questa autorizzazione mostra lo schermo di questo computer al computer connesso.</li>
+<li>Attivare poi <b>Accessibilità</b> allo stesso modo. Questa autorizzazione consente al computer connesso di usare qui il proprio mouse e la propria tastiera. Una volta attivata, daldalDesk mostra <b>Consentito</b> entro pochi secondi.</li>
+</ol>
+<p>Se daldalDesk non mostra <b>Consentito</b> anche se l'autorizzazione è attiva in Impostazioni di Sistema, fare clic su <b>[Apri impostazioni]</b>, poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto, e attivarla di nuovo. Succede quando resta un'autorizzazione di una versione precedente. Il pulsante non si può usare durante una connessione remota: fare clic davanti a quel Mac.</p>
+<p>macOS chiede di <b>Rete locale</b> (connettersi direttamente ai computer della stessa rete e accenderli), <b>File e cartelle</b> (scambiare file delle cartelle Scrivania, Documenti e Download) e <b>Automazione</b> (riavviare o spegnere questo computer da un altro) al primo utilizzo di ciascuna. Consentirle in quel momento.</p>
 <p>Da macOS 15 il sistema può chiedere se l'app può cercare dispositivi sulla rete locale e se si vuole continuare a consentire la registrazione dello schermo. Consentire entrambe le cose perché la connessione funzioni bene.</p>
+<h2 id="login">4. Accedere con l'account Google</h2>
+<p>Nella finestra di daldalDesk, fare clic su <b>Accedi con Google</b> e scegliere l'account nel browser. Accedere con lo stesso account anche sull'altro computer: ciascuno comparirà nell'elenco <b>I miei computer</b> dell'altro.</p>
+<h2 id="check">5. Verificare che la connessione funzioni</h2>
+<p>Su un altro computer, fare clic su questo computer nell'elenco <b>I miei computer</b> per connettersi. Se si vede lo schermo e mouse e tastiera funzionano, la configurazione è terminata. Altrimenti, vedere <a href="manual.html#trouble">7. Risoluzione dei problemi</a>.</p>
+<p>Maggiori dettagli e la risoluzione dei problemi si trovano nel <a href="manual.html#install-mac">Manuale utente</a>.</p>
 <h2 id="limits">Da sapere</h2>
 <ul>
 <li>Lo schermo del Mac non può essere nascosto durante la connessione. Chi si trova davanti al Mac può vederlo.</li>

@@ -47,10 +47,25 @@
 <ul>
 <li>Install daldalDesk on both <b>the computer that receives connections</b> and <b>the computer you connect from</b>. A single installation covers both roles.</li>
 <li>Once installed, it is registered as a Windows service and starts automatically when the computer boots. As long as the computer is on, it can accept connections even at the screen before sign-in.</li>
+<li>On Mac and Linux, the computer can accept connections only after someone has logged in to it.</li>
 <li>Computers signed in with the same Google account are registered with each other automatically. No separate server or router setup is needed.</li>
 <li>The two computers connect directly whenever possible, and on networks that block this they automatically switch to an encrypted relay. The relay goes through public servers overseas, so it can be slower than a direct connection. The screen and input are encrypted from end to end.</li>
 </ul>
 <h3 id="install">Install</h3>
+<p class="note">If you only view other computers from this one, you do not need to turn on any permissions. <b>Screen Recording</b> and <b>Accessibility</b> on Mac, and allowing on Linux, are needed only to let another computer see and control this one.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">Operating system</th><th scope="col">What to turn on</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Nothing. You confirm once in the administrator prompt during installation.</td></tr>
+<tr><th scope="row">Mac</th><td>Two: <b>Screen Recording</b> and <b>Accessibility</b>. Allow <b>Local Network</b>, <b>Files and Folders</b> and <b>Automation</b> when macOS asks.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Nothing.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (experimental)</th><td>One. Press <b>[Allow]</b> once in the daldalDesk window the first time.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="First screen of the daldalDesk installer" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>The installer. Click Install → Finish.</figcaption></figure>
 <ol>
 <li>Run the <a href="./#download">installer</a> (<code>daldalDesk-Setup.exe</code>), and click <b>Yes</b> in the window that asks for administrator permission.</li>
@@ -58,6 +73,38 @@
 <li>Click <b>Install → Finish</b> and the daldalDesk window opens.</li>
 </ol>
 <p>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</p>
+<p>On Windows there are no permissions to turn on. Continue with <a href="#login">Sign in with your Google account</a> below.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>The Mac app is a preview. Where to download it and what has not been checked are in <a href="mac.html">Mac preview</a>.</p>
+<ol>
+<li>Open the downloaded file and double-click <b>daldalDesk</b>. If macOS blocks it, close the warning without moving the app to the Trash.</li>
+<li>At the bottom of <b>System Settings → Privacy &amp; Security</b>, press <b>[Open Anyway]</b> next to the message that daldalDesk was blocked. In the window that asks again, choose to open it once more and enter your Mac password. If the button is not there, try opening the app once more.</li>
+<li>Press <b>[Install]</b>. The app is installed in the Applications folder and opens again from there.</li>
+<li>Under <b>Permissions</b> in <b>Current computer</b> of the daldalDesk window, press <b>[Open Settings]</b> for <b>Screen Recording</b> and turn on daldalDesk in the list in System Settings. This permission shows this computer's screen to the connected computer.</li>
+<li>Then turn on <b>Accessibility</b> the same way. This permission lets the connected computer use its mouse and keyboard here. Once it is on, daldalDesk shows <b>Allowed</b> within seconds.</li>
+</ol>
+<p>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac.</p>
+<p>macOS asks about <b>Local Network</b> (connecting directly to computers on the same network and turning them on), <b>Files and Folders</b> (exchanging files in Desktop, Documents and Downloads) and <b>Automation</b> (restarting or shutting down this computer from another one) the first time each is used. Allow them then.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>The Linux app is a preview. Where to download it and what has not been checked are in <a href="linux.html">Linux preview</a>.</p>
+<ol>
+<li>Double-click the downloaded file to install it, then open <b>daldalDesk</b> from the app list. If it does not install, open a terminal in the folder with the file and run the command below.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>What you can do depends on the display system chosen when logging in. If the gear on the login screen offers <b>Ubuntu on Xorg</b>, we recommend it.</li>
+<li>On Xorg and GNOME Wayland nothing has to be allowed. On KDE Wayland, press <b>[Allow]</b> in <b>Current computer</b> of the daldalDesk window. If your desktop opens a window that asks, allow sharing and controlling the screen. You usually do this only once.</li>
+</ol>
+<p>To switch to Xorg, log out, choose your name on the login screen, pick <b>Ubuntu on Xorg</b> from the gear in the corner of the screen, and log in. Some versions of Ubuntu do not have this item. If the list has <b>Ubuntu on Wayland</b>, then <b>Ubuntu</b> is Xorg, so choose that.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Sign in with your Google account</h3>
 <ol>
 <li>Click <b>Sign in with Google</b> at the bottom left of the window, and your browser opens.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</p>
 <p class="note">Your Google account is the key to all of your computers. Be sure to turn on 2-step verification for it. daldalDesk uses only the hidden app folder in Google Drive and does not read or change any other files.</p>
+<h3 id="check">Check that it connects</h3>
+<p>On another computer, press this computer in the <b>My computers</b> list to connect. If you see the screen and the mouse and keyboard work, setup is finished. If not, see <a href="#trouble">7. Troubleshooting</a>.</p>
 <h2 id="window">2. A tour of the daldalDesk window</h2>
 <p>The left side of the window has four menus, <b>My computers · Current computer · Connect with code · Settings</b>, and the Google account you are signed in with is shown at the bottom.</p>
 <h3 id="pcs">My computers</h3>
@@ -340,6 +389,9 @@
 <tr><td>The connection is slow</td><td>Turn on <b>View → Show connection info</b> and check the connection type. If it is a relayed connection, a company firewall may be blocking direct connections. Changing <b>Quality</b> to <b>Speed</b> reduces latency.</td></tr>
 <tr><td>The remote screen is black</td><td>The virtual monitors may still be turning on. Wait up to 25 seconds. If it continues, turn off <b>Match monitors automatically</b> and connect again.</td></tr>
 <tr><td>The keyboard and mouse do not reach the remote computer</td><td>Check that View only is not on (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) and that sending input is not off (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Connected to a Mac but no picture appears</td><td>On that Mac, check that <b>Screen Recording</b> shows <b>Allowed</b> in daldalDesk. If it is on in System Settings but does not change, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it. If a message appears instead of the screen, follow it. The steps are in the Mac part of <a href="#install-mac">Install</a>.</td></tr>
+<tr><td>The Mac screen is visible but the mouse and keyboard do not work</td><td>On that Mac, check that <b>Accessibility</b> shows <b>Allowed</b> in daldalDesk. If it is on in System Settings but does not change, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it.</td></tr>
+<tr><td>Connected to a Linux computer but no picture appears or it cannot be controlled</td><td>On KDE Wayland, check that <b>[Allow]</b> was pressed in daldalDesk on that computer. On GNOME Wayland the screen cannot be seen remotely while it is locked. Unlock it at that computer, or turn on <b>Open the lock screen on connect</b> in its settings. With it on, people at that computer can also see and use the screen during the connection. Details are in <a href="linux.html#display">Linux preview</a>.</td></tr>
 <tr><td>It still does not work</td><td>If you are connected, press <b>Files → Report a problem</b> (logs of both computers); otherwise press <b>Settings → Report a problem</b>. Then let us know at <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. You can also send it through the <a href="feedback.html">Feedback &amp; reviews</a> page.</td></tr>
 </tbody>
 </table>

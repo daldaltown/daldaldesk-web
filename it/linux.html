@@ -31,12 +31,19 @@
 <h1>Anteprima per Linux</h1>
 <p class="note"><b>Questa è un'anteprima.</b> Ha superato i controlli automatici su computer virtuali, ma non è stata verificata da una persona su un computer reale. Per un computer che deve essere sempre raggiungibile, mantenere anche un altro modo di collegarsi.</p>
 <p>Per Ubuntu 24.04 o successivo su computer Intel o AMD a 64 bit. Ubuntu 22.04, Debian 12, Fedora e i computer ARM non sono supportati.</p>
+<p>In Xorg e GNOME Wayland non ci sono autorizzazioni da attivare, mentre in KDE Wayland si fa clic una volta su <b>[Consenti]</b> la prima volta. Se da questo computer si guardano soltanto altri computer, non serve nemmeno questo.</p>
+<h2 id="download">1. Scaricare</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">Scarica per Linux (0.9.39)</a></p>
-<h2 id="install">Installazione</h2>
+<h2 id="install">2. Installazione</h2>
 <p>Fare doppio clic sul file scaricato per installarlo, quindi aprire <b>daldalDesk</b> dall'elenco delle app. Se non si installa, aprire un terminale nella cartella del file ed eseguire il comando seguente.</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">Per vedere questo computer da un altro computer</h2>
-<p>Ciò che si può fare dipende dal sistema grafico scelto all'accesso. Se l'ingranaggio nella schermata di accesso offre <b>Ubuntu on Xorg</b>, è la scelta consigliata.</p>
+<h2 id="display">3. Attivare le autorizzazioni</h2>
+<ol>
+<li>Per sapere quale sistema grafico si sta usando, eseguire <code>echo $XDG_SESSION_TYPE</code> in un terminale. <code>x11</code> indica Xorg e <code>wayland</code> indica Wayland.</li>
+<li>In Xorg e GNOME Wayland non c'è nulla da consentire. In KDE Wayland, fare clic su <b>[Consenti]</b> in <b>Computer attuale</b> nella finestra di daldalDesk. Se il desktop apre una finestra di richiesta, consentire la condivisione e il controllo dello schermo. Di solito basta farlo una volta.</li>
+<li>Ciò che si può fare dipende dal sistema grafico scelto all'accesso. Se l'ingranaggio nella schermata di accesso offre <b>Ubuntu on Xorg</b>, è la scelta consigliata.</li>
+</ol>
+<p>Per passare a Xorg, uscire dalla sessione, scegliere il proprio nome nella schermata di accesso, selezionare <b>Ubuntu on Xorg</b> dall'ingranaggio nell'angolo dello schermo ed effettuare l'accesso. Alcune versioni di Ubuntu non hanno questa voce. Se nell'elenco compare <b>Ubuntu on Wayland</b>, allora <b>Ubuntu</b> è Xorg: scegliere quella voce.</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">Cosa si può fare</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland (sperimentale)</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. Accedere con l'account Google</h2>
+<p>Nella finestra di daldalDesk, fare clic su <b>Accedi con Google</b> e scegliere l'account nel browser. Accedere con lo stesso account anche sull'altro computer: ciascuno comparirà nell'elenco <b>I miei computer</b> dell'altro.</p>
+<h2 id="check">5. Verificare che la connessione funzioni</h2>
+<p>Su un altro computer, fare clic su questo computer nell'elenco <b>I miei computer</b> per connettersi. Se si vede lo schermo e mouse e tastiera funzionano, la configurazione è terminata. Altrimenti, vedere <a href="manual.html#trouble">7. Risoluzione dei problemi</a>.</p>
+<p>Maggiori dettagli e la risoluzione dei problemi si trovano nel <a href="manual.html#install-linux">Manuale utente</a>.</p>
 <h2 id="limits">Da sapere</h2>
 <ul>
 <li>Dopo il riavvio ci si può collegare solo quando qualcuno ha effettuato l'accesso. Con l'accesso automatico, il desktop resta visibile per alcuni secondi prima del blocco.</li>

@@ -47,10 +47,25 @@
 <ul>
 <li>Zainstaluj daldalDesk zarówno na <b>komputerze przyjmującym połączenie</b>, jak i na <b>komputerze, z którego się łączysz</b>. Jedna instalacja obsługuje obie role.</li>
 <li>Po instalacji program rejestruje się jako usługa systemu Windows i uruchamia się automatycznie przy starcie systemu. Gdy komputer jest włączony, może przyjmować połączenia nawet na ekranie przed zalogowaniem.</li>
+<li>Na komputerach Mac i w systemie Linux komputer może przyjmować połączenia dopiero po tym, jak ktoś się na nim zaloguje.</li>
 <li>Komputery zalogowane na to samo konto Google automatycznie rejestrują się nawzajem. Nie potrzeba osobnego serwera ani konfiguracji routera.</li>
 <li>Oba komputery w miarę możliwości łączą się bezpośrednio, a w sieciach z blokadami automatycznie przełączają się na szyfrowany przekaźnik. Przekaźnik działa przez publiczne serwery za granicą, więc może być wolniejszy niż połączenie bezpośrednie. Obraz i wprowadzane dane są szyfrowane na całej drodze.</li>
 </ul>
 <h3 id="install">Instalacja</h3>
+<p class="note">Jeśli z tego komputera tylko oglądasz inne komputery, nie musisz włączać żadnych uprawnień. <b>Nagrywanie ekranu</b> i <b>Dostępność</b> na komputerze Mac oraz zezwolenie w systemie Linux są potrzebne tylko po to, aby inny komputer mógł widzieć ten komputer i nim sterować.</p>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<thead><tr><th scope="col">System operacyjny</th><th scope="col">Co trzeba włączyć</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>Nic. Podczas instalacji potwierdzasz raz w oknie uprawnień administratora.</td></tr>
+<tr><th scope="row">Mac</th><td>Dwa uprawnienia: <b>Nagrywanie ekranu</b> i <b>Dostępność</b>. Na <b>Sieć lokalna</b>, <b>Pliki i foldery</b> i <b>Automatyzacja</b> zezwól, gdy macOS o to zapyta.</td></tr>
+<tr><th scope="row">Linux, Xorg · GNOME Wayland</th><td>Nic.</td></tr>
+<tr><th scope="row">Linux, KDE Wayland (w fazie testów)</th><td>Jedno. Za pierwszym razem kliknij raz <b>[Zezwól]</b> w oknie daldalDesk.</td></tr>
+</tbody>
+</table>
+</div>
+<details data-os="win" id="install-windows" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Windows</summary>
 <figure class="mshot"><img alt="Pierwszy ekran instalatora daldalDesk" height="476" loading="lazy" src="../assets/manual/en-19-installer.webp" width="579"/><figcaption>Instalator. Wystarczy kliknąć Instaluj → Zakończ.</figcaption></figure>
 <ol>
 <li>Uruchom <a href="./#download">instalator</a> (<code>daldalDesk-Setup.exe</code>) i w oknie z pytaniem o uprawnienia administratora kliknij <b>Tak</b>.</li>
@@ -58,6 +73,38 @@
 <li>Kliknij <b>Instaluj → Zakończ</b>, a otworzy się okno daldalDesk.</li>
 </ol>
 <p>Jeśli program jest blokowany na komputerze służbowym, zobacz <a href="work-network.html">Gdy program jest blokowany na komputerze służbowym</a>. Znajdziesz tam prośbę do wysłania administratorowi.</p>
+<p>W systemie Windows nie trzeba włączać żadnych uprawnień. Przejdź do sekcji <a href="#login">Logowanie na konto Google</a> poniżej.</p>
+</details>
+<details data-os="mac" id="install-mac" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Mac</summary>
+<p>Aplikacja dla komputerów Mac jest wersją zapoznawczą. Skąd ją pobrać i czego jeszcze nie sprawdzono, opisuje strona <a href="mac.html">Wersja zapoznawcza dla Mac</a>.</p>
+<ol>
+<li>Otwórz pobrany plik i kliknij dwukrotnie <b>daldalDesk</b>. Jeśli macOS zablokuje aplikację, zamknij ostrzeżenie bez przenoszenia jej do Kosza.</li>
+<li>Na samym dole <b>Ustawienia systemowe → Prywatność i ochrona</b> kliknij <b>[Otwórz mimo to]</b> obok komunikatu o zablokowaniu daldalDesk. W oknie z ponownym pytaniem jeszcze raz wybierz otwarcie i wpisz hasło do komputera Mac. Jeśli nie ma tego przycisku, spróbuj otworzyć aplikację jeszcze raz.</li>
+<li>Kliknij <b>[Zainstaluj]</b>. Aplikacja zostanie zainstalowana w folderze Aplikacje i otworzy się z niego ponownie.</li>
+<li>W oknie daldalDesk, w sekcji <b>Uprawnienia</b> w obszarze <b>Ten komputer</b>, kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Nagrywanie ekranu</b> i włącz daldalDesk na liście w Ustawieniach systemowych. To uprawnienie pokazuje ekran tego komputera połączonemu komputerowi.</li>
+<li>Następnie w ten sam sposób włącz <b>Dostępność</b>. To uprawnienie pozwala połączonemu komputerowi sterować tym komputerem za pomocą własnej myszy i klawiatury. Po włączeniu daldalDesk w ciągu kilku sekund pokaże <b>Zezwolono</b>.</li>
+</ol>
+<p>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac.</p>
+<p>O uprawnienia <b>Sieć lokalna</b> (bezpośrednie łączenie z komputerami w tej samej sieci i ich włączanie), <b>Pliki i foldery</b> (wymiana plików z folderów Biurko, Dokumenty i Pobrane) oraz <b>Automatyzacja</b> (ponowne uruchamianie lub wyłączanie tego komputera z innego) macOS pyta przy pierwszym użyciu każdego z nich. Wtedy na nie zezwól.</p>
+</details>
+<details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
+<summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
+<p>Aplikacja dla systemu Linux jest wersją zapoznawczą. Skąd ją pobrać i czego jeszcze nie sprawdzono, opisuje strona <a href="linux.html">Wersja zapoznawcza dla Linux</a>.</p>
+<ol>
+<li>Kliknij dwukrotnie pobrany plik, aby go zainstalować, a następnie otwórz <b>daldalDesk</b> z listy aplikacji. Jeśli instalacja się nie uda, otwórz terminal w folderze z plikiem i uruchom poniższe polecenie.</li>
+</ol>
+<p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
+<ol start="2">
+<li>Możliwości zależą od systemu wyświetlania wybranego podczas logowania. Jeśli pod ikoną koła zębatego na ekranie logowania jest <b>Ubuntu on Xorg</b>, zalecamy tę opcję.</li>
+<li>W Xorg i GNOME Wayland nie trzeba na nic zezwalać. W KDE Wayland kliknij <b>[Zezwól]</b> w obszarze <b>Ten komputer</b> okna daldalDesk. Jeśli środowisko otworzy okno z pytaniem, zezwól na udostępnianie ekranu i sterowanie nim. Zwykle wystarczy to zrobić raz.</li>
+</ol>
+<p>Aby przejść na Xorg, wyloguj się, wybierz swoją nazwę na ekranie logowania, wybierz <b>Ubuntu on Xorg</b> pod ikoną koła zębatego w rogu ekranu i zaloguj się. Niektóre wersje Ubuntu nie mają tej pozycji. Jeśli na liście jest <b>Ubuntu on Wayland</b>, to <b>Ubuntu</b> oznacza Xorg. Wybierz tę pozycję.</p>
+</details>
+<script>
+(function(){var u=navigator.userAgent,o=/Android|iPhone|iPad/.test(u)?"":/Mac/.test(u)?"mac":/Linux|X11/.test(u)?"linux":/Windows/.test(u)?"win":"";if(!o)return;var d=document.querySelectorAll("details[data-os]");for(var i=0;i<d.length;i++)d[i].open=d[i].getAttribute("data-os")===o;})();
+(function(){function f(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}f();window.addEventListener("hashchange",f)})();
+</script>
 <h3 id="login">Logowanie na konto Google</h3>
 <ol>
 <li>Kliknij <b>Zaloguj się przez Google</b> w lewym dolnym rogu okna, a otworzy się przeglądarka.</li>
@@ -66,6 +113,8 @@
 </ol>
 <p>Jeśli program jest blokowany na komputerze służbowym, zobacz <a href="work-network.html">Gdy program jest blokowany na komputerze służbowym</a>. Znajdziesz tam prośbę do wysłania administratorowi.</p>
 <p class="note">Konto Google jest kluczem do wszystkich Twoich komputerów. Koniecznie włącz na nim weryfikację dwuetapową. daldalDesk korzysta wyłącznie z ukrytego folderu aplikacji na Dysku Google i nie odczytuje ani nie zmienia innych plików.</p>
+<h3 id="check">Sprawdzenie, czy połączenie działa</h3>
+<p>Na innym komputerze kliknij ten komputer na liście <b>Moje komputery</b>, aby się połączyć. Jeśli widać ekran, a mysz i klawiatura działają, konfiguracja jest zakończona. Jeśli nie, zobacz <a href="#trouble">7. Rozwiązywanie problemów</a>.</p>
 <h2 id="window">2. Poznaj okno daldalDesk</h2>
 <p>Po lewej stronie okna znajdują się cztery menu: <b>Moje komputery · Ten komputer · Połącz za pomocą kodu · Ustawienia</b>, a na dole widać zalogowane konto Google.</p>
 <h3 id="pcs">Moje komputery</h3>
@@ -340,6 +389,9 @@
 <tr><td>Połączenie jest wolne</td><td>Włącz opcję <b>Widok → Pokaż informacje o połączeniu</b> i sprawdź rodzaj połączenia. Jeśli jest to połączenie przez przekaźnik, firmowa zapora może blokować połączenie bezpośrednie. Zmiana opcji <b>Jakość</b> na <b>Szybkość</b> zmniejsza opóźnienie.</td></tr>
 <tr><td>Ekran zdalny jest czarny</td><td>Możliwe, że monitory wirtualne dopiero się włączają. Zaczekaj do 25 sekund. Jeśli problem nie ustąpi, wyłącz opcję <b>Dopasowuj monitory automatycznie</b> i połącz się ponownie.</td></tr>
 <tr><td>Klawiatura i mysz nie działają na komputerze zdalnym</td><td>Sprawdź, czy nie jest włączony tryb „tylko podgląd” (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) i czy nie jest wyłączone wysyłanie wprowadzania (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</td></tr>
+<tr><td>Połączono z komputerem Mac, ale obraz się nie pojawia</td><td>Na tym komputerze Mac sprawdź, czy przy pozycji <b>Nagrywanie ekranu</b> w daldalDesk widać <b>Zezwolono</b>. Jeśli uprawnienie jest włączone w Ustawieniach systemowych, ale nic się nie zmienia, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej. Jeśli zamiast ekranu pojawi się komunikat, postępuj zgodnie z nim. Kroki opisano w części o Macu w sekcji <a href="#install-mac">Instalacja</a>.</td></tr>
+<tr><td>Ekran komputera Mac jest widoczny, ale mysz i klawiatura nie działają</td><td>Na tym komputerze Mac sprawdź, czy przy pozycji <b>Dostępność</b> w daldalDesk widać <b>Zezwolono</b>. Jeśli uprawnienie jest włączone w Ustawieniach systemowych, ale nic się nie zmienia, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej.</td></tr>
+<tr><td>Połączono z komputerem z systemem Linux, ale obraz się nie pojawia lub nie można nim sterować</td><td>W KDE Wayland sprawdź, czy na tamtym komputerze kliknięto <b>[Zezwól]</b> w daldalDesk. W GNOME Wayland ekranu nie można zobaczyć zdalnie, dopóki jest zablokowany. Odblokuj go na tamtym komputerze albo włącz w jego ustawieniach opcję <b>Odblokuj ekran przy połączeniu</b>. Wtedy osoby przy komputerze również mogą widzieć ekran i z niego korzystać podczas połączenia. Szczegóły są na stronie <a href="linux.html#display">Wersja zapoznawcza dla Linux</a>.</td></tr>
 <tr><td>Problem nadal występuje</td><td>Podczas połączenia kliknij <b>Pliki → Zgłoś problem</b> (dzienniki z obu komputerów), a w innym przypadku <b>Ustawienia → Zgłoś problem</b>, po czym napisz do nas na adres <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>. Możesz też skorzystać ze strony <a href="feedback.html">Uwagi i opinie</a>.</td></tr>
 </tbody>
 </table>

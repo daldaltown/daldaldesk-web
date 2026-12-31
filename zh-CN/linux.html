@@ -31,12 +31,19 @@
 <h1>Linux 预览版</h1>
 <p class="note"><b>这是预览版。</b>它通过了虚拟电脑上的自动检查，但未由人在真实电脑上确认。对于必须能够连接的电脑，请保留其他连接方式。</p>
 <p>适用于 Ubuntu 24.04 及以上的 64 位 Intel 或 AMD 电脑。不支持 Ubuntu 22.04、Debian 12、Fedora 和 ARM 电脑。</p>
+<p>在 Xorg 和 GNOME Wayland 上没有需要开启的权限，在 KDE Wayland 上首次点击一次<b>[允许]</b>。如果只是用这台电脑查看其他电脑，这一步也不需要。</p>
+<h2 id="download">1. 下载</h2>
 <p><a class="btn btn-primary" href="https://github.com/daldaltown/daldaldesk-web/releases/download/v0.9.39/daldaldesk_0.9.39_amd64.deb">下载 Linux 版（0.9.39）</a></p>
-<h2 id="install">安装</h2>
+<h2 id="install">2. 安装</h2>
 <p>双击下载的文件进行安装，然后从应用列表中打开 <b>daldalDesk</b>。如果无法安装，请在文件所在的文件夹中打开终端并运行以下命令。</p>
 <p><code>sudo apt install ./daldaldesk_0.9.39_amd64.deb</code></p>
-<h2 id="display">从其他电脑查看这台电脑</h2>
-<p>可用的功能取决于登录时选择的显示方式。如果登录界面的齿轮中有 <b>Ubuntu on Xorg</b>，建议选择它。</p>
+<h2 id="display">3. 开启权限</h2>
+<ol>
+<li>在终端中运行 <code>echo $XDG_SESSION_TYPE</code> 可以看到当前的显示方式。<code>x11</code> 表示 Xorg，<code>wayland</code> 表示 Wayland。</li>
+<li>在 Xorg 和 GNOME Wayland 上无需另外允许。在 KDE Wayland 上，请在 daldalDesk 窗口的<b>当前电脑</b>中点击<b>[允许]</b>。如果桌面打开了询问窗口，请允许共享和操作屏幕。通常只需操作一次。</li>
+<li>可用的功能取决于登录时选择的显示方式。如果登录界面的齿轮中有 <b>Ubuntu on Xorg</b>，建议选择它。</li>
+</ol>
+<p>要切换到 Xorg，请先注销，在登录界面选择用户名，再从屏幕角落的齿轮中选择 <b>Ubuntu on Xorg</b> 后登录。有些 Ubuntu 没有这一项。如果列表中有 <b>Ubuntu on Wayland</b>，那么 <b>Ubuntu</b> 就是 Xorg，选择它即可。</p>
 <div aria-labelledby="display" role="region" style="overflow-x:auto" tabindex="0">
 <table style="min-width:560px;overflow-wrap:normal;word-break:normal">
 <thead><tr><th scope="col">可以做的事</th><th scope="col">Xorg</th><th scope="col">GNOME Wayland</th><th scope="col">KDE Wayland（试验中）</th></tr></thead>
@@ -47,6 +54,11 @@
 </tbody>
 </table>
 </div>
+<h2 id="login">4. 使用 Google 账号登录</h2>
+<p>在 daldalDesk 窗口中点击<b>使用 Google 登录</b>，然后在浏览器中选择账号。在要连接的另一台电脑上也用同一账号登录后，它们会出现在彼此的<b>我的电脑</b>列表中。</p>
+<h2 id="check">5. 确认能否连接</h2>
+<p>在其他电脑的<b>我的电脑</b>列表中点击这台电脑进行连接。如果能看到屏幕，鼠标和键盘也能操作，设置就完成了。如果不行，请查看<a href="manual.html#trouble">7. 故障排除</a>。</p>
+<p>详细说明和故障排除见<a href="manual.html#install-linux">用户手册</a>。</p>
 <h2 id="limits">须知</h2>
 <ul>
 <li>电脑重新启动后，需要有人登录才能连接。如果开启了自动登录，启动后桌面会显示几秒钟，然后锁定。</li>
