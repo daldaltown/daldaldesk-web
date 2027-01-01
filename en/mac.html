@@ -47,13 +47,25 @@
 <li>Under <b>Permissions</b> in <b>Current computer</b> of the daldalDesk window, press <b>[Open Settings]</b> for <b>Screen Recording</b> and turn on daldalDesk in the list in System Settings. This permission shows this computer's screen to the connected computer.</li>
 <li>Then turn on <b>Accessibility</b> the same way. This permission lets the connected computer use its mouse and keyboard here. Once it is on, daldalDesk shows <b>Allowed</b> within seconds.</li>
 </ol>
-<p>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac.</p>
+<p class="note"><b>On macOS 27.3 and later the name and the steps are different.</b> You turn it on under <b>System &amp; App Protection Override</b>, not under <b>Accessibility</b>. On a Mac where it was already allowed before updating to 27.3, the permission is kept, so you usually do not need to turn it on again.</p>
+<p>When you turn it on, macOS warns that the Mac will no longer be able to protect your data from the daldalDesk app. This warning is true. An app with this permission can read the contents of other apps and control other apps and settings on this Mac. daldalDesk uses it to put the mouse and keyboard input of the connected computer into this Mac, and to find out which Finder folder a dragged file is dropped on. If you only view other computers from this Mac, do not turn it on. If you do turn it on, allow connections only from computers you trust.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Steps on macOS 27.3 and later</summary>
+<ol>
+<li>Open <b>System Settings → Privacy &amp; Security → System &amp; App Protection Override</b>. The list is empty at first.</li>
+<li>Press <b>[+]</b> and choose daldalDesk under the recent requests. If you are offered a choice of only some apps, all apps have to be allowed for remote control to work.</li>
+<li>macOS warns that the Mac will no longer be able to protect your data from the daldalDesk app, and shows a confirm button for each item. Read the items and confirm every one of them before you can press the allow button at the bottom. If one is left out, it is not turned on.</li>
+</ol>
+<p>To turn it off, select daldalDesk in the same list and press <b>[−]</b>. It reportedly cannot be turned on over a remote connection, so do it at that Mac.</p>
+<p>On macOS 27.0 to 27.2 this item is called Device Control and Data Access. We have not checked whether <b>[Open Settings]</b> in daldalDesk 0.9.39 opens this screen directly on macOS 27. If it does not, look for the name above yourself.</p>
+</details>
+<p>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac. On macOS 27.3 and later, pressing it means going through the steps above again.</p>
 <p>macOS asks about <b>Local Network</b> (connecting directly to computers on the same network and turning them on), <b>Files and Folders</b> (exchanging files in Desktop, Documents and Downloads) and <b>Automation</b> (restarting or shutting down this computer from another one) the first time each is used. Allow them then.</p>
 <p>From macOS 15, you may be asked whether the app may find devices on your local network and whether to keep allowing screen recording. Allow both for connections to work well.</p>
 <h2 id="login">4. Sign in with your Google account</h2>
 <p>In the daldalDesk window, press <b>Sign in with Google</b> and choose your account in the browser. Sign in with the same account on the other computer too, and each appears in the other's <b>My computers</b> list.</p>
 <h2 id="check">5. Check that it connects</h2>
-<p>On another computer, press this computer in the <b>My computers</b> list to connect. If you see the screen and the mouse and keyboard work, setup is finished. If not, see <a href="manual.html#trouble">7. Troubleshooting</a>.</p>
+<p>On another computer, press this computer in the <b>My computers</b> list to connect. If you see the screen and the mouse and keyboard work, setup is finished. If not, see <a href="manual.html#trouble">User manual</a>.</p>
 <p>More details and troubleshooting are in the <a href="manual.html#install-mac">User manual</a>.</p>
 <h2 id="limits">Good to know</h2>
 <ul>
