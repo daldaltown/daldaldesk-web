@@ -100,7 +100,7 @@
 <li>macOS 会警告 Mac 将无法保护您的数据免受 daldalDesk 应用的访问，并为每个项目显示确认按钮。请阅读各个项目并全部确认，之后才能点击最下方的允许按钮。漏掉任何一项都不会开启。</li>
 </ol>
 <p>要关闭，请在同一列表中选择 daldalDesk 并点击<b>[−]</b>。据说在远程连接期间无法开启，请在那台 Mac 前操作。</p>
-<p>在 macOS 27.0 至 27.2 中，此项目的名称是 Device Control and Data Access。daldalDesk 0.9.39 的<b>[打开设置]</b>在 macOS 27 上是否会直接打开此界面，尚未确认。如果没有打开，请自行查找上述名称。</p>
+<p>在 macOS 27.0 至 27.2 中，此项目的名称是 Device Control and Data Access。daldalDesk 0.9.40 的<b>[打开设置]</b>在 macOS 27 上是否会直接打开此界面，尚未确认。如果没有打开，请自行查找上述名称。</p>
 </details>
 <p class="note">系统设置中有两处<b>辅助功能</b>。左侧列表中的那一处（包含旁白、缩放等功能）不需要开启任何项目。点击 daldalDesk 的<b>[打开设置]</b>会直接打开正确的位置（隐私中的应用列表），请使用这个按钮，不要自己去找。列表中即使有其他应用，也只需开启 daldalDesk，其他应用的开关保持不变。</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>这是示意图。第一个是 daldalDesk 的权限卡片，第二个是系统设置列表中需要开启的开关。实际界面的外观可能不同。</figcaption>
 </figure>
-<p>0.9.39 使用的权限只有本页所写的五项。麦克风、摄像头、输入监控和完全磁盘访问权限无需开启。</p>
+<p>0.9.40 使用的权限只有本页所写的五项。麦克风、摄像头、输入监控和完全磁盘访问权限无需开启。</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">无法使用时：按症状查找</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>无法连接</b>表示电脑已关机、处于睡眠状态或没有联网。卡片上还会显示最后一次确认的时间，例如“上次在线：3 小时前”。电脑关机后，大约需要 5 分钟状态才会改变。</li>
 <li><b>双击</b>卡片或点击<b>[连接]</b>，即可打开远程屏幕。</li>
 <li>未使用 Google 账号而通过代码注册的电脑，会单独显示在<b>通过代码添加的电脑</b>分组中。</li>
+<li><b>新电脑提示</b>：同一 Google 账号下出现第一次见到的电脑时，会询问 <b>[是我的]</b>、<b>[阻止]</b> 还是 <b>[稍后]</b>。在您回答之前，它会在列表中显示为新电脑，在此期间仍可连接。如果是不认识的电脑，请点击 <b>[阻止]</b>。如果它正在连接，会立即断开。</li>
+<li>被阻止的电脑需要在列表的 ⋯ 菜单中点击 <b>[取消阻止]</b> 后才能再次连接。</li>
+<li>未确认的电脑处于连接状态期间，无法远程回答此询问。通过代码或一次性号码连接的电脑以及网页控制，也属于未确认的电脑。对于无人在场的电脑，请在下次到该电脑前时点击一次 <b>[是我的]</b>。之后重新连接，也可以远程回答。</li>
 </ul>
 <figure class="mshot"><img alt="打开卡片 … 菜单的画面" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>卡片的 … 菜单：连接、重命名、从列表中移除。对于已关机的电脑，还会显示远程开机。</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>获取号码</b>：生成 6 位一次性号码并告知对方，对方只需将其与代码一起输入，即可获准连接。号码可在 5 分钟内输入最多 3 次。</li>
 <li><b>连接到其他电脑</b>：输入对方电脑的代码（和一次性号码），然后点击<b>添加到列表</b>。</li>
 <li>两边屏幕上的确认号码必须一致。如果不同，则说明代码传递有误。</li>
-<li>在 Windows 和 Mac 上，远程控制这台电脑的人可以在 daldalDesk 窗口中允许其他电脑连接或创建一次性号码。请只允许您信任的人连接。</li>
+<li>未确认的电脑处于连接状态期间，无法远程允许新电脑、取消阻止或创建一次性号码。连接和屏幕操作照常可用。在 Linux 上，只要有人处于连接状态，在该电脑前也无法操作。请只允许您信任的人连接。</li>
 </ul>
 <h3 id="tray">通知区域图标</h3>
 <figure class="mshot"><img alt="通知区域中的 daldalDesk 菜单" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>任务栏通知区域中 daldalDesk 图标的菜单。</figcaption></figure>
 <p>即使关闭窗口，daldalDesk 仍会留在通知区域并继续接受连接。点击图标即可重新打开窗口。即使注销 Windows，服务也会继续运行，因此不影响接受连接。</p>
 <h2 id="remote">3. 使用远程屏幕</h2>
 <figure class="mshot"><img alt="远程屏幕和顶部的工具栏" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>远程屏幕（窗口模式）。通过顶部中央的工具栏使用所有功能。</figcaption></figure>
-<p>使用远程屏幕就像坐在远程电脑前一样。鼠标和键盘、韩语键盘的韩/英键和汉字键，乃至快捷键，都会原样传送。将鼠标移到顶部中央的工具栏上，它就会展开，您也可以将其拖动到其他位置。</p>
+<p>使用远程屏幕就像坐在远程电脑前一样。鼠标和键盘、韩语键盘的韩/英键和汉字键，乃至快捷键，都会原样传送。将鼠标移到顶部中央的工具栏上，它就会展开，您也可以将其拖动到其他位置。在 Windows 和 Linux 应用中，折叠期间该位置的点击会发送到远程电脑，也可以用 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> 打开。</p>
 <h3 id="toolbar">工具栏菜单</h3>
 <figure class="mshot"><img alt="显示器菜单" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>显示器菜单。</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>开启或关闭将鼠标和键盘发送到远程电脑（暂时夺回我的键盘和鼠标）</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>开启或关闭仅查看</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>开启或关闭游戏鼠标（将指针锁定在窗口内）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>打开工具栏 (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>向远程电脑发送 Ctrl+Alt+Del</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>连接记录</td><td>打开完整记录，查看哪台电脑在何时进行过连接。</td></tr>
 <tr><td rowspan="5">支持</td><td>报告问题</td><td>将本电脑的 daldalDesk 日志收集到一个文件夹中。电子邮件地址和登录信息会被去除，但可能有遗漏；电脑名称、IP 地址和文件路径会保留。发送前请检查内容。</td></tr>
 <tr><td>开源声明</td><td>显示所使用的开源软件的版权和许可证。</td></tr>
-<tr><td>更新</td><td><b>自动安装</b>（默认）或<b>安装前询问</b>。更改时需要管理员确认。</td></tr>
+<tr><td>更新</td><td><b>自动安装</b>（默认）或<b>安装前询问</b>。更改时需要管理员确认。自动安装会在没有连接的状态下经过 1 分钟后进行。</td></tr>
 <tr><td>当前版本</td><td>正在使用的版本、上次检查的结果和时间。如果已下载的新版本正在等待安装，也会显示原因。点击<b>[立即检查]</b>可立即查找新版本，无需等待自动检查（每 30 分钟一次）。</td></tr>
 <tr><td>新版本已就绪</td><td>新版本下载完成后出现的 [安装] 按钮。即使设为自动安装，点击后也会立即安装，无需等待。</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>点按一次为单击，长按或双指点按为右击，双指滑动为滚动，张开为放大。切换工具栏中的<b>触控模式</b>，即可像笔记本电脑触摸板一样移动光标。文件也可双向传输，在远程电脑上复制的文件以下载方式获取。声音仅在安装版应用中支持。在电脑浏览器中，可通过显示器菜单中的 ↗ 按钮在新标签页中打开各个显示器。</p>
 <p>连接期间会遮盖远程电脑的显示器，并禁用其键盘和鼠标。可能无法阻止在触摸板上用三根或更多手指滑动的操作（如切换窗口、显示桌面等）。触摸屏和触控笔的输入也可能无法阻止。可以在工具栏的<b>更多 → 隐藏远程屏幕</b>中关闭，所选设置在下次连接时仍然有效。连接协助工具时不会遮盖屏幕。</p>
+<p>1 小时没有输入时，会结束连接并锁定远程电脑。会提前 1 分钟提示。只有在按下工具栏的 <b>[全屏]</b> 期间，Windows 键才会发送到远程电脑（Chrome, Edge）。其他情况下，请打开屏幕上的 <b>[键盘]</b>，然后按两次 <b>[Win]</b>。远程电脑的音量可通过 <b>[键盘]</b> 中的 <b>[音量 −]</b>、<b>[音量 +]</b>、<b>[静音]</b> 调整。将光标在折叠的工具栏上停留片刻，或用手指点按，即可将其展开。</p>
 <p>如果在工作电脑上被阻止，请查看<a href="work-network.html">工作电脑上被阻止时</a>。其中有可发送给管理员的申请内容。</p>
 <h3 id="support-tool">协助工具（无需安装即可获得帮助）</h3>
 <figure class="mshot"><img alt="协助工具窗口" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>协助工具：无需安装即可显示代码和一次性号码。</figcaption></figure>

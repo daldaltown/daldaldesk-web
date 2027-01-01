@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Ultima</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Quando nello stesso account Google compare un nuovo computer, daldalDesk lo segnala nella propria finestra e chiede <b>[È mio]</b>, <b>[Blocca]</b> o <b>[Più tardi]</b>. Un computer sconosciuto si può bloccare subito, e finché non si risponde le connessioni funzionano come prima. La prima volta dopo l'aggiornamento, daldalDesk chiede una sola volta se i computer già in uso sono tutti propri.</li>
+<li>Finché è connesso un computer non confermato, non è possibile consentire un nuovo computer, sbloccare un computer né creare un numero monouso da remoto. Davanti al computer stesso queste operazioni restano possibili come prima. Su Linux non sono possibili nemmeno davanti al computer finché qualcuno è connesso.</li>
+<li>Nelle reti in cui un programma di sicurezza aziendale ispeziona le connessioni crittografate, daldalDesk ora può connettersi agli altri computer e scaricare le nuove versioni se il certificato aziendale è installato sul computer. Per proteggere i dati di accesso, l'accesso a Google e l'elenco dei miei computer continuano, come prima, a non essere collegati. Se questo impedisce l'uso, daldalDesk ne indica il motivo e consente di copiare una richiesta da inviare all'amministratore.</li>
+<li>I pulsanti per ridurre a icona, ingrandire e chiudere una finestra remota si possono premere anche quando si trovano sotto la barra degli strumenti. La barra degli strumenti ripiegata non riceve i clic e si apre quando il cursore vi resta sopra per un momento. Lo stesso vale per il controllo web. Nelle app per Windows e Linux si apre anche con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+<li>Con una connessione scadente le pressioni dei tasti e i clic si perdono meno spesso. Gli input che potrebbero non essere arrivati vengono inviati di nuovo poco dopo, e i tasti e i pulsanti del mouse non restano più premuti.</li>
+<li>Quando si trascinano file dallo schermo remoto fuori dalla finestra, accanto al cursore vengono mostrati il nome del primo file e il numero di file. Questa indicazione compare nell'app per Windows, e il computer remoto deve essere un computer Windows o un Mac con la versione 0.9.40 o successiva.</li>
+<li>App per Windows e Mac: durante la ricezione di file trascinati fuori dallo schermo remoto, copiare altri file sul computer remoto non interrompe più la ricezione in corso. I file appena copiati vengono recuperati al termine di quella in corso.</li>
+<li>Gli aggiornamenti non vengono installati mentre la connessione è interrotta per un momento. Si installano da soli solo dopo un minuto senza alcuna connessione.</li>
+<li>Se si disattiva «Nascondi schermo remoto» e i monitor del computer remoto sono spenti, daldalDesk chiede se disattivare anche l'adattamento automatico dei monitor. Questo vale quando il computer remoto usa Windows con la versione 0.9.40 o successiva.</li>
+<li>Lo stato del trasferimento dei file non viene più coperto quando è aperta la barra degli strumenti o un menu (Windows, Linux).</li>
+<li>Se l'accesso a Google si ferma a metà, è possibile riaprire il browser o annullare senza riavviare daldalDesk. Dopo l'accesso, daldalDesk indica che sta caricando i propri computer.</li>
+<li>Controllo web: dopo un'ora senza input, la connessione termina e il computer remoto viene bloccato. L'avviso arriva un minuto prima.</li>
+<li>Controllo web: quando la connessione cade, la pagina lo segnala e si riconnette da sola. Se nel frattempo un altro computer sta usando il computer remoto, non viene interrotto; si subentra solo premendo <b>[Connetti qui]</b>.</li>
+<li>Controllo web: corretto il problema per cui i tasti Shift destro, Hangul/inglese e Hanja non funzionavano nei browser su Windows. Con <b>[Schermo intero]</b> della barra degli strumenti il tasto Windows agisce solo sul computer remoto (Chrome, Edge), negli altri casi solo sul computer che si sta usando. In <b>[Tastiera]</b> sullo schermo ora ci sono i pulsanti del volume del computer remoto.</li>
+<li>Controllo web e app per Mac e Linux: corretto un caso in cui lo schermo remoto non compariva mai dopo la connessione.</li>
+<li>Anteprima per Mac: su macOS 27.3 e successivi, l'app spiega il nuovo nome della schermata delle autorizzazioni e l'ordine dei passaggi per attivarla. Anteprima per Linux: lo schermo viene bloccato al termine della connessione anche se un gioco o una finestra di un computer virtuale ha catturato il mouse (X11).</li>
+<li>L'anteprima di 0.9.40 per Linux sarà pubblicata non appena saranno terminate le verifiche. Fino ad allora la versione disponibile per Linux è la 0.9.39, e quanto indicato sopra per Linux vale a partire dalla 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Programma di installazione 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Ultima</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Se la connessione cade, la finestra remota lo segnala e si riconnette da sola. Se entrambi i computer hanno la versione 0.9.39 o successiva, riprova per un massimo di 2 minuti (prima 25 secondi). Se non riesce, la finestra resta aperta e mostra il pulsante <b>[Riconnetti]</b>.</li>
 <li>Una finestra che si riconnette da sola non interrompe più un altro computer che nel frattempo si è connesso. Subentra solo se si fa clic su <b>[Connetti qui]</b>. Se qualcuno termina la connessione davanti al computer remoto, il computer che era connesso non si riconnette da solo. Entrambi i computer devono avere la versione 0.9.39 o successiva.</li>

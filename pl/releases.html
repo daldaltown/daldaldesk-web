@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Najnowsza</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Gdy na tym samym koncie Google pojawi się nowy komputer, daldalDesk poinformuje o tym w swoim oknie i zapyta: <b>[To mój komputer]</b>, <b>[Zablokuj]</b> czy <b>[Później]</b>. Nieznany komputer możesz od razu zablokować, a dopóki nie odpowiesz, połączenia działają jak dotąd. Za pierwszym razem po aktualizacji program pyta jednorazowo, czy wszystkie dotychczas używane komputery są Twoje.</li>
+<li>Dopóki połączony jest niepotwierdzony komputer, nie można zdalnie zezwolić na nowy komputer, odblokować komputera ani utworzyć numeru jednorazowego. Przy samym komputerze można to zrobić jak dotąd. W systemie Linux nie można tego zrobić nawet przy komputerze, dopóki ktokolwiek jest połączony.</li>
+<li>W sieciach, w których firmowy program zabezpieczający sprawdza szyfrowane połączenia, daldalDesk może teraz łączyć się z innymi komputerami i pobierać nowe wersje, jeśli na komputerze zainstalowany jest certyfikat firmy. Z logowaniem do Google i listą moich komputerów program nadal się wtedy nie łączy, aby chronić dane logowania. Jeśli to zablokuje działanie, daldalDesk poda przyczynę i pozwoli skopiować prośbę do wysłania administratorowi.</li>
+<li>Przyciski minimalizacji, maksymalizacji i zamknięcia zdalnego okna można kliknąć także wtedy, gdy znajdują się pod paskiem narzędzi. Zwinięty pasek narzędzi nie przechwytuje kliknięć i rozwija się, gdy wskaźnik zatrzyma się na nim na chwilę. Sterowanie przez Internet działa tak samo. W aplikacjach dla Windows i Linux pasek otwiera także skrót <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+<li>Przy słabym połączeniu naciśnięcia klawiszy i kliknięcia giną rzadziej. Dane wejściowe, które mogły nie dotrzeć, są po chwili wysyłane ponownie, a klawisze i przyciski myszy nie pozostają już wciśnięte.</li>
+<li>Gdy przeciągasz pliki z ekranu zdalnego poza okno, obok wskaźnika widać nazwę pierwszego pliku i liczbę plików. Działa to w aplikacji dla Windows, a komputer zdalny musi być komputerem z Windows lub komputerem Mac z wersją 0.9.40 lub nowszą.</li>
+<li>Aplikacje dla Windows i Mac: gdy trwa odbieranie plików przeciągniętych z ekranu zdalnego, skopiowanie innych plików na komputerze zdalnym nie przerywa już odbierania. Nowo skopiowane pliki są pobierane po zakończeniu bieżących.</li>
+<li>Aktualizacje nie są instalowane, gdy połączenie zostało na chwilę przerwane. Są instalowane samoczynnie dopiero po minucie bez żadnego połączenia.</li>
+<li>Jeśli wyłączysz opcję „Ukryj ekran zdalny”, a monitory komputera zdalnego są wyłączone, daldalDesk zapyta, czy wyłączyć także opcję „Dopasowuj monitory automatycznie”. Dotyczy to komputera zdalnego z Windows i wersją 0.9.40 lub nowszą.</li>
+<li>Stan przesyłania plików nie jest już zasłaniany, gdy otwarty jest pasek narzędzi lub menu (Windows, Linux).</li>
+<li>Jeśli logowanie do Google zatrzyma się w połowie, możesz ponownie otworzyć przeglądarkę lub anulować logowanie bez ponownego uruchamiania daldalDesk. Po zalogowaniu daldalDesk pokazuje, że wczytuje Twoje komputery.</li>
+<li>Sterowanie przez Internet: po godzinie bezczynności połączenie jest kończone, a komputer zdalny blokowany. Minutę wcześniej pojawia się powiadomienie.</li>
+<li>Sterowanie przez Internet: gdy połączenie zostanie przerwane, strona o tym informuje i sama łączy się ponownie. Jeśli w tym czasie z komputera zdalnego korzysta inny komputer, nie zostaje on rozłączony; sterowanie przejmiesz dopiero wtedy, gdy naciśniesz <b>[Połącz tutaj]</b>.</li>
+<li>Sterowanie przez Internet: naprawiono niedziałające klawisze prawy Shift, Hangul i Hanja w przeglądarkach w systemie Windows. Klawisz Windows działa tylko na komputerze zdalnym, gdy na pasku narzędzi włączony jest <b>[Pełny ekran]</b> (Chrome, Edge), a w pozostałych przypadkach tylko na komputerze, z którego korzystasz. Panel <b>[Klawiatura]</b> na ekranie ma teraz przyciski głośności komputera zdalnego.</li>
+<li>Sterowanie przez Internet oraz aplikacje dla Mac i Linux: naprawiono błąd, przez który po połączeniu ekran zdalny w ogóle się nie pojawiał.</li>
+<li>Wersja zapoznawcza dla Mac: w systemie macOS 27.3 i nowszych aplikacja podaje zmienioną nazwę ekranu uprawnień i kolejność włączania. Wersja zapoznawcza dla Linux: ekran jest blokowany po zakończeniu połączenia, nawet jeśli mysz przechwyciło okno gry lub komputera wirtualnego (X11).</li>
+<li>Wersja zapoznawcza 0.9.40 dla systemu Linux zostanie opublikowana, gdy tylko zakończą się jej testy. Do tego czasu dla systemu Linux dostępna jest wersja 0.9.39, a to, co napisano wyżej o systemie Linux, dotyczy wersji od 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Instalator 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Najnowsza</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Gdy połączenie zostanie przerwane, okno zdalne informuje o tym i samo łączy się ponownie. Jeśli oba komputery mają wersję 0.9.39 lub nowszą, próby trwają do 2 minut (wcześniej 25 sekund). Jeśli się nie uda, okno pozostaje otwarte i pokazuje przycisk <b>[Połącz ponownie]</b>.</li>
 <li>Okno, które samo łączy się ponownie, nie rozłącza już innego komputera, który połączył się w tym czasie. Przejmuje połączenie tylko po kliknięciu <b>[Połącz tutaj]</b>. Jeśli ktoś przy komputerze zdalnym zakończy połączenie, komputer, który był połączony, nie łączy się ponownie sam. Oba komputery muszą mieć wersję 0.9.39 lub nowszą.</li>

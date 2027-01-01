@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Request to send to your administrator</h2>
 <div class="request" id="request-text">
-<p>Hello. I would like to use the remote control program daldalDesk, but our security settings seem to prevent it from connecting. Please check whether it can be used and, if so, apply the settings below.</p>
-<p>1. Required: exclude from encrypted connection inspection (SSL/TLS inspection) (TCP 443)</p>
+<p>Hello. I would like to use the remote control program daldalDesk, but it seems unable to connect because the company's security program inspects encrypted connections and replaces the certificates. Please review whether it may be used and, if so, set the following.</p>
+<p>1. Required: exempt from encrypted connection (SSL/TLS) inspection (TCP 443)</p>
 <p class="line">- <code>oauth2.googleapis.com</code>: Google sign-in</p>
-<p class="line">- <code>www.googleapis.com</code>: My computers list (stored in the user's Google Drive)</p>
-<p class="line">The program does not connect to these two addresses if the certificate has been replaced. This protects the sign-in information.</p>
-<p class="line">- <code>accounts.google.com</code>: Google sign-in page in the web browser. Only the connection needs to be allowed.</p>
-<p>2. Required: allow connections, and also exclude from encrypted connection inspection (TCP 443, including WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Relay server used when the two computers cannot connect directly</p>
-<p class="line">- <code>dns.iroh.link</code>: Finding the other computer's address</p>
-<p>3. Recommended: allow connections, and also exclude from encrypted connection inspection</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Checking for and downloading new versions</p>
-<p class="line">- Outbound UDP: Direct connection between the two computers. If blocked, a relay server is used.</p>
-<p>The screen, keyboard and mouse input and files are encrypted separately between the two computers, and even the relay server cannot see them.</p>
+<p class="line">- <code>www.googleapis.com</code>: the list of my computers (kept in the user's Google Drive)</p>
+<p class="line">The program does not connect to these two addresses if the certificate is replaced. This protects the sign-in details.</p>
+<p class="line">- <code>accounts.google.com</code>: the Google sign-in page in the web browser. Allowing the connection is enough.</p>
+<p>2. Required: allow connections (TCP 443, including WebSocket). If possible, also exempt from inspection</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: relay servers used when two computers cannot connect directly</p>
+<p class="line">- <code>dns.iroh.link</code>: finding the other computer's address</p>
+<p>3. Recommended: allow connections</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): checking for and downloading new versions</p>
+<p class="line">- Outgoing UDP: direct connections between two computers. If blocked, a relay server is used.</p>
+<p>If the addresses in 2 and 3 cannot be exempted from inspection, the company certificate must be installed in the computer's 'Local Computer' store.</p>
+<p>The screen, keyboard and mouse input, and files are encrypted separately between the two computers, and relay servers cannot see their contents.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Copy request</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Finding the address for a direct connection when using web control (Google and Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>The current version does not accept certificates replaced by a company's inspection equipment. Allowing the addresses is therefore not enough; they must also be excluded from encrypted connection inspection.</p>
+<p>From 0.9.40, if the company certificate is installed on the computer, the addresses in 2 and 3 are connected even when they are inspected. The Google addresses in 1 must still be exempted from inspection. Up to 0.9.39, certificates replaced by the company's inspection device are not accepted, so every address must be exempted from inspection.</p>
 <p>Depending on your organization's environment, it may still not connect with these settings. If so, let us know at <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

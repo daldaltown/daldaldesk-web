@@ -100,7 +100,7 @@
 <li>macOS advierte de que el Mac ya no podrá proteger sus datos frente a la aplicación daldalDesk y muestra un botón de confirmación en cada elemento. Lea los elementos y confírmelos todos para poder pulsar el botón de permitir de la parte inferior. Si falta alguno, no se activa.</li>
 </ol>
 <p>Para desactivarlo, seleccione daldalDesk en la misma lista y pulse <b>[−]</b>. Según se ha informado, no se puede activar durante una conexión remota, así que hágalo delante de ese Mac.</p>
-<p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.39 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
+<p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.40 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
 </details>
 <p class="note">En Ajustes del Sistema, <b>Accesibilidad</b> aparece en dos sitios. En el de la lista de la izquierda (con funciones como VoiceOver y Zoom) no hay que activar nada. Al pulsar <b>[Abrir configuración]</b> en daldalDesk se abre directamente el sitio correcto (la lista de aplicaciones dentro de privacidad), así que use este botón en lugar de buscarlo. En la lista puede haber otras aplicaciones: active solo daldalDesk y deje los demás interruptores como están.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Es un dibujo explicativo. El primer recuadro es la tarjeta de permisos de daldalDesk; el segundo, el interruptor que hay que activar en la lista de Ajustes del Sistema. Las pantallas reales pueden tener otro aspecto.</figcaption>
 </figure>
-<p>La versión 0.9.39 solo usa los cinco permisos descritos en esta página. No hace falta activar el micrófono, la cámara, la supervisión de entrada ni el acceso total al disco.</p>
+<p>La versión 0.9.40 solo usa los cinco permisos descritos en esta página. No hace falta activar el micrófono, la cámara, la supervisión de entrada ni el acceso total al disco.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Si no funciona: buscar por síntoma</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Sin conexión</b> significa que el equipo está apagado, en suspensión o sin Internet. La tarjeta también muestra cuándo se vio por última vez, por ejemplo «Visto hace 3 h». Tras apagar un equipo, tarda unos 5 minutos en cambiar.</li>
 <li>Haga <b>doble clic</b> en una tarjeta o pulse <b>[Conectar]</b> para abrir la pantalla remota.</li>
 <li>Los equipos registrados con un código, sin cuenta de Google, aparecen aparte en el grupo <b>Equipos añadidos por código</b>.</li>
+<li><b>Aviso de equipo nuevo</b>: cuando aparece en la misma cuenta de Google un equipo que no se había visto antes, se le pregunta <b>[Es mío]</b>, <b>[Bloquear]</b> o <b>[Más tarde]</b>. Hasta que responda, aparece en la lista como equipo nuevo y, mientras tanto, puede conectarse. Si no conoce el equipo, pulse <b>[Bloquear]</b>. Si está conectado, se corta de inmediato.</li>
+<li>Un equipo bloqueado solo puede volver a conectarse después de que usted pulse <b>[Desbloquear]</b> en el menú ⋯ de la lista.</li>
+<li>Mientras esté conectado un equipo que no se ha confirmado, esta pregunta no se puede responder de forma remota. Los equipos conectados con un código o un número de un solo uso y el control web también cuentan como no confirmados. En un equipo sin nadie delante, pulse <b>[Es mío]</b> una vez la próxima vez que esté delante de él. Después, si se vuelve a conectar, también podrá responder de forma remota.</li>
 </ul>
 <figure class="mshot"><img alt="Pantalla con el menú … de una tarjeta abierto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menú … de la tarjeta: Conectar, Cambiar nombre y Eliminar de la lista. En los equipos apagados aparece también Encender de forma remota.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Obtener número</b>: genere un número de un solo uso de 6 dígitos y comuníqueselo a la otra persona; bastará con que lo introduzca junto con el código para que la conexión quede permitida. Se puede introducir hasta 3 veces durante 5 minutos.</li>
 <li><b>Conectar con otro equipo</b>: introduzca el código del otro equipo (y el número de un solo uso) y pulse <b>Añadir a la lista</b>.</li>
 <li>El número de verificación debe ser el mismo en las dos pantallas. Si es distinto, el código no se ha transmitido correctamente.</li>
-<li>En Windows y Mac, quien controla este equipo de forma remota puede permitir la conexión de otros equipos o crear un número de un solo uso en la ventana de daldalDesk. Permita la conexión solo a personas de confianza.</li>
+<li>Mientras esté conectado un equipo que no se ha confirmado, no se puede permitir un equipo nuevo, desbloquear un equipo ni crear un número de un solo uso de forma remota. La conexión y el control de la pantalla funcionan como siempre. En Linux tampoco se puede hacer delante del equipo mientras haya alguien conectado. Permita la conexión solo a personas de confianza.</li>
 </ul>
 <h3 id="tray">Icono del área de notificación</h3>
 <figure class="mshot"><img alt="Menú de daldalDesk en el área de notificación" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menú del icono de daldalDesk en el área de notificación de la barra de tareas.</figcaption></figure>
 <p>Aunque cierre la ventana, daldalDesk permanece en el área de notificación y sigue recibiendo conexiones. Pulse el icono para volver a abrir la ventana. Aunque cierre la sesión de Windows, el servicio sigue en ejecución, por lo que la recepción de conexiones no se ve afectada.</p>
 <h2 id="remote">3. Usar la pantalla remota</h2>
 <figure class="mshot"><img alt="Pantalla remota y barra de herramientas en la parte superior" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Pantalla remota (modo ventana). Todas las funciones están en la barra de herramientas del centro de la parte superior.</figcaption></figure>
-<p>La pantalla remota se usa como si estuviera sentado frente al equipo remoto. Se transmiten tal cual el ratón y el teclado, incluidas las teclas coreanas Hangul/inglés y Hanja y los métodos abreviados. La barra de herramientas del centro de la parte superior se despliega al pasar el ratón sobre ella y se puede arrastrar a otra posición.</p>
+<p>La pantalla remota se usa como si estuviera sentado frente al equipo remoto. Se transmiten tal cual el ratón y el teclado, incluidas las teclas coreanas Hangul/inglés y Hanja y los métodos abreviados. La barra de herramientas del centro de la parte superior se despliega al pasar el ratón sobre ella y se puede arrastrar a otra posición. En las aplicaciones de Windows y Linux, mientras está plegada, los clics en ese lugar van al equipo remoto, y también se abre con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Menús de la barra de herramientas</h3>
 <figure class="mshot"><img alt="Menú Monitores" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menú Monitores.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Activar o desactivar el envío del ratón y el teclado al equipo remoto (recuperar temporalmente su teclado y ratón)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Activar o desactivar el modo de solo visualización</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Activar o desactivar el ratón para juegos (bloquea el puntero dentro de la ventana)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Abrir la barra de herramientas (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Enviar Ctrl+Alt+Del al equipo remoto</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Historial de conexiones</td><td>Abre el historial completo de qué equipo se conectó y cuándo.</td></tr>
 <tr><td rowspan="5">Soporte</td><td>Informar de un problema</td><td>Reúne los registros de daldalDesk de este equipo en una carpeta. Se eliminan las direcciones de correo y los datos de inicio de sesión, aunque puede quedar alguno; los nombres de los equipos, las direcciones IP y las rutas de archivos se conservan. Revise el contenido antes de enviarlo.</td></tr>
 <tr><td>Avisos de código abierto</td><td>Muestra los derechos de autor y las licencias del software de código abierto utilizado.</td></tr>
-<tr><td>Actualizaciones</td><td><b>Instalar automáticamente</b> (predeterminado) o <b>Preguntar antes de instalar</b>. Para cambiarlo se necesita la confirmación del administrador.</td></tr>
+<tr><td>Actualizaciones</td><td><b>Instalar automáticamente</b> (predeterminado) o <b>Preguntar antes de instalar</b>. Para cambiarlo se necesita la confirmación del administrador. La instalación automática se realiza solo cuando pasa 1 minuto sin ninguna conexión.</td></tr>
 <tr><td>Versión actual</td><td>La versión en uso, el resultado de la última comprobación y cuándo se hizo. Si una versión descargada está pendiente de instalarse, también se muestra el motivo. <b>[Buscar]</b> busca una versión nueva al momento, sin esperar a la comprobación automática (cada 30 minutos).</td></tr>
 <tr><td>Nueva versión lista</td><td>El botón [Instalar] que aparece cuando se ha descargado una versión nueva. Aunque las actualizaciones se instalen automáticamente, al pulsarlo se instala sin esperar.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Un toque equivale a un clic; una pulsación larga o un toque con dos dedos, a un clic derecho; deslizar con dos dedos, a desplazarse; y separarlos, a ampliar. Si cambia el <b>Modo táctil</b> en la barra de herramientas, puede mover el cursor como en el panel táctil de un portátil. Los archivos se pueden enviar en ambos sentidos; los copiados en el equipo remoto se descargan. El sonido solo se admite en la app instalada. En el navegador de un equipo, puede abrir cada monitor en una pestaña nueva con el botón ↗ del menú de monitores.</p>
 <p>Mientras está conectado, los monitores del equipo remoto se ocultan y su teclado y su ratón quedan bloqueados. Es posible que no se bloqueen los deslizamientos con tres o más dedos en el panel táctil (como cambiar de ventana o mostrar el escritorio). Tampoco es seguro que se bloqueen las entradas de la pantalla táctil y del lápiz. Puede desactivarlo en <b>Más → Ocultar la pantalla remota</b>, en la barra de herramientas, y su elección se conserva para las próximas conexiones. La pantalla no se oculta al conectarse a la herramienta de asistencia.</p>
+<p>Si pasa 1 hora sin ninguna entrada, la conexión finaliza y el equipo remoto se bloquea. Se le avisa 1 minuto antes. La tecla Windows va al equipo remoto solo mientras está activado <b>[Pantalla completa]</b> de la barra de herramientas (Chrome, Edge). En los demás casos, abra <b>[Teclado]</b> en la pantalla y pulse <b>[Win]</b> dos veces. El volumen del equipo remoto se cambia con <b>[Volumen −]</b>, <b>[Volumen +]</b> y <b>[Silenciar]</b> de <b>[Teclado]</b>. La barra de herramientas plegada se despliega al dejar el cursor sobre ella un momento o al tocarla con el dedo.</p>
 <p>Si se bloquea en un equipo del trabajo, consulte <a href="work-network.html">Cuando se bloquea en un equipo del trabajo</a>. Incluye una solicitud para enviar al administrador.</p>
 <h3 id="support-tool">Herramienta de asistencia (recibir ayuda sin instalar nada)</h3>
 <figure class="mshot"><img alt="Ventana de la herramienta de asistencia" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Herramienta de asistencia: muestra un código y un número de un solo uso sin instalar nada.</figcaption></figure>

@@ -100,7 +100,7 @@
 <li>macOS cảnh báo rằng máy Mac sẽ không còn bảo vệ được dữ liệu của bạn trước ứng dụng daldalDesk, và hiện nút xác nhận cho từng mục. Hãy đọc các mục và xác nhận tất cả thì mới nhấn được nút cho phép ở dưới cùng. Thiếu một mục thì quyền sẽ không được bật.</li>
 </ol>
 <p>Để tắt, chọn daldalDesk trong cùng danh sách rồi nhấn <b>[−]</b>. Theo một số báo cáo, không thể bật quyền này trong khi đang kết nối từ xa, nên hãy làm ngay tại máy Mac đó.</p>
-<p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.39 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
+<p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.40 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
 </details>
 <p class="note">Trong Cài đặt hệ thống, <b>Trợ năng</b> có ở hai nơi. Ở mục trong danh sách bên trái (có các tính năng như VoiceOver và Thu phóng), bạn không cần bật gì. Nhấn <b>[Mở cài đặt]</b> trong daldalDesk sẽ mở thẳng đúng nơi (danh sách ứng dụng trong phần quyền riêng tư), vì vậy hãy dùng nút này thay vì tự tìm. Trong danh sách có thể có ứng dụng khác: chỉ bật daldalDesk và để nguyên các công tắc khác.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Đây là hình minh họa. Khung thứ nhất là thẻ quyền trong daldalDesk, khung thứ hai là công tắc cần bật trong danh sách của Cài đặt hệ thống. Màn hình thật có thể trông khác.</figcaption>
 </figure>
-<p>Phiên bản 0.9.39 chỉ dùng năm quyền nêu trên trang này. Không cần bật micrô, camera, giám sát đầu vào hay toàn quyền truy cập ổ đĩa.</p>
+<p>Phiên bản 0.9.40 chỉ dùng năm quyền nêu trên trang này. Không cần bật micrô, camera, giám sát đầu vào hay toàn quyền truy cập ổ đĩa.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Khi không được: tìm theo hiện tượng</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Không thể kết nối</b> nghĩa là máy tính đã tắt, đang ngủ hoặc mất kết nối Internet. Thẻ cũng cho biết lần cuối nhìn thấy máy, ví dụ "Thấy 3 giờ trước". Sau khi tắt máy tính, mất khoảng 5 phút để trạng thái thay đổi.</li>
 <li><b>Nhấp đúp</b> vào thẻ hoặc nhấn <b>[Kết nối]</b> để mở màn hình từ xa.</li>
 <li>Các máy tính được đăng ký bằng mã mà không dùng tài khoản Google sẽ hiển thị riêng trong nhóm <b>Máy tính được thêm bằng mã</b>.</li>
+<li><b>Thông báo máy tính mới</b>: khi có máy tính lần đầu xuất hiện trong cùng tài khoản Google, chương trình hỏi <b>[Là của tôi]</b>, <b>[Chặn]</b> hay <b>[Để sau]</b>. Cho đến khi bạn trả lời, máy tính đó được đánh dấu là máy tính mới trong danh sách và trong thời gian đó vẫn kết nối được. Nếu là máy tính không quen biết, hãy nhấn <b>[Chặn]</b>. Nếu máy tính đó đang kết nối, kết nối sẽ bị ngắt ngay.</li>
+<li>Máy tính đã bị chặn chỉ kết nối lại được sau khi bạn nhấn <b>[Bỏ chặn]</b> trong menu ⋯ của máy tính đó trong danh sách.</li>
+<li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể trả lời câu hỏi này từ xa. Máy tính kết nối bằng mã hoặc số dùng một lần và điều khiển qua web cũng được tính là máy tính chưa được xác nhận. Với máy tính không có người ngồi trước, lần tới khi đến trước máy tính đó, hãy nhấn <b>[Là của tôi]</b> một lần. Sau đó, khi kết nối lại, bạn cũng có thể trả lời từ xa.</li>
 </ul>
 <figure class="mshot"><img alt="Màn hình khi mở menu … của thẻ" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … của thẻ: Kết nối, Đổi tên, Xóa khỏi danh sách. Với máy tính đang tắt còn có mục Bật từ xa.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Số dùng một lần</b>: tạo một số gồm 6 chữ số và báo cho người kia. Họ chỉ cần nhập số này cùng với mã là kết nối được cho phép. Có thể nhập tối đa 3 lần trong vòng 5 phút.</li>
 <li><b>Kết nối tới máy tính khác</b>: nhập mã (và số dùng một lần) của máy tính kia rồi nhấn <b>Thêm vào danh sách</b>.</li>
 <li>Số xác nhận trên hai màn hình phải giống nhau. Nếu khác nhau, mã đã được chuyển sai.</li>
-<li>Trên Windows và Mac, người điều khiển máy tính này từ xa có thể cho phép máy tính khác kết nối hoặc tạo số dùng một lần trong cửa sổ daldalDesk. Chỉ cho phép những người bạn tin tưởng kết nối.</li>
+<li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể thực hiện từ xa việc cho phép máy tính mới, bỏ chặn và tạo số dùng một lần. Việc kết nối và điều khiển màn hình vẫn hoạt động bình thường. Trên Linux, trong khi có người đang kết nối thì ngay cả khi ngồi trước máy tính đó cũng không thực hiện được. Chỉ cho phép kết nối với người mà bạn tin tưởng.</li>
 </ul>
 <h3 id="tray">Biểu tượng ở khu vực thông báo</h3>
 <figure class="mshot"><img alt="Menu daldalDesk ở khu vực thông báo" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu của biểu tượng daldalDesk ở khu vực thông báo trên thanh tác vụ.</figcaption></figure>
 <p>Dù bạn đóng cửa sổ, daldalDesk vẫn ở trong khu vực thông báo và tiếp tục nhận kết nối. Nhấn vào biểu tượng để mở lại cửa sổ. Dịch vụ vẫn chạy ngay cả khi bạn đăng xuất khỏi Windows nên việc nhận kết nối không bị ảnh hưởng.</p>
 <h2 id="remote">3. Sử dụng màn hình từ xa</h2>
 <figure class="mshot"><img alt="Màn hình từ xa và thanh công cụ phía trên" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Màn hình từ xa (chế độ cửa sổ). Mọi tính năng đều dùng được từ thanh công cụ ở giữa phía trên.</figcaption></figure>
-<p>Bạn dùng màn hình từ xa như đang ngồi trước máy tính từ xa. Chuột, bàn phím, phím chuyển Hàn/Anh, phím Hanja và cả phím tắt đều được truyền nguyên vẹn. Thanh công cụ ở giữa phía trên mở ra khi bạn di chuột lên và có thể kéo tới vị trí khác.</p>
+<p>Bạn dùng màn hình từ xa như đang ngồi trước máy tính từ xa. Chuột, bàn phím, phím chuyển Hàn/Anh, phím Hanja và cả phím tắt đều được truyền nguyên vẹn. Thanh công cụ ở giữa phía trên mở ra khi bạn di chuột lên và có thể kéo tới vị trí khác. Trong ứng dụng Windows và Linux, khi thanh công cụ đang thu gọn, thao tác nhấp tại vị trí đó được chuyển tới máy tính từ xa, và bạn cũng có thể mở thanh công cụ bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Các menu trên thanh công cụ</h3>
 <figure class="mshot"><img alt="Menu Màn hình" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Màn hình.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Bật/tắt gửi chuột và bàn phím tới máy tính từ xa (tạm lấy lại bàn phím và chuột của bạn)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Bật/tắt chế độ chỉ xem</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Bật/tắt chuột chơi game (khóa con trỏ trong cửa sổ)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Mở thanh công cụ (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Gửi Ctrl+Alt+Del tới máy tính từ xa</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Lịch sử kết nối</td><td>Mở toàn bộ lịch sử cho biết máy tính nào đã kết nối và khi nào.</td></tr>
 <tr><td rowspan="5">Hỗ trợ</td><td>Báo cáo sự cố</td><td>Gom nhật ký daldalDesk của máy tính này vào một thư mục. Địa chỉ email và thông tin đăng nhập được xóa nhưng có thể còn sót; tên máy tính, địa chỉ IP và đường dẫn tệp vẫn được giữ lại. Hãy kiểm tra nội dung trước khi gửi.</td></tr>
 <tr><td>Thông báo mã nguồn mở</td><td>Hiển thị bản quyền và giấy phép của phần mềm mã nguồn mở được sử dụng.</td></tr>
-<tr><td>Cập nhật</td><td><b>Tự động cài</b> (mặc định) hoặc <b>Hỏi trước khi cài</b>. Khi thay đổi cần có xác nhận của quản trị viên.</td></tr>
+<tr><td>Cập nhật</td><td><b>Tự động cài</b> (mặc định) hoặc <b>Hỏi trước khi cài</b>. Khi thay đổi cần có xác nhận của quản trị viên. Với Tự động cài, chương trình chỉ cài đặt sau khi đã qua 1 phút không có kết nối nào.</td></tr>
 <tr><td>Phiên bản hiện tại</td><td>Phiên bản đang dùng, kết quả và thời điểm của lần kiểm tra gần nhất. Nếu phiên bản đã tải về đang chờ cài đặt, lý do cũng được hiển thị. <b>[Kiểm tra]</b> tìm phiên bản mới ngay mà không cần chờ kiểm tra tự động (30 phút một lần).</td></tr>
 <tr><td>Đã có phiên bản mới</td><td>Nút [Cài] xuất hiện khi phiên bản mới đã được tải xuống. Ngay cả khi đặt cài đặt tự động, nhấn nút này sẽ cài đặt ngay mà không cần chờ.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Chạm một lần để nhấp, nhấn giữ hoặc chạm bằng hai ngón tay để nhấp chuột phải, vuốt bằng hai ngón tay để cuộn, và mở hai ngón tay ra để phóng to. Nếu đổi <b>Chế độ cảm ứng</b> trên thanh công cụ, bạn có thể di chuyển con trỏ giống như bàn di chuột của máy tính xách tay. Có thể gửi tệp theo cả hai chiều; tệp sao chép trên máy tính từ xa sẽ được tải xuống. Âm thanh chỉ được hỗ trợ trong ứng dụng cài đặt. Trên trình duyệt máy tính, bạn có thể mở từng màn hình trong tab mới bằng nút ↗ trong menu màn hình.</p>
 <p>Trong khi kết nối, màn hình của máy tính từ xa được che, còn bàn phím và chuột của máy đó bị khóa. Thao tác vuốt bằng ba ngón tay trở lên trên bàn di chuột (như chuyển cửa sổ, hiện màn hình nền) có thể không bị chặn. Thao tác trên màn hình cảm ứng và bằng bút cũng có thể không bị chặn. Bạn có thể tắt trong <b>Thêm → Ẩn màn hình từ xa</b> trên thanh công cụ, và lựa chọn này được giữ cho các lần kết nối sau. Màn hình không được che khi kết nối với công cụ hỗ trợ.</p>
+<p>Nếu không có thao tác nhập trong 1 giờ, kết nối sẽ kết thúc và máy tính từ xa bị khóa. Chương trình thông báo trước 1 phút. Phím Windows chỉ được chuyển tới máy tính từ xa trong khi <b>[Toàn màn hình]</b> của thanh công cụ đang bật (Chrome, Edge). Ngoài ra, hãy mở <b>[Bàn phím]</b> trên màn hình và nhấn <b>[Win]</b> hai lần. Thay đổi âm lượng của máy tính từ xa bằng <b>[Âm lượng −]</b>, <b>[Âm lượng +]</b> và <b>[Tắt tiếng]</b> trong <b>[Bàn phím]</b>. Thanh công cụ đang thu gọn sẽ mở ra khi bạn để con trỏ trên đó một lúc hoặc chạm vào bằng ngón tay.</p>
 <p>Nếu bị chặn trên máy tính ở nơi làm việc, hãy xem <a href="work-network.html">Khi bị chặn trên máy tính ở nơi làm việc</a>. Trang này có nội dung yêu cầu để gửi cho quản trị viên.</p>
 <h3 id="support-tool">Công cụ hỗ trợ (nhận trợ giúp không cần cài đặt)</h3>
 <figure class="mshot"><img alt="Cửa sổ công cụ hỗ trợ" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Công cụ hỗ trợ: hiển thị mã và số dùng một lần mà không cần cài đặt.</figcaption></figure>

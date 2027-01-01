@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Prośba do administratora</h2>
 <div class="request" id="request-text">
-<p>Dzień dobry. Chcę korzystać z programu do zdalnego sterowania daldalDesk, ale wygląda na to, że nasze ustawienia zabezpieczeń uniemożliwiają mu połączenie. Proszę o sprawdzenie, czy można go używać, a jeśli tak, o wprowadzenie poniższych ustawień.</p>
-<p>1. Wymagane: wyłączenie ze sprawdzania szyfrowanych połączeń (inspekcja SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Logowanie do Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Lista moich komputerów (przechowywana na Dysku Google użytkownika)</p>
-<p class="line">Program nie łączy się z tymi dwoma adresami, jeśli certyfikat został podmieniony. Chroni to dane logowania.</p>
-<p class="line">- <code>accounts.google.com</code>: Strona logowania do Google w przeglądarce internetowej. Wystarczy zezwolić na połączenie.</p>
-<p>2. Wymagane: zezwolenie na połączenia oraz wyłączenie ze sprawdzania szyfrowanych połączeń (TCP 443, w tym WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Serwer przekaźnikowy używany, gdy dwa komputery nie mogą połączyć się bezpośrednio</p>
-<p class="line">- <code>dns.iroh.link</code>: Wyszukiwanie adresu drugiego komputera</p>
-<p>3. Zalecane: zezwolenie na połączenia oraz wyłączenie ze sprawdzania szyfrowanych połączeń</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Sprawdzanie i pobieranie nowych wersji</p>
-<p class="line">- Wychodzący ruch UDP: Bezpośrednie połączenie dwóch komputerów. Gdy jest zablokowany, używany jest serwer przekaźnikowy.</p>
-<p>Ekran, dane wprowadzane klawiaturą i myszą oraz pliki są oddzielnie szyfrowane między dwoma komputerami i nawet serwer przekaźnikowy nie widzi ich treści.</p>
+<p>Dzień dobry. Chcę korzystać z programu do zdalnego sterowania daldalDesk, ale wygląda na to, że nie może się on połączyć, ponieważ firmowy program zabezpieczający sprawdza szyfrowane połączenia i podmienia certyfikaty. Proszę o ocenę, czy można z niego korzystać, a jeśli tak, o wprowadzenie następujących ustawień.</p>
+<p>1. Wymagane: wyłączyć ze sprawdzania szyfrowanych połączeń (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: logowanie do Google</p>
+<p class="line">- <code>www.googleapis.com</code>: lista moich komputerów (przechowywana na Dysku Google użytkownika)</p>
+<p class="line">Jeśli certyfikat zostanie podmieniony, program nie łączy się z tymi dwoma adresami. Chroni to dane logowania.</p>
+<p class="line">- <code>accounts.google.com</code>: strona logowania Google w przeglądarce. Wystarczy zezwolić na połączenie.</p>
+<p>2. Wymagane: zezwolić na połączenia (TCP 443, w tym WebSocket). W miarę możliwości wyłączyć także ze sprawdzania</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: serwery pośredniczące używane, gdy dwa komputery nie mogą połączyć się bezpośrednio</p>
+<p class="line">- <code>dns.iroh.link</code>: wyszukiwanie adresu drugiego komputera</p>
+<p>3. Zalecane: zezwolić na połączenia</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): sprawdzanie i pobieranie nowych wersji</p>
+<p class="line">- Wychodzący UDP: bezpośrednie połączenie między dwoma komputerami. Jeśli jest zablokowany, używany jest serwer pośredniczący.</p>
+<p>Jeśli adresów z punktów 2 i 3 nie można wyłączyć ze sprawdzania, certyfikat firmy musi być zainstalowany w magazynie 'Komputer lokalny' na komputerze.</p>
+<p>Ekran, dane z klawiatury i myszy oraz pliki są oddzielnie szyfrowane między dwoma komputerami, a serwery pośredniczące nie widzą ich treści.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Kopiuj prośbę</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Ustalanie adresu do połączenia bezpośredniego podczas sterowania przez Internet (Google i Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>Obecna wersja nie akceptuje certyfikatów podmienionych przez urządzenia sprawdzające organizacji. Samo zezwolenie na adresy nie wystarczy; trzeba je też wyłączyć ze sprawdzania szyfrowanych połączeń.</p>
+<p>Od wersji 0.9.40, jeśli na komputerze zainstalowany jest certyfikat firmy, program łączy się z adresami z punktów 2 i 3 także wtedy, gdy są sprawdzane. Adresy Google z punktu 1 nadal trzeba wyłączyć ze sprawdzania. Do wersji 0.9.39 certyfikaty podmienione przez firmowe urządzenie sprawdzające nie są akceptowane, dlatego ze sprawdzania trzeba wyłączyć wszystkie adresy.</p>
 <p>W zależności od środowiska organizacji połączenie może się nie udać nawet z tymi ustawieniami. W takim przypadku napisz do nas: <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

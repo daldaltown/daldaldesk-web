@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. 管理者に送る依頼文</h2>
 <div class="request" id="request-text">
-<p>お疲れさまです。リモート コントロール プログラム daldalDesk を使いたいのですが、職場のセキュリティ設定のため接続できないようです。利用できるかご確認いただき、可能であれば以下のように設定をお願いいたします。</p>
-<p>1. 必須: 暗号化通信の検査 (SSL/TLS 検査) から除外 (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Google ログイン</p>
-<p class="line">- <code>www.googleapis.com</code>: マイ コンピューターの一覧 (ユーザーの Google ドライブに保存)</p>
-<p class="line">この 2 つのアドレスは、証明書が置き換えられるとプログラムが接続しません。ログイン情報を保護するためです。</p>
-<p class="line">- <code>accounts.google.com</code>: Web ブラウザーの Google ログイン画面。接続を許可するだけで十分です。</p>
-<p>2. 必須: 接続を許可し、暗号化通信の検査からも除外 (TCP 443、WebSocket を含む)</p>
+<p>お世話になっております。リモート操作プログラム daldalDesk を使用したいのですが、会社のセキュリティソフトが暗号化された接続を検査する際に証明書が置き換えられ、接続できないようです。使用が可能かご検討いただき、可能であれば次のように設定していただけますようお願いいたします。</p>
+<p>1. 必須: 暗号化された接続の検査（SSL/TLS 検査）から除外 (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: Google サインイン</p>
+<p class="line">- <code>www.googleapis.com</code>: マイコンピューターの一覧（ユーザーの Google ドライブに保存）</p>
+<p class="line">この 2 つのアドレスは、証明書が置き換えられるとプログラムが接続しません。サインイン情報を保護するためです。</p>
+<p class="line">- <code>accounts.google.com</code>: Web ブラウザーの Google サインイン画面。接続を許可するだけで十分です。</p>
+<p>2. 必須: 接続を許可 (TCP 443、WebSocket を含む)。可能であれば検査からも除外</p>
 <p class="line">- <code>*.relay.n0.iroh.link</code>: 2 台のコンピューターが直接接続できないときに経由する中継サーバー</p>
-<p class="line">- <code>dns.iroh.link</code>: 相手のコンピューターのアドレス検索</p>
-<p>3. 推奨: 接続を許可し、暗号化通信の検査からも除外</p>
+<p class="line">- <code>dns.iroh.link</code>: 相手のコンピューターのアドレスの検索</p>
+<p>3. 推奨: 接続を許可</p>
 <p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): 新しいバージョンの確認とダウンロード</p>
 <p class="line">- 外向きの UDP: 2 台のコンピューターの直接接続。ブロックされている場合は中継サーバーを経由します。</p>
-<p>画面、キーボードとマウスの入力、ファイルは 2 台のコンピューターの間で別途暗号化され、中継サーバーも内容を見ることができません。</p>
+<p>2 と 3 のアドレスを検査から除外することが難しい場合は、会社の証明書がコンピューターの「ローカル コンピューター」ストアにインストールされている必要があります。</p>
+<p>画面、キーボードとマウスの入力、ファイルは 2 台のコンピューターの間で別に暗号化され、中継サーバーも内容を見ることはできません。</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">依頼文をコピー</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Web コントロールで直接接続するためのアドレスを調べる (Google と Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>現在のバージョンは、職場の検査装置が置き換えた証明書を受け付けません。そのため、アドレスを許可するだけでは不十分で、暗号化通信の検査からも除外する必要があります。</p>
+<p>0.9.40 からは、会社の証明書がコンピューターにインストールされていれば、2 と 3 のアドレスは検査を経ても接続します。1 の Google のアドレスは、引き続き検査から除外する必要があります。0.9.39 までは、会社の検査装置が置き換えた証明書を受け付けないため、すべてのアドレスを検査から除外する必要があります。</p>
 <p>職場の環境によっては、このように設定しても接続できないことがあります。その場合は <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> までお知らせください。</p>
 </main>
 <footer class="site-footer">

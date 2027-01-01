@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Verzoek aan uw beheerder</h2>
 <div class="request" id="request-text">
-<p>Hallo. Ik wil graag het programma voor bediening op afstand daldalDesk gebruiken, maar onze beveiligingsinstellingen lijken de verbinding te verhinderen. Wilt u nagaan of het gebruikt mag worden en zo ja, de onderstaande instellingen toepassen?</p>
-<p>1. Vereist: uitsluiten van inspectie van versleutelde verbindingen (SSL/TLS-inspectie) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Aanmelden bij Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Lijst met mijn computers (bewaard in Google Drive van de gebruiker)</p>
-<p class="line">Het programma maakt geen verbinding met deze twee adressen als het certificaat is vervangen. Dit beschermt de aanmeldgegevens.</p>
-<p class="line">- <code>accounts.google.com</code>: Aanmeldpagina van Google in de webbrowser. Alleen de verbinding toestaan is genoeg.</p>
-<p>2. Vereist: verbinding toestaan en ook uitsluiten van inspectie van versleutelde verbindingen (TCP 443, inclusief WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Relayserver die wordt gebruikt wanneer de twee computers niet rechtstreeks verbinding kunnen maken</p>
-<p class="line">- <code>dns.iroh.link</code>: Het adres van de andere computer opzoeken</p>
-<p>3. Aanbevolen: verbinding toestaan en ook uitsluiten van inspectie van versleutelde verbindingen</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Nieuwe versies zoeken en downloaden</p>
-<p class="line">- Uitgaand UDP: Rechtstreekse verbinding tussen de twee computers. Als dit is geblokkeerd, wordt een relayserver gebruikt.</p>
-<p>Het scherm, toetsenbord- en muisinvoer en bestanden worden afzonderlijk versleuteld tussen de twee computers; zelfs de relayserver kan de inhoud niet zien.</p>
+<p>Hallo. Ik wil het programma voor extern beheer daldalDesk gebruiken, maar het lijkt geen verbinding te kunnen maken doordat het beveiligingsprogramma van het bedrijf versleutelde verbindingen inspecteert en de certificaten vervangt. Wilt u beoordelen of het gebruikt mag worden en, zo ja, het volgende instellen?</p>
+<p>1. Vereist: uitsluiten van inspectie van versleutelde verbindingen (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: aanmelden bij Google</p>
+<p class="line">- <code>www.googleapis.com</code>: de lijst met mijn computers (bewaard in de Google Drive van de gebruiker)</p>
+<p class="line">Als het certificaat wordt vervangen, maakt het programma geen verbinding met deze twee adressen. Dat beschermt de aanmeldgegevens.</p>
+<p class="line">- <code>accounts.google.com</code>: de aanmeldpagina van Google in de webbrowser. De verbinding toestaan is voldoende.</p>
+<p>2. Vereist: verbindingen toestaan (TCP 443, inclusief WebSocket). Indien mogelijk ook uitsluiten van inspectie</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: relayservers die worden gebruikt wanneer twee computers niet rechtstreeks verbinding kunnen maken</p>
+<p class="line">- <code>dns.iroh.link</code>: het adres van de andere computer opzoeken</p>
+<p>3. Aanbevolen: verbindingen toestaan</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): zoeken naar en downloaden van nieuwe versies</p>
+<p class="line">- Uitgaand UDP: rechtstreekse verbinding tussen twee computers. Als dit is geblokkeerd, wordt een relayserver gebruikt.</p>
+<p>Als de adressen bij 2 en 3 niet van inspectie kunnen worden uitgesloten, moet het bedrijfscertificaat zijn geïnstalleerd in het archief 'Lokale computer' van de computer.</p>
+<p>Het scherm, de invoer van toetsenbord en muis en bestanden worden apart versleuteld tussen de twee computers; relayservers kunnen de inhoud niet zien.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Verzoek kopiëren</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Het adres voor een directe verbinding achterhalen bij webbediening (Google en Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>De huidige versie accepteert geen certificaten die door inspectieapparatuur van een organisatie zijn vervangen. Alleen de adressen toestaan is daarom niet genoeg; ze moeten ook van inspectie van versleutelde verbindingen worden uitgesloten.</p>
+<p>Vanaf 0.9.40 wordt, als het bedrijfscertificaat op de computer is geïnstalleerd, ook verbinding gemaakt met de adressen bij 2 en 3 wanneer ze worden geïnspecteerd. De Google-adressen bij 1 moeten nog steeds van inspectie worden uitgesloten. Tot en met 0.9.39 worden certificaten die door de inspectieapparatuur van het bedrijf zijn vervangen niet geaccepteerd, zodat alle adressen van inspectie moeten worden uitgesloten.</p>
 <p>Afhankelijk van de omgeving van uw organisatie lukt verbinden mogelijk ook met deze instellingen niet. Laat het ons dan weten via <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Solicitação para enviar ao administrador</h2>
 <div class="request" id="request-text">
-<p>Olá. Gostaria de usar o programa de controle remoto daldalDesk, mas parece que nossas configurações de segurança impedem a conexão. Poderiam verificar se o uso é possível e, em caso afirmativo, aplicar as configurações abaixo?</p>
-<p>1. Necessário: excluir da inspeção de conexões criptografadas (inspeção SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Login no Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Lista dos meus computadores (armazenada no Google Drive do usuário)</p>
-<p class="line">O programa não se conecta a esses dois endereços se o certificado tiver sido substituído. Isso protege as informações de login.</p>
-<p class="line">- <code>accounts.google.com</code>: Página de login do Google no navegador da web. Basta permitir a conexão.</p>
-<p>2. Necessário: permitir a conexão e também excluir da inspeção de conexões criptografadas (TCP 443, incluindo WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Servidor de retransmissão usado quando os dois computadores não conseguem se conectar diretamente</p>
-<p class="line">- <code>dns.iroh.link</code>: Localização do endereço do outro computador</p>
-<p>3. Recomendado: permitir a conexão e também excluir da inspeção de conexões criptografadas</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Verificação e download de novas versões</p>
-<p class="line">- UDP de saída: Conexão direta entre os dois computadores. Se estiver bloqueado, um servidor de retransmissão é usado.</p>
-<p>A tela, a entrada de teclado e mouse e os arquivos são criptografados separadamente entre os dois computadores, e nem o servidor de retransmissão consegue ver o conteúdo.</p>
+<p>Olá. Gostaria de usar o programa de controle remoto daldalDesk, mas parece que ele não consegue se conectar porque o programa de segurança da empresa inspeciona as conexões criptografadas e substitui os certificados. Peço que avaliem se ele pode ser usado e, em caso positivo, que façam as configurações a seguir.</p>
+<p>1. Obrigatório: excluir da inspeção de conexões criptografadas (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: login do Google</p>
+<p class="line">- <code>www.googleapis.com</code>: lista dos meus computadores (guardada no Google Drive do usuário)</p>
+<p class="line">Se o certificado for substituído, o programa não se conecta a esses dois endereços. Isso protege as informações de login.</p>
+<p class="line">- <code>accounts.google.com</code>: a página de login do Google no navegador. Basta permitir a conexão.</p>
+<p>2. Obrigatório: permitir conexões (TCP 443, incluindo WebSocket). Se possível, excluir também da inspeção</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: servidores de retransmissão usados quando dois computadores não conseguem se conectar diretamente</p>
+<p class="line">- <code>dns.iroh.link</code>: busca do endereço do outro computador</p>
+<p>3. Recomendado: permitir conexões</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): busca e download de novas versões</p>
+<p class="line">- UDP de saída: conexão direta entre dois computadores. Se estiver bloqueado, um servidor de retransmissão é usado.</p>
+<p>Se os endereços dos itens 2 e 3 não puderem ser excluídos da inspeção, o certificado da empresa deve estar instalado no repositório 'Computador Local' do computador.</p>
+<p>A tela, as entradas de teclado e mouse e os arquivos são criptografados separadamente entre os dois computadores, e os servidores de retransmissão não conseguem ver o conteúdo.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Copiar solicitação</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Descobrir o endereço para a conexão direta ao usar o controle pela web (Google e Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>A versão atual não aceita certificados substituídos pelos equipamentos de inspeção de uma empresa. Por isso, permitir os endereços não basta: também é preciso excluí-los da inspeção de conexões criptografadas.</p>
+<p>A partir da versão 0.9.40, se o certificado da empresa estiver instalado no computador, a conexão com os endereços dos itens 2 e 3 é feita mesmo quando eles passam pela inspeção. Os endereços do Google do item 1 ainda precisam ser excluídos da inspeção. Até a versão 0.9.39, os certificados substituídos pelo equipamento de inspeção da empresa não são aceitos; por isso, todos os endereços precisam ser excluídos da inspeção.</p>
 <p>Dependendo do ambiente da sua organização, a conexão pode falhar mesmo com essas configurações. Nesse caso, avise-nos pelo <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

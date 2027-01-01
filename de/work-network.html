@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Anfrage an den Administrator</h2>
 <div class="request" id="request-text">
-<p>Guten Tag, ich möchte das Fernsteuerungsprogramm daldalDesk verwenden, aber unsere Sicherheitseinstellungen scheinen die Verbindung zu verhindern. Bitte prüfen Sie, ob die Nutzung möglich ist, und nehmen Sie in diesem Fall die folgenden Einstellungen vor.</p>
+<p>Guten Tag, ich möchte das Fernsteuerungsprogramm daldalDesk verwenden. Es kann anscheinend keine Verbindung herstellen, weil das Sicherheitsprogramm des Unternehmens verschlüsselte Verbindungen prüft und dabei die Zertifikate ersetzt. Bitte prüfen Sie, ob die Nutzung möglich ist, und nehmen Sie in diesem Fall folgende Einstellungen vor.</p>
 <p>1. Erforderlich: von der Prüfung verschlüsselter Verbindungen (SSL/TLS-Prüfung) ausnehmen (TCP 443)</p>
 <p class="line">- <code>oauth2.googleapis.com</code>: Google-Anmeldung</p>
-<p class="line">- <code>www.googleapis.com</code>: Liste meiner Computer (gespeichert in Google Drive des Nutzers)</p>
-<p class="line">Das Programm verbindet sich nicht mit diesen beiden Adressen, wenn das Zertifikat ersetzt wurde. Das schützt die Anmeldedaten.</p>
-<p class="line">- <code>accounts.google.com</code>: Google-Anmeldeseite im Webbrowser. Es genügt, die Verbindung zu erlauben.</p>
-<p>2. Erforderlich: Verbindung erlauben und auch von der Prüfung verschlüsselter Verbindungen ausnehmen (TCP 443, einschließlich WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Relay-Server, wenn sich die beiden Computer nicht direkt verbinden können</p>
-<p class="line">- <code>dns.iroh.link</code>: Suche nach der Adresse des anderen Computers</p>
-<p>3. Empfohlen: Verbindung erlauben und auch von der Prüfung verschlüsselter Verbindungen ausnehmen</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Suche und Download neuer Versionen</p>
-<p class="line">- Ausgehendes UDP: Direkte Verbindung der beiden Computer. Wenn blockiert, wird ein Relay-Server verwendet.</p>
-<p>Bildschirm, Tastatur- und Mauseingaben sowie Dateien werden zwischen den beiden Computern gesondert verschlüsselt; auch der Relay-Server kann den Inhalt nicht sehen.</p>
+<p class="line">- <code>www.googleapis.com</code>: Liste meiner Computer (im Google Drive des Benutzers gespeichert)</p>
+<p class="line">Wird das Zertifikat ersetzt, verbindet sich das Programm nicht mit diesen beiden Adressen. Das schützt die Anmeldedaten.</p>
+<p class="line">- <code>accounts.google.com</code>: die Google-Anmeldeseite im Webbrowser. Es genügt, die Verbindung zuzulassen.</p>
+<p>2. Erforderlich: Verbindungen zulassen (TCP 443, einschließlich WebSocket). Wenn möglich, auch von der Prüfung ausnehmen</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: Relay-Server für den Fall, dass sich zwei Computer nicht direkt verbinden können</p>
+<p class="line">- <code>dns.iroh.link</code>: Ermitteln der Adresse des anderen Computers</p>
+<p>3. Empfohlen: Verbindungen zulassen</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Suche nach neuen Versionen und deren Download</p>
+<p class="line">- Ausgehendes UDP: direkte Verbindung zwischen zwei Computern. Ist es blockiert, wird ein Relay-Server verwendet.</p>
+<p>Können die Adressen unter 2 und 3 nicht von der Prüfung ausgenommen werden, muss das Unternehmenszertifikat im Speicher 'Lokaler Computer' des Computers installiert sein.</p>
+<p>Bildschirm, Tastatur- und Mauseingaben sowie Dateien werden zwischen den beiden Computern separat verschlüsselt; auch Relay-Server können die Inhalte nicht sehen.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Anfrage kopieren</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Ermitteln der Adresse für die direkte Verbindung bei der Websteuerung (Google und Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>Die aktuelle Version akzeptiert keine Zertifikate, die von Prüfsystemen eines Unternehmens ersetzt wurden. Die Adressen nur zu erlauben reicht daher nicht aus; sie müssen auch von der Prüfung verschlüsselter Verbindungen ausgenommen werden.</p>
+<p>Ab Version 0.9.40 wird die Verbindung zu den Adressen unter 2 und 3 auch dann hergestellt, wenn sie geprüft werden, sofern das Unternehmenszertifikat auf dem Computer installiert ist. Die Google-Adressen unter 1 müssen weiterhin von der Prüfung ausgenommen werden. Bis Version 0.9.39 werden Zertifikate, die das Prüfgerät des Unternehmens ersetzt hat, nicht akzeptiert; daher müssen alle Adressen von der Prüfung ausgenommen werden.</p>
 <p>Je nach Umgebung Ihrer Organisation kommt auch mit diesen Einstellungen möglicherweise keine Verbindung zustande. Schreiben Sie uns in diesem Fall an <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

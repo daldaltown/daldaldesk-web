@@ -12,11 +12,11 @@
 <link rel="canonical" href="https://desk.daldaltown.com/app/">
 <link rel="icon" href="../assets/logo.svg?v=0923" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/peerdesk-256.png?v=0923">
-<link rel="modulepreload" href="pkg/peerdesk_web.js?v=4efc8ba1d5">
+<link rel="modulepreload" href="pkg/peerdesk_web.js?v=641d41e08c">
 <link rel="stylesheet" href="../assets/pretendard.css?v=9c4e11e545">
-<link rel="stylesheet" href="../assets/style.css?v=dca5c40822">
-<link rel="stylesheet" href="app.css?v=94d83cc5d2">
-<script type="module" src="app.js?v=4ffdd4005d"></script>
+<link rel="stylesheet" href="../assets/style.css?v=cfa3084ed1">
+<link rel="stylesheet" href="app.css?v=2320881cb3">
+<script type="module" src="app.js?v=a9f6c1b0c0"></script>
 </head>
 <body class="app">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -138,6 +138,8 @@
     <button type="button" class="tb tb-end" id="tb-end" aria-label="연결 종료" data-en-label="Disconnect" title="연결 종료"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 
+  <div id="tb-tab" class="tb-tab" aria-hidden="true"></div>
+
   <div popover id="monitor-menu" class="menu" aria-label="모니터" data-en-label="Monitors"></div>
   <div popover id="quality-menu" class="menu" aria-label="화질" data-en-label="Quality">
     <button type="button" data-q="speed" data-en="Speed&lt;small&gt;Lowest latency&lt;/small&gt;">속도 우선<small>지연이 가장 짧습니다</small></button>
@@ -170,6 +172,9 @@
     <button type="button" data-key="Home">Home</button>
     <button type="button" data-key="End">End</button>
     <button type="button" data-key="F5">F5</button>
+    <button type="button" data-key="AudioVolumeDown" data-en="Volume −">볼륨 −</button>
+    <button type="button" data-key="AudioVolumeUp" data-en="Volume +">볼륨 +</button>
+    <button type="button" data-key="AudioVolumeMute" data-en="Mute">음소거</button>
   </div>
   <textarea id="kbd" class="kbd" aria-label="원격 컴퓨터에 입력" data-en-label="Type on the remote computer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter"></textarea>
 

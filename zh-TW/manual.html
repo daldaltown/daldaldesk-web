@@ -100,7 +100,7 @@
 <li>macOS 會警告 Mac 將無法保護您的資料不被 daldalDesk App 取用，並為每個項目顯示確認按鈕。請閱讀各個項目並全部確認，之後才能按下最下方的允許按鈕。漏掉任何一項都不會開啟。</li>
 </ol>
 <p>要關閉，請在同一列表中選擇 daldalDesk 並按一下<b>[−]</b>。據說在遠端連線期間無法開啟，請在那台 Mac 前操作。</p>
-<p>在 macOS 27.0 至 27.2 中，此項目的名稱是 Device Control and Data Access。daldalDesk 0.9.39 的<b>[開啟設定]</b>在 macOS 27 上是否會直接開啟此畫面，尚未確認。如果沒有開啟，請自行尋找上述名稱。</p>
+<p>在 macOS 27.0 至 27.2 中，此項目的名稱是 Device Control and Data Access。daldalDesk 0.9.40 的<b>[開啟設定]</b>在 macOS 27 上是否會直接開啟此畫面，尚未確認。如果沒有開啟，請自行尋找上述名稱。</p>
 </details>
 <p class="note">系統設定中有兩處<b>輔助使用</b>。左側列表中的那一處（包含旁白、縮放等功能）不需要開啟任何項目。按一下 daldalDesk 的<b>[開啟設定]</b>會直接開啟正確的位置（隱私權中的 App 列表），請使用這個按鈕，不要自己去找。列表中即使有其他 App，也只需開啟 daldalDesk，其他 App 的開關保持不變。</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>這是示意圖。第一個是 daldalDesk 的權限卡片，第二個是系統設定列表中需要開啟的開關。實際畫面的外觀可能不同。</figcaption>
 </figure>
-<p>0.9.39 使用的權限只有本頁所寫的五項。麥克風、相機、輸入監控和完全取用磁碟不需開啟。</p>
+<p>0.9.40 使用的權限只有本頁所寫的五項。麥克風、相機、輸入監控和完全取用磁碟不需開啟。</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">無法使用時：依症狀查找</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>無法連線</b>表示電腦已關機、處於睡眠狀態或沒有網路連線。卡片上也會顯示最後一次確認的時間，例如「上次上線：3 小時前」。電腦關機後，大約需要 5 分鐘狀態才會改變。</li>
 <li><b>按兩下</b>卡片或點選<b>[連線]</b>，即可開啟遠端螢幕。</li>
 <li>未使用 Google 帳號而透過代碼註冊的電腦，會單獨顯示在<b>透過代碼新增的電腦</b>群組中。</li>
+<li><b>新電腦提示</b>：同一 Google 帳號下出現第一次見到的電腦時，會詢問 <b>[是我的]</b>、<b>[封鎖]</b> 還是 <b>[稍後]</b>。在您回答之前，它會在清單中顯示為新電腦，在此期間仍可連線。如果是不認識的電腦，請按一下 <b>[封鎖]</b>。如果它正在連線，會立即中斷。</li>
+<li>被封鎖的電腦需要在清單的 ⋯ 選單中按一下 <b>[解除封鎖]</b> 後才能再次連線。</li>
+<li>未確認的電腦處於連線狀態期間，無法從遠端回答此詢問。透過代碼或一次性號碼連線的電腦以及網頁控制，也屬於未確認的電腦。對於無人在場的電腦，請在下次到該電腦前時按一次 <b>[是我的]</b>。之後重新連線，也可以從遠端回答。</li>
 </ul>
 <figure class="mshot"><img alt="開啟卡片 … 選單的畫面" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>卡片的 … 選單：連線、重新命名、從列表中移除。對於已關機的電腦，還會顯示遠端開機。</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>取得號碼</b>：產生 6 位數一次性號碼並告知對方，對方只需將其與代碼一起輸入，即可獲准連線。號碼可在 5 分鐘內輸入最多 3 次。</li>
 <li><b>連線到其他電腦</b>：輸入對方電腦的代碼（和一次性號碼），然後點選<b>新增到列表</b>。</li>
 <li>兩邊螢幕上的確認號碼必須一致。如果不同，則表示代碼傳遞有誤。</li>
-<li>在 Windows 和 Mac 上，遠端控制這台電腦的人可以在 daldalDesk 視窗中允許其他電腦連線或建立一次性號碼。請只允許您信任的人連線。</li>
+<li>未確認的電腦處於連線狀態期間，無法從遠端允許新電腦、解除封鎖或建立一次性號碼。連線和螢幕操作照常可用。在 Linux 上，只要有人處於連線狀態，在該電腦前也無法操作。請只允許您信任的人連線。</li>
 </ul>
 <h3 id="tray">通知區域圖示</h3>
 <figure class="mshot"><img alt="通知區域中的 daldalDesk 選單" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>工作列通知區域中 daldalDesk 圖示的選單。</figcaption></figure>
 <p>即使關閉視窗，daldalDesk 仍會留在通知區域並繼續接受連線。點選圖示即可重新開啟視窗。即使登出 Windows，服務也會繼續執行，因此不影響接受連線。</p>
 <h2 id="remote">3. 使用遠端螢幕</h2>
 <figure class="mshot"><img alt="遠端螢幕和頂部的工具列" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>遠端螢幕（視窗模式）。透過頂部中央的工具列使用所有功能。</figcaption></figure>
-<p>使用遠端螢幕就像坐在遠端電腦前一樣。滑鼠和鍵盤、韓語鍵盤的韓/英鍵和漢字鍵，乃至快速鍵，都會原樣傳送。將滑鼠移到頂部中央的工具列上，它就會展開，您也可以將其拖曳到其他位置。</p>
+<p>使用遠端螢幕就像坐在遠端電腦前一樣。滑鼠和鍵盤、韓語鍵盤的韓/英鍵和漢字鍵，乃至快速鍵，都會原樣傳送。將滑鼠移到頂部中央的工具列上，它就會展開，您也可以將其拖曳到其他位置。在 Windows 和 Linux 應用程式中，摺疊期間該位置的點按會傳送到遠端電腦，也可以用 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> 開啟。</p>
 <h3 id="toolbar">工具列選單</h3>
 <figure class="mshot"><img alt="顯示器選單" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>顯示器選單。</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>開啟或關閉將滑鼠和鍵盤傳送到遠端電腦（暫時奪回我的鍵盤和滑鼠）</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>開啟或關閉僅檢視</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>開啟或關閉遊戲滑鼠（將指標鎖定在視窗內）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>開啟工具列 (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>向遠端電腦傳送 Ctrl+Alt+Del</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>連線記錄</td><td>開啟完整記錄，檢視哪台電腦在何時進行過連線。</td></tr>
 <tr><td rowspan="5">支援</td><td>報告問題</td><td>將本電腦的 daldalDesk 記錄檔收集到一個資料夾中。電子郵件地址和登入資訊會被移除，但可能有遺漏；電腦名稱、IP 位址和檔案路徑會保留。傳送前請檢查內容。</td></tr>
 <tr><td>開放原始碼聲明</td><td>顯示所使用的開放原始碼軟體的著作權和授權條款。</td></tr>
-<tr><td>更新</td><td><b>自動安裝</b>（預設）或<b>安裝前詢問</b>。變更時需要系統管理員確認。</td></tr>
+<tr><td>更新</td><td><b>自動安裝</b>（預設）或<b>安裝前詢問</b>。變更時需要系統管理員確認。自動安裝會在沒有連線的狀態下經過 1 分鐘後進行。</td></tr>
 <tr><td>目前版本</td><td>正在使用的版本、上次檢查的結果和時間。如果已下載的新版本正在等待安裝，也會顯示原因。按一下<b>[立即檢查]</b>可立即尋找新版本，不必等待自動檢查（每 30 分鐘一次）。</td></tr>
 <tr><td>新版本已就緒</td><td>新版本下載完成後出現的 [安裝] 按鈕。即使設為自動安裝，按一下也會立即安裝，不必等待。</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>點按一次為按一下，長按或雙指點按為按右鍵，雙指滑動為捲動，張開為放大。切換工具列中的<b>觸控模式</b>，即可像膝上型電腦觸控板一樣移動游標。檔案也可雙向傳輸，在遠端電腦上複製的檔案以下載方式取得。聲音僅在安裝版應用程式中支援。在電腦瀏覽器中，可透過顯示器選單中的 ↗ 按鈕在新分頁中開啟各個顯示器。</p>
 <p>連線期間會遮蓋遠端電腦的螢幕，並停用其鍵盤和滑鼠。可能無法阻止在觸控板上用三根或更多手指滑動的操作（如切換視窗、顯示桌面等）。觸控螢幕和手寫筆的輸入也可能無法阻止。可以在工具列的<b>更多 → 隱藏遠端螢幕</b>中關閉，所選設定在下次連線時仍然有效。連線到協助工具時不會遮蓋螢幕。</p>
+<p>1 小時沒有輸入時，會結束連線並鎖定遠端電腦。會提前 1 分鐘提示。只有在按下工具列的 <b>[全螢幕]</b> 期間，Windows 鍵才會傳送到遠端電腦（Chrome, Edge）。其他情況下，請開啟畫面上的 <b>[鍵盤]</b>，然後按兩次 <b>[Win]</b>。遠端電腦的音量可透過 <b>[鍵盤]</b> 中的 <b>[音量 −]</b>、<b>[音量 +]</b>、<b>[靜音]</b> 調整。將游標在摺疊的工具列上停留片刻，或用手指點按，即可將其展開。</p>
 <p>如果在公司電腦上被封鎖，請查看<a href="work-network.html">公司電腦上被封鎖時</a>。其中有可傳送給管理員的申請內容。</p>
 <h3 id="support-tool">協助工具（無需安裝即可獲得幫助）</h3>
 <figure class="mshot"><img alt="協助工具視窗" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>協助工具：無需安裝即可顯示代碼和一次性號碼。</figcaption></figure>

@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Yöneticiye gönderilecek talep</h2>
 <div class="request" id="request-text">
-<p>Merhaba. Uzaktan denetim programı daldalDesk'i kullanmak istiyorum, ancak güvenlik ayarlarımız bağlanmasını engelliyor gibi görünüyor. Kullanımının mümkün olup olmadığını değerlendirmenizi, mümkünse aşağıdaki ayarları yapmanızı rica ederim.</p>
-<p>1. Gerekli: şifreli bağlantı denetiminin (SSL/TLS denetimi) dışında tutma (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Google'da oturum açma</p>
-<p class="line">- <code>www.googleapis.com</code>: Bilgisayarlarım listesi (kullanıcının Google Drive'ında saklanır)</p>
-<p class="line">Sertifika değiştirilmişse program bu iki adrese bağlanmaz. Bu, oturum açma bilgilerini korumak içindir.</p>
-<p class="line">- <code>accounts.google.com</code>: Web tarayıcısındaki Google oturum açma sayfası. Yalnızca bağlantıya izin vermek yeterlidir.</p>
-<p>2. Gerekli: bağlantıya izin verme ve şifreli bağlantı denetiminin de dışında tutma (TCP 443, WebSocket dahil)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: İki bilgisayar doğrudan bağlanamadığında kullanılan aktarma sunucusu</p>
-<p class="line">- <code>dns.iroh.link</code>: Diğer bilgisayarın adresini bulma</p>
-<p>3. Önerilir: bağlantıya izin verme ve şifreli bağlantı denetiminin de dışında tutma</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Yeni sürümleri denetleme ve indirme</p>
-<p class="line">- Giden UDP: İki bilgisayar arasında doğrudan bağlantı. Engellenirse aktarma sunucusu kullanılır.</p>
-<p>Ekran, klavye ve fare girişi ile dosyalar iki bilgisayar arasında ayrıca şifrelenir; aktarma sunucusu bile içeriği göremez.</p>
+<p>Merhaba. Uzaktan kontrol programı daldalDesk'i kullanmak istiyorum, ancak şirketin güvenlik programı şifreli bağlantıları denetleyip sertifikaları değiştirdiği için program bağlanamıyor gibi görünüyor. Kullanımının mümkün olup olmadığını değerlendirmenizi ve mümkünse aşağıdaki ayarları yapmanızı rica ederim.</p>
+<p>1. Gerekli: şifreli bağlantı (SSL/TLS) denetiminin dışında tutun (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: Google oturumu açma</p>
+<p class="line">- <code>www.googleapis.com</code>: bilgisayarlarımın listesi (kullanıcının Google Drive'ında saklanır)</p>
+<p class="line">Sertifika değiştirilirse program bu iki adrese bağlanmaz. Bu, oturum bilgilerini korur.</p>
+<p class="line">- <code>accounts.google.com</code>: web tarayıcısındaki Google oturum açma sayfası. Bağlantıya izin vermek yeterlidir.</p>
+<p>2. Gerekli: bağlantılara izin verin (TCP 443, WebSocket dahil). Mümkünse denetimin de dışında tutun</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: iki bilgisayar doğrudan bağlanamadığında kullanılan aktarma sunucuları</p>
+<p class="line">- <code>dns.iroh.link</code>: diğer bilgisayarın adresini bulma</p>
+<p>3. Önerilen: bağlantılara izin verin</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): yeni sürümlerin denetlenmesi ve indirilmesi</p>
+<p class="line">- Giden UDP: iki bilgisayar arasında doğrudan bağlantı. Engellenmişse aktarma sunucusu kullanılır.</p>
+<p>2. ve 3. maddedeki adresler denetimin dışında tutulamıyorsa şirket sertifikası bilgisayarın 'Yerel Bilgisayar' deposunda yüklü olmalıdır.</p>
+<p>Ekran, klavye ve fare girişleri ile dosyalar iki bilgisayar arasında ayrıca şifrelenir; aktarma sunucuları içeriklerini göremez.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Talebi kopyala</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Web denetiminde doğrudan bağlantı için adresi bulma (Google ve Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>Mevcut sürüm, bir kuruluşun denetim cihazlarının değiştirdiği sertifikaları kabul etmez. Bu nedenle adreslere izin vermek yeterli değildir; şifreli bağlantı denetiminin de dışında tutulmaları gerekir.</p>
+<p>0.9.40 sürümünden itibaren, şirket sertifikası bilgisayarda yüklüyse 2. ve 3. maddedeki adreslere denetimden geçseler de bağlanılır. 1. maddedeki Google adresleri yine denetimin dışında tutulmalıdır. 0.9.39 ve öncesi, şirketin denetim cihazının değiştirdiği sertifikaları kabul etmez; bu nedenle tüm adresler denetimin dışında tutulmalıdır.</p>
 <p>Kuruluşunuzun ortamına bağlı olarak bu ayarlarla da bağlantı kurulamayabilir. Bu durumda <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> adresinden bize bildirin.</p>
 </main>
 <footer class="site-footer">

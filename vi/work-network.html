@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Yêu cầu gửi cho quản trị viên</h2>
 <div class="request" id="request-text">
-<p>Xin chào. Tôi muốn dùng chương trình điều khiển từ xa daldalDesk nhưng có vẻ cài đặt bảo mật của tổ chức khiến chương trình không kết nối được. Xin vui lòng xem xét có thể sử dụng hay không và nếu được, xin thiết lập như sau.</p>
-<p>1. Bắt buộc: loại khỏi việc kiểm tra kết nối mã hóa (kiểm tra SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Đăng nhập Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Danh sách máy tính của tôi (lưu trong Google Drive của người dùng)</p>
-<p class="line">Chương trình không kết nối tới hai địa chỉ này nếu chứng chỉ bị thay thế, nhằm bảo vệ thông tin đăng nhập.</p>
-<p class="line">- <code>accounts.google.com</code>: Trang đăng nhập Google trong trình duyệt web. Chỉ cần cho phép kết nối.</p>
-<p>2. Bắt buộc: cho phép kết nối và cũng loại khỏi việc kiểm tra kết nối mã hóa (TCP 443, gồm cả WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Máy chủ chuyển tiếp dùng khi hai máy tính không kết nối trực tiếp được</p>
-<p class="line">- <code>dns.iroh.link</code>: Tìm địa chỉ của máy tính kia</p>
-<p>3. Nên có: cho phép kết nối và cũng loại khỏi việc kiểm tra kết nối mã hóa</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Kiểm tra và tải phiên bản mới</p>
-<p class="line">- UDP chiều đi: Kết nối trực tiếp giữa hai máy tính. Nếu bị chặn, kết nối đi qua máy chủ chuyển tiếp.</p>
-<p>Màn hình, thao tác bàn phím và chuột cùng tệp được mã hóa riêng giữa hai máy tính, ngay cả máy chủ chuyển tiếp cũng không xem được nội dung.</p>
+<p>Xin chào. Tôi muốn sử dụng chương trình điều khiển từ xa daldalDesk, nhưng có vẻ chương trình không kết nối được vì chương trình bảo mật của công ty kiểm tra các kết nối được mã hóa và thay thế chứng chỉ. Vui lòng xem xét có thể sử dụng hay không và nếu được, hãy thiết lập như sau.</p>
+<p>1. Bắt buộc: loại trừ khỏi việc kiểm tra kết nối được mã hóa (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: đăng nhập Google</p>
+<p class="line">- <code>www.googleapis.com</code>: danh sách máy tính của tôi (lưu trong Google Drive của người dùng)</p>
+<p class="line">Nếu chứng chỉ bị thay thế, chương trình sẽ không kết nối đến hai địa chỉ này. Điều này nhằm bảo vệ thông tin đăng nhập.</p>
+<p class="line">- <code>accounts.google.com</code>: trang đăng nhập Google trong trình duyệt web. Chỉ cần cho phép kết nối.</p>
+<p>2. Bắt buộc: cho phép kết nối (TCP 443, bao gồm WebSocket). Nếu có thể, cũng loại trừ khỏi việc kiểm tra</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: máy chủ chuyển tiếp được dùng khi hai máy tính không thể kết nối trực tiếp</p>
+<p class="line">- <code>dns.iroh.link</code>: tìm địa chỉ của máy tính kia</p>
+<p>3. Khuyến nghị: cho phép kết nối</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): kiểm tra và tải xuống phiên bản mới</p>
+<p class="line">- UDP đi ra: kết nối trực tiếp giữa hai máy tính. Nếu bị chặn, máy chủ chuyển tiếp sẽ được dùng.</p>
+<p>Nếu không thể loại trừ các địa chỉ ở mục 2 và 3 khỏi việc kiểm tra, chứng chỉ của công ty phải được cài đặt trong kho 'Local Computer' của máy tính.</p>
+<p>Màn hình, thao tác bàn phím và chuột cùng các tệp được mã hóa riêng giữa hai máy tính, và máy chủ chuyển tiếp không thể xem nội dung.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Sao chép yêu cầu</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Tìm địa chỉ để kết nối trực tiếp khi điều khiển qua web (Google và Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>Phiên bản hiện tại không chấp nhận chứng chỉ bị thiết bị kiểm tra của tổ chức thay thế. Vì vậy, chỉ cho phép các địa chỉ là chưa đủ mà còn phải loại chúng khỏi việc kiểm tra kết nối mã hóa.</p>
+<p>Từ phiên bản 0.9.40, nếu chứng chỉ của công ty đã được cài trên máy tính thì chương trình vẫn kết nối tới các địa chỉ ở mục 2 và mục 3 ngay cả khi chúng bị kiểm tra. Các địa chỉ Google ở mục 1 vẫn phải được loại khỏi việc kiểm tra. Đến phiên bản 0.9.39, chương trình không chấp nhận chứng chỉ bị thiết bị kiểm tra của công ty thay thế, nên phải loại tất cả địa chỉ khỏi việc kiểm tra.</p>
 <p>Tùy môi trường của tổ chức, có thể vẫn không kết nối được dù đã thiết lập như vậy. Khi đó, hãy cho chúng tôi biết qua <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

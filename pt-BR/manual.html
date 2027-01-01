@@ -100,7 +100,7 @@
 <li>O macOS avisa que o Mac não poderá mais proteger seus dados contra o aplicativo daldalDesk e mostra um botão de confirmação em cada item. Leia os itens e confirme todos para poder clicar no botão de permitir, na parte de baixo. Se faltar algum, a permissão não é ativada.</li>
 </ol>
 <p>Para desativar, selecione o daldalDesk na mesma lista e clique em <b>[−]</b>. Segundo relatos, não é possível ativar durante uma conexão remota; faça isso diante desse Mac.</p>
-<p>No macOS 27.0 a 27.2, este item se chama Device Control and Data Access. Não verificamos se <b>[Abrir ajustes]</b> no daldalDesk 0.9.39 abre esta tela diretamente no macOS 27. Se não abrir, procure você mesmo o nome indicado acima.</p>
+<p>No macOS 27.0 a 27.2, este item se chama Device Control and Data Access. Não verificamos se <b>[Abrir ajustes]</b> no daldalDesk 0.9.40 abre esta tela diretamente no macOS 27. Se não abrir, procure você mesmo o nome indicado acima.</p>
 </details>
 <p class="note">Nos Ajustes do Sistema, <b>Acessibilidade</b> aparece em dois lugares. No da lista à esquerda (com recursos como VoiceOver e Zoom) não é preciso ativar nada. Clicar em <b>[Abrir ajustes]</b> no daldalDesk abre diretamente o lugar certo (a lista de aplicativos dentro de privacidade); use esse botão em vez de procurar por conta própria. Pode haver outros aplicativos na lista: ative apenas o daldalDesk e deixe os outros interruptores como estão.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Este é um desenho explicativo. O primeiro quadro é o cartão de permissões do daldalDesk; o segundo, o interruptor a ativar na lista dos Ajustes do Sistema. As telas reais podem ter outra aparência.</figcaption>
 </figure>
-<p>A versão 0.9.39 usa apenas as cinco permissões descritas nesta página. Não é preciso ativar microfone, câmera, monitoramento de entrada nem acesso total ao disco.</p>
+<p>A versão 0.9.40 usa apenas as cinco permissões descritas nesta página. Não é preciso ativar microfone, câmera, monitoramento de entrada nem acesso total ao disco.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Se não funcionar: procure pelo sintoma</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Inacessível</b> significa que o computador está desligado, em suspensão ou sem internet. O cartão também mostra quando ele foi visto pela última vez, por exemplo "Visto há 3 h". Depois que um computador é desligado, leva cerca de 5 minutos para o estado mudar.</li>
 <li><b>Clique duas vezes</b> no cartão ou clique em <b>[Conectar]</b> para abrir a tela remota.</li>
 <li>Os computadores registrados por código, sem conta do Google, aparecem separados no grupo <b>Computadores adicionados por código</b>.</li>
+<li><b>Aviso de computador novo</b>: quando um computador que você nunca viu aparece na mesma conta do Google, o daldalDesk pergunta <b>[É meu]</b>, <b>[Bloquear]</b> ou <b>[Mais tarde]</b>. Até você responder, ele fica marcado como computador novo na lista e continua podendo se conectar. Se você não conhece o computador, pressione <b>[Bloquear]</b>. Se ele estiver conectado, a conexão é cortada na hora.</li>
+<li>Um computador bloqueado só pode se conectar de novo depois que você pressiona <b>[Desbloquear]</b> no menu ⋯ dele na lista.</li>
+<li>Enquanto um computador não confirmado está conectado, não é possível responder a esta pergunta remotamente. Os computadores conectados com um código ou um número de uso único e o controle pela web também contam como não confirmados. No caso de um computador sem ninguém na frente, pressione <b>[É meu]</b> uma vez na próxima vez que estiver diante dele. Depois que ele se conectar de novo, você também poderá responder remotamente.</li>
 </ul>
 <figure class="mshot"><img alt="Tela com o menu … do cartão aberto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … do cartão: Conectar, Renomear e Remover da lista. Em computadores desligados, também aparece Ligar remotamente.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Número de uso único</b>: gere um número de 6 dígitos e informe-o à outra pessoa; basta que ela o digite junto com o código para que a conexão seja permitida. O número pode ser inserido até 3 vezes em 5 minutos.</li>
 <li><b>Conectar a outro computador</b>: insira o código do outro computador (e o número de uso único) e clique em <b>Adicionar à lista</b>.</li>
 <li>O número de verificação deve ser igual nas duas telas. Se for diferente, o código foi transmitido incorretamente.</li>
-<li>No Windows e no Mac, quem controla este computador remotamente pode permitir a conexão de outros computadores ou criar um número de uso único na janela do daldalDesk. Permita a conexão apenas a pessoas em quem você confia.</li>
+<li>Enquanto um computador não confirmado está conectado, não é possível permitir um computador novo, desbloquear um computador nem gerar um número de uso único remotamente. A conexão e o controle da tela funcionam normalmente. No Linux, não é possível fazer isso nem na frente do computador enquanto alguém estiver conectado. Permita a conexão somente a pessoas em quem você confia.</li>
 </ul>
 <h3 id="tray">Ícone da área de notificação</h3>
 <figure class="mshot"><img alt="Menu do daldalDesk na área de notificação" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu do ícone do daldalDesk na área de notificação da barra de tarefas.</figcaption></figure>
 <p>Mesmo com a janela fechada, o daldalDesk permanece na área de notificação e continua recebendo conexões. Clique no ícone para abrir a janela de novo. O serviço continua em execução mesmo que você saia do Windows, portanto isso não afeta o recebimento de conexões.</p>
 <h2 id="remote">3. Usar a tela remota</h2>
 <figure class="mshot"><img alt="Tela remota com a barra de ferramentas na parte superior" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Tela remota (modo janela). Todas as funções ficam na barra de ferramentas, no centro da parte superior.</figcaption></figure>
-<p>Use a tela remota como se estivesse sentado em frente ao computador remoto. O mouse, o teclado, as teclas Hangul/inglês e Hanja e os atalhos são transmitidos sem alteração. A barra de ferramentas no centro da parte superior se expande quando você passa o mouse sobre ela e pode ser arrastada para outra posição.</p>
+<p>Use a tela remota como se estivesse sentado em frente ao computador remoto. O mouse, o teclado, as teclas Hangul/inglês e Hanja e os atalhos são transmitidos sem alteração. A barra de ferramentas no centro da parte superior se expande quando você passa o mouse sobre ela e pode ser arrastada para outra posição. Nos aplicativos para Windows e Linux, os cliques nesse ponto vão para o computador remoto enquanto ela está recolhida, e <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> também abre a barra.</p>
 <h3 id="toolbar">Menus da barra de ferramentas</h3>
 <figure class="mshot"><img alt="Menu Monitores" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitores.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Ativar ou desativar o envio do mouse e do teclado para o computador remoto (recuperar temporariamente o seu teclado e mouse)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Ativar ou desativar o modo somente visualização</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Ativar ou desativar o mouse para jogos (prende o ponteiro dentro da janela)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Abrir a barra de ferramentas (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Enviar Ctrl+Alt+Del ao computador remoto</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Histórico de conexões</td><td>Abre o histórico completo de quando e qual computador se conectou.</td></tr>
 <tr><td rowspan="5">Suporte</td><td>Relatar um problema</td><td>Reúne em uma pasta os registros do daldalDesk deste computador. Endereços de e-mail e dados de login são removidos, mas algum pode passar despercebido; nomes de computadores, endereços IP e caminhos de arquivos são mantidos. Confira o conteúdo antes de enviar.</td></tr>
 <tr><td>Avisos de código aberto</td><td>Mostra os direitos autorais e as licenças do software de código aberto utilizado.</td></tr>
-<tr><td>Atualizações</td><td><b>Instalar automaticamente</b> (padrão) ou <b>Perguntar antes de instalar</b>. Para alterar, é necessária a confirmação do administrador.</td></tr>
+<tr><td>Atualizações</td><td><b>Instalar automaticamente</b> (padrão) ou <b>Perguntar antes de instalar</b>. Para alterar, é necessária a confirmação do administrador. A instalação automática só começa depois de um minuto sem nenhuma conexão.</td></tr>
 <tr><td>Versão atual</td><td>A versão em uso, o resultado da última verificação e quando ela foi feita. Se uma versão baixada estiver aguardando a instalação, o motivo também aparece. <b>[Verificar]</b> procura uma nova versão na hora, sem esperar a verificação automática (a cada 30 minutos).</td></tr>
 <tr><td>Nova versão pronta</td><td>O botão [Instalar] que aparece quando uma nova versão foi baixada. Mesmo com a instalação automática, clicar nele instala sem esperar.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Um toque equivale a um clique; um toque longo ou com dois dedos, a um clique com o botão direito; deslizar com dois dedos, a rolar; e afastar os dedos, a ampliar. Se você mudar o <b>Modo de toque</b> na barra de ferramentas, poderá mover o cursor como no touchpad de um notebook. Os arquivos podem ser enviados nos dois sentidos; os copiados no computador remoto são baixados. O som só funciona no app instalado. No navegador de um computador, use o botão ↗ do menu de monitores para abrir cada monitor em uma nova guia.</p>
 <p>Durante a conexão, os monitores do computador remoto são ocultados e o teclado e o mouse dele são bloqueados. Os gestos de deslizar com três ou mais dedos no touchpad (como alternar janelas ou mostrar a área de trabalho) podem não ser bloqueados. As entradas da tela sensível ao toque e da caneta também podem não ser bloqueadas. Você pode desativar isso em <b>Mais → Ocultar a tela remota</b>, na barra de ferramentas, e a escolha é mantida nas próximas conexões. A tela não é ocultada ao conectar à ferramenta de suporte.</p>
+<p>Depois de uma hora sem entrada, a conexão é encerrada e o computador remoto é bloqueado. Você é avisado um minuto antes. A tecla Windows só vai para o computador remoto enquanto <b>[Tela inteira]</b> da barra de ferramentas está ativado (Chrome, Edge). Nos demais casos, abra <b>[Teclado]</b> na tela e pressione <b>[Win]</b> duas vezes. Altere o volume do computador remoto com <b>[Volume −]</b>, <b>[Volume +]</b> e <b>[Mudo]</b> em <b>[Teclado]</b>. A barra de ferramentas recolhida se expande quando o cursor fica um instante sobre ela ou quando você toca nela com o dedo.</p>
 <p>Se for bloqueado em um computador do trabalho, consulte <a href="work-network.html">Quando é bloqueado em um computador do trabalho</a>. Há uma solicitação para enviar ao administrador.</p>
 <h3 id="support-tool">Ferramenta de suporte (receber ajuda sem instalar)</h3>
 <figure class="mshot"><img alt="Janela da ferramenta de suporte" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Ferramenta de suporte: mostra um código e um número de uso único sem instalação.</figcaption></figure>

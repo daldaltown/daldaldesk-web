@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Sürüm notları</h1>
 <p>daldalDesk'in sürümlere göre değişiklik notları. Kurulu daldalDesk yeni sürümleri otomatik alır (0.9.16'dan itibaren). Tüm kurulum dosyalarını <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub sürümlerinden</a> de indirebilirsiniz.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">En son</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Aynı Google hesabında yeni bir bilgisayar belirdiğinde daldalDesk bunu penceresinde bildirir ve <b>[Bu benim]</b>, <b>[Engelle]</b> veya <b>[Daha sonra]</b> seçeneklerinden birini seçmenizi ister. Tanımadığınız bir bilgisayarı hemen orada engelleyebilirsiniz; siz yanıt vermeden önce de bağlantılar eskisi gibi çalışır. Güncellemeden sonra ilk seferde bir kez, zaten kullandığınız bilgisayarların hepsinin size ait olup olmadığını sorar.</li>
+<li>Onaylanmamış bir bilgisayar bağlıyken yeni bir bilgisayara izin verme, engeli kaldırma ve tek kullanımlık numara oluşturma işlemleri uzaktan yapılamaz. Bilgisayarın başında bunlar eskisi gibi yapılabilir. Linux’ta, biri bağlıyken bilgisayarın başında da yapılamaz.</li>
+<li>Şirketin güvenlik programının şifreli bağlantıları denetlediği ağlarda da, şirket sertifikası bilgisayarda yüklüyse diğer bilgisayarlara bağlanabilir ve yeni sürümleri indirebilirsiniz. Google oturumu açma ve bilgisayarlarımın listesi için, oturum açma bilgilerini korumak amacıyla eskisi gibi bağlantı kurulmaz. Bu nedenle engellenirseniz daldalDesk nedenini bildirir ve yöneticiye gönderilecek talep metnini kopyalayabilirsiniz.</li>
+<li>Uzak pencerenin küçültme, büyütme ve kapatma düğmelerine, araç çubuğunun altında kalsalar da tıklanabilir. Katlanmış araç çubuğu tıklamaları almaz; işaretçiyi üzerinde kısa bir süre tuttuğunuzda açılır. Web denetiminde de aynı şekilde çalışır. Windows ve Linux uygulamalarında araç çubuğu <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> ile de açılır.</li>
+<li>Bağlantı kalitesi kötü olduğunda tuş basışlarının ve tıklamaların kaybolması azaltıldı. Ulaşmamış olabilecek girişler kısa bir süre sonra yeniden gönderilir; tuşlar ve fare düğmeleri artık basılı kalmaz.</li>
+<li>Uzak ekrandaki dosyaları pencerenin dışına sürüklerken işaretçinin yanında ilk dosyanın adı ve dosya sayısı gösterilir. Bu, Windows uygulamasında görünür; uzak bilgisayarın 0.9.40 veya sonrasını çalıştıran bir Windows bilgisayar veya Mac olması gerekir.</li>
+<li>Windows ve Mac uygulamaları: uzak ekrandan sürüklenip çıkarılan dosyalar alınırken uzak bilgisayarda başka dosyalar kopyalansa da alınmakta olan dosyalar kesilmez. Yeni kopyalanan dosyalar, alınmakta olanlar bittikten sonra getirilir.</li>
+<li>Bağlantı kısa bir süreliğine kesildiğinde güncelleme yüklenmez. Güncelleme ancak 1 dakika boyunca hiç bağlantı olmadığında kendiliğinden yüklenir.</li>
+<li>'Uzak ekranı gizle' seçeneğini kapattığınızda uzak bilgisayarın monitörleri kapalıysa daldalDesk, 'Monitörleri otomatik eşleştir' seçeneğinin de kapatılıp kapatılmayacağını sorar. Bu, uzak bilgisayar 0.9.40 veya sonrasını çalıştıran bir Windows bilgisayar olduğunda geçerlidir.</li>
+<li>Araç çubuğu veya bir menü açıkken dosya aktarım durumu artık örtülmez (Windows, Linux).</li>
+<li>Google ile oturum açma yarıda kalırsa daldalDesk’i yeniden başlatmadan tarayıcıyı yeniden açabilir veya işlemi iptal edebilirsiniz. Oturum açtıktan sonra daldalDesk, bilgisayarlarınızın yüklenmekte olduğunu gösterir.</li>
+<li>Web denetimi: 1 saat boyunca hiçbir giriş olmazsa bağlantı sonlandırılır ve uzak bilgisayar kilitlenir. 1 dakika önce bildirilir.</li>
+<li>Web denetimi: bağlantı kesilirse ekranda bildirilir ve kendiliğinden yeniden bağlanılır. Bu arada uzak bilgisayarı başka bir bilgisayar kullanıyorsa onun bağlantısı kesilmez; denetimi ancak <b>[Buradan bağlan]</b> düğmesine basarak devralırsınız.</li>
+<li>Web denetimi: Windows’taki tarayıcılarda sağ Shift, Hangul ve Hanja tuşlarının çalışmaması sorunu giderildi. Windows tuşu, araç çubuğundaki <b>[Tam ekran]</b> açıkken yalnızca uzak bilgisayarda (Chrome, Edge), bunun dışında yalnızca kullandığınız bilgisayarda çalışır. Ekrandaki <b>[Klavye]</b> bölümüne uzak bilgisayar için ses düğmeleri eklendi.</li>
+<li>Web denetimi ile Mac ve Linux uygulamaları: bağlandıktan sonra uzak ekranın hiç görünmediği bir sorun giderildi.</li>
+<li>Mac önizlemesi: macOS 27.3 ve sonrasında izin ekranının değişen adı ve açma adımları uygulamada açıklanır. Linux önizlemesi: bir oyun veya sanal bilgisayar penceresi fareyi yakalamış olsa da bağlantı sona erdiğinde ekran kilitlenir (X11).</li>
+<li>0.9.40’ın Linux önizlemesi, denetimleri biter bitmez yayımlanacaktır. O zamana kadar Linux için indirilebilen sürüm 0.9.39’dur ve yukarıda Linux ile ilgili anlatılanlar 0.9.40’tan itibaren geçerlidir.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">0.9.40 kurulum dosyası</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">En son</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Bağlantı koparsa uzak pencere bunu bildirir ve kendiliğinden yeniden bağlanır. İki bilgisayarda da 0.9.39 veya sonrası varsa en fazla 2 dakika dener (önceden 25 saniye). Bağlanamazsa pencere kapanmaz ve <b>[Yeniden bağlan]</b> düğmesini gösterir.</li>
 <li>Kendiliğinden yeniden bağlanan pencere, bu arada bağlanan başka bir bilgisayarı artık koparmaz. Yalnızca <b>[Buradan bağlan]</b> düğmesine tıklarsanız devralır. Uzak bilgisayarın başındaki biri bağlantıyı sonlandırırsa, bağlı olan bilgisayar kendiliğinden yeniden bağlanmaz. İki bilgisayarda da 0.9.39 veya sonrası gerekir.</li>

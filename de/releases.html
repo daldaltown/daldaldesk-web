@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Neueste</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Wenn im selben Google-Konto ein neuer Computer erscheint, weist daldalDesk Sie in seinem Fenster darauf hin und fragt nach <b>[Gehört mir]</b>, <b>[Blockieren]</b> oder <b>[Später]</b>. Einen unbekannten Computer können Sie sofort blockieren, und bis Sie antworten, funktionieren Verbindungen wie bisher. Beim ersten Mal nach dem Update fragt daldalDesk einmal, ob die bereits verwendeten Computer alle Ihnen gehören.</li>
+<li>Solange ein nicht bestätigter Computer verbunden ist, ist es aus der Ferne nicht möglich, einen neuen Computer zuzulassen, eine Blockierung aufzuheben oder eine Einmalnummer zu erstellen. Direkt am Computer ist das wie bisher möglich. Unter Linux ist es auch direkt am Computer nicht möglich, solange jemand verbunden ist.</li>
+<li>In Netzwerken, in denen ein Sicherheitsprogramm des Unternehmens verschlüsselte Verbindungen prüft, kann daldalDesk jetzt Verbindungen zu anderen Computern herstellen und neue Versionen herunterladen, wenn das Unternehmenszertifikat auf dem Computer installiert ist. Zur Google-Anmeldung und zur Liste meiner Computer wird zum Schutz der Anmeldedaten weiterhin keine Verbindung hergestellt. Wenn Sie dadurch nicht weiterkommen, nennt daldalDesk den Grund, und Sie können eine Anfrage an Ihren Administrator kopieren.</li>
+<li>Die Schaltflächen zum Minimieren, Maximieren und Schließen eines Remotefensters lassen sich auch dann anklicken, wenn sie unter der Symbolleiste liegen. Die eingeklappte Symbolleiste nimmt keine Klicks an und klappt auf, wenn der Mauszeiger kurz darauf ruht. Für die Websteuerung gilt dasselbe. In den Apps für Windows und Linux öffnet auch <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> die Symbolleiste.</li>
+<li>Bei schlechter Verbindung gehen Tastendrücke und Klicks seltener verloren. Eingaben, die möglicherweise nicht angekommen sind, werden kurz darauf erneut gesendet, und Tasten und Maustasten bleiben nicht mehr gedrückt.</li>
+<li>Wenn Sie Dateien vom Remotebildschirm aus dem Fenster herausziehen, werden neben dem Mauszeiger der Name der ersten Datei und die Anzahl der Dateien angezeigt. Das wird in der Windows-App angezeigt, und der Remotecomputer muss ein Windows-Computer oder ein Mac mit Version 0.9.40 oder neuer sein.</li>
+<li>Apps für Windows und Mac: Während Dateien empfangen werden, die aus dem Remotebildschirm herausgezogen wurden, unterbricht das Kopieren anderer Dateien auf dem Remotecomputer den Empfang nicht mehr. Die neu kopierten Dateien werden abgerufen, sobald der laufende Empfang abgeschlossen ist.</li>
+<li>Updates werden nicht installiert, während die Verbindung nur kurz unterbrochen ist. Sie werden erst dann von selbst installiert, wenn eine Minute lang keine Verbindung bestanden hat.</li>
+<li>Wenn Sie „Remotebildschirm ausblenden“ ausschalten und die Monitore des Remotecomputers ausgeschaltet sind, fragt daldalDesk, ob auch die automatische Monitoranpassung ausgeschaltet werden soll. Das gilt, wenn der Remotecomputer unter Windows mit Version 0.9.40 oder neuer läuft.</li>
+<li>Der Status der Dateiübertragung wird nicht mehr verdeckt, wenn die Symbolleiste oder ein Menü geöffnet ist (Windows, Linux).</li>
+<li>Wenn die Google-Anmeldung unterwegs stehen bleibt, können Sie den Browser erneut öffnen oder abbrechen, ohne daldalDesk neu zu starten. Nach der Anmeldung zeigt daldalDesk an, dass Ihre Computer geladen werden.</li>
+<li>Websteuerung: Nach einer Stunde ohne Eingabe wird die Verbindung beendet und der Remotecomputer gesperrt. Eine Minute vorher werden Sie darauf hingewiesen.</li>
+<li>Websteuerung: Wenn die Verbindung abbricht, weist die Seite Sie darauf hin und verbindet sich von selbst neu. Verwendet inzwischen ein anderer Computer den Remotecomputer, wird er nicht getrennt; Sie übernehmen erst, wenn Sie auf <b>[Hier verbinden]</b> drücken.</li>
+<li>Websteuerung: Behoben: Die rechte Shift-Taste sowie die Tasten Hangul/Englisch und Hanja funktionierten in Browsern unter Windows nicht. Die Windows-Taste wirkt bei <b>[Vollbild]</b> in der Symbolleiste nur auf dem Remotecomputer (Chrome, Edge) und sonst nur auf dem Computer, an dem Sie sitzen. Unter <b>[Tastatur]</b> auf dem Bildschirm gibt es jetzt Lautstärketasten für den Remotecomputer.</li>
+<li>Websteuerung und die Apps für Mac und Linux: Behoben: In manchen Fällen erschien der Remotebildschirm nach dem Verbinden gar nicht.</li>
+<li>Mac-Vorschau: Ab macOS 27.3 erklärt die App den neuen Namen des Berechtigungsbildschirms und die Reihenfolge der Schritte zum Einschalten. Linux-Vorschau: Der Bildschirm wird nach dem Ende der Verbindung auch dann gesperrt, wenn ein Spiel oder das Fenster eines virtuellen Computers die Maus an sich gebunden hat (X11).</li>
+<li>Die Linux-Vorschau von 0.9.40 wird veröffentlicht, sobald ihre Prüfungen abgeschlossen sind. Bis dahin ist für Linux die Version 0.9.39 verfügbar, und was oben zu Linux steht, gilt ab 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Installationsdatei 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Neueste</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Bricht die Verbindung ab, zeigt das Remotefenster das an und verbindet sich von selbst neu. Haben beide Computer 0.9.39 oder neuer, versucht es das bis zu 2 Minuten lang (bisher 25 Sekunden). Gelingt es nicht, bleibt das Fenster offen und zeigt die Schaltfläche <b>[Erneut verbinden]</b>.</li>
 <li>Ein Fenster, das sich von selbst neu verbindet, trennt keinen anderen Computer mehr, der sich inzwischen verbunden hat. Es übernimmt nur, wenn Sie auf <b>[Hier verbinden]</b> klicken. Beendet jemand am Remotecomputer die Verbindung, verbindet sich der zuvor verbundene Computer nicht von selbst neu. Auf beiden Computern ist 0.9.39 oder neuer erforderlich.</li>

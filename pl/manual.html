@@ -100,7 +100,7 @@
 <li>macOS ostrzega, że Mac nie będzie już mógł chronić Twoich danych przed aplikacją daldalDesk, i pokazuje przycisk potwierdzenia przy każdej pozycji. Przeczytaj pozycje i potwierdź wszystkie, dopiero wtedy można kliknąć przycisk zezwolenia na dole. Jeśli którejś zabraknie, uprawnienie nie zostanie włączone.</li>
 </ol>
 <p>Aby je wyłączyć, zaznacz daldalDesk na tej samej liście i kliknij <b>[−]</b>. Według doniesień nie można go włączyć podczas połączenia zdalnego, więc zrób to przy tym komputerze Mac.</p>
-<p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.39 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
+<p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.40 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
 </details>
 <p class="note">W Ustawieniach systemowych pozycja <b>Dostępność</b> występuje w dwóch miejscach. W tym na liście po lewej stronie (z funkcjami takimi jak VoiceOver i Zoom) niczego się nie włącza. Kliknięcie <b>[Otwórz ustawienia]</b> w daldalDesk otwiera od razu właściwe miejsce (listę aplikacji w sekcji prywatności), dlatego użyj tego przycisku zamiast szukać samodzielnie. Na liście mogą być też inne aplikacje: włącz tylko daldalDesk, a pozostałe przełączniki zostaw bez zmian.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>To rysunek poglądowy. Pierwsze pole to karta uprawnień w daldalDesk, drugie to przełącznik, który trzeba włączyć na liście w Ustawieniach systemowych. Prawdziwe okna mogą wyglądać inaczej.</figcaption>
 </figure>
-<p>Wersja 0.9.39 używa tylko pięciu uprawnień opisanych na tej stronie. Nie trzeba włączać mikrofonu, kamery, monitorowania wejścia ani pełnego dostępu do dysku.</p>
+<p>Wersja 0.9.40 używa tylko pięciu uprawnień opisanych na tej stronie. Nie trzeba włączać mikrofonu, kamery, monitorowania wejścia ani pełnego dostępu do dysku.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Gdy coś nie działa: szukaj według objawu</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Nieosiągalny</b> oznacza, że komputer jest wyłączony, uśpiony lub nie ma połączenia z Internetem. Karta pokazuje też, kiedy był ostatnio widziany, na przykład „Widziany 3 godz. temu”. Po wyłączeniu komputera zmiana stanu zajmuje około 5 minut.</li>
 <li><b>Kliknij dwukrotnie</b> kartę lub kliknij <b>[Połącz]</b>, aby otworzyć ekran zdalny.</li>
 <li>Komputery zarejestrowane kodem, bez konta Google, są widoczne osobno w grupie <b>Komputery dodane za pomocą kodu</b>.</li>
+<li><b>Powiadomienie o nowym komputerze</b>: gdy na tym samym koncie Google pojawi się komputer, którego wcześniej nie było, daldalDesk zapyta: <b>[To mój komputer]</b>, <b>[Zablokuj]</b> czy <b>[Później]</b>. Dopóki nie odpowiesz, jest on oznaczony na liście jako nowy komputer i nadal może się łączyć. Jeśli nie znasz tego komputera, naciśnij <b>[Zablokuj]</b>. Jeśli jest połączony, zostanie natychmiast rozłączony.</li>
+<li>Zablokowany komputer może połączyć się ponownie dopiero wtedy, gdy na liście w jego menu ⋯ naciśniesz <b>[Odblokuj]</b>.</li>
+<li>Dopóki połączony jest niepotwierdzony komputer, na to pytanie nie można odpowiedzieć zdalnie. Komputery połączone za pomocą kodu lub numeru jednorazowego oraz sterowanie przez Internet również są uznawane za niepotwierdzone. W przypadku komputera, przy którym nikogo nie ma, naciśnij <b>[To mój komputer]</b> jeden raz, gdy następnym razem przy nim będziesz. Po ponownym połączeniu można odpowiadać także zdalnie.</li>
 </ul>
 <figure class="mshot"><img alt="Ekran z otwartym menu … karty" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … karty: Połącz, Zmień nazwę, Usuń z listy. Przy wyłączonym komputerze widać też Włącz zdalnie.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Numer jednorazowy</b>: utwórz 6-cyfrowy numer i podaj go drugiej osobie. Wystarczy, że wpisze go razem z kodem, a połączenie zostanie dozwolone. Numer można wpisać do 3 razy w ciągu 5 minut.</li>
 <li><b>Połącz z innym komputerem</b>: wpisz kod drugiego komputera (i numer jednorazowy), a następnie kliknij <b>Dodaj do listy</b>.</li>
 <li>Numer kontrolny musi być taki sam na obu ekranach. Jeśli się różni, kod został przekazany błędnie.</li>
-<li>W systemie Windows i na komputerze Mac osoba, która zdalnie steruje tym komputerem, może w oknie daldalDesk zezwolić na połączenie innym komputerom lub utworzyć numer jednorazowy. Zezwalaj na połączenie tylko zaufanym osobom.</li>
+<li>Dopóki połączony jest niepotwierdzony komputer, nie można zdalnie zezwolić na nowy komputer, odblokować komputera ani utworzyć numeru jednorazowego. Łączenie i sterowanie ekranem działają jak zwykle. W systemie Linux nie można tego zrobić nawet przy komputerze, dopóki ktokolwiek jest połączony. Zezwalaj na połączenia tylko osobom, którym ufasz.</li>
 </ul>
 <h3 id="tray">Ikona w obszarze powiadomień</h3>
 <figure class="mshot"><img alt="Menu daldalDesk w obszarze powiadomień" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu ikony daldalDesk w obszarze powiadomień paska zadań.</figcaption></figure>
 <p>Nawet po zamknięciu okna daldalDesk pozostaje w obszarze powiadomień i nadal przyjmuje połączenia. Kliknij ikonę, aby ponownie otworzyć okno. Usługa działa także po wylogowaniu z systemu Windows, więc nie ma to wpływu na przyjmowanie połączeń.</p>
 <h2 id="remote">3. Korzystanie z ekranu zdalnego</h2>
 <figure class="mshot"><img alt="Ekran zdalny z paskiem narzędzi u góry" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Ekran zdalny (tryb okna). Wszystkie funkcje są dostępne na pasku narzędzi pośrodku u góry.</figcaption></figure>
-<p>Z ekranu zdalnego korzystasz tak samo jak bezpośrednio przy komputerze zdalnym. Mysz, klawiatura, klawisze hangul/angielski i hanja oraz skróty są przekazywane bez zmian. Pasek narzędzi pośrodku u góry rozwija się po najechaniu wskaźnikiem i można go przeciągnąć w inne miejsce.</p>
+<p>Z ekranu zdalnego korzystasz tak samo jak bezpośrednio przy komputerze zdalnym. Mysz, klawiatura, klawisze hangul/angielski i hanja oraz skróty są przekazywane bez zmian. Pasek narzędzi pośrodku u góry rozwija się po najechaniu wskaźnikiem i można go przeciągnąć w inne miejsce. W aplikacjach dla Windows i Linux kliknięcia w tym miejscu trafiają do komputera zdalnego, gdy pasek jest zwinięty, a otwiera go także skrót <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Menu paska narzędzi</h3>
 <figure class="mshot"><img alt="Menu Monitory" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitory.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Włącz lub wyłącz wysyłanie myszy i klawiatury na komputer zdalny (tymczasowe odzyskanie własnej klawiatury i myszy)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Włącz lub wyłącz tryb „tylko podgląd”</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Włącz lub wyłącz mysz do gier (blokada wskaźnika w oknie)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Otwórz pasek narzędzi (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Wyślij Ctrl+Alt+Del na komputer zdalny</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Historia połączeń</td><td>Otwiera pełną historię: kiedy i który komputer się łączył.</td></tr>
 <tr><td rowspan="5">Pomoc</td><td>Zgłoś problem</td><td>Zbiera dzienniki daldalDesk z tego komputera w jednym folderze. Adresy e-mail i dane logowania są usuwane, ale coś może zostać pominięte; nazwy komputerów, adresy IP i ścieżki plików pozostają. Sprawdź zawartość przed wysłaniem.</td></tr>
 <tr><td>Informacje o open source</td><td>Pokazuje prawa autorskie i licencje używanego oprogramowania open source.</td></tr>
-<tr><td>Aktualizacje</td><td><b>Instaluj automatycznie</b> (domyślnie) lub <b>Pytaj przed instalacją</b>. Zmiana wymaga potwierdzenia administratora.</td></tr>
+<tr><td>Aktualizacje</td><td><b>Instaluj automatycznie</b> (domyślnie) lub <b>Pytaj przed instalacją</b>. Zmiana wymaga potwierdzenia administratora. Instalacja automatyczna rozpoczyna się dopiero po minucie bez żadnego połączenia.</td></tr>
 <tr><td>Bieżąca wersja</td><td>Używana wersja, wynik ostatniego sprawdzenia i jego czas. Jeśli pobrana wersja czeka na instalację, widać też przyczynę. <b>[Sprawdź]</b> od razu szuka nowej wersji, bez czekania na automatyczne sprawdzenie (co 30 minut).</td></tr>
 <tr><td>Nowa wersja gotowa</td><td>Przycisk [Zainstaluj], który pojawia się po pobraniu nowej wersji. Nawet przy instalacji automatycznej kliknięcie instaluje ją bez czekania.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Jedno dotknięcie to kliknięcie, długie dotknięcie lub dotknięcie dwoma palcami to kliknięcie prawym przyciskiem, przesunięcie dwoma palcami to przewijanie, a rozsunięcie palców to powiększenie. Po zmianie opcji <b>Tryb dotyku</b> na pasku narzędzi możesz poruszać kursorem jak na touchpadzie laptopa. Pliki można przesyłać w obie strony; pliki skopiowane na komputerze zdalnym są pobierane. Dźwięk jest obsługiwany tylko w zainstalowanej aplikacji. W przeglądarce na komputerze przycisk ↗ w menu monitorów otwiera każdy monitor w nowej karcie.</p>
 <p>Podczas połączenia monitory komputera zdalnego są zasłonięte, a jego klawiatura i mysz zablokowane. Gesty przesuwania trzema lub większą liczbą palców na płytce dotykowej (np. przełączanie okien lub pokazywanie pulpitu) mogą nie być blokowane. Wprowadzanie z ekranu dotykowego i piórem również może nie być blokowane. Możesz to wyłączyć na pasku narzędzi w menu <b>Więcej → Ukryj ekran zdalny</b>; wybór obowiązuje także przy następnych połączeniach. Przy połączeniu z narzędziem pomocy ekran nie jest zasłaniany.</p>
+<p>Po godzinie bezczynności połączenie jest kończone, a komputer zdalny blokowany. Minutę wcześniej pojawia się powiadomienie. Klawisz Windows trafia do komputera zdalnego tylko wtedy, gdy na pasku narzędzi włączony jest <b>[Pełny ekran]</b> (Chrome, Edge). W pozostałych przypadkach otwórz panel <b>[Klawiatura]</b> na ekranie i naciśnij dwa razy <b>[Win]</b>. Głośność komputera zdalnego zmienisz przyciskami <b>[Głośność −]</b>, <b>[Głośność +]</b> i <b>[Wycisz]</b> w panelu <b>[Klawiatura]</b>. Zwinięty pasek narzędzi rozwija się, gdy wskaźnik zatrzyma się na nim na chwilę albo gdy go stukniesz.</p>
 <p>Jeśli program jest blokowany na komputerze służbowym, zobacz <a href="work-network.html">Gdy program jest blokowany na komputerze służbowym</a>. Znajdziesz tam prośbę do wysłania administratorowi.</p>
 <h3 id="support-tool">Narzędzie pomocy (pomoc bez instalacji)</h3>
 <figure class="mshot"><img alt="Okno narzędzia pomocy" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Narzędzie pomocy: pokazuje kod i numer jednorazowy bez instalacji.</figcaption></figure>

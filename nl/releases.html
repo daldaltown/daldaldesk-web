@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Wijzigingslogboek</h1>
 <p>Wijzigingen per daldalDesk-versie. Geïnstalleerde daldalDesk-versies ontvangen nieuwe versies automatisch (vanaf 0.9.16). Alle installatiebestanden zijn ook beschikbaar op <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Nieuwste</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Wanneer er in hetzelfde Google-account een nieuwe computer verschijnt, meldt daldalDesk dat in het venster en vraagt het <b>[Deze is van mij]</b>, <b>[Blokkeren]</b> of <b>[Later]</b>. Een computer die u niet kent, kunt u daar meteen blokkeren. Totdat u antwoordt, werken verbindingen zoals voorheen. De eerste keer na de update wordt één keer gevraagd of de computers die u al gebruikt allemaal van u zijn.</li>
+<li>Zolang een niet-bevestigde computer verbonden is, kunt u niet op afstand een nieuwe computer toestaan, een computer deblokkeren of een eenmalig nummer maken. Bij de computer zelf kan dat zoals voorheen. Op Linux kan dat ook bij de computer zelf niet zolang er iemand verbonden is.</li>
+<li>Op netwerken waar een beveiligingsprogramma van het bedrijf versleutelde verbindingen inspecteert, kan daldalDesk nu verbinding maken met andere computers en nieuwe versies downloaden als het bedrijfscertificaat op de computer is geïnstalleerd. Met het aanmelden bij Google en de lijst met mijn computers wordt nog steeds geen verbinding gemaakt, om de aanmeldgegevens te beschermen. Als u hierdoor wordt geblokkeerd, meldt daldalDesk de reden en kunt u een verzoek kopiëren om naar uw beheerder te sturen.</li>
+<li>Op de knoppen voor minimaliseren, maximaliseren en sluiten van een extern venster kan worden geklikt, ook als ze onder de werkbalk liggen. De ingeklapte werkbalk vangt geen klikken op en klapt open wanneer de aanwijzer er even op rust. Voor webbediening geldt hetzelfde. In de apps voor Windows en Linux opent u de werkbalk ook met <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+<li>Bij een slechte verbinding gaan toetsaanslagen en klikken minder vaak verloren. Invoer die mogelijk niet is aangekomen, wordt even later opnieuw verzonden, en toetsen en muisknoppen blijven niet meer ingedrukt.</li>
+<li>Wanneer u bestanden van het externe scherm uit het venster sleept, worden naast de aanwijzer de naam van het eerste bestand en het aantal bestanden weergegeven. Dit is zichtbaar in de app voor Windows, en de externe computer moet een Windows-computer of een Mac met 0.9.40 of nieuwer zijn.</li>
+<li>Apps voor Windows en Mac: terwijl bestanden die uit het externe scherm zijn gesleept worden ontvangen, onderbreekt het kopiëren van andere bestanden op de externe computer de ontvangst niet meer. De nieuw gekopieerde bestanden worden opgehaald nadat de huidige klaar zijn.</li>
+<li>Updates worden niet geïnstalleerd terwijl een verbinding even is weggevallen. Ze worden pas vanzelf geïnstalleerd na één minuut zonder verbinding.</li>
+<li>Als u 'Extern scherm verbergen' uitschakelt en de monitors van de externe computer uit staan, vraagt daldalDesk of 'Monitors automatisch afstemmen' ook moet worden uitgeschakeld. Dit geldt wanneer de externe computer een Windows-computer met 0.9.40 of nieuwer is.</li>
+<li>De status van de bestandsoverdracht wordt niet meer bedekt wanneer de werkbalk of een menu geopend is (Windows, Linux).</li>
+<li>Als het aanmelden bij Google halverwege stopt, kunt u de browser opnieuw openen of annuleren zonder daldalDesk opnieuw te starten. Nadat u zich hebt aangemeld, laat daldalDesk zien dat uw computers worden geladen.</li>
+<li>Webbediening: na één uur zonder invoer wordt de verbinding beëindigd en de externe computer vergrendeld. U krijgt één minuut van tevoren een melding.</li>
+<li>Webbediening: als de verbinding wegvalt, wordt dat op het scherm gemeld en wordt er vanzelf opnieuw verbinding gemaakt. Als een andere computer de externe computer intussen gebruikt, wordt die niet verbroken; u neemt pas over wanneer u op <b>[Hier verbinden]</b> drukt.</li>
+<li>Webbediening: opgelost dat de rechter Shift-toets, de Hangul-toets en de Hanja-toets niet werkten in browsers op Windows. De Windows-toets werkt alleen op de externe computer wanneer <b>[Volledig scherm]</b> in de werkbalk is ingeschakeld (Chrome, Edge), en anders alleen op de computer die u gebruikt. <b>[Toetsenbord]</b> op het scherm heeft nu volumeknoppen voor de externe computer.</li>
+<li>Webbediening en de apps voor Mac en Linux: opgelost dat het externe scherm na het verbinden soms helemaal niet verscheen.</li>
+<li>Preview voor Mac: op macOS 27.3 en nieuwer legt de app de gewijzigde naam van het machtigingenscherm en de volgorde van inschakelen uit. Preview voor Linux: het scherm wordt vergrendeld wanneer de verbinding eindigt, ook als een game of het venster van een virtuele computer de muis vasthoudt (X11).</li>
+<li>De Linux-preview van 0.9.40 wordt gepubliceerd zodra de controles zijn afgerond. Tot die tijd is 0.9.39 de versie die voor Linux beschikbaar is, en wat hierboven over Linux staat, geldt vanaf 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Installatiebestand 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Nieuwste</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Als de verbinding wegvalt, meldt het externe venster dat en maakt het vanzelf opnieuw verbinding. Hebben beide computers 0.9.39 of nieuwer, dan probeert het dit maximaal 2 minuten (voorheen 25 seconden). Lukt het niet, dan blijft het venster open met de knop <b>[Opnieuw verbinden]</b>.</li>
 <li>Een venster dat vanzelf opnieuw verbinding maakt, verbreekt niet langer de verbinding van een andere computer die intussen verbinding heeft gemaakt. Het neemt alleen over als u op <b>[Hier verbinden]</b> klikt. Beëindigt iemand achter de externe computer de verbinding, dan maakt de computer die verbonden was niet vanzelf opnieuw verbinding. Op beide computers is 0.9.39 of nieuwer nodig.</li>

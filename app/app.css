@@ -104,15 +104,18 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
   gap: 16px; text-align: center; padding: 24px; background: rgba(5, 8, 15, .82);
 }
 .status[hidden] { display: none; }
-.status p { margin: 0; font-size: 1.05rem; max-width: 34ch; white-space: pre-line; line-height: 1.6; }
+.status p { margin: 0; font-size: 1.05rem; max-width: 34ch; white-space: pre-line; line-height: 1.6; overflow-wrap: anywhere; }
 .status-actions { display: flex; gap: 8px; }
-.status-actions[hidden] { display: none; }
+.status-actions[hidden], .status-actions [hidden] { display: none; }
 .btn-ghost-dark { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
 .spinner {
   width: 36px; height: 36px; border-radius: 50%;
   border: 3px solid rgba(255,255,255,.2); border-top-color: #fff;
   animation: spin 1s linear infinite;
 }
+/* Connected without a picture: the mouse works on the screen behind the message. */
+.status.through { pointer-events: none; }
+.status.through button { pointer-events: auto; }
 .status.done .spinner { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
@@ -123,9 +126,20 @@ body.in-session > header, body.in-session > main, body.in-session > footer, body
   background: rgba(17, 24, 39, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
   box-shadow: 0 8px 28px rgba(0,0,0,.35);
-  transition: opacity .25s, translate .25s;
 }
-.toolbar.dim { opacity: .35; }
+/* Folded away while the screen is used: what is under it belongs to the remote computer, so
+   neither the bar nor its tab takes the pointer (app.js opens it for one that stays). */
+.toolbar.away { opacity: 0; translate: -50% -14px; pointer-events: none; }
+.tb-tab {
+  position: absolute; top: max(4px, env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  width: 72px; height: 6px; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: rgba(231, 236, 245, .6); box-shadow: 0 0 0 1px rgba(5, 8, 15, .55);
+}
+.toolbar.away + .tb-tab { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .toolbar { transition: opacity .18s, translate .18s; }
+  .tb-tab { transition: opacity .18s; }
+}
 .tb {
   width: 42px; height: 42px; border-radius: 999px; border: 0; background: transparent;
   color: #e7ecf5; display: grid; place-items: center; cursor: pointer;

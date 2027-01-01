@@ -100,7 +100,7 @@
 <li>macOS warnt, dass der Mac Ihre Daten nicht mehr vor der App daldalDesk schützen kann, und zeigt bei jedem Punkt eine Bestätigungstaste. Lesen Sie die Punkte und bestätigen Sie alle, erst dann lässt sich die Erlauben-Taste ganz unten anklicken. Fehlt einer, wird die Berechtigung nicht eingeschaltet.</li>
 </ol>
 <p>Zum Ausschalten wählen Sie daldalDesk in derselben Liste aus und klicken auf <b>[−]</b>. Berichten zufolge lässt sich die Berechtigung nicht über eine Fernverbindung einschalten, tun Sie es also direkt an diesem Mac.</p>
-<p>Unter macOS 27.0 bis 27.2 heißt dieser Eintrag Device Control and Data Access. Ob <b>[Einstellungen öffnen]</b> in daldalDesk 0.9.39 dieses Fenster unter macOS 27 direkt öffnet, haben wir nicht geprüft. Falls nicht, suchen Sie den oben genannten Namen selbst.</p>
+<p>Unter macOS 27.0 bis 27.2 heißt dieser Eintrag Device Control and Data Access. Ob <b>[Einstellungen öffnen]</b> in daldalDesk 0.9.40 dieses Fenster unter macOS 27 direkt öffnet, haben wir nicht geprüft. Falls nicht, suchen Sie den oben genannten Namen selbst.</p>
 </details>
 <p class="note">In den Systemeinstellungen gibt es <b>Bedienungshilfen</b> an zwei Stellen. An der Stelle in der linken Liste (mit Funktionen wie VoiceOver und Zoom) schalten Sie nichts ein. Ein Klick auf <b>[Einstellungen öffnen]</b> in daldalDesk öffnet direkt die richtige Stelle (die App-Liste im Bereich Datenschutz). Verwenden Sie also diese Taste, statt selbst zu suchen. In der Liste können auch andere Apps stehen: Schalten Sie nur daldalDesk ein und lassen Sie die anderen Schalter unverändert.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Dies ist eine erklärende Zeichnung. Das erste Feld ist die Berechtigungskarte in daldalDesk, das zweite der Schalter, der in der Liste der Systemeinstellungen einzuschalten ist. Die echten Fenster können anders aussehen.</figcaption>
 </figure>
-<p>Version 0.9.39 verwendet nur die fünf auf dieser Seite beschriebenen Berechtigungen. Mikrofon, Kamera, Eingabeüberwachung und Festplattenvollzugriff müssen Sie nicht einschalten.</p>
+<p>Version 0.9.40 verwendet nur die fünf auf dieser Seite beschriebenen Berechtigungen. Mikrofon, Kamera, Eingabeüberwachung und Festplattenvollzugriff müssen Sie nicht einschalten.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Wenn es nicht klappt: nach Symptom suchen</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Nicht erreichbar</b> bedeutet, dass der Computer ausgeschaltet ist, sich im Energiesparmodus befindet oder keine Internetverbindung hat. Auf der Karte steht auch, wann er zuletzt gesehen wurde, zum Beispiel „Zuletzt vor 3 Std.“. Nach dem Ausschalten dauert es etwa 5 Minuten, bis sich die Anzeige ändert.</li>
 <li>Führen Sie einen <b>Doppelklick</b> auf eine Karte aus oder klicken Sie auf <b>[Verbinden]</b>, um den Remotebildschirm zu öffnen.</li>
 <li>Computer, die ohne Google-Konto per Code registriert wurden, erscheinen separat in der Gruppe <b>Per Code hinzugefügte Computer</b>.</li>
+<li><b>Hinweis auf neue Computer</b>: Wenn im selben Google-Konto ein Computer erscheint, den Sie noch nicht gesehen haben, fragt daldalDesk nach <b>[Gehört mir]</b>, <b>[Blockieren]</b> oder <b>[Später]</b>. Bis Sie antworten, ist er in der Liste als neuer Computer gekennzeichnet und kann sich weiterhin verbinden. Wenn Sie den Computer nicht kennen, drücken Sie auf <b>[Blockieren]</b>. Ist er gerade verbunden, wird er sofort getrennt.</li>
+<li>Ein blockierter Computer kann sich erst wieder verbinden, nachdem Sie in der Liste in seinem Menü ⋯ auf <b>[Blockierung aufheben]</b> gedrückt haben.</li>
+<li>Solange ein nicht bestätigter Computer verbunden ist, lässt sich diese Frage nicht aus der Ferne beantworten. Auch Computer, die mit einem Code oder einer Einmalnummer verbunden sind, und die Websteuerung gelten als nicht bestätigt. Bei einem Computer, vor dem niemand sitzt, drücken Sie einmal auf <b>[Gehört mir]</b>, wenn Sie das nächste Mal dort sind. Nach einer erneuten Verbindung können Sie auch aus der Ferne antworten.</li>
 </ul>
 <figure class="mshot"><img alt="Ansicht mit geöffnetem Menü … einer Karte" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Das Menü … der Karte: Verbinden, Umbenennen, Aus Liste entfernen. Bei ausgeschalteten Computern erscheint zusätzlich Aus der Ferne einschalten.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Nummer abrufen</b>: Erstellen Sie eine 6-stellige Einmalnummer und teilen Sie sie der anderen Person mit. Gibt diese sie zusammen mit dem Code ein, ist die Verbindung bereits zugelassen. Die Nummer kann innerhalb von 5 Minuten bis zu 3-mal eingegeben werden.</li>
 <li><b>Mit anderem Computer verbinden</b>: Geben Sie den Code des anderen Computers (und die Einmalnummer) ein und klicken Sie auf <b>Zur Liste hinzufügen</b>.</li>
 <li>Die Prüfnummer muss auf beiden Bildschirmen gleich sein. Weicht sie ab, wurde der Code falsch übermittelt.</li>
-<li>Unter Windows und auf dem Mac kann, wer diesen Computer fernsteuert, im daldalDesk-Fenster anderen Computern die Verbindung erlauben oder eine Einmalnummer erstellen. Erlauben Sie Verbindungen nur Personen, denen Sie vertrauen.</li>
+<li>Solange ein nicht bestätigter Computer verbunden ist, ist es aus der Ferne nicht möglich, einen neuen Computer zuzulassen, eine Blockierung aufzuheben oder eine Einmalnummer zu erstellen. Das Verbinden und die Bedienung des Bildschirms funktionieren wie gewohnt. Unter Linux ist es auch direkt am Computer nicht möglich, solange jemand verbunden ist. Lassen Sie Verbindungen nur für Personen zu, denen Sie vertrauen.</li>
 </ul>
 <h3 id="tray">Symbol im Infobereich</h3>
 <figure class="mshot"><img alt="daldalDesk-Menü im Infobereich" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menü des daldalDesk-Symbols im Infobereich der Taskleiste.</figcaption></figure>
 <p>Auch wenn Sie das Fenster schließen, bleibt daldalDesk im Infobereich und nimmt weiterhin Verbindungen an. Mit einem Klick auf das Symbol öffnet sich das Fenster wieder. Auch wenn Sie sich von Windows abmelden, läuft der Dienst weiter, sodass die Annahme von Verbindungen nicht beeinträchtigt wird.</p>
 <h2 id="remote">3. Den Remotebildschirm verwenden</h2>
 <figure class="mshot"><img alt="Remotebildschirm mit Symbolleiste am oberen Rand" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Remotebildschirm (Fenstermodus). Alle Funktionen erreichen Sie über die Symbolleiste oben in der Mitte.</figcaption></figure>
-<p>Den Remotebildschirm bedienen Sie, als säßen Sie direkt vor dem Remotecomputer. Maus und Tastatur werden unverändert übertragen, einschließlich der koreanischen Tasten Hangul/Englisch und Hanja sowie der Tastenkombinationen. Die Symbolleiste oben in der Mitte klappt auf, wenn Sie den Mauszeiger darauf bewegen, und lässt sich an eine andere Stelle ziehen.</p>
+<p>Den Remotebildschirm bedienen Sie, als säßen Sie direkt vor dem Remotecomputer. Maus und Tastatur werden unverändert übertragen, einschließlich der koreanischen Tasten Hangul/Englisch und Hanja sowie der Tastenkombinationen. Die Symbolleiste oben in der Mitte klappt auf, wenn Sie den Mauszeiger darauf bewegen, und lässt sich an eine andere Stelle ziehen. In den Apps für Windows und Linux gehen Klicks an dieser Stelle an den Remotecomputer, solange sie eingeklappt ist, und auch <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> öffnet die Symbolleiste.</p>
 <h3 id="toolbar">Menüs der Symbolleiste</h3>
 <figure class="mshot"><img alt="Menü Monitore" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menü Monitore.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Senden von Maus und Tastatur an den Remotecomputer ein- oder ausschalten (eigene Tastatur und Maus vorübergehend zurückholen)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Nur Ansicht ein- oder ausschalten</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Spielmaus (Zeiger im Fenster einsperren) ein- oder ausschalten</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Symbolleiste öffnen (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Ctrl+Alt+Del an den Remotecomputer senden</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Verbindungsverlauf</td><td>Öffnet den vollständigen Verlauf, der zeigt, wann sich welcher Computer verbunden hat.</td></tr>
 <tr><td rowspan="5">Support</td><td>Problem melden</td><td>Sammelt die daldalDesk-Protokolle dieses Computers in einem Ordner. E-Mail-Adressen und Anmeldedaten werden entfernt, einzelne können aber übersehen werden; Computernamen, IP-Adressen und Dateipfade bleiben erhalten. Prüfen Sie den Inhalt, bevor Sie ihn senden.</td></tr>
 <tr><td>Open-Source-Hinweise</td><td>Zeigt die Urheberrechte und Lizenzen der verwendeten Open-Source-Software an.</td></tr>
-<tr><td>Updates</td><td><b>Automatisch installieren</b> (Standard) oder <b>Vor der Installation fragen</b>. Zum Ändern ist eine Bestätigung durch den Administrator erforderlich.</td></tr>
+<tr><td>Updates</td><td><b>Automatisch installieren</b> (Standard) oder <b>Vor der Installation fragen</b>. Zum Ändern ist eine Bestätigung durch den Administrator erforderlich. Die automatische Installation beginnt erst, wenn eine Minute lang keine Verbindung bestanden hat.</td></tr>
 <tr><td>Aktuelle Version</td><td>Die verwendete Version sowie Ergebnis und Zeitpunkt der letzten Prüfung. Wartet eine heruntergeladene Version auf die Installation, wird auch der Grund angezeigt. <b>[Jetzt prüfen]</b> sucht sofort nach einer neuen Version, ohne auf die automatische Prüfung (alle 30 Minuten) zu warten.</td></tr>
 <tr><td>Neue Version bereit</td><td>Die Schaltfläche [Installieren], die erscheint, sobald eine neue Version heruntergeladen wurde. Auch bei automatischer Installation wird nach einem Klick ohne Warten installiert.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Tippen ist ein Klick; langes Drücken oder Tippen mit zwei Fingern ist ein Rechtsklick; mit zwei Fingern wischen scrollt, und Spreizen zoomt. Wenn Sie in der Symbolleiste den <b>Touch-Modus</b> ändern, bewegen Sie den Cursor wie mit dem Touchpad eines Notebooks. Dateien lassen sich in beide Richtungen übertragen; auf dem Remotecomputer kopierte Dateien werden heruntergeladen. Ton wird nur in der installierten App unterstützt. Im Browser eines Computers können Sie mit der Schaltfläche ↗ im Monitormenü jeden Monitor in einem neuen Tab öffnen.</p>
 <p>Während der Verbindung werden die Monitore des Remotecomputers verdeckt und seine Tastatur und Maus gesperrt. Wischgesten mit drei oder mehr Fingern auf dem Touchpad (z. B. Fenster wechseln oder Desktop anzeigen) werden möglicherweise nicht gesperrt. Auch Eingaben per Touchscreen und Stift werden möglicherweise nicht gesperrt. In der Symbolleiste können Sie dies unter <b>Mehr → Remotebildschirm verbergen</b> ausschalten; Ihre Auswahl gilt auch für spätere Verbindungen. Bei einer Verbindung mit dem Fernhilfe-Tool wird der Bildschirm nicht verdeckt.</p>
+<p>Nach einer Stunde ohne Eingabe wird die Verbindung beendet und der Remotecomputer gesperrt. Eine Minute vorher werden Sie darauf hingewiesen. Die Windows-Taste geht nur an den Remotecomputer, solange <b>[Vollbild]</b> in der Symbolleiste eingeschaltet ist (Chrome, Edge). Andernfalls öffnen Sie <b>[Tastatur]</b> auf dem Bildschirm und drücken zweimal auf <b>[Win]</b>. Die Lautstärke des Remotecomputers ändern Sie mit <b>[Lautstärke −]</b>, <b>[Lautstärke +]</b> und <b>[Stumm]</b> unter <b>[Tastatur]</b>. Die eingeklappte Symbolleiste klappt auf, wenn der Mauszeiger kurz darauf ruht oder wenn Sie darauf tippen.</p>
 <p>Wenn es auf einem Firmencomputer blockiert wird, lesen Sie <a href="work-network.html">Wenn es auf einem Firmencomputer blockiert wird</a>. Dort finden Sie eine Anfrage für den Administrator.</p>
 <h3 id="support-tool">Fernhilfe-Tool (Hilfe erhalten ohne Installation)</h3>
 <figure class="mshot"><img alt="Fenster des Fernhilfe-Tools" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Fernhilfe-Tool: zeigt ohne Installation einen Code und eine Einmalnummer an.</figcaption></figure>
