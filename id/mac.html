@@ -44,8 +44,11 @@
 <p class="note">Peringatan ini muncul karena aplikasi belum diperiksa (dinotarisasi) oleh Apple. Buka hanya jika file diunduh dari situs web ini. Jika muncul pesan bahwa file rusak atau berisi malware, jangan dibuka; hapus lalu unduh lagi.</p>
 <h2 id="permissions">3. Mengaktifkan izin</h2>
 <ol>
-<li>Pada <b>Izin</b> di bagian <b>Komputer saat ini</b> jendela daldalDesk, tekan <b>[Buka pengaturan]</b> untuk <b>Perekaman Layar</b>, lalu aktifkan daldalDesk dalam daftar di Pengaturan Sistem. Izin ini menampilkan layar komputer ini kepada komputer yang terhubung.</li>
-<li>Kemudian aktifkan <b>Aksesibilitas</b> dengan cara yang sama. Izin ini memungkinkan komputer yang terhubung memakai mouse dan keyboardnya di sini. Setelah aktif, daldalDesk menampilkan <b>Diizinkan</b> dalam beberapa detik.</li>
+<li>Di bagian <b>Komputer saat ini</b> jendela daldalDesk terdapat kartu <b>Aktifkan izin (1/2)</b>. Tekan <b>[Buka pengaturan]</b> untuk <b>Perekaman Layar</b>. Izin ini menampilkan layar Mac ini kepada komputer yang terhubung.</li>
+<li>Mungkin muncul pertanyaan dari macOS. Meskipun tidak muncul, daftar di Pengaturan Sistem langsung terbuka. Nyalakan sakelar daldalDesk dalam daftar, lalu konfirmasi dengan kata sandi atau Touch ID jika diminta.</li>
+<li>Jika macOS bertanya apakah daldalDesk akan ditutup dan dibuka lagi, jawaban mana pun boleh. Dalam beberapa detik <b>Perekaman Layar</b> berubah menjadi <b>Diizinkan</b> dan kartu berpindah ke <b>Aktifkan izin (2/2)</b>.</li>
+<li>Tekan <b>[Buka pengaturan]</b> untuk <b>Aksesibilitas</b> dan nyalakan sakelarnya dengan cara yang sama. Izin ini memungkinkan komputer yang terhubung memakai mouse dan keyboardnya di Mac ini.</li>
+<li>Setelah keduanya aktif, judul kartu berubah menjadi <b>Izin</b> dan kedua butir menampilkan <b>Diizinkan</b>. Tidak ada yang perlu dimulai ulang. Selama beberapa detik daldalDesk bersiap, koneksi mungkin belum bisa dilakukan.</li>
 </ol>
 <p class="note"><b>Di macOS 27.3 dan yang lebih baru, nama dan langkahnya berbeda.</b> Izin diaktifkan di <b>System &amp; App Protection Override</b>, bukan di <b>Aksesibilitas</b>. Di Mac yang sudah diizinkan sebelum diperbarui ke 27.3, izin itu tetap ada, jadi biasanya tidak perlu diaktifkan lagi.</p>
 <p>Saat mengaktifkannya, macOS memperingatkan bahwa Mac tidak akan lagi dapat melindungi data Anda dari aplikasi daldalDesk. Peringatan ini benar. Aplikasi dengan izin ini dapat membaca isi aplikasi lain serta mengendalikan aplikasi dan pengaturan lain di Mac ini. daldalDesk memakainya untuk memasukkan input mouse dan keyboard dari komputer yang terhubung ke Mac ini, dan untuk mengetahui di folder Finder mana file yang diseret dijatuhkan. Jika Anda hanya melihat komputer lain dari Mac ini, jangan aktifkan. Jika diaktifkan, izinkan koneksi hanya dari komputer yang Anda percayai.</p>
@@ -59,9 +62,55 @@
 <p>Untuk mematikannya, pilih daldalDesk dalam daftar yang sama lalu tekan <b>[−]</b>. Menurut laporan, izin ini tidak dapat diaktifkan selama koneksi jarak jauh, jadi lakukan langsung di Mac tersebut.</p>
 <p>Di macOS 27.0 sampai 27.2, butir ini bernama Device Control and Data Access. Kami belum memeriksa apakah <b>[Buka pengaturan]</b> di daldalDesk 0.9.39 langsung membuka layar ini di macOS 27. Jika tidak, cari sendiri nama di atas.</p>
 </details>
-<p>Jika daldalDesk tidak menampilkan <b>Diizinkan</b> padahal sudah aktif di Pengaturan Sistem, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya dan aktifkan lagi. Ini terjadi bila masih ada izin dari versi sebelumnya. Tombol ini tidak dapat ditekan selama koneksi jarak jauh, jadi tekan langsung di Mac tersebut. Di macOS 27.3 dan yang lebih baru, setelah menekannya Anda harus mengulangi langkah-langkah di atas.</p>
-<p>macOS menanyakan <b>Jaringan Lokal</b> (terhubung langsung ke komputer di jaringan yang sama dan menyalakannya), <b>File dan Folder</b> (bertukar file di folder Desktop, Dokumen, dan Unduhan), serta <b>Otomatisasi</b> (memulai ulang atau mematikan komputer ini dari komputer lain) saat masing-masing pertama kali dipakai. Izinkan pada saat itu.</p>
-<p>Mulai macOS 15, sistem mungkin menanyakan apakah aplikasi boleh mencari perangkat di jaringan lokal dan apakah perekaman layar tetap diizinkan. Izinkan agar koneksi berjalan baik.</p>
+<p class="note">Di Pengaturan Sistem, <b>Aksesibilitas</b> ada di dua tempat. Di tempat yang ada dalam daftar sebelah kiri (berisi fitur seperti VoiceOver dan Zoom) tidak ada yang perlu diaktifkan. Menekan <b>[Buka pengaturan]</b> di daldalDesk langsung membuka tempat yang benar (daftar aplikasi di bagian privasi), jadi gunakan tombol ini daripada mencarinya sendiri. Dalam daftar mungkin ada aplikasi lain: aktifkan hanya daldalDesk dan biarkan sakelar lainnya apa adanya.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Aktifkan izin (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Perekaman Layar</b><br/><span style="color:#b26a00">● Belum diizinkan</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Buka pengaturan</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Aksesibilitas</b><br/><span style="color:var(--muted)">● Ini giliran berikutnya</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Buka pengaturan</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Aplikasi lain</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Ini gambar penjelasan. Kotak pertama adalah kartu izin di daldalDesk, kotak kedua adalah sakelar yang perlu dinyalakan dalam daftar Pengaturan Sistem. Tampilan sebenarnya dapat berbeda.</figcaption>
+</figure>
+<p>Versi 0.9.39 hanya memakai lima izin yang dijelaskan di halaman ini. Mikrofon, kamera, pemantauan input, dan akses disk penuh tidak perlu diaktifkan.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Jika tidak berhasil: cari menurut gejala</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Terhubung ke Mac, tetapi gambar tidak muncul</th><td>Di Mac tersebut, pastikan <b>Perekaman Layar</b> menampilkan <b>Diizinkan</b> di daldalDesk. Jika sudah aktif di Pengaturan Sistem tetapi tidak berubah, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya. Jika yang muncul bukan layar melainkan sebuah pesan, ikuti pesan itu.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Layar Mac terlihat, tetapi mouse dan keyboard tidak berfungsi</th><td>Di Mac tersebut, pastikan <b>Aksesibilitas</b> menampilkan <b>Diizinkan</b> di daldalDesk. Jika sudah aktif di Pengaturan Sistem tetapi tidak berubah, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Sudah aktif tetapi tidak menampilkan <b>Diizinkan</b></th><td>Jika daldalDesk tidak menampilkan <b>Diizinkan</b> padahal sudah aktif di Pengaturan Sistem, tekan <b>[Buka pengaturan]</b>, lalu tekan <b>[Reset dan izinkan lagi]</b> yang muncul di bawahnya dan aktifkan lagi. Ini terjadi bila masih ada izin dari versi sebelumnya. Tombol ini tidak dapat ditekan selama koneksi jarak jauh, jadi tekan langsung di Mac tersebut. Di macOS 27.3 dan yang lebih baru, setelah menekannya Anda harus mengulangi langkah-langkah di atas.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Menampilkan <b>Diizinkan</b>, tetapi hanya sebagian aplikasi yang dapat dikendalikan (macOS 27.3 dan yang lebih baru)</th><td>Periksa apakah hanya sebagian aplikasi yang diizinkan. Jika ya, hapus daldalDesk dari daftar lalu aktifkan lagi dengan mengizinkan semua aplikasi.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk tidak ada dalam daftar di Pengaturan Sistem</th><td>Tekan <b>[+]</b> di bawah daftar, tambahkan daldalDesk dari folder Aplikasi, lalu nyalakan sakelarnya.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Tidak ada gambar atau tidak dapat dikendalikan setelah pembaruan</th><td>Ini jarang terjadi, yaitu bila Anda memperbarui dari versi uji sebelum rilis. Jika izin di daldalDesk menampilkan "Diizinkan untuk versi sebelumnya, jadi tidak berfungsi", tekan <b>[Reset dan izinkan lagi]</b> lalu aktifkan lagi.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Lambat padahal kedua komputer berada di jaringan yang sama</th><td>Tanpa <b>Jaringan Lokal</b>, koneksi bisa lewat server relay. Aktifkan <b>Jaringan Lokal</b> untuk daldalDesk dalam daftar privasi di Pengaturan Sistem.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Perbedaan antarversi macOS</summary>
+<ul>
+<li>Mulai macOS 15, nama <b>Perekaman Layar</b> dalam daftar Pengaturan Sistem juga menyebut audio sistem. Menekan <b>[Buka pengaturan]</b> di daldalDesk langsung membuka daftar yang benar.</li>
+<li>Di macOS 12 jendela pengaturan terlihat berbeda, dan untuk mengubah daftar Anda harus lebih dulu mengeklik gembok di kiri bawah jendela lalu memasukkan kata sandi.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Yang ditanyakan macOS nanti</summary>
+<ul>
+<li><b>Jaringan Lokal</b> (mulai macOS 15): jika tidak diizinkan, koneksi ke komputer di jaringan yang sama bisa lewat server relay dan lambat, dan komputer yang mati mungkin tidak dapat dinyalakan.</li>
+<li>Apakah perekaman layar tetap diizinkan (macOS 15 dan yang lebih baru sesekali bertanya lagi): jika tidak diizinkan, komputer lain tidak dapat melihat layar Mac ini.</li>
+<li><b>File dan Folder</b>: jika tidak diizinkan, file di folder Desktop, Dokumen, dan Unduhan tidak dapat dipertukarkan. Transfer file menunggu selama macOS bertanya.</li>
+<li><b>Otomatisasi</b>: jika tidak diizinkan, Mac ini tidak dapat dimulai ulang atau dimatikan dari komputer lain. Pertama kali macOS hanya bertanya, jadi setelah mengizinkan, pilih mulai ulang atau matikan sekali lagi.</li>
+</ul>
+</details>
 <h2 id="login">4. Masuk dengan akun Google</h2>
 <p>Di jendela daldalDesk, tekan <b>Masuk dengan Google</b> lalu pilih akun Anda di browser. Masuk dengan akun yang sama di komputer lainnya juga, dan masing-masing akan muncul dalam daftar <b>Komputer saya</b> milik yang lain.</p>
 <h2 id="check">5. Memastikan koneksi berhasil</h2>

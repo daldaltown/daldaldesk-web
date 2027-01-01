@@ -44,8 +44,11 @@
 <p class="note">Este aviso aparece porque o aplicativo não foi verificado (notarizado) pela Apple. Abra-o somente se tiver baixado o arquivo deste site. Se for informado que o arquivo está danificado ou contém malware, não o abra: apague-o e baixe de novo.</p>
 <h2 id="permissions">3. Ativar as permissões</h2>
 <ol>
-<li>Em <b>Permissões</b>, dentro de <b>Este computador</b> na janela do daldalDesk, clique em <b>[Abrir ajustes]</b> em <b>Gravação de Tela</b> e ative o daldalDesk na lista dos Ajustes do Sistema. Essa permissão mostra a tela deste computador ao computador conectado.</li>
-<li>Depois ative <b>Acessibilidade</b> da mesma forma. Essa permissão permite que o computador conectado use o mouse e o teclado dele aqui. Depois de ativada, o daldalDesk mostra <b>Permitido</b> em alguns segundos.</li>
+<li>Em <b>Este computador</b>, na janela do daldalDesk, aparece o cartão <b>Ativar permissões (1/2)</b>. Clique em <b>[Abrir ajustes]</b> em <b>Gravação de Tela</b>. Essa permissão mostra a tela deste Mac ao computador conectado.</li>
+<li>Pode aparecer uma pergunta do macOS. Mesmo que não apareça, a lista dos Ajustes do Sistema abre diretamente. Ative o interruptor do daldalDesk na lista e confirme com a senha ou com o Touch ID, se for pedido.</li>
+<li>Se o macOS perguntar se deve encerrar e reabrir o daldalDesk, qualquer resposta serve. Em alguns segundos, <b>Gravação de Tela</b> muda para <b>Permitido</b> e o cartão passa para <b>Ativar permissões (2/2)</b>.</li>
+<li>Clique em <b>[Abrir ajustes]</b> em <b>Acessibilidade</b> e ative o interruptor da mesma forma. Essa permissão permite que o computador conectado use o mouse e o teclado dele neste Mac.</li>
+<li>Com as duas ativadas, o título do cartão muda para <b>Permissões</b> e os dois itens mostram <b>Permitido</b>. Não é preciso reiniciar nada. Nos poucos segundos em que o daldalDesk se prepara, a conexão pode não funcionar.</li>
 </ol>
 <p class="note"><b>No macOS 27.3 e posteriores, o nome e os passos são diferentes.</b> A ativação é feita em <b>System &amp; App Protection Override</b>, e não em <b>Acessibilidade</b>. Em um Mac em que a permissão já estava concedida antes da atualização para o 27.3, ela é mantida; normalmente não é preciso ativar de novo.</p>
 <p>Ao ativar, o macOS avisa que o Mac não poderá mais proteger seus dados contra o aplicativo daldalDesk. Esse aviso é verdadeiro. Um aplicativo com essa permissão pode ler o conteúdo de outros aplicativos e controlar outros aplicativos e ajustes deste Mac. O daldalDesk a usa para inserir neste Mac a entrada de mouse e teclado do computador conectado e para saber em qual pasta do Finder um arquivo arrastado é solto. Se você só vai ver outros computadores a partir deste Mac, não ative. Se ativar, permita a conexão apenas a computadores em que você confia.</p>
@@ -59,9 +62,55 @@
 <p>Para desativar, selecione o daldalDesk na mesma lista e clique em <b>[−]</b>. Segundo relatos, não é possível ativar durante uma conexão remota; faça isso diante desse Mac.</p>
 <p>No macOS 27.0 a 27.2, este item se chama Device Control and Data Access. Não verificamos se <b>[Abrir ajustes]</b> no daldalDesk 0.9.39 abre esta tela diretamente no macOS 27. Se não abrir, procure você mesmo o nome indicado acima.</p>
 </details>
-<p>Se o daldalDesk não mostrar <b>Permitido</b> mesmo com a permissão ativada nos Ajustes do Sistema, clique em <b>[Abrir ajustes]</b>, depois em <b>[Redefinir e permitir de novo]</b>, que aparece abaixo, e ative de novo. Isso acontece quando sobra uma permissão de uma versão anterior. O botão não pode ser usado durante uma conexão remota; clique nele diante desse Mac. No macOS 27.3 e posteriores, ao clicar é preciso refazer os passos acima.</p>
-<p>O macOS pergunta sobre <b>Rede Local</b> (conectar diretamente a computadores da mesma rede e ligá-los), <b>Arquivos e Pastas</b> (trocar arquivos das pastas Mesa, Documentos e Transferências) e <b>Automação</b> (reiniciar ou desligar este computador a partir de outro) na primeira vez em que cada uma é usada. Permita nesse momento.</p>
-<p>A partir do macOS 15, o sistema pode perguntar se o aplicativo pode procurar dispositivos na rede local e se você continua permitindo a gravação de tela. Permita para que a conexão funcione bem.</p>
+<p class="note">Nos Ajustes do Sistema, <b>Acessibilidade</b> aparece em dois lugares. No da lista à esquerda (com recursos como VoiceOver e Zoom) não é preciso ativar nada. Clicar em <b>[Abrir ajustes]</b> no daldalDesk abre diretamente o lugar certo (a lista de aplicativos dentro de privacidade); use esse botão em vez de procurar por conta própria. Pode haver outros aplicativos na lista: ative apenas o daldalDesk e deixe os outros interruptores como estão.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Ativar permissões (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Gravação de Tela</b><br/><span style="color:#b26a00">● Ainda não permitido</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Abrir ajustes</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Acessibilidade</b><br/><span style="color:var(--muted)">● Este é o próximo</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Abrir ajustes</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Outro aplicativo</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Este é um desenho explicativo. O primeiro quadro é o cartão de permissões do daldalDesk; o segundo, o interruptor a ativar na lista dos Ajustes do Sistema. As telas reais podem ter outra aparência.</figcaption>
+</figure>
+<p>A versão 0.9.39 usa apenas as cinco permissões descritas nesta página. Não é preciso ativar microfone, câmera, monitoramento de entrada nem acesso total ao disco.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Se não funcionar: procure pelo sintoma</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Conectado a um Mac, mas a imagem não aparece</th><td>Nesse Mac, confira se <b>Gravação de Tela</b> mostra <b>Permitido</b> no daldalDesk. Se estiver ativada nos Ajustes do Sistema, mas nada mudar, clique em <b>[Abrir ajustes]</b> e depois em <b>[Redefinir e permitir de novo]</b>, que aparece abaixo. Se aparecer um aviso no lugar da tela, siga as instruções dele.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">A tela do Mac aparece, mas o mouse e o teclado não funcionam</th><td>Nesse Mac, confira se <b>Acessibilidade</b> mostra <b>Permitido</b> no daldalDesk. Se estiver ativada nos Ajustes do Sistema, mas nada mudar, clique em <b>[Abrir ajustes]</b> e depois em <b>[Redefinir e permitir de novo]</b>, que aparece abaixo.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Está ativada, mas não mostra <b>Permitido</b></th><td>Se o daldalDesk não mostrar <b>Permitido</b> mesmo com a permissão ativada nos Ajustes do Sistema, clique em <b>[Abrir ajustes]</b>, depois em <b>[Redefinir e permitir de novo]</b>, que aparece abaixo, e ative de novo. Isso acontece quando sobra uma permissão de uma versão anterior. O botão não pode ser usado durante uma conexão remota; clique nele diante desse Mac. No macOS 27.3 e posteriores, ao clicar é preciso refazer os passos acima.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mostra <b>Permitido</b>, mas só alguns aplicativos podem ser controlados (macOS 27.3 e posteriores)</th><td>Verifique se apenas alguns aplicativos foram permitidos. Se for o caso, remova o daldalDesk da lista e ative de novo permitindo todos os aplicativos.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">O daldalDesk não está na lista dos Ajustes do Sistema</th><td>Clique em <b>[+]</b> abaixo da lista, adicione o daldalDesk da pasta Aplicativos e ative o interruptor.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Sem imagem ou sem controle depois de uma atualização</th><td>Isso acontece raramente, quando a atualização foi feita a partir de uma versão de teste anterior ao lançamento. Se a permissão no daldalDesk mostrar “Permitido para uma versão anterior, por isso não funciona”, clique em <b>[Redefinir e permitir de novo]</b> e ative de novo.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Lento mesmo com os dois computadores na mesma rede</th><td>Sem <b>Rede Local</b>, a conexão pode passar pelo servidor de retransmissão. Ative <b>Rede Local</b> para o daldalDesk na lista de privacidade dos Ajustes do Sistema.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Diferenças entre versões do macOS</summary>
+<ul>
+<li>A partir do macOS 15, o nome de <b>Gravação de Tela</b> na lista dos Ajustes do Sistema também menciona o áudio do sistema. Clicar em <b>[Abrir ajustes]</b> no daldalDesk abre diretamente a lista correta.</li>
+<li>No macOS 12, a janela de ajustes tem outra aparência e, para alterar a lista, é preciso primeiro clicar no cadeado no canto inferior esquerdo da janela e digitar a senha.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">O que o macOS pergunta depois</summary>
+<ul>
+<li><b>Rede Local</b> (a partir do macOS 15): se você não permitir, as conexões com computadores da mesma rede podem passar pelo servidor de retransmissão e ficar lentas, e computadores desligados podem não ser ligados.</li>
+<li>Se deve continuar permitindo a gravação da tela (o macOS 15 e posteriores voltam a perguntar de vez em quando): se você não permitir, outros computadores não poderão ver a tela deste Mac.</li>
+<li><b>Arquivos e Pastas</b>: se você não permitir, não será possível trocar arquivos das pastas Mesa, Documentos e Transferências. A transferência fica esperando enquanto o macOS pergunta.</li>
+<li><b>Automação</b>: se você não permitir, este Mac não poderá ser reiniciado nem desligado a partir de outro computador. Na primeira vez o macOS apenas pergunta; depois de permitir, escolha reiniciar ou desligar mais uma vez.</li>
+</ul>
+</details>
 <h2 id="login">4. Fazer login com a conta do Google</h2>
 <p>Na janela do daldalDesk, clique em <b>Fazer login com o Google</b> e escolha sua conta no navegador. Faça login com a mesma conta também no outro computador, e cada um aparecerá na lista <b>Meus computadores</b> do outro.</p>
 <h2 id="check">5. Verificar se conecta</h2>

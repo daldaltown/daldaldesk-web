@@ -44,8 +44,11 @@
 <p class="note">出现此警告是因为该应用未经 Apple 检查（公证）。请仅在文件是从本网站下载时打开。如果提示文件已损坏或含有恶意软件，请不要打开，删除后重新下载。</p>
 <h2 id="permissions">3. 开启权限</h2>
 <ol>
-<li>在 daldalDesk 窗口的<b>当前电脑</b>中的<b>权限</b>里，点击<b>屏幕录制</b>的<b>[打开设置]</b>，然后在系统设置的列表中开启 daldalDesk。这是向已连接的电脑显示这台电脑屏幕的权限。</li>
-<li>接着用同样的方法开启<b>辅助功能</b>。这是让已连接的电脑用其鼠标和键盘操作这台电脑的权限。开启后，几秒内 daldalDesk 会显示<b>已允许</b>。</li>
+<li>daldalDesk 窗口的<b>当前电脑</b>中会显示<b>打开权限 (1/2)</b>卡片。点击<b>屏幕录制</b>的<b>[打开设置]</b>。这是向已连接的电脑显示这台 Mac 屏幕的权限。</li>
+<li>可能会出现 macOS 的询问窗口。即使没有出现，系统设置中的列表也会直接打开。在列表中开启 daldalDesk 的开关，如果要求输入密码或使用触控 ID，请确认。</li>
+<li>如果 macOS 询问是否退出并重新打开 daldalDesk，选哪一项都可以。几秒内<b>屏幕录制</b>会变为<b>已允许</b>，卡片进入<b>打开权限 (2/2)</b>。</li>
+<li>点击<b>辅助功能</b>的<b>[打开设置]</b>，用同样的方法开启开关。这是让已连接的电脑用其鼠标和键盘操作这台 Mac 的权限。</li>
+<li>两项都开启后，卡片标题变为<b>权限</b>，两个项目都显示<b>已允许</b>。无需另外重新启动。在 daldalDesk 准备的几秒内，可能暂时无法连接。</li>
 </ol>
 <p class="note"><b>在 macOS 27.3 及以上版本中，名称和步骤有所不同。</b>不是在<b>辅助功能</b>中开启，而是在 <b>System &amp; App Protection Override</b> 中开启。更新到 27.3 之前已经允许的 Mac 会保留该许可，通常无需重新开启。</p>
 <p>开启时，macOS 会警告 Mac 将无法保护您的数据免受 daldalDesk 应用的访问。这个警告是真实的。获得此权限的应用可以读取其他应用的内容，并操作这台 Mac 上的其他应用和设置。daldalDesk 使用此权限把已连接电脑的鼠标和键盘输入送入这台 Mac，以及在拖放文件时确定放下位置所在的访达文件夹。如果只是用这台 Mac 查看其他电脑，请不要开启。如果开启，请只允许您信任的电脑连接。</p>
@@ -59,9 +62,55 @@
 <p>要关闭，请在同一列表中选择 daldalDesk 并点击<b>[−]</b>。据说在远程连接期间无法开启，请在那台 Mac 前操作。</p>
 <p>在 macOS 27.0 至 27.2 中，此项目的名称是 Device Control and Data Access。daldalDesk 0.9.39 的<b>[打开设置]</b>在 macOS 27 上是否会直接打开此界面，尚未确认。如果没有打开，请自行查找上述名称。</p>
 </details>
-<p>如果已在系统设置中开启，但 daldalDesk 仍未显示<b>已允许</b>，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>，然后重新开启。旧版本允许的权限残留时会出现这种情况。远程连接期间无法点击，请在那台 Mac 前操作。在 macOS 27.3 及以上版本中，点击后需要重新完成上述步骤。</p>
-<p><b>本地网络</b>（直接连接同一网络中的电脑以及唤醒已关机的电脑时）、<b>文件和文件夹</b>（收发桌面、文稿、下载文件夹中的文件时）、<b>自动化</b>（从其他电脑重新启动或关闭这台电脑时）会在首次使用时由 macOS 询问。届时允许即可。</p>
-<p>从 macOS 15 开始，系统可能会询问是否允许查找本地网络上的设备，以及是否继续允许屏幕录制。请允许，以便正常连接。</p>
+<p class="note">系统设置中有两处<b>辅助功能</b>。左侧列表中的那一处（包含旁白、缩放等功能）不需要开启任何项目。点击 daldalDesk 的<b>[打开设置]</b>会直接打开正确的位置（隐私中的应用列表），请使用这个按钮，不要自己去找。列表中即使有其他应用，也只需开启 daldalDesk，其他应用的开关保持不变。</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">打开权限 (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>屏幕录制</b><br/><span style="color:#b26a00">● 尚未允许</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">打开设置</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>辅助功能</b><br/><span style="color:var(--muted)">● 接下来是这一项</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">打开设置</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">其他应用</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>这是示意图。第一个是 daldalDesk 的权限卡片，第二个是系统设置列表中需要开启的开关。实际界面的外观可能不同。</figcaption>
+</figure>
+<p>0.9.39 使用的权限只有本页所写的五项。麦克风、摄像头、输入监控和完全磁盘访问权限无需开启。</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">无法使用时：按症状查找</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">已连接到 Mac，但不显示画面</th><td>请确认那台 Mac 的 daldalDesk 中<b>屏幕录制</b>是否为<b>已允许</b>。如果系统设置中已开启却没有变化，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>。如果显示的不是画面而是提示，请按提示操作。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">能看到 Mac 的屏幕，但鼠标和键盘不起作用</th><td>请确认那台 Mac 的 daldalDesk 中<b>辅助功能</b>是否为<b>已允许</b>。如果系统设置中已开启却没有变化，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">已开启但未显示<b>已允许</b></th><td>如果已在系统设置中开启，但 daldalDesk 仍未显示<b>已允许</b>，请点击<b>[打开设置]</b>，再点击其下方出现的<b>[重置并重新允许]</b>，然后重新开启。旧版本允许的权限残留时会出现这种情况。远程连接期间无法点击，请在那台 Mac 前操作。在 macOS 27.3 及以上版本中，点击后需要重新完成上述步骤。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">显示<b>已允许</b>，但只有部分应用可以操作（macOS 27.3 及以上）</th><td>请确认是否只允许了部分应用。如果是，请从列表中删除 daldalDesk，并以允许所有应用的方式重新开启。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">系统设置的列表中没有 daldalDesk</th><td>点击列表下方的<b>[+]</b>，添加“应用程序”文件夹中的 daldalDesk，然后开启开关。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">更新后不显示画面或无法操作</th><td>从发布前的测试版更新时偶尔会出现。如果 daldalDesk 的权限中显示“这是为旧版本允许的，因此不起作用”，请点击<b>[重置并重新允许]</b>后重新开启。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">在同一网络中连接却很慢</th><td>如果不允许<b>本地网络</b>，可能会通过中继连接。请在系统设置的隐私列表中为 daldalDesk 开启<b>本地网络</b>。</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">不同 macOS 版本的差异</summary>
+<ul>
+<li>从 macOS 15 起，系统设置列表中<b>屏幕录制</b>的名称还包含系统音频。点击 daldalDesk 的<b>[打开设置]</b>会直接打开正确的列表。</li>
+<li>在 macOS 12 上，设置窗口的外观不同，要更改列表，需先点击窗口左下角的锁并输入密码。</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS 之后会询问的内容</summary>
+<ul>
+<li><b>本地网络</b>（macOS 15 起）：如果不允许，与同一网络中的电脑也可能通过中继连接而变慢，并且可能无法唤醒已关机的电脑。</li>
+<li>是否继续允许录制屏幕（macOS 15 起会不时再次询问）：如果不允许，其他电脑将看不到这台 Mac 的屏幕。</li>
+<li><b>文件和文件夹</b>：如果不允许，将无法收发桌面、文稿、下载文件夹中的文件。询问期间文件传输会暂停。</li>
+<li><b>自动化</b>：如果不允许，将无法从其他电脑重新启动或关闭这台 Mac。第一次只会询问，因此允许后需要再选择一次重新启动或关机。</li>
+</ul>
+</details>
 <h2 id="login">4. 使用 Google 账号登录</h2>
 <p>在 daldalDesk 窗口中点击<b>使用 Google 登录</b>，然后在浏览器中选择账号。在要连接的另一台电脑上也用同一账号登录后，它们会出现在彼此的<b>我的电脑</b>列表中。</p>
 <h2 id="check">5. 确认能否连接</h2>

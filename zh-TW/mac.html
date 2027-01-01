@@ -44,8 +44,11 @@
 <p class="note">出現此警告是因為該應用程式未經 Apple 檢查（公證）。請僅在檔案是從本網站下載時開啟。如果顯示檔案已損毀或含有惡意軟體，請不要開啟，刪除後重新下載。</p>
 <h2 id="permissions">3. 開啟權限</h2>
 <ol>
-<li>在 daldalDesk 視窗的<b>目前電腦</b>中的<b>權限</b>裡，按一下<b>螢幕錄製</b>的<b>[開啟設定]</b>，然後在系統設定的列表中開啟 daldalDesk。這是向已連線的電腦顯示這台電腦螢幕的權限。</li>
-<li>接著用同樣的方法開啟<b>輔助使用</b>。這是讓已連線的電腦用其滑鼠和鍵盤操作這台電腦的權限。開啟後，幾秒內 daldalDesk 會顯示<b>已允許</b>。</li>
+<li>daldalDesk 視窗的<b>目前電腦</b>中會顯示<b>開啟權限 (1/2)</b>卡片。按一下<b>螢幕錄製</b>的<b>[開啟設定]</b>。這是向已連線的電腦顯示這台 Mac 螢幕的權限。</li>
+<li>可能會出現 macOS 的詢問視窗。即使沒有出現，系統設定中的列表也會直接開啟。在列表中開啟 daldalDesk 的開關，如果要求輸入密碼或使用 Touch ID，請確認。</li>
+<li>如果 macOS 詢問是否結束並重新開啟 daldalDesk，選哪一項都可以。幾秒內<b>螢幕錄製</b>會變為<b>已允許</b>，卡片進入<b>開啟權限 (2/2)</b>。</li>
+<li>按一下<b>輔助使用</b>的<b>[開啟設定]</b>，用同樣的方法開啟開關。這是讓已連線的電腦用其滑鼠和鍵盤操作這台 Mac 的權限。</li>
+<li>兩項都開啟後，卡片標題變為<b>權限</b>，兩個項目都顯示<b>已允許</b>。不需另外重新啟動。在 daldalDesk 準備的幾秒內，可能暫時無法連線。</li>
 </ol>
 <p class="note"><b>在 macOS 27.3 以上版本中，名稱和步驟有所不同。</b>不是在<b>輔助使用</b>中開啟，而是在 <b>System &amp; App Protection Override</b> 中開啟。更新到 27.3 之前已經允許的 Mac 會保留該許可，通常不需重新開啟。</p>
 <p>開啟時，macOS 會警告 Mac 將無法保護您的資料不被 daldalDesk App 取用。這個警告是真實的。取得此權限的 App 可以讀取其他 App 的內容，並操作這台 Mac 上的其他 App 和設定。daldalDesk 使用此權限把已連線電腦的滑鼠和鍵盤輸入送入這台 Mac，以及在拖放檔案時確定放下位置所在的 Finder 檔案夾。如果只是用這台 Mac 查看其他電腦，請不要開啟。如果開啟，請只允許您信任的電腦連線。</p>
@@ -59,9 +62,55 @@
 <p>要關閉，請在同一列表中選擇 daldalDesk 並按一下<b>[−]</b>。據說在遠端連線期間無法開啟，請在那台 Mac 前操作。</p>
 <p>在 macOS 27.0 至 27.2 中，此項目的名稱是 Device Control and Data Access。daldalDesk 0.9.39 的<b>[開啟設定]</b>在 macOS 27 上是否會直接開啟此畫面，尚未確認。如果沒有開啟，請自行尋找上述名稱。</p>
 </details>
-<p>如果已在系統設定中開啟，但 daldalDesk 仍未顯示<b>已允許</b>，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>，然後重新開啟。舊版本允許的權限殘留時會出現這種情況。遠端連線期間無法按下，請在那台 Mac 前操作。在 macOS 27.3 以上版本中，按下後需要重新完成上述步驟。</p>
-<p><b>區域網路</b>（直接連線到同一網路中的電腦以及喚醒已關機的電腦時）、<b>檔案與檔案夾</b>（收發桌面、文件、下載項目資料夾中的檔案時）、<b>自動化</b>（從其他電腦重新啟動或關閉這台電腦時）會在首次使用時由 macOS 詢問。屆時允許即可。</p>
-<p>從 macOS 15 開始，系統可能會詢問是否允許尋找區域網路上的裝置，以及是否繼續允許螢幕錄製。請允許，以便正常連線。</p>
+<p class="note">系統設定中有兩處<b>輔助使用</b>。左側列表中的那一處（包含旁白、縮放等功能）不需要開啟任何項目。按一下 daldalDesk 的<b>[開啟設定]</b>會直接開啟正確的位置（隱私權中的 App 列表），請使用這個按鈕，不要自己去找。列表中即使有其他 App，也只需開啟 daldalDesk，其他 App 的開關保持不變。</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">開啟權限 (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>螢幕錄製</b><br/><span style="color:#b26a00">● 尚未允許</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">開啟設定</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>輔助使用</b><br/><span style="color:var(--muted)">● 接下來是這一項</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">開啟設定</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">其他 App</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>這是示意圖。第一個是 daldalDesk 的權限卡片，第二個是系統設定列表中需要開啟的開關。實際畫面的外觀可能不同。</figcaption>
+</figure>
+<p>0.9.39 使用的權限只有本頁所寫的五項。麥克風、相機、輸入監控和完全取用磁碟不需開啟。</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">無法使用時：依症狀查找</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">已連線到 Mac，但不顯示畫面</th><td>請確認那台 Mac 的 daldalDesk 中<b>螢幕錄製</b>是否為<b>已允許</b>。如果系統設定中已開啟卻沒有變化，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>。如果顯示的不是畫面而是提示，請依提示操作。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">能看到 Mac 的螢幕，但滑鼠和鍵盤沒有作用</th><td>請確認那台 Mac 的 daldalDesk 中<b>輔助使用</b>是否為<b>已允許</b>。如果系統設定中已開啟卻沒有變化，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">已開啟但未顯示<b>已允許</b></th><td>如果已在系統設定中開啟，但 daldalDesk 仍未顯示<b>已允許</b>，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>，然後重新開啟。舊版本允許的權限殘留時會出現這種情況。遠端連線期間無法按下，請在那台 Mac 前操作。在 macOS 27.3 以上版本中，按下後需要重新完成上述步驟。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">顯示<b>已允許</b>，但只有部分 App 可以操作（macOS 27.3 以上）</th><td>請確認是否只允許了部分 App。如果是，請從列表中刪除 daldalDesk，並以允許所有 App 的方式重新開啟。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">系統設定的列表中沒有 daldalDesk</th><td>按一下列表下方的<b>[+]</b>，加入「應用程式」資料夾中的 daldalDesk，然後開啟開關。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">更新後不顯示畫面或無法操作</th><td>從發布前的測試版更新時偶爾會出現。如果 daldalDesk 的權限中顯示「這是為舊版本允許的，因此無法作用」，請按一下<b>[重設並重新允許]</b>後重新開啟。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">在同一網路中連線卻很慢</th><td>如果不允許<b>區域網路</b>，可能會透過中繼連線。請在系統設定的隱私權列表中為 daldalDesk 開啟<b>區域網路</b>。</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">不同 macOS 版本的差異</summary>
+<ul>
+<li>從 macOS 15 起，系統設定列表中<b>螢幕錄製</b>的名稱還包含系統音訊。按一下 daldalDesk 的<b>[開啟設定]</b>會直接開啟正確的列表。</li>
+<li>在 macOS 12 上，設定視窗的外觀不同，要更改列表，需先按一下視窗左下角的鎖頭並輸入密碼。</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS 之後會詢問的內容</summary>
+<ul>
+<li><b>區域網路</b>（macOS 15 起）：如果不允許，與同一網路中的電腦也可能透過中繼連線而變慢，並且可能無法喚醒已關機的電腦。</li>
+<li>是否繼續允許錄製螢幕（macOS 15 起會不時再次詢問）：如果不允許，其他電腦將看不到這台 Mac 的螢幕。</li>
+<li><b>檔案與檔案夾</b>：如果不允許，將無法收發桌面、文件、下載項目資料夾中的檔案。詢問期間檔案傳輸會暫停。</li>
+<li><b>自動化</b>：如果不允許，將無法從其他電腦重新啟動或關閉這台 Mac。第一次只會詢問，因此允許後需要再選擇一次重新啟動或關機。</li>
+</ul>
+</details>
 <h2 id="login">4. 使用 Google 帳號登入</h2>
 <p>在 daldalDesk 視窗中按一下<b>使用 Google 登入</b>，然後在瀏覽器中選擇帳號。在要連線的另一台電腦上也用同一帳號登入後，它們會出現在彼此的<b>我的電腦</b>列表中。</p>
 <h2 id="check">5. 確認能否連線</h2>

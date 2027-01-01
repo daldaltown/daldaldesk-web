@@ -82,8 +82,13 @@
 <li>Otwórz pobrany plik i kliknij dwukrotnie <b>daldalDesk</b>. Jeśli macOS zablokuje aplikację, zamknij ostrzeżenie bez przenoszenia jej do Kosza.</li>
 <li>Na samym dole <b>Ustawienia systemowe → Prywatność i ochrona</b> kliknij <b>[Otwórz mimo to]</b> obok komunikatu o zablokowaniu daldalDesk. W oknie z ponownym pytaniem jeszcze raz wybierz otwarcie i wpisz hasło do komputera Mac. Jeśli nie ma tego przycisku, spróbuj otworzyć aplikację jeszcze raz.</li>
 <li>Kliknij <b>[Zainstaluj]</b>. Aplikacja zostanie zainstalowana w folderze Aplikacje i otworzy się z niego ponownie.</li>
-<li>W oknie daldalDesk, w sekcji <b>Uprawnienia</b> w obszarze <b>Ten komputer</b>, kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Nagrywanie ekranu</b> i włącz daldalDesk na liście w Ustawieniach systemowych. To uprawnienie pokazuje ekran tego komputera połączonemu komputerowi.</li>
-<li>Następnie w ten sam sposób włącz <b>Dostępność</b>. To uprawnienie pozwala połączonemu komputerowi sterować tym komputerem za pomocą własnej myszy i klawiatury. Po włączeniu daldalDesk w ciągu kilku sekund pokaże <b>Zezwolono</b>.</li>
+</ol>
+<ol start="4">
+<li>W oknie daldalDesk, w obszarze <b>Ten komputer</b>, widać kartę <b>Włącz uprawnienia (1/2)</b>. Kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Nagrywanie ekranu</b>. To uprawnienie pokazuje ekran tego komputera Mac połączonemu komputerowi.</li>
+<li>Może pojawić się pytanie systemu macOS. Nawet jeśli się nie pojawi, lista w Ustawieniach systemowych otworzy się od razu. Włącz na liście przełącznik daldalDesk i potwierdź hasłem lub Touch ID, jeśli system o to poprosi.</li>
+<li>Jeśli macOS zapyta, czy zakończyć i ponownie otworzyć daldalDesk, możesz wybrać dowolną odpowiedź. W ciągu kilku sekund przy pozycji <b>Nagrywanie ekranu</b> pojawi się <b>Zezwolono</b>, a karta przejdzie do <b>Włącz uprawnienia (2/2)</b>.</li>
+<li>Kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Dostępność</b> i włącz przełącznik w ten sam sposób. To uprawnienie pozwala połączonemu komputerowi sterować tym komputerem Mac za pomocą własnej myszy i klawiatury.</li>
+<li>Gdy oba są włączone, tytuł karty zmienia się na <b>Uprawnienia</b>, a obie pozycje pokazują <b>Zezwolono</b>. Niczego nie trzeba uruchamiać ponownie. Przez kilka sekund, gdy daldalDesk się przygotowuje, połączenie może się nie udać.</li>
 </ol>
 <p class="note"><b>W macOS 27.3 i nowszych nazwa i kroki są inne.</b> Uprawnienie włącza się w sekcji <b>System &amp; App Protection Override</b>, a nie <b>Dostępność</b>. Na komputerze Mac, na którym przyznano je przed aktualizacją do 27.3, uprawnienie zostaje zachowane, więc zwykle nie trzeba włączać go ponownie.</p>
 <p>Podczas włączania macOS ostrzega, że Mac nie będzie już mógł chronić Twoich danych przed aplikacją daldalDesk. To ostrzeżenie jest prawdziwe. Aplikacja z tym uprawnieniem może odczytywać zawartość innych aplikacji oraz sterować innymi aplikacjami i ustawieniami na tym komputerze Mac. daldalDesk używa go, aby przekazywać na ten komputer Mac działania myszy i klawiatury połączonego komputera oraz aby ustalić, na który folder Findera upuszczono przeciągany plik. Jeśli z tego komputera Mac tylko oglądasz inne komputery, nie włączaj go. Jeśli je włączysz, zezwalaj na połączenie tylko zaufanym komputerom.</p>
@@ -97,9 +102,58 @@
 <p>Aby je wyłączyć, zaznacz daldalDesk na tej samej liście i kliknij <b>[−]</b>. Według doniesień nie można go włączyć podczas połączenia zdalnego, więc zrób to przy tym komputerze Mac.</p>
 <p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.39 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
 </details>
+<p class="note">W Ustawieniach systemowych pozycja <b>Dostępność</b> występuje w dwóch miejscach. W tym na liście po lewej stronie (z funkcjami takimi jak VoiceOver i Zoom) niczego się nie włącza. Kliknięcie <b>[Otwórz ustawienia]</b> w daldalDesk otwiera od razu właściwe miejsce (listę aplikacji w sekcji prywatności), dlatego użyj tego przycisku zamiast szukać samodzielnie. Na liście mogą być też inne aplikacje: włącz tylko daldalDesk, a pozostałe przełączniki zostaw bez zmian.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Włącz uprawnienia (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Nagrywanie ekranu</b><br/><span style="color:#b26a00">● Jeszcze nie zezwolono</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Otwórz ustawienia</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Dostępność</b><br/><span style="color:var(--muted)">● To jest następne</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Otwórz ustawienia</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Inna aplikacja</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>To rysunek poglądowy. Pierwsze pole to karta uprawnień w daldalDesk, drugie to przełącznik, który trzeba włączyć na liście w Ustawieniach systemowych. Prawdziwe okna mogą wyglądać inaczej.</figcaption>
+</figure>
+<p>Wersja 0.9.39 używa tylko pięciu uprawnień opisanych na tej stronie. Nie trzeba włączać mikrofonu, kamery, monitorowania wejścia ani pełnego dostępu do dysku.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Gdy coś nie działa: szukaj według objawu</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Połączono z komputerem Mac, ale obraz się nie pojawia</th><td>Na tym komputerze Mac sprawdź, czy przy pozycji <b>Nagrywanie ekranu</b> w daldalDesk widać <b>Zezwolono</b>. Jeśli uprawnienie jest włączone w Ustawieniach systemowych, ale nic się nie zmienia, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej. Jeśli zamiast ekranu pojawi się komunikat, postępuj zgodnie z nim.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Ekran komputera Mac jest widoczny, ale mysz i klawiatura nie działają</th><td>Na tym komputerze Mac sprawdź, czy przy pozycji <b>Dostępność</b> w daldalDesk widać <b>Zezwolono</b>. Jeśli uprawnienie jest włączone w Ustawieniach systemowych, ale nic się nie zmienia, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Włączone, ale nie widać <b>Zezwolono</b></th><td>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac. W macOS 27.3 i nowszych po kliknięciu trzeba ponownie przejść powyższe kroki.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Widać <b>Zezwolono</b>, ale sterować można tylko niektórymi aplikacjami (macOS 27.3 i nowsze)</th><td>Sprawdź, czy nie zezwolono tylko na niektóre aplikacje. Jeśli tak, usuń daldalDesk z listy i włącz ponownie, zezwalając na wszystkie aplikacje.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Na liście w Ustawieniach systemowych nie ma daldalDesk</th><td>Kliknij <b>[+]</b> pod listą, dodaj daldalDesk z folderu Aplikacje, a następnie włącz przełącznik.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Po aktualizacji nie ma obrazu lub nie można sterować</th><td>Zdarza się to rzadko, po aktualizacji z wersji testowej sprzed publikacji. Jeśli przy uprawnieniu w daldalDesk widać „Zezwolono dla wcześniejszej wersji, więc nie działa”, kliknij <b>[Zresetuj i zezwól ponownie]</b> i włącz je ponownie.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Wolno, choć oba komputery są w tej samej sieci</th><td>Bez uprawnienia <b>Sieć lokalna</b> połączenie może przechodzić przez serwer przekaźnikowy. Włącz <b>Sieć lokalna</b> dla daldalDesk na liście prywatności w Ustawieniach systemowych.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Różnice między wersjami macOS</summary>
+<ul>
+<li>Od macOS 15 nazwa pozycji <b>Nagrywanie ekranu</b> na liście w Ustawieniach systemowych wspomina także o dźwięku systemowym. Kliknięcie <b>[Otwórz ustawienia]</b> w daldalDesk otwiera od razu właściwą listę.</li>
+<li>W macOS 12 okno ustawień wygląda inaczej, a żeby zmienić listę, trzeba najpierw kliknąć kłódkę w lewym dolnym rogu okna i wpisać hasło.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">O co macOS zapyta później</summary>
+<ul>
+<li><b>Sieć lokalna</b> (od macOS 15): bez zezwolenia połączenia z komputerami w tej samej sieci mogą przechodzić przez serwer przekaźnikowy i być wolne, a wyłączonych komputerów może nie dać się włączyć.</li>
+<li>Czy nadal zezwalać na nagrywanie ekranu (macOS 15 i nowsze pytają o to co jakiś czas): bez zezwolenia inne komputery nie zobaczą ekranu tego komputera Mac.</li>
+<li><b>Pliki i foldery</b>: bez zezwolenia nie można wymieniać plików z folderów Biurko, Dokumenty i Pobrane. Przesyłanie plików czeka, gdy macOS pyta.</li>
+<li><b>Automatyzacja</b>: bez zezwolenia tego komputera Mac nie można ponownie uruchomić ani wyłączyć z innego komputera. Za pierwszym razem macOS tylko pyta, więc po zezwoleniu wybierz ponowne uruchomienie lub wyłączenie jeszcze raz.</li>
+</ul>
+</details>
+</details>
 <p>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac. W macOS 27.3 i nowszych po kliknięciu trzeba ponownie przejść powyższe kroki.</p>
 <p>O uprawnienia <b>Sieć lokalna</b> (bezpośrednie łączenie z komputerami w tej samej sieci i ich włączanie), <b>Pliki i foldery</b> (wymiana plików z folderów Biurko, Dokumenty i Pobrane) oraz <b>Automatyzacja</b> (ponowne uruchamianie lub wyłączanie tego komputera z innego) macOS pyta przy pierwszym użyciu każdego z nich. Wtedy na nie zezwól.</p>
-</details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>Aplikacja dla systemu Linux jest wersją zapoznawczą. Skąd ją pobrać i czego jeszcze nie sprawdzono, opisuje strona <a href="linux.html">Wersja zapoznawcza dla Linux</a>.</p>

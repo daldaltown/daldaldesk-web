@@ -82,8 +82,13 @@
 <li>ダウンロードしたファイルを開き、<b>daldalDesk</b> をダブルクリックします。macOS がブロックしたら、ゴミ箱に入れずに警告を閉じます。</li>
 <li><b>システム設定 → プライバシーとセキュリティ</b>の一番下で、daldalDesk がブロックされたという表示の横の <b>[このまま開く]</b> を押します。もう一度確認するウィンドウでも開くを選び、Mac のパスワードを入力します。ボタンがない場合は、アプリをもう一度開いてみてください。</li>
 <li><b>[インストール]</b> を押します。アプリケーション フォルダーにインストールされ、そこからもう一度開きます。</li>
-<li>daldalDesk のウィンドウの<b>このコンピューター</b>にある<b>権限</b>で、<b>画面収録</b>の <b>[設定を開く]</b> を押し、システム設定の一覧で daldalDesk をオンにします。接続したコンピューターにこのコンピューターの画面を見せるための権限です。</li>
-<li>続いて<b>アクセシビリティ</b>も同じ方法でオンにします。接続したコンピューターのマウスとキーボードでこのコンピューターを操作できるようにする権限です。オンにすると、数秒で daldalDesk に<b>許可済み</b>と表示されます。</li>
+</ol>
+<ol start="4">
+<li>daldalDesk のウィンドウの<b>このコンピューター</b>に<b>権限をオンにする (1/2)</b>のカードが表示されます。<b>画面収録</b>の <b>[設定を開く]</b> を押します。接続したコンピューターにこの Mac の画面を見せるための権限です。</li>
+<li>macOS の確認ウィンドウが表示されることがあります。表示されなくても、システム設定の一覧が直接開きます。一覧で daldalDesk のスイッチをオンにし、パスワードや Touch ID を求められたら確認します。</li>
+<li>macOS が daldalDesk を終了して開き直すか確認してきた場合は、どちらを選んでもかまいません。数秒で<b>画面収録</b>が<b>許可済み</b>に変わり、カードが<b>権限をオンにする (2/2)</b>に進みます。</li>
+<li><b>アクセシビリティ</b>の <b>[設定を開く]</b> を押し、同じ方法でスイッチをオンにします。接続したコンピューターのマウスとキーボードでこの Mac を操作できるようにする権限です。</li>
+<li>両方をオンにすると、カードのタイトルが<b>権限</b>に変わり、2 つの項目が<b>許可済み</b>と表示されます。再起動などは必要ありません。daldalDesk が準備する数秒間は、接続できないことがあります。</li>
 </ol>
 <p class="note"><b>macOS 27.3 以降では、名前と手順が異なります。</b><b>アクセシビリティ</b>ではなく <b>System &amp; App Protection Override</b> でオンにします。27.3 に更新する前にすでに許可していた Mac では許可が残るため、通常はオンにし直す必要はありません。</p>
 <p>オンにするとき、macOS は、Mac が daldalDesk アプリからユーザーのデータを保護できなくなると警告します。この警告は事実です。この権限を得たアプリは、ほかのアプリの内容を読み取り、この Mac のほかのアプリや設定を操作できます。daldalDesk は、接続したコンピューターのマウスとキーボードの入力をこの Mac に送り込むためと、ファイルをドラッグ＆ドロップしたときにドロップ先の Finder のフォルダーを調べるために、この権限を使います。この Mac からほかのコンピューターを見るだけなら、オンにしないでください。オンにする場合は、信頼できるコンピューターにだけ接続を許可してください。</p>
@@ -97,9 +102,58 @@
 <p>オフにするには、同じ一覧で daldalDesk を選び、<b>[−]</b> を押します。リモート接続中はオンにできないとされているので、その Mac の前で行ってください。</p>
 <p>macOS 27.0～27.2 では、この項目の名前は Device Control and Data Access です。daldalDesk 0.9.39 の <b>[設定を開く]</b> が macOS 27 でこの画面を直接開くかどうかは確認できていません。開かない場合は、上の名前を自分で探してください。</p>
 </details>
+<p class="note">システム設定には<b>アクセシビリティ</b>が 2 か所あります。左側の一覧にあるほう (VoiceOver やズーム機能などがある場所) では何もオンにしません。daldalDesk の <b>[設定を開く]</b> を押すと正しい場所 (プライバシーの中のアプリ一覧) が直接開くので、自分で探さずにこのボタンを使ってください。一覧にほかのアプリがあっても、オンにするのは daldalDesk だけで、ほかのアプリのスイッチはそのままにします。</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">権限をオンにする (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>画面収録</b><br/><span style="color:#b26a00">● まだ許可されていません</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">設定を開く</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>アクセシビリティ</b><br/><span style="color:var(--muted)">● 次はこちらです</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">設定を開く</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">ほかのアプリ</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>説明用の図です。1 つ目は daldalDesk の権限カード、2 つ目はシステム設定の一覧でオンにするスイッチです。実際の画面とは見た目が異なる場合があります。</figcaption>
+</figure>
+<p>0.9.39 が使う権限は、このページに書いた 5 つだけです。マイク、カメラ、入力監視、フルディスクアクセスはオンにする必要はありません。</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">うまくいかないとき: 症状から探す</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac に接続したが画面が表示されない</th><td>その Mac の daldalDesk で<b>画面収録</b>が<b>許可済み</b>になっているか確認してください。システム設定でオンなのに変わらない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してください。画面の代わりに案内が表示されたら、そのとおりにしてください。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac の画面は見えるがマウスとキーボードが効かない</th><td>その Mac の daldalDesk で<b>アクセシビリティ</b>が<b>許可済み</b>になっているか確認してください。システム設定でオンなのに変わらない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してください。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">オンにしたのに<b>許可済み</b>と表示されない</th><td>システム設定でオンにしても daldalDesk に<b>許可済み</b>と表示されない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してからもう一度オンにしてください。以前のバージョンで許可した権限が残っているとこうなります。リモート接続中は押せないので、その Mac の前で押してください。macOS 27.3 以降では、押すと上の手順をもう一度行う必要があります。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal"><b>許可済み</b>なのに一部のアプリしか操作できない (macOS 27.3 以降)</th><td>一部のアプリだけを許可していないか確認してください。その場合は、一覧から daldalDesk を削除し、すべてのアプリを許可する形でオンにし直します。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">システム設定の一覧に daldalDesk がない</th><td>一覧の下の <b>[+]</b> を押し、アプリケーション フォルダーの daldalDesk を追加してから、スイッチをオンにします。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">アップデート後に画面が出ない、または操作できない</th><td>公開前のテスト版から更新した場合に、まれに起こります。daldalDesk の権限に「以前のバージョンで許可したもののため、機能しません」と表示されている場合は、<b>[リセットして許可し直す]</b> を押してからもう一度オンにします。</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">同じネットワークなのに接続が遅い</th><td><b>ローカルネットワーク</b>を許可していないと、中継経由の接続になることがあります。システム設定のプライバシーの一覧で、daldalDesk の<b>ローカルネットワーク</b>をオンにしてください。</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS のバージョンによる違い</summary>
+<ul>
+<li>macOS 15 以降では、システム設定の一覧で<b>画面収録</b>の名前にシステムオーディオも含まれます。daldalDesk の <b>[設定を開く]</b> を押すと、正しい一覧が直接開きます。</li>
+<li>macOS 12 では設定ウィンドウの見た目が異なり、一覧を変更するには、先にウィンドウ左下の鍵を押してパスワードを入力します。</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">あとで macOS が確認してくること</summary>
+<ul>
+<li><b>ローカルネットワーク</b> (macOS 15 以降): 許可しないと、同じネットワークのコンピューターとも中継経由の接続になって遅くなることがあり、電源の切れたコンピューターを起動できないことがあります。</li>
+<li>画面の収録を引き続き許可するか (macOS 15 以降、ときどき再確認されます): 許可しないと、ほかのコンピューターからこの Mac の画面を見られません。</li>
+<li><b>ファイルとフォルダ</b>: 許可しないと、デスクトップ、書類、ダウンロードのフォルダーのファイルをやり取りできません。確認中はファイル転送が止まります。</li>
+<li><b>オートメーション</b>: 許可しないと、ほかのコンピューターからこの Mac を再起動または終了できません。最初は確認されるだけなので、許可した後にもう一度、再起動または終了を選んでください。</li>
+</ul>
+</details>
+</details>
 <p>システム設定でオンにしても daldalDesk に<b>許可済み</b>と表示されない場合は、<b>[設定を開く]</b> を押し、その下に表示される <b>[リセットして許可し直す]</b> を押してからもう一度オンにしてください。以前のバージョンで許可した権限が残っているとこうなります。リモート接続中は押せないので、その Mac の前で押してください。macOS 27.3 以降では、押すと上の手順をもう一度行う必要があります。</p>
 <p><b>ローカルネットワーク</b> (同じネットワークのコンピューターに直接接続するときと、電源の切れたコンピューターを起動するとき)、<b>ファイルとフォルダ</b> (デスクトップ、書類、ダウンロードのフォルダーのファイルをやり取りするとき)、<b>オートメーション</b> (ほかのコンピューターからこのコンピューターを再起動または終了するとき) は、初めて使うときに macOS が確認を求めます。そのときに許可してください。</p>
-</details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>Linux アプリはプレビュー版です。ダウンロード先と確認できていないことは<a href="linux.html">Linux プレビュー版</a>にあります。</p>

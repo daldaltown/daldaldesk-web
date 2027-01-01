@@ -82,8 +82,13 @@
 <li>Abra el archivo descargado y haga doble clic en <b>daldalDesk</b>. Si macOS lo bloquea, cierre el aviso sin mover la aplicación a la papelera.</li>
 <li>Al final de <b>Ajustes del Sistema → Privacidad y seguridad</b>, pulse <b>[Abrir igualmente]</b> junto al mensaje de que se ha bloqueado daldalDesk. En la ventana que vuelve a preguntar, elija abrirla otra vez e introduzca la contraseña del Mac. Si no ve el botón, intente abrir la aplicación otra vez.</li>
 <li>Pulse <b>[Instalar]</b>. La aplicación se instala en la carpeta Aplicaciones y se vuelve a abrir desde allí.</li>
-<li>En <b>Permisos</b>, dentro de <b>Este equipo</b> en la ventana de daldalDesk, pulse <b>[Abrir configuración]</b> en <b>Grabación de pantalla</b> y active daldalDesk en la lista de Ajustes del Sistema. Este permiso muestra la pantalla de este equipo al equipo conectado.</li>
-<li>Después active <b>Accesibilidad</b> del mismo modo. Este permiso deja que el equipo conectado use su ratón y su teclado en este equipo. Una vez activado, daldalDesk muestra <b>Permitido</b> en unos segundos.</li>
+</ol>
+<ol start="4">
+<li>En <b>Este equipo</b> de la ventana de daldalDesk aparece la tarjeta <b>Activar permisos (1/2)</b>. Pulse <b>[Abrir configuración]</b> en <b>Grabación de pantalla</b>. Este permiso muestra la pantalla de este Mac al equipo conectado.</li>
+<li>Puede aparecer una pregunta de macOS. Aunque no aparezca, la lista de Ajustes del Sistema se abre directamente. Active el interruptor de daldalDesk en la lista y, si se le pide, confirme con la contraseña o con Touch ID.</li>
+<li>Si macOS pregunta si desea salir de daldalDesk y volver a abrirlo, puede elegir cualquiera de las dos opciones. En unos segundos <b>Grabación de pantalla</b> cambia a <b>Permitido</b> y la tarjeta pasa a <b>Activar permisos (2/2)</b>.</li>
+<li>Pulse <b>[Abrir configuración]</b> en <b>Accesibilidad</b> y active el interruptor del mismo modo. Este permiso deja que el equipo conectado use su ratón y su teclado en este Mac.</li>
+<li>Cuando ambos están activados, el título de la tarjeta cambia a <b>Permisos</b> y los dos elementos muestran <b>Permitido</b>. No hay que reiniciar nada. Durante los pocos segundos que daldalDesk tarda en prepararse, puede que no se pueda conectar.</li>
 </ol>
 <p class="note"><b>En macOS 27.3 y posteriores, el nombre y los pasos son distintos.</b> Se activa en <b>System &amp; App Protection Override</b>, no en <b>Accesibilidad</b>. En un Mac en el que ya estaba permitido antes de actualizar a 27.3, el permiso se conserva, así que normalmente no hace falta activarlo de nuevo.</p>
 <p>Al activarlo, macOS advierte de que el Mac ya no podrá proteger sus datos frente a la aplicación daldalDesk. Esta advertencia es cierta. Una aplicación con este permiso puede leer el contenido de otras aplicaciones y controlar otras aplicaciones y ajustes de este Mac. daldalDesk lo usa para introducir en este Mac la entrada del ratón y del teclado del equipo conectado, y para saber sobre qué carpeta del Finder se suelta un archivo arrastrado. Si solo va a ver otros equipos desde este Mac, no lo active. Si lo activa, permita la conexión solo a equipos de confianza.</p>
@@ -97,9 +102,58 @@
 <p>Para desactivarlo, seleccione daldalDesk en la misma lista y pulse <b>[−]</b>. Según se ha informado, no se puede activar durante una conexión remota, así que hágalo delante de ese Mac.</p>
 <p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.39 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
 </details>
+<p class="note">En Ajustes del Sistema, <b>Accesibilidad</b> aparece en dos sitios. En el de la lista de la izquierda (con funciones como VoiceOver y Zoom) no hay que activar nada. Al pulsar <b>[Abrir configuración]</b> en daldalDesk se abre directamente el sitio correcto (la lista de aplicaciones dentro de privacidad), así que use este botón en lugar de buscarlo. En la lista puede haber otras aplicaciones: active solo daldalDesk y deje los demás interruptores como están.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Activar permisos (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Grabación de pantalla</b><br/><span style="color:#b26a00">● Aún no permitido</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Abrir configuración</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Accesibilidad</b><br/><span style="color:var(--muted)">● Este es el siguiente</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Abrir configuración</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Otra aplicación</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Es un dibujo explicativo. El primer recuadro es la tarjeta de permisos de daldalDesk; el segundo, el interruptor que hay que activar en la lista de Ajustes del Sistema. Las pantallas reales pueden tener otro aspecto.</figcaption>
+</figure>
+<p>La versión 0.9.39 solo usa los cinco permisos descritos en esta página. No hace falta activar el micrófono, la cámara, la supervisión de entrada ni el acceso total al disco.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Si no funciona: buscar por síntoma</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Conectado a un Mac, pero no aparece la imagen</th><td>En ese Mac, compruebe que <b>Grabación de pantalla</b> muestra <b>Permitido</b> en daldalDesk. Si está activado en Ajustes del Sistema pero no cambia, pulse <b>[Abrir configuración]</b> y después <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo. Si en lugar de la pantalla aparece un mensaje, siga sus indicaciones.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Se ve la pantalla del Mac, pero el ratón y el teclado no funcionan</th><td>En ese Mac, compruebe que <b>Accesibilidad</b> muestra <b>Permitido</b> en daldalDesk. Si está activado en Ajustes del Sistema pero no cambia, pulse <b>[Abrir configuración]</b> y después <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Está activado pero no muestra <b>Permitido</b></th><td>Si daldalDesk no muestra <b>Permitido</b> aunque esté activado en Ajustes del Sistema, pulse <b>[Abrir configuración]</b>, después pulse <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo, y actívelo de nuevo. Ocurre cuando queda un permiso de una versión anterior. No se puede pulsar durante una conexión remota, así que hágalo delante de ese Mac. En macOS 27.3 y posteriores, al pulsarlo hay que repetir los pasos anteriores.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Muestra <b>Permitido</b>, pero solo se pueden controlar algunas aplicaciones (macOS 27.3 y posteriores)</th><td>Compruebe si solo se permitieron algunas aplicaciones. Si es así, elimine daldalDesk de la lista y actívelo de nuevo permitiendo todas las aplicaciones.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk no está en la lista de Ajustes del Sistema</th><td>Pulse <b>[+]</b> debajo de la lista, añada daldalDesk desde la carpeta Aplicaciones y active su interruptor.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Sin imagen o sin control después de una actualización</th><td>Ocurre pocas veces, cuando se actualizó desde una versión de prueba anterior a la publicación. Si el permiso en daldalDesk muestra «Se permitió para una versión anterior y no funciona», pulse <b>[Restablecer y permitir de nuevo]</b> y actívelo de nuevo.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Lento aunque los dos equipos están en la misma red</th><td>Sin <b>Red local</b>, la conexión puede pasar por el servidor de retransmisión. Active <b>Red local</b> para daldalDesk en la lista de privacidad de Ajustes del Sistema.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Diferencias entre versiones de macOS</summary>
+<ul>
+<li>A partir de macOS 15, el nombre de <b>Grabación de pantalla</b> en la lista de Ajustes del Sistema menciona también el audio del sistema. Al pulsar <b>[Abrir configuración]</b> en daldalDesk se abre directamente la lista correcta.</li>
+<li>En macOS 12 la ventana de ajustes tiene otro aspecto y, para cambiar la lista, primero hay que hacer clic en el candado de la parte inferior izquierda de la ventana e introducir la contraseña.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Lo que macOS pregunta más adelante</summary>
+<ul>
+<li><b>Red local</b> (a partir de macOS 15): si no lo permite, las conexiones con equipos de la misma red pueden pasar por el servidor de retransmisión y ser lentas, y puede que no se enciendan los equipos apagados.</li>
+<li>Si desea seguir permitiendo la grabación de pantalla (macOS 15 y posteriores vuelven a preguntarlo de vez en cuando): si no lo permite, otros equipos no podrán ver la pantalla de este Mac.</li>
+<li><b>Archivos y carpetas</b>: si no lo permite, no se podrán intercambiar archivos de las carpetas Escritorio, Documentos y Descargas. La transferencia espera mientras macOS pregunta.</li>
+<li><b>Automatización</b>: si no lo permite, no se podrá reiniciar ni apagar este Mac desde otro equipo. La primera vez macOS solo pregunta, así que, tras permitirlo, elija de nuevo reiniciar o apagar.</li>
+</ul>
+</details>
+</details>
 <p>Si daldalDesk no muestra <b>Permitido</b> aunque esté activado en Ajustes del Sistema, pulse <b>[Abrir configuración]</b>, después pulse <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo, y actívelo de nuevo. Ocurre cuando queda un permiso de una versión anterior. No se puede pulsar durante una conexión remota, así que hágalo delante de ese Mac. En macOS 27.3 y posteriores, al pulsarlo hay que repetir los pasos anteriores.</p>
 <p>macOS pregunta por <b>Red local</b> (conectarse directamente a equipos de la misma red y encenderlos), <b>Archivos y carpetas</b> (intercambiar archivos de las carpetas Escritorio, Documentos y Descargas) y <b>Automatización</b> (reiniciar o apagar este equipo desde otro) la primera vez que se usa cada uno. Permítalos entonces.</p>
-</details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>La aplicación para Linux es una versión preliminar. Dónde descargarla y qué no se ha comprobado está en <a href="linux.html">Versión preliminar para Linux</a>.</p>

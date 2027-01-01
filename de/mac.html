@@ -44,8 +44,11 @@
 <p class="note">Diese Warnung erscheint, weil die App nicht von Apple geprüft (notarisiert) wurde. Öffnen Sie sie nur, wenn Sie die Datei von dieser Website geladen haben. Meldet macOS, dass die Datei beschädigt ist oder Schadsoftware enthält, öffnen Sie sie nicht, sondern löschen Sie sie und laden Sie sie erneut herunter.</p>
 <h2 id="permissions">3. Berechtigungen einschalten</h2>
 <ol>
-<li>Klicken Sie im daldalDesk-Fenster unter <b>Aktueller Computer</b> im Bereich <b>Berechtigungen</b> bei <b>Bildschirmaufnahme</b> auf <b>[Einstellungen öffnen]</b> und schalten Sie daldalDesk in der Liste in den Systemeinstellungen ein. Diese Berechtigung zeigt dem verbundenen Computer den Bildschirm dieses Computers.</li>
-<li>Schalten Sie danach <b>Bedienungshilfen</b> auf dieselbe Weise ein. Diese Berechtigung lässt den verbundenen Computer diesen Computer mit Maus und Tastatur bedienen. Nach dem Einschalten zeigt daldalDesk innerhalb weniger Sekunden <b>Zugelassen</b> an.</li>
+<li>Im daldalDesk-Fenster sehen Sie unter <b>Aktueller Computer</b> die Karte <b>Berechtigungen einschalten (1/2)</b>. Klicken Sie bei <b>Bildschirmaufnahme</b> auf <b>[Einstellungen öffnen]</b>. Diese Berechtigung zeigt dem verbundenen Computer den Bildschirm dieses Mac.</li>
+<li>Möglicherweise erscheint eine Rückfrage von macOS. Auch wenn nicht, öffnet sich die Liste in den Systemeinstellungen direkt. Schalten Sie in der Liste den Schalter für daldalDesk ein und bestätigen Sie mit Passwort oder Touch ID, falls Sie gefragt werden.</li>
+<li>Fragt macOS, ob daldalDesk beendet und erneut geöffnet werden soll, können Sie beide Antworten wählen. Innerhalb weniger Sekunden wechselt <b>Bildschirmaufnahme</b> zu <b>Zugelassen</b>, und die Karte geht zu <b>Berechtigungen einschalten (2/2)</b> über.</li>
+<li>Klicken Sie bei <b>Bedienungshilfen</b> auf <b>[Einstellungen öffnen]</b> und schalten Sie den Schalter auf dieselbe Weise ein. Diese Berechtigung lässt den verbundenen Computer diesen Mac mit Maus und Tastatur bedienen.</li>
+<li>Sind beide eingeschaltet, lautet der Titel der Karte <b>Berechtigungen</b>, und beide Einträge zeigen <b>Zugelassen</b>. Ein Neustart ist nicht nötig. In den wenigen Sekunden, die daldalDesk zur Vorbereitung braucht, klappt die Verbindung möglicherweise nicht.</li>
 </ol>
 <p class="note"><b>Ab macOS 27.3 sind Name und Schritte anders.</b> Eingeschaltet wird unter <b>System &amp; App Protection Override</b>, nicht unter <b>Bedienungshilfen</b>. Auf einem Mac, auf dem die Berechtigung schon vor dem Update auf 27.3 erteilt war, bleibt sie erhalten. In der Regel müssen Sie sie also nicht erneut einschalten.</p>
 <p>Beim Einschalten warnt macOS, dass der Mac Ihre Daten nicht mehr vor der App daldalDesk schützen kann. Diese Warnung trifft zu. Eine App mit dieser Berechtigung kann die Inhalte anderer Apps lesen und andere Apps und Einstellungen auf diesem Mac steuern. daldalDesk verwendet sie, um die Maus- und Tastatureingaben des verbundenen Computers auf diesem Mac auszuführen und um festzustellen, auf welchem Finder-Ordner eine gezogene Datei abgelegt wird. Wenn Sie von diesem Mac aus nur andere Computer ansehen, schalten Sie sie nicht ein. Wenn Sie sie einschalten, erlauben Sie Verbindungen nur Computern, denen Sie vertrauen.</p>
@@ -59,9 +62,55 @@
 <p>Zum Ausschalten wählen Sie daldalDesk in derselben Liste aus und klicken auf <b>[−]</b>. Berichten zufolge lässt sich die Berechtigung nicht über eine Fernverbindung einschalten, tun Sie es also direkt an diesem Mac.</p>
 <p>Unter macOS 27.0 bis 27.2 heißt dieser Eintrag Device Control and Data Access. Ob <b>[Einstellungen öffnen]</b> in daldalDesk 0.9.39 dieses Fenster unter macOS 27 direkt öffnet, haben wir nicht geprüft. Falls nicht, suchen Sie den oben genannten Namen selbst.</p>
 </details>
-<p>Wenn daldalDesk nicht <b>Zugelassen</b> anzeigt, obwohl die Berechtigung in den Systemeinstellungen eingeschaltet ist, klicken Sie auf <b>[Einstellungen öffnen]</b>, dann auf <b>[Zurücksetzen und neu erlauben]</b>, das darunter erscheint, und schalten Sie sie erneut ein. Das passiert, wenn eine Berechtigung aus einer früheren Version übrig ist. Während einer Fernverbindung lässt sich die Taste nicht verwenden, klicken Sie also direkt an diesem Mac. Ab macOS 27.3 müssen Sie nach dem Klick die obigen Schritte erneut durchlaufen.</p>
-<p>Nach <b>Lokales Netzwerk</b> (direkte Verbindung zu Computern im selben Netzwerk und deren Einschalten), <b>Dateien und Ordner</b> (Austausch von Dateien in den Ordnern Schreibtisch, Dokumente und Downloads) und <b>Automation</b> (Neustart oder Ausschalten dieses Computers von einem anderen aus) fragt macOS bei der ersten Verwendung. Erlauben Sie es dann.</p>
-<p>Ab macOS 15 kann gefragt werden, ob die App Geräte im lokalen Netzwerk suchen darf und ob Sie die Bildschirmaufnahme weiterhin erlauben. Erlauben Sie beides, damit die Verbindung gut funktioniert.</p>
+<p class="note">In den Systemeinstellungen gibt es <b>Bedienungshilfen</b> an zwei Stellen. An der Stelle in der linken Liste (mit Funktionen wie VoiceOver und Zoom) schalten Sie nichts ein. Ein Klick auf <b>[Einstellungen öffnen]</b> in daldalDesk öffnet direkt die richtige Stelle (die App-Liste im Bereich Datenschutz). Verwenden Sie also diese Taste, statt selbst zu suchen. In der Liste können auch andere Apps stehen: Schalten Sie nur daldalDesk ein und lassen Sie die anderen Schalter unverändert.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Berechtigungen einschalten (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Bildschirmaufnahme</b><br/><span style="color:#b26a00">● Noch nicht zugelassen</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Einstellungen öffnen</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Bedienungshilfen</b><br/><span style="color:var(--muted)">● Das kommt als Nächstes</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Einstellungen öffnen</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Andere App</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Dies ist eine erklärende Zeichnung. Das erste Feld ist die Berechtigungskarte in daldalDesk, das zweite der Schalter, der in der Liste der Systemeinstellungen einzuschalten ist. Die echten Fenster können anders aussehen.</figcaption>
+</figure>
+<p>Version 0.9.39 verwendet nur die fünf auf dieser Seite beschriebenen Berechtigungen. Mikrofon, Kamera, Eingabeüberwachung und Festplattenvollzugriff müssen Sie nicht einschalten.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Wenn es nicht klappt: nach Symptom suchen</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mit einem Mac verbunden, aber es erscheint kein Bild</th><td>Prüfen Sie auf diesem Mac, ob <b>Bildschirmaufnahme</b> in daldalDesk <b>Zugelassen</b> anzeigt. Wenn die Berechtigung in den Systemeinstellungen eingeschaltet ist und sich nichts ändert, klicken Sie auf <b>[Einstellungen öffnen]</b> und dann auf <b>[Zurücksetzen und neu erlauben]</b>, das darunter erscheint. Erscheint statt des Bildschirms ein Hinweis, folgen Sie ihm.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Der Bildschirm des Mac ist zu sehen, aber Maus und Tastatur funktionieren nicht</th><td>Prüfen Sie auf diesem Mac, ob <b>Bedienungshilfen</b> in daldalDesk <b>Zugelassen</b> anzeigt. Wenn die Berechtigung in den Systemeinstellungen eingeschaltet ist und sich nichts ändert, klicken Sie auf <b>[Einstellungen öffnen]</b> und dann auf <b>[Zurücksetzen und neu erlauben]</b>, das darunter erscheint.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Eingeschaltet, aber <b>Zugelassen</b> wird nicht angezeigt</th><td>Wenn daldalDesk nicht <b>Zugelassen</b> anzeigt, obwohl die Berechtigung in den Systemeinstellungen eingeschaltet ist, klicken Sie auf <b>[Einstellungen öffnen]</b>, dann auf <b>[Zurücksetzen und neu erlauben]</b>, das darunter erscheint, und schalten Sie sie erneut ein. Das passiert, wenn eine Berechtigung aus einer früheren Version übrig ist. Während einer Fernverbindung lässt sich die Taste nicht verwenden, klicken Sie also direkt an diesem Mac. Ab macOS 27.3 müssen Sie nach dem Klick die obigen Schritte erneut durchlaufen.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal"><b>Zugelassen</b> wird angezeigt, aber nur einige Apps lassen sich steuern (ab macOS 27.3)</th><td>Prüfen Sie, ob nur einzelne Apps erlaubt wurden. Falls ja, entfernen Sie daldalDesk aus der Liste und schalten Sie es erneut ein, diesmal für alle Apps.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk steht nicht in der Liste der Systemeinstellungen</th><td>Klicken Sie unter der Liste auf <b>[+]</b>, fügen Sie daldalDesk aus dem Ordner „Programme“ hinzu und schalten Sie dann den Schalter ein.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Nach einem Update kein Bild oder keine Steuerung</th><td>Das kommt selten vor, nämlich nach einem Update von einer Testversion aus der Zeit vor der Veröffentlichung. Zeigt die Berechtigung in daldalDesk „Für eine frühere Version erlaubt und daher ohne Wirkung“ an, klicken Sie auf <b>[Zurücksetzen und neu erlauben]</b> und schalten Sie sie erneut ein.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Langsam, obwohl beide Computer im selben Netzwerk sind</th><td>Ohne <b>Lokales Netzwerk</b> läuft die Verbindung möglicherweise über das Relay. Schalten Sie <b>Lokales Netzwerk</b> für daldalDesk in der Datenschutzliste der Systemeinstellungen ein.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Unterschiede je nach macOS-Version</summary>
+<ul>
+<li>Ab macOS 15 nennt der Name von <b>Bildschirmaufnahme</b> in der Liste der Systemeinstellungen auch das Systemaudio. Ein Klick auf <b>[Einstellungen öffnen]</b> in daldalDesk öffnet direkt die richtige Liste.</li>
+<li>Unter macOS 12 sieht das Einstellungsfenster anders aus. Um die Liste zu ändern, klicken Sie zuerst unten links im Fenster auf das Schloss und geben Ihr Passwort ein.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Wonach macOS später fragt</summary>
+<ul>
+<li><b>Lokales Netzwerk</b> (ab macOS 15): Ohne diese Erlaubnis laufen Verbindungen zu Computern im selben Netzwerk möglicherweise über das Relay und sind langsam, und ausgeschaltete Computer lassen sich eventuell nicht einschalten.</li>
+<li>Ob die Bildschirmaufnahme weiterhin erlaubt bleiben soll (ab macOS 15 wird gelegentlich erneut gefragt): Ohne diese Erlaubnis können andere Computer den Bildschirm dieses Mac nicht sehen.</li>
+<li><b>Dateien und Ordner</b>: Ohne diese Erlaubnis lassen sich Dateien in den Ordnern Schreibtisch, Dokumente und Downloads nicht austauschen. Während macOS fragt, wartet die Dateiübertragung.</li>
+<li><b>Automation</b>: Ohne diese Erlaubnis lässt sich dieser Mac nicht von einem anderen Computer aus neu starten oder ausschalten. Beim ersten Mal fragt macOS nur. Wählen Sie nach dem Erlauben Neustart oder Ausschalten noch einmal.</li>
+</ul>
+</details>
 <h2 id="login">4. Mit dem Google-Konto anmelden</h2>
 <p>Klicken Sie im daldalDesk-Fenster auf <b>Mit Google anmelden</b> und wählen Sie im Browser Ihr Konto. Melden Sie sich auch auf dem anderen Computer mit demselben Konto an, dann erscheinen beide gegenseitig in der Liste <b>Meine Computer</b>.</p>
 <h2 id="check">5. Prüfen, ob die Verbindung klappt</h2>

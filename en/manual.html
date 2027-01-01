@@ -82,8 +82,13 @@
 <li>Open the downloaded file and double-click <b>daldalDesk</b>. If macOS blocks it, close the warning without moving the app to the Trash.</li>
 <li>At the bottom of <b>System Settings → Privacy &amp; Security</b>, press <b>[Open Anyway]</b> next to the message that daldalDesk was blocked. In the window that asks again, choose to open it once more and enter your Mac password. If the button is not there, try opening the app once more.</li>
 <li>Press <b>[Install]</b>. The app is installed in the Applications folder and opens again from there.</li>
-<li>Under <b>Permissions</b> in <b>Current computer</b> of the daldalDesk window, press <b>[Open Settings]</b> for <b>Screen Recording</b> and turn on daldalDesk in the list in System Settings. This permission shows this computer's screen to the connected computer.</li>
-<li>Then turn on <b>Accessibility</b> the same way. This permission lets the connected computer use its mouse and keyboard here. Once it is on, daldalDesk shows <b>Allowed</b> within seconds.</li>
+</ol>
+<ol start="4">
+<li>In <b>Current computer</b> of the daldalDesk window you see the <b>Turn on permissions (1/2)</b> card. Press <b>[Open Settings]</b> for <b>Screen Recording</b>. This permission shows this Mac's screen to the connected computer.</li>
+<li>A macOS prompt may appear. Even if it does not, the list in System Settings opens directly. Turn on the switch for daldalDesk in the list, and confirm with your password or Touch ID if asked.</li>
+<li>If macOS asks whether to quit and reopen daldalDesk, either answer is fine. Within seconds <b>Screen Recording</b> changes to <b>Allowed</b> and the card moves on to <b>Turn on permissions (2/2)</b>.</li>
+<li>Press <b>[Open Settings]</b> for <b>Accessibility</b> and turn on the switch the same way. This permission lets the connected computer use its mouse and keyboard on this Mac.</li>
+<li>When both are on, the card's title changes to <b>Permissions</b> and both items show <b>Allowed</b>. Nothing needs to be restarted. For the few seconds daldalDesk takes to get ready, connections may not work.</li>
 </ol>
 <p class="note"><b>On macOS 27.3 and later the name and the steps are different.</b> You turn it on under <b>System &amp; App Protection Override</b>, not under <b>Accessibility</b>. On a Mac where it was already allowed before updating to 27.3, the permission is kept, so you usually do not need to turn it on again.</p>
 <p>When you turn it on, macOS warns that the Mac will no longer be able to protect your data from the daldalDesk app. This warning is true. An app with this permission can read the contents of other apps and control other apps and settings on this Mac. daldalDesk uses it to put the mouse and keyboard input of the connected computer into this Mac, and to find out which Finder folder a dragged file is dropped on. If you only view other computers from this Mac, do not turn it on. If you do turn it on, allow connections only from computers you trust.</p>
@@ -97,9 +102,58 @@
 <p>To turn it off, select daldalDesk in the same list and press <b>[−]</b>. It reportedly cannot be turned on over a remote connection, so do it at that Mac.</p>
 <p>On macOS 27.0 to 27.2 this item is called Device Control and Data Access. We have not checked whether <b>[Open Settings]</b> in daldalDesk 0.9.39 opens this screen directly on macOS 27. If it does not, look for the name above yourself.</p>
 </details>
+<p class="note">System Settings has <b>Accessibility</b> in two places. In the one in the list on the left (with features such as VoiceOver and Zoom) you turn on nothing. Pressing <b>[Open Settings]</b> in daldalDesk opens the right place directly (the list of apps under privacy), so use this button instead of looking for it yourself. Other apps may be in the list too: turn on only daldalDesk and leave the other switches as they are.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Turn on permissions (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Screen Recording</b><br/><span style="color:#b26a00">● Not allowed yet</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Open Settings</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Accessibility</b><br/><span style="color:var(--muted)">● This one is next</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Open Settings</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Another app</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>This is an explanatory drawing. The first box is the permissions card in daldalDesk, the second is the switch to turn on in the System Settings list. The real screens may look different.</figcaption>
+</figure>
+<p>0.9.39 uses only the five permissions described on this page. You do not need to turn on microphone, camera, input monitoring or full disk access.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">If it does not work: find it by symptom</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Connected to a Mac but no picture appears</th><td>On that Mac, check that <b>Screen Recording</b> shows <b>Allowed</b> in daldalDesk. If it is on in System Settings but does not change, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it. If a message appears instead of the screen, follow it.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">The Mac screen is visible but the mouse and keyboard do not work</th><td>On that Mac, check that <b>Accessibility</b> shows <b>Allowed</b> in daldalDesk. If it is on in System Settings but does not change, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">It is on but does not show <b>Allowed</b></th><td>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac. On macOS 27.3 and later, pressing it means going through the steps above again.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">It shows <b>Allowed</b>, but only some apps can be controlled (macOS 27.3 and later)</th><td>Check whether only some apps were allowed. If so, remove daldalDesk from the list and turn it on again with all apps allowed.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk is not in the list in System Settings</th><td>Press <b>[+]</b> below the list, add daldalDesk from the Applications folder, then turn on its switch.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">No picture or no control after an update</th><td>This happens rarely, when you updated from a test version from before the release. If the permission in daldalDesk shows "Allowed for an earlier version, so it does not work", press <b>[Reset and allow again]</b> and turn it on again.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Slow although both computers are on the same network</th><td>Without <b>Local Network</b>, the connection may go through the relay. Turn on <b>Local Network</b> for daldalDesk in the privacy list in System Settings.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Differences between macOS versions</summary>
+<ul>
+<li>From macOS 15, the name of <b>Screen Recording</b> in the System Settings list also mentions system audio (Screen &amp; System Audio Recording). Pressing <b>[Open Settings]</b> in daldalDesk opens the right list directly.</li>
+<li>On macOS 12 the settings window looks different, and to change the list you first click the lock at the bottom left of the window and enter your password.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">What macOS asks later</summary>
+<ul>
+<li><b>Local Network</b> (from macOS 15): if you do not allow it, connections to computers on the same network may go through the relay and be slow, and computers that are off may not be turned on.</li>
+<li>Whether to keep allowing screen recording (macOS 15 and later ask again from time to time): if you do not allow it, other computers cannot see this Mac's screen.</li>
+<li><b>Files and Folders</b>: if you do not allow it, files in the Desktop, Documents and Downloads folders cannot be exchanged. File transfer waits while macOS is asking.</li>
+<li><b>Automation</b>: if you do not allow it, this Mac cannot be restarted or shut down from another computer. The first time macOS only asks, so after allowing, choose restart or shut down once more.</li>
+</ul>
+</details>
+</details>
 <p>If daldalDesk does not show <b>Allowed</b> although it is on in System Settings, press <b>[Open Settings]</b>, then press <b>[Reset and allow again]</b>, which appears below it, and turn it on again. This happens when a permission is left from an earlier version. It cannot be pressed during a remote connection, so press it at that Mac. On macOS 27.3 and later, pressing it means going through the steps above again.</p>
 <p>macOS asks about <b>Local Network</b> (connecting directly to computers on the same network and turning them on), <b>Files and Folders</b> (exchanging files in Desktop, Documents and Downloads) and <b>Automation</b> (restarting or shutting down this computer from another one) the first time each is used. Allow them then.</p>
-</details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>The Linux app is a preview. Where to download it and what has not been checked are in <a href="linux.html">Linux preview</a>.</p>
