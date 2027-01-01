@@ -44,8 +44,11 @@
 <p class="note">Cet avertissement apparaît parce que l'application n'a pas été vérifiée (notarisée) par Apple. Ne l'ouvrez que si vous avez téléchargé le fichier depuis ce site. Si macOS indique que le fichier est endommagé ou contient un logiciel malveillant, ne l'ouvrez pas : supprimez-le et téléchargez-le de nouveau.</p>
 <h2 id="permissions">3. Activer les autorisations</h2>
 <ol>
-<li>Dans <b>Autorisations</b>, sous <b>Ordinateur actuel</b> dans la fenêtre de daldalDesk, cliquez sur <b>[Ouvrir les réglages]</b> pour <b>Enregistrement de l'écran</b> et activez daldalDesk dans la liste des Réglages Système. Cette autorisation montre l'écran de cet ordinateur à l'ordinateur connecté.</li>
-<li>Activez ensuite <b>Accessibilité</b> de la même façon. Cette autorisation permet à l'ordinateur connecté d'utiliser sa souris et son clavier ici. Une fois activée, daldalDesk affiche <b>Autorisé</b> en quelques secondes.</li>
+<li>Dans <b>Ordinateur actuel</b> de la fenêtre de daldalDesk, la carte <b>Activer les autorisations (1/2)</b> s'affiche. Cliquez sur <b>[Ouvrir les réglages]</b> pour <b>Enregistrement de l'écran</b>. Cette autorisation montre l'écran de ce Mac à l'ordinateur connecté.</li>
+<li>Une question de macOS peut s'afficher. Même si ce n'est pas le cas, la liste des Réglages Système s'ouvre directement. Activez l'interrupteur de daldalDesk dans la liste et confirmez avec votre mot de passe ou Touch ID si on vous le demande.</li>
+<li>Si macOS propose de quitter et de rouvrir daldalDesk, vous pouvez choisir l'une ou l'autre réponse. En quelques secondes, <b>Enregistrement de l'écran</b> passe à <b>Autorisé</b> et la carte passe à <b>Activer les autorisations (2/2)</b>.</li>
+<li>Cliquez sur <b>[Ouvrir les réglages]</b> pour <b>Accessibilité</b> et activez l'interrupteur de la même façon. Cette autorisation permet à l'ordinateur connecté d'utiliser sa souris et son clavier sur ce Mac.</li>
+<li>Lorsque les deux sont activées, le titre de la carte devient <b>Autorisations</b> et les deux éléments affichent <b>Autorisé</b>. Il n'y a rien à redémarrer. Pendant les quelques secondes où daldalDesk se prépare, la connexion peut ne pas fonctionner.</li>
 </ol>
 <p class="note"><b>Sous macOS 27.3 et versions ultérieures, le nom et les étapes sont différents.</b> L'activation se fait dans <b>System &amp; App Protection Override</b>, et non dans <b>Accessibilité</b>. Sur un Mac où l'autorisation était déjà accordée avant la mise à jour vers 27.3, elle est conservée : en général, il n'est pas nécessaire de l'activer de nouveau.</p>
 <p>Lors de l'activation, macOS avertit que le Mac ne pourra plus protéger vos données contre l'app daldalDesk. Cet avertissement est exact. Une app qui dispose de cette autorisation peut lire le contenu d'autres apps et contrôler d'autres apps et des réglages de ce Mac. daldalDesk l'utilise pour transmettre à ce Mac les actions de la souris et du clavier de l'ordinateur connecté, et pour savoir sur quel dossier du Finder un fichier glissé est déposé. Si vous ne faites que voir d'autres ordinateurs depuis ce Mac, ne l'activez pas. Si vous l'activez, n'autorisez la connexion qu'aux ordinateurs de confiance.</p>
@@ -59,9 +62,55 @@
 <p>Pour la désactiver, sélectionnez daldalDesk dans la même liste et cliquez sur <b>[−]</b>. D'après des témoignages, elle ne peut pas être activée pendant une connexion à distance : faites-le devant ce Mac.</p>
 <p>Sous macOS 27.0 à 27.2, cet élément s'appelle Device Control and Data Access. Nous n'avons pas vérifié si <b>[Ouvrir les réglages]</b> dans daldalDesk 0.9.39 ouvre directement cet écran sous macOS 27. Si ce n'est pas le cas, cherchez vous-même le nom indiqué ci-dessus.</p>
 </details>
-<p>Si daldalDesk n'affiche pas <b>Autorisé</b> alors que l'autorisation est activée dans les Réglages Système, cliquez sur <b>[Ouvrir les réglages]</b>, puis sur <b>[Réinitialiser et autoriser de nouveau]</b>, qui apparaît en dessous, et activez-la de nouveau. Cela arrive lorsqu'il reste une autorisation d'une version antérieure. Le bouton ne peut pas être utilisé pendant une connexion à distance : cliquez dessus devant ce Mac. Sous macOS 27.3 et versions ultérieures, cliquer dessus oblige à refaire les étapes ci-dessus.</p>
-<p>macOS demande l'autorisation pour <b>Réseau local</b> (se connecter directement aux ordinateurs du même réseau et les allumer), <b>Fichiers et dossiers</b> (échanger des fichiers des dossiers Bureau, Documents et Téléchargements) et <b>Automatisation</b> (redémarrer ou éteindre cet ordinateur depuis un autre) à la première utilisation de chacune. Autorisez-les à ce moment-là.</p>
-<p>À partir de macOS 15, le système peut demander si l'application peut rechercher des appareils sur le réseau local et si vous continuez d'autoriser l'enregistrement de l'écran. Autorisez les deux pour que la connexion fonctionne bien.</p>
+<p class="note">Dans les Réglages Système, <b>Accessibilité</b> figure à deux endroits. Dans celui de la liste de gauche (avec des fonctions comme VoiceOver et le zoom), il n'y a rien à activer. Un clic sur <b>[Ouvrir les réglages]</b> dans daldalDesk ouvre directement le bon endroit (la liste des apps dans la confidentialité) : utilisez ce bouton plutôt que de chercher vous-même. D'autres apps peuvent figurer dans la liste : activez uniquement daldalDesk et laissez les autres interrupteurs tels quels.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Activer les autorisations (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Enregistrement de l'écran</b><br/><span style="color:#b26a00">● Pas encore autorisé</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Ouvrir les réglages</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Accessibilité</b><br/><span style="color:var(--muted)">● C'est la suivante</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Ouvrir les réglages</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Autre app</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Ceci est un dessin explicatif. Le premier cadre est la carte des autorisations de daldalDesk ; le second, l'interrupteur à activer dans la liste des Réglages Système. Les écrans réels peuvent avoir un autre aspect.</figcaption>
+</figure>
+<p>La version 0.9.39 n'utilise que les cinq autorisations décrites sur cette page. Il n'est pas nécessaire d'activer le micro, l'appareil photo, la surveillance de l'entrée ni l'accès complet au disque.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">En cas de problème : chercher par symptôme</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Connecté à un Mac, mais aucune image n'apparaît</th><td>Sur ce Mac, vérifiez que <b>Enregistrement de l'écran</b> affiche <b>Autorisé</b> dans daldalDesk. Si l'autorisation est activée dans les Réglages Système mais que rien ne change, cliquez sur <b>[Ouvrir les réglages]</b>, puis sur <b>[Réinitialiser et autoriser de nouveau]</b>, qui apparaît en dessous. Si un message s'affiche à la place de l'écran, suivez ses indications.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">L'écran du Mac est visible, mais la souris et le clavier ne fonctionnent pas</th><td>Sur ce Mac, vérifiez que <b>Accessibilité</b> affiche <b>Autorisé</b> dans daldalDesk. Si l'autorisation est activée dans les Réglages Système mais que rien ne change, cliquez sur <b>[Ouvrir les réglages]</b>, puis sur <b>[Réinitialiser et autoriser de nouveau]</b>, qui apparaît en dessous.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">L'autorisation est activée mais n'affiche pas <b>Autorisé</b></th><td>Si daldalDesk n'affiche pas <b>Autorisé</b> alors que l'autorisation est activée dans les Réglages Système, cliquez sur <b>[Ouvrir les réglages]</b>, puis sur <b>[Réinitialiser et autoriser de nouveau]</b>, qui apparaît en dessous, et activez-la de nouveau. Cela arrive lorsqu'il reste une autorisation d'une version antérieure. Le bouton ne peut pas être utilisé pendant une connexion à distance : cliquez dessus devant ce Mac. Sous macOS 27.3 et versions ultérieures, cliquer dessus oblige à refaire les étapes ci-dessus.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal"><b>Autorisé</b> s'affiche, mais seules certaines apps peuvent être contrôlées (macOS 27.3 et versions ultérieures)</th><td>Vérifiez si seules certaines apps ont été autorisées. Si c'est le cas, retirez daldalDesk de la liste et réactivez-le en autorisant toutes les apps.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk n'est pas dans la liste des Réglages Système</th><td>Cliquez sur <b>[+]</b> sous la liste, ajoutez daldalDesk depuis le dossier Applications, puis activez son interrupteur.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Pas d'image ou pas de contrôle après une mise à jour</th><td>Cela arrive rarement, après une mise à jour depuis une version de test antérieure à la publication. Si l'autorisation dans daldalDesk affiche « Autorisé pour une version antérieure, donc sans effet », cliquez sur <b>[Réinitialiser et autoriser de nouveau]</b> et activez-la de nouveau.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Lent alors que les deux ordinateurs sont sur le même réseau</th><td>Sans <b>Réseau local</b>, la connexion peut passer par le relais. Activez <b>Réseau local</b> pour daldalDesk dans la liste de confidentialité des Réglages Système.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Différences selon la version de macOS</summary>
+<ul>
+<li>À partir de macOS 15, le nom de <b>Enregistrement de l'écran</b> dans la liste des Réglages Système mentionne aussi l'audio du système. Un clic sur <b>[Ouvrir les réglages]</b> dans daldalDesk ouvre directement la bonne liste.</li>
+<li>Sous macOS 12, la fenêtre des réglages a un autre aspect et, pour modifier la liste, il faut d'abord cliquer sur le cadenas en bas à gauche de la fenêtre et saisir le mot de passe.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Ce que macOS demande plus tard</summary>
+<ul>
+<li><b>Réseau local</b> (à partir de macOS 15) : si vous refusez, les connexions avec les ordinateurs du même réseau peuvent passer par le relais et être lentes, et les ordinateurs éteints peuvent ne pas être allumés.</li>
+<li>Continuer ou non à autoriser l'enregistrement de l'écran (macOS 15 et versions ultérieures le redemandent de temps en temps) : si vous refusez, les autres ordinateurs ne peuvent plus voir l'écran de ce Mac.</li>
+<li><b>Fichiers et dossiers</b> : si vous refusez, les fichiers des dossiers Bureau, Documents et Téléchargements ne peuvent pas être échangés. Le transfert attend pendant que macOS pose la question.</li>
+<li><b>Automatisation</b> : si vous refusez, ce Mac ne peut pas être redémarré ni éteint depuis un autre ordinateur. La première fois, macOS ne fait que demander ; après avoir autorisé, choisissez de nouveau redémarrer ou éteindre.</li>
+</ul>
+</details>
 <h2 id="login">4. Se connecter avec un compte Google</h2>
 <p>Dans la fenêtre de daldalDesk, cliquez sur <b>Se connecter avec Google</b> et choisissez votre compte dans le navigateur. Connectez-vous avec le même compte sur l'autre ordinateur : chacun apparaît alors dans la liste <b>Mes ordinateurs</b> de l'autre.</p>
 <h2 id="check">5. Vérifier que la connexion fonctionne</h2>

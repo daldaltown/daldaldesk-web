@@ -44,8 +44,11 @@
 <p class="note">Bu uyarı, uygulama Apple tarafından denetlenmediği (onaylanmadığı) için görünür. Yalnızca dosyayı bu web sitesinden indirdiyseniz açın. Dosyanın hasarlı olduğu veya kötü amaçlı yazılım içerdiği belirtilirse açmayın; silip yeniden indirin.</p>
 <h2 id="permissions">3. İzinleri açma</h2>
 <ol>
-<li>daldalDesk penceresinde <b>Geçerli bilgisayar</b> altındaki <b>İzinler</b> bölümünde <b>Ekran Kaydı</b> için <b>[Ayarları aç]</b> düğmesine basın ve Sistem Ayarları’ndaki listede daldalDesk’i açın. Bu izin, bu bilgisayarın ekranını bağlanan bilgisayara gösterir.</li>
-<li>Ardından <b>Erişilebilirlik</b> iznini de aynı şekilde açın. Bu izin, bağlanan bilgisayarın kendi faresi ve klavyesiyle bu bilgisayarı kullanmasını sağlar. Açıldıktan sonra daldalDesk birkaç saniye içinde <b>İzin verildi</b> gösterir.</li>
+<li>daldalDesk penceresinin <b>Geçerli bilgisayar</b> bölümünde <b>İzinleri aç (1/2)</b> kartı görünür. <b>Ekran Kaydı</b> için <b>[Ayarları aç]</b> düğmesine basın. Bu izin, bu Mac’in ekranını bağlanan bilgisayara gösterir.</li>
+<li>macOS bir soru penceresi gösterebilir. Göstermese de Sistem Ayarları’ndaki liste doğrudan açılır. Listede daldalDesk anahtarını açın ve istenirse parolanızla veya Touch ID ile onaylayın.</li>
+<li>macOS, daldalDesk’ten çıkıp yeniden açmayı sorarsa hangi yanıtı verdiğiniz fark etmez. Birkaç saniye içinde <b>Ekran Kaydı</b>, <b>İzin verildi</b> olarak değişir ve kart <b>İzinleri aç (2/2)</b> adımına geçer.</li>
+<li><b>Erişilebilirlik</b> için <b>[Ayarları aç]</b> düğmesine basın ve anahtarı aynı şekilde açın. Bu izin, bağlanan bilgisayarın kendi faresi ve klavyesiyle bu Mac’i kullanmasını sağlar.</li>
+<li>İkisi de açıldığında kartın başlığı <b>İzinler</b> olur ve iki öğe de <b>İzin verildi</b> gösterir. Yeniden başlatılacak bir şey yoktur. daldalDesk’in hazırlandığı birkaç saniye boyunca bağlantı kurulamayabilir.</li>
 </ol>
 <p class="note"><b>macOS 27.3 ve sonrasında ad ve adımlar farklıdır.</b> İzin, <b>Erişilebilirlik</b> bölümünde değil <b>System &amp; App Protection Override</b> bölümünde açılır. 27.3’e güncellemeden önce izin verilmiş bir Mac’te izin korunur, bu yüzden genellikle yeniden açmanız gerekmez.</p>
 <p>İzni açarken macOS, Mac’in verilerinizi daldalDesk uygulamasından artık koruyamayacağı konusunda uyarır. Bu uyarı doğrudur. Bu izne sahip bir uygulama, diğer uygulamaların içeriğini okuyabilir ve bu Mac’teki diğer uygulamaları ve ayarları denetleyebilir. daldalDesk bu izni, bağlanan bilgisayarın fare ve klavye girişini bu Mac’e aktarmak ve sürüklenen bir dosyanın Finder’da hangi klasöre bırakıldığını öğrenmek için kullanır. Bu Mac’ten yalnızca başka bilgisayarları görüntüleyecekseniz açmayın. Açarsanız yalnızca güvendiğiniz bilgisayarların bağlanmasına izin verin.</p>
@@ -59,9 +62,55 @@
 <p>Kapatmak için aynı listede daldalDesk’i seçin ve <b>[−]</b> düğmesine basın. Bildirilenlere göre uzak bağlantı sırasında açılamaz, bu nedenle o Mac’in başında yapın.</p>
 <p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.39’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
 </details>
-<p>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın. macOS 27.3 ve sonrasında bu düğmeye bastığınızda yukarıdaki adımları yeniden yapmanız gerekir.</p>
-<p>macOS, <b>Yerel Ağ</b> (aynı ağdaki bilgisayarlara doğrudan bağlanma ve onları açma), <b>Dosyalar ve Klasörler</b> (Masaüstü, Belgeler ve İndirilenler klasörlerindeki dosyaları alıp verme) ve <b>Otomasyon</b> (bu bilgisayarı başka bir bilgisayardan yeniden başlatma veya kapatma) izinlerini ilk kullanımda sorar. O sırada izin verin.</p>
-<p>macOS 15’ten itibaren sistem, uygulamanın yerel ağdaki aygıtları bulmasına ve ekran kaydına izin vermeyi sürdürmek isteyip istemediğinizi sorabilir. Bağlantının iyi çalışması için izin verin.</p>
+<p class="note">Sistem Ayarları’nda <b>Erişilebilirlik</b> iki yerde bulunur. Soldaki listede olanında (VoiceOver ve Büyütme gibi özelliklerin olduğu yer) hiçbir şey açmazsınız. daldalDesk’te <b>[Ayarları aç]</b> düğmesine basmak doğru yeri (gizlilik bölümündeki uygulama listesi) doğrudan açar; kendiniz aramak yerine bu düğmeyi kullanın. Listede başka uygulamalar da olabilir: yalnızca daldalDesk’i açın, diğer anahtarlara dokunmayın.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">İzinleri aç (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Ekran Kaydı</b><br/><span style="color:#b26a00">● Henüz izin verilmedi</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Ayarları aç</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Erişilebilirlik</b><br/><span style="color:var(--muted)">● Sıradaki bu</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Ayarları aç</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Başka uygulama</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Bu bir açıklama çizimidir. İlk kutu daldalDesk’teki izin kartı, ikincisi Sistem Ayarları’ndaki listede açılacak anahtardır. Gerçek ekranlar farklı görünebilir.</figcaption>
+</figure>
+<p>0.9.39 sürümü yalnızca bu sayfada anlatılan beş izni kullanır. Mikrofon, kamera, giriş izleme ve tam disk erişimi izinlerini açmanız gerekmez.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Çalışmazsa: belirtiye göre bulun</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac’e bağlanıldı ancak görüntü gelmiyor</th><td>O Mac’te daldalDesk’te <b>Ekran Kaydı</b> için <b>İzin verildi</b> gösterildiğini denetleyin. Sistem Ayarları’nda açık olduğu hâlde değişmiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın. Ekran yerine bir ileti görünüyorsa iletide yazanı yapın.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac’in ekranı görünüyor ancak fare ve klavye çalışmıyor</th><td>O Mac’te daldalDesk’te <b>Erişilebilirlik</b> için <b>İzin verildi</b> gösterildiğini denetleyin. Sistem Ayarları’nda açık olduğu hâlde değişmiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Açık ama <b>İzin verildi</b> göstermiyor</th><td>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın. macOS 27.3 ve sonrasında bu düğmeye bastığınızda yukarıdaki adımları yeniden yapmanız gerekir.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal"><b>İzin verildi</b> gösteriyor ama yalnızca bazı uygulamalar denetlenebiliyor (macOS 27.3 ve sonrası)</th><td>Yalnızca bazı uygulamalara izin verilip verilmediğini denetleyin. Öyleyse daldalDesk’i listeden kaldırın ve tüm uygulamalara izin vererek yeniden açın.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">daldalDesk, Sistem Ayarları’ndaki listede yok</th><td>Listenin altındaki <b>[+]</b> düğmesine basın, Uygulamalar klasöründen daldalDesk’i ekleyin ve anahtarını açın.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Güncellemeden sonra görüntü yok veya denetlenemiyor</th><td>Bu nadiren, yayımlanmadan önceki bir deneme sürümünden güncelleme yapıldığında görülür. daldalDesk’teki izinde “Önceki bir sürüm için izin verildiğinden çalışmıyor” görünüyorsa <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">İki bilgisayar aynı ağda olduğu hâlde yavaş</th><td><b>Yerel Ağ</b> olmadan bağlantı aktarma sunucusundan geçebilir. Sistem Ayarları’ndaki gizlilik listesinde daldalDesk için <b>Yerel Ağ</b> iznini açın.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS sürümleri arasındaki farklar</summary>
+<ul>
+<li>macOS 15’ten itibaren Sistem Ayarları’ndaki listede <b>Ekran Kaydı</b> adında sistem sesi de geçer. daldalDesk’te <b>[Ayarları aç]</b> düğmesine basmak doğru listeyi doğrudan açar.</li>
+<li>macOS 12’de ayarlar penceresi farklı görünür ve listeyi değiştirmek için önce pencerenin sol altındaki kilide tıklayıp parolanızı girmeniz gerekir.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS’in sonradan sordukları</summary>
+<ul>
+<li><b>Yerel Ağ</b> (macOS 15’ten itibaren): izin vermezseniz aynı ağdaki bilgisayarlarla bağlantılar aktarma sunucusundan geçip yavaş olabilir ve kapalı bilgisayarlar açılamayabilir.</li>
+<li>Ekran kaydına izin vermeyi sürdürüp sürdürmeyeceğiniz (macOS 15 ve sonrası ara sıra yeniden sorar): izin vermezseniz başka bilgisayarlar bu Mac’in ekranını göremez.</li>
+<li><b>Dosyalar ve Klasörler</b>: izin vermezseniz Masaüstü, Belgeler ve İndirilenler klasörlerindeki dosyalar alınıp verilemez. macOS sorarken dosya aktarımı bekler.</li>
+<li><b>Otomasyon</b>: izin vermezseniz bu Mac başka bir bilgisayardan yeniden başlatılamaz veya kapatılamaz. İlk seferde macOS yalnızca sorar; izin verdikten sonra yeniden başlatmayı veya kapatmayı bir kez daha seçin.</li>
+</ul>
+</details>
 <h2 id="login">4. Google hesabıyla oturum açma</h2>
 <p>daldalDesk penceresinde <b>Google ile oturum aç</b> düğmesine basın ve tarayıcıda hesabınızı seçin. Diğer bilgisayarda da aynı hesapla oturum açın; her biri diğerinin <b>Bilgisayarlarım</b> listesinde görünür.</p>
 <h2 id="check">5. Bağlantının çalıştığını denetleme</h2>

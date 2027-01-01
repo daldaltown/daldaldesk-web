@@ -82,8 +82,13 @@
 <li>Mở tệp đã tải và nhấp đúp vào <b>daldalDesk</b>. Nếu macOS chặn, hãy đóng cảnh báo mà không chuyển ứng dụng vào Thùng rác.</li>
 <li>Ở cuối <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b>, nhấn <b>[Vẫn mở]</b> bên cạnh thông báo daldalDesk đã bị chặn. Trong cửa sổ hỏi lại, hãy chọn mở thêm một lần nữa rồi nhập mật khẩu của máy Mac. Nếu không thấy nút này, hãy thử mở ứng dụng một lần nữa.</li>
 <li>Nhấn <b>[Cài đặt]</b>. Ứng dụng được cài vào thư mục Ứng dụng và mở lại từ đó.</li>
-<li>Trong <b>Quyền</b> ở mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk, nhấn <b>[Mở cài đặt]</b> của <b>Ghi màn hình</b> rồi bật daldalDesk trong danh sách của Cài đặt hệ thống. Quyền này cho máy tính đã kết nối thấy màn hình của máy này.</li>
-<li>Tiếp theo, bật <b>Trợ năng</b> theo cách tương tự. Quyền này cho máy tính đã kết nối dùng chuột và bàn phím của họ để điều khiển máy này. Sau khi bật, daldalDesk sẽ hiện <b>Đã cho phép</b> trong vài giây.</li>
+</ol>
+<ol start="4">
+<li>Trong mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk có thẻ <b>Bật quyền (1/2)</b>. Nhấn <b>[Mở cài đặt]</b> của <b>Ghi màn hình</b>. Quyền này cho máy tính đã kết nối thấy màn hình của máy Mac này.</li>
+<li>Có thể macOS sẽ hiện một câu hỏi. Dù không hiện, danh sách trong Cài đặt hệ thống vẫn mở ra ngay. Hãy bật công tắc của daldalDesk trong danh sách và xác nhận bằng mật khẩu hoặc Touch ID nếu được hỏi.</li>
+<li>Nếu macOS hỏi có thoát và mở lại daldalDesk không, chọn cách nào cũng được. Trong vài giây, <b>Ghi màn hình</b> chuyển thành <b>Đã cho phép</b> và thẻ chuyển sang <b>Bật quyền (2/2)</b>.</li>
+<li>Nhấn <b>[Mở cài đặt]</b> của <b>Trợ năng</b> rồi bật công tắc theo cách tương tự. Quyền này cho máy tính đã kết nối dùng chuột và bàn phím của họ để điều khiển máy Mac này.</li>
+<li>Khi cả hai đã bật, tiêu đề thẻ đổi thành <b>Quyền</b> và cả hai mục đều hiện <b>Đã cho phép</b>. Không cần khởi động lại gì. Trong vài giây daldalDesk chuẩn bị, có thể chưa kết nối được.</li>
 </ol>
 <p class="note"><b>Trên macOS 27.3 trở lên, tên gọi và các bước có khác.</b> Bạn bật quyền trong <b>System &amp; App Protection Override</b> chứ không phải trong <b>Trợ năng</b>. Trên máy Mac đã được cho phép từ trước khi cập nhật lên 27.3, quyền đó vẫn được giữ, nên thường không cần bật lại.</p>
 <p>Khi bật, macOS cảnh báo rằng máy Mac sẽ không còn bảo vệ được dữ liệu của bạn trước ứng dụng daldalDesk. Cảnh báo này là đúng. Ứng dụng có quyền này có thể đọc nội dung của các ứng dụng khác và điều khiển các ứng dụng và cài đặt khác trên máy Mac này. daldalDesk dùng quyền này để đưa thao tác chuột và bàn phím của máy tính đã kết nối vào máy Mac này, và để biết tệp được kéo thả vào thư mục nào của Finder. Nếu bạn chỉ xem các máy tính khác từ máy Mac này thì đừng bật. Nếu bật, chỉ cho phép những máy tính bạn tin tưởng kết nối.</p>
@@ -97,9 +102,58 @@
 <p>Để tắt, chọn daldalDesk trong cùng danh sách rồi nhấn <b>[−]</b>. Theo một số báo cáo, không thể bật quyền này trong khi đang kết nối từ xa, nên hãy làm ngay tại máy Mac đó.</p>
 <p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.39 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
 </details>
+<p class="note">Trong Cài đặt hệ thống, <b>Trợ năng</b> có ở hai nơi. Ở mục trong danh sách bên trái (có các tính năng như VoiceOver và Thu phóng), bạn không cần bật gì. Nhấn <b>[Mở cài đặt]</b> trong daldalDesk sẽ mở thẳng đúng nơi (danh sách ứng dụng trong phần quyền riêng tư), vì vậy hãy dùng nút này thay vì tự tìm. Trong danh sách có thể có ứng dụng khác: chỉ bật daldalDesk và để nguyên các công tắc khác.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">Bật quyền (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Ghi màn hình</b><br/><span style="color:#b26a00">● Chưa được cho phép</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">Mở cài đặt</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>Trợ năng</b><br/><span style="color:var(--muted)">● Đây là mục tiếp theo</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">Mở cài đặt</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">Ứng dụng khác</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>Đây là hình minh họa. Khung thứ nhất là thẻ quyền trong daldalDesk, khung thứ hai là công tắc cần bật trong danh sách của Cài đặt hệ thống. Màn hình thật có thể trông khác.</figcaption>
+</figure>
+<p>Phiên bản 0.9.39 chỉ dùng năm quyền nêu trên trang này. Không cần bật micrô, camera, giám sát đầu vào hay toàn quyền truy cập ổ đĩa.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Khi không được: tìm theo hiện tượng</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Đã kết nối với máy Mac nhưng không hiện hình ảnh</th><td>Trên máy Mac đó, hãy kiểm tra xem <b>Ghi màn hình</b> có hiện <b>Đã cho phép</b> trong daldalDesk không. Nếu đã bật trong Cài đặt hệ thống mà không thay đổi, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới. Nếu thay cho màn hình là một thông báo, hãy làm theo thông báo đó.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Thấy màn hình của máy Mac nhưng chuột và bàn phím không hoạt động</th><td>Trên máy Mac đó, hãy kiểm tra xem <b>Trợ năng</b> có hiện <b>Đã cho phép</b> trong daldalDesk không. Nếu đã bật trong Cài đặt hệ thống mà không thay đổi, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Đã bật nhưng không hiện <b>Đã cho phép</b></th><td>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó. Trên macOS 27.3 trở lên, khi nhấn nút này bạn phải làm lại các bước ở trên.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Hiện <b>Đã cho phép</b> nhưng chỉ điều khiển được một số ứng dụng (macOS 27.3 trở lên)</th><td>Hãy kiểm tra xem có phải bạn chỉ cho phép một số ứng dụng không. Nếu đúng, hãy xóa daldalDesk khỏi danh sách rồi bật lại với lựa chọn cho phép tất cả ứng dụng.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Không có daldalDesk trong danh sách của Cài đặt hệ thống</th><td>Nhấn <b>[+]</b> bên dưới danh sách, thêm daldalDesk từ thư mục Ứng dụng rồi bật công tắc.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Sau khi cập nhật không có hình ảnh hoặc không điều khiển được</th><td>Hiếm khi xảy ra, chỉ khi bạn cập nhật từ một bản thử nghiệm trước khi phát hành. Nếu quyền trong daldalDesk hiện “Đã cho phép cho phiên bản trước nên không có tác dụng”, hãy nhấn <b>[Đặt lại và cho phép lại]</b> rồi bật lại.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Chậm dù hai máy tính ở cùng một mạng</th><td>Nếu không có <b>Mạng cục bộ</b>, kết nối có thể đi qua máy chủ chuyển tiếp. Hãy bật <b>Mạng cục bộ</b> cho daldalDesk trong danh sách quyền riêng tư của Cài đặt hệ thống.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Khác biệt giữa các phiên bản macOS</summary>
+<ul>
+<li>Từ macOS 15, tên của <b>Ghi màn hình</b> trong danh sách của Cài đặt hệ thống còn nhắc đến âm thanh hệ thống. Nhấn <b>[Mở cài đặt]</b> trong daldalDesk sẽ mở thẳng đúng danh sách.</li>
+<li>Trên macOS 12, cửa sổ cài đặt trông khác, và để thay đổi danh sách, trước tiên bạn phải nhấn vào ổ khóa ở góc dưới bên trái cửa sổ rồi nhập mật khẩu.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Những gì macOS sẽ hỏi sau này</summary>
+<ul>
+<li><b>Mạng cục bộ</b> (từ macOS 15): nếu không cho phép, kết nối với máy tính cùng mạng có thể đi qua máy chủ chuyển tiếp và bị chậm, và có thể không bật được máy tính đang tắt.</li>
+<li>Có tiếp tục cho phép ghi màn hình không (macOS 15 trở lên thỉnh thoảng hỏi lại): nếu không cho phép, máy tính khác sẽ không xem được màn hình của máy Mac này.</li>
+<li><b>Tệp và thư mục</b>: nếu không cho phép, sẽ không trao đổi được tệp trong thư mục Màn hình nền, Tài liệu và Tải về. Việc truyền tệp tạm dừng trong khi macOS đang hỏi.</li>
+<li><b>Tự động hóa</b>: nếu không cho phép, sẽ không khởi động lại hoặc tắt được máy Mac này từ máy tính khác. Lần đầu macOS chỉ hỏi, nên sau khi cho phép, hãy chọn khởi động lại hoặc tắt máy thêm một lần nữa.</li>
+</ul>
+</details>
+</details>
 <p>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó. Trên macOS 27.3 trở lên, khi nhấn nút này bạn phải làm lại các bước ở trên.</p>
 <p>macOS sẽ hỏi về <b>Mạng cục bộ</b> (khi kết nối trực tiếp với máy tính cùng mạng và bật máy tính đang tắt), <b>Tệp và thư mục</b> (khi trao đổi tệp trong thư mục Màn hình nền, Tài liệu và Tải về) và <b>Tự động hóa</b> (khi khởi động lại hoặc tắt máy này từ máy khác) ở lần dùng đầu tiên. Khi đó hãy cho phép.</p>
-</details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>Ứng dụng cho Linux là bản xem trước. Nơi tải và những gì chưa được kiểm tra có trong <a href="linux.html">Bản xem trước cho Linux</a>.</p>

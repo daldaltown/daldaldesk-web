@@ -82,8 +82,13 @@
 <li>받은 파일을 열고 <b>daldalDesk</b>를 두 번 클릭합니다. macOS가 막으면 휴지통으로 옮기지 말고 경고 창을 닫습니다.</li>
 <li><b>시스템 설정 → 개인정보 보호 및 보안</b>의 맨 아래에서, daldalDesk를 차단했다는 글 옆의 <b>[그래도 열기]</b>를 누릅니다. 다시 묻는 창에서 한 번 더 열기를 고르고 Mac의 암호를 입력합니다. 이 단추가 없으면 앱을 다시 한 번 열어 보십시오.</li>
 <li><b>[설치]</b>를 누릅니다. 응용 프로그램 폴더에 설치되고, 그곳에서 다시 열립니다.</li>
-<li>달달데스크 창의 <b>현재 컴퓨터</b>에 있는 <b>권한</b>에서 <b>화면 기록</b>의 <b>[설정 열기]</b>를 누르고, 시스템 설정의 목록에서 daldalDesk를 켭니다. 연결한 컴퓨터에 현재 컴퓨터의 화면을 보여 주는 권한입니다.</li>
-<li>이어서 <b>손쉬운 사용</b>도 같은 방법으로 켭니다. 연결한 컴퓨터의 마우스와 키보드로 현재 컴퓨터를 조작하게 하는 권한입니다. 켜면 몇 초 안에 달달데스크에 <b>허용됨</b>으로 표시됩니다.</li>
+</ol>
+<ol start="4">
+<li>달달데스크 창의 <b>현재 컴퓨터</b>에 <b>권한 켜기 (1/2)</b> 카드가 보입니다. <b>화면 기록</b>의 <b>[설정 열기]</b>를 누릅니다. 연결한 컴퓨터에 이 Mac의 화면을 보여 주는 권한입니다.</li>
+<li>macOS의 물음 창이 뜰 수도 있습니다. 뜨지 않아도 시스템 설정의 목록이 바로 열립니다. 목록에서 daldalDesk의 스위치를 켜고, 암호나 Touch ID를 물으면 확인합니다.</li>
+<li>macOS가 달달데스크를 종료하고 다시 열지 물으면 어느 쪽을 눌러도 됩니다. 몇 초 안에 <b>화면 기록</b>이 <b>허용됨</b>으로 바뀌고 카드가 <b>권한 켜기 (2/2)</b>로 넘어갑니다.</li>
+<li><b>손쉬운 사용</b>의 <b>[설정 열기]</b>를 눌러 같은 방법으로 스위치를 켭니다. 연결한 컴퓨터의 마우스와 키보드로 이 Mac을 조작하게 하는 권한입니다.</li>
+<li>둘 다 켜면 카드의 제목이 <b>권한</b>으로 바뀌고 두 항목이 <b>허용됨</b>으로 표시됩니다. 따로 다시 시작할 것은 없습니다. 달달데스크가 준비하는 몇 초 동안은 연결되지 않을 수 있습니다.</li>
 </ol>
 <p class="note"><b>macOS 27.3 이상에서는 이름과 순서가 다릅니다.</b> <b>손쉬운 사용</b>이 아니라 <b>시스템 및 앱 보호 기능 오버라이드</b>(System &amp; App Protection Override)에서 켭니다. 27.3으로 올리기 전에 이미 허용한 Mac은 허용한 것이 남으므로, 보통은 다시 켜지 않아도 됩니다.</p>
 <p>켤 때 macOS가 "Mac이 daldalDesk 앱으로부터 사용자의 데이터를 보호할 수 없게 됩니다"라고 경고합니다. 이 경고는 사실입니다. 이 권한을 받은 앱은 다른 앱의 내용을 읽고, 이 Mac의 다른 앱과 설정을 조작할 수 있습니다. 달달데스크는 이 권한을, 연결한 컴퓨터의 마우스와 키보드 입력을 이 Mac에 넣는 데와, 파일을 끌어 놓을 때 놓은 자리의 Finder 폴더를 알아내는 데 씁니다. 이 Mac에서 다른 컴퓨터를 보기만 한다면 켜지 마십시오. 켠다면 믿을 수 있는 컴퓨터만 연결을 허용하십시오.</p>
@@ -92,14 +97,64 @@
 <ol>
 <li><b>시스템 설정 → 개인정보 보호 및 보안 → 시스템 및 앱 보호 기능 오버라이드</b>를 엽니다. 처음에는 목록이 비어 있습니다.</li>
 <li><b>[+]</b>를 누르고 최근 요청 아래의 daldalDesk를 고릅니다. 일부 앱만 고르게 하는 선택이 나오면, 모든 앱을 허용해야 원격으로 조작할 수 있습니다.</li>
-<li>macOS가 "Mac이 daldalDesk 앱으로부터 사용자의 데이터를 보호할 수 없게 됩니다"라고 경고하고 항목마다 <b>[확인]</b>을 보여 줍니다. 항목을 읽고 <b>[확인]</b>을 모두 눌러야 맨 아래의 허용 단추를 누를 수 있습니다. 하나라도 빠지면 켜지지 않습니다.</li>
+<li>macOS가 "Mac이 daldalDesk 앱으로부터 사용자의 데이터를 보호할 수 없게 됩니다"라고 경고하고 항목마다 [확인]을 보여 줍니다. 항목을 읽고 [확인]을 모두 눌러야 맨 아래의 허용 단추를 누를 수 있습니다. 하나라도 빠지면 켜지지 않습니다.</li>
 </ol>
 <p>끄려면 같은 목록에서 daldalDesk를 고르고 <b>[−]</b>를 누릅니다. 원격으로 연결한 상태에서는 켤 수 없다고 하니, 그 Mac 앞에서 하십시오.</p>
 <p>macOS 27.0~27.2에서는 이 항목의 이름이 Device Control and Data Access입니다. 달달데스크 0.9.39의 <b>[설정 열기]</b>가 macOS 27에서 이 화면을 바로 여는지는 확인하지 못했습니다. 열리지 않으면 위의 이름을 직접 찾으십시오.</p>
 </details>
+<p class="note">시스템 설정에는 <b>손쉬운 사용</b>이 두 곳에 있습니다. 왼쪽 목록의 것(VoiceOver, 확대/축소 같은 기능이 있는 곳)에서는 아무것도 켜지 않습니다. 달달데스크의 <b>[설정 열기]</b>를 누르면 맞는 곳(개인정보 보호 안의 앱 목록)이 바로 열리니, 직접 찾지 말고 이 단추를 쓰십시오. 목록에 다른 앱이 보여도 켤 것은 daldalDesk 하나이고, 다른 앱의 스위치는 그대로 둡니다.</p>
+<figure style="margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">권한 켜기 (1/2)</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>화면 기록</b><br/><span style="color:#b26a00">● 허용해야 합니다</span></span><span style="background:var(--brand,#12b3a6);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap">설정 열기</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>손쉬운 사용</b><br/><span style="color:var(--muted)">● 다음 차례입니다</span></span><span style="border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;white-space:nowrap">설정 열기</span></div>
+</div>
+<div style="flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">
+<p style="margin:0 0 8px;font-weight:700">macOS</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">다른 앱</span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#c7c7cc;position:relative"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>daldalDesk</b></span><span aria-hidden="true" style="display:inline-block;flex:none;width:38px;height:22px;border-radius:11px;background:#34c759;position:relative"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></div>
+</div>
+</div>
+<figcaption>설명 그림입니다. 첫째는 달달데스크의 권한 카드, 둘째는 시스템 설정의 목록에서 켤 스위치입니다. 실제 화면과 모양이 다를 수 있습니다.</figcaption>
+</figure>
+<p>0.9.39가 쓰는 권한은 이 페이지에 적은 다섯 가지뿐입니다. 마이크, 카메라, 입력 모니터링, 전체 디스크 접근 권한은 켜지 않아도 됩니다.</p>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">안 될 때: 증상으로 찾기</summary>
+<div role="region" style="overflow-x:auto" tabindex="0">
+<table>
+<tbody>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac에 연결했는데 화면이 나오지 않음</th><td>그 Mac의 달달데스크에서 <b>화면 기록</b>이 <b>허용됨</b>인지 확인하십시오. 시스템 설정에서 켜져 있는데도 그대로면 <b>[설정 열기]</b>를 누른 뒤 그 아래에 나오는 <b>[초기화하고 다시 켜기]</b>를 누르십시오. 화면 대신 안내가 나오면 그대로 하십시오.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">Mac의 화면은 보이는데 마우스와 키보드가 안 됨</th><td>그 Mac의 달달데스크에서 <b>손쉬운 사용</b>이 <b>허용됨</b>인지 확인하십시오. 시스템 설정에서 켜져 있는데도 그대로면 <b>[설정 열기]</b>를 누른 뒤 그 아래에 나오는 <b>[초기화하고 다시 켜기]</b>를 누르십시오.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">켰는데 <b>허용됨</b>으로 나오지 않음</th><td>시스템 설정에서 켰는데도 달달데스크에 <b>허용됨</b>으로 나오지 않으면, <b>[설정 열기]</b>를 누른 뒤 그 아래에 나오는 <b>[초기화하고 다시 켜기]</b>를 누르고 다시 켜십시오. 예전 버전에서 허용한 권한이 남아 있으면 그렇게 됩니다. 원격 연결 중에는 누를 수 없으니 그 Mac 앞에서 누르십시오. macOS 27.3 이상에서는 누르면 위의 순서를 다시 거쳐야 합니다.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal"><b>허용됨</b>인데 일부 앱에서만 조작이 안 됨 (macOS 27.3 이상)</th><td>일부 앱만 허용한 것은 아닌지 확인하십시오. 그렇다면 목록에서 daldalDesk를 지우고 모든 앱을 허용하도록 다시 켭니다.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">시스템 설정의 목록에 daldalDesk가 없음</th><td>목록 아래의 <b>[+]</b>를 눌러 응용 프로그램 폴더의 daldalDesk를 더한 뒤 스위치를 켭니다.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">업데이트한 뒤 화면이나 조작이 안 됨</th><td>공개 전의 시험용 버전을 쓰다가 올린 경우에 드물게 생깁니다. 달달데스크의 권한에 "이전 버전에서 허용한 것이라 동작하지 않습니다"가 보이면 <b>[초기화하고 다시 켜기]</b>를 누르고 다시 켭니다.</td></tr>
+<tr><th scope="row" style="width:38%;min-width:8.5em;word-break:normal;overflow-wrap:normal">같은 네트워크인데 연결이 느림</th><td><b>로컬 네트워크</b>를 허용하지 않으면 중계로 연결될 수 있습니다. 시스템 설정의 개인정보 보호 목록에서 daldalDesk의 <b>로컬 네트워크</b>를 켜십시오.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS 버전마다 다른 점</summary>
+<ul>
+<li>macOS 15부터는 시스템 설정의 목록에서 <b>화면 기록</b>의 이름이 "화면 및 시스템 오디오"로 시작합니다. 달달데스크의 <b>[설정 열기]</b>를 누르면 맞는 목록이 바로 열립니다.</li>
+<li>macOS 12에서는 설정 창의 모양이 다르며, 목록을 바꾸려면 먼저 창 왼쪽 아래의 자물쇠를 눌러 암호를 입력합니다.</li>
+</ul>
+</details>
+<details>
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">나중에 macOS가 묻는 것</summary>
+<ul>
+<li><b>로컬 네트워크</b>(macOS 15부터): 허용하지 않으면 같은 네트워크의 컴퓨터와도 중계로 연결되어 느릴 수 있고, 꺼진 컴퓨터를 켜지 못할 수 있습니다.</li>
+<li>화면 기록을 계속 허용할지(macOS 15부터 가끔 다시 묻습니다): 허용하지 않으면 다른 컴퓨터에서 이 Mac의 화면을 볼 수 없습니다.</li>
+<li><b>파일 및 폴더</b>: 허용하지 않으면 데스크탑, 문서, 다운로드 폴더의 파일을 주고받지 못합니다. 묻는 동안에는 파일 전송이 멈춰 있습니다.</li>
+<li><b>자동화</b>: 허용하지 않으면 다른 컴퓨터에서 이 Mac을 다시 시작하거나 끌 수 없습니다. 처음에는 묻기만 하므로, 허용한 뒤 다시 시작이나 끄기를 한 번 더 골라야 합니다.</li>
+</ul>
+</details>
+</details>
 <p>시스템 설정에서 켰는데도 달달데스크에 <b>허용됨</b>으로 나오지 않으면, <b>[설정 열기]</b>를 누른 뒤 그 아래에 나오는 <b>[초기화하고 다시 켜기]</b>를 누르고 다시 켜십시오. 예전 버전에서 허용한 권한이 남아 있으면 그렇게 됩니다. 원격 연결 중에는 누를 수 없으니 그 Mac 앞에서 누르십시오. macOS 27.3 이상에서는 누르면 위의 순서를 다시 거쳐야 합니다.</p>
 <p><b>로컬 네트워크</b>(같은 네트워크의 컴퓨터에 직접 연결하고 꺼진 컴퓨터를 켤 때), <b>파일 및 폴더</b>(데스크탑, 문서, 다운로드 폴더의 파일을 주고받을 때), <b>자동화</b>(다른 컴퓨터에서 현재 컴퓨터를 다시 시작하거나 끌 때)는 처음 쓸 때 macOS가 묻습니다. 그때 허용하면 됩니다.</p>
-</details>
+
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
 <summary style="cursor:pointer;font-weight:700;padding:14px 0">Linux</summary>
 <p>Linux 앱은 미리보기입니다. 받는 곳과 확인하지 못한 것은 <a href="linux.html">Linux 미리보기</a>에 있습니다.</p>
