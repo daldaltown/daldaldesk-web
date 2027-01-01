@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Notas de versão</h1>
 <p>Notas de versão de cada versão do daldalDesk. O daldalDesk instalado recebe automaticamente as novas versões (a partir da 0.9.16). Todos os instaladores também estão disponíveis em <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Mais recente</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Quando um computador novo aparece na mesma conta do Google, o daldalDesk avisa na própria janela e pergunta <b>[É meu]</b>, <b>[Bloquear]</b> ou <b>[Mais tarde]</b>. Você pode bloquear ali mesmo um computador que não conhece, e as conexões funcionam como antes até você responder. Na primeira vez depois da atualização, ele pergunta uma única vez se os computadores que você já usa são todos seus.</li>
+<li>Enquanto um computador não confirmado está conectado, não é possível permitir um computador novo, desbloquear um computador nem gerar um número de uso único remotamente. Na frente do próprio computador, tudo isso funciona como antes. No Linux, não é possível fazer isso nem na frente do computador enquanto alguém estiver conectado.</li>
+<li>Em redes nas quais um programa de segurança da empresa inspeciona as conexões criptografadas, o daldalDesk agora consegue se conectar a outros computadores e baixar novas versões se o certificado da empresa estiver instalado no computador. Para proteger as informações de login, o login do Google e a lista dos meus computadores continuam sem conexão, como antes. Se isso impedir o uso, o daldalDesk informa o motivo e permite copiar uma solicitação para enviar ao administrador.</li>
+<li>Os botões de minimizar, maximizar e fechar de uma janela remota podem ser clicados mesmo quando estão sob a barra de ferramentas. A barra de ferramentas recolhida não recebe cliques e se expande quando o cursor fica um instante sobre ela. O mesmo vale para o controle pela web. Nos aplicativos para Windows e Linux, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> também abre a barra.</li>
+<li>Pressionamentos de teclas e cliques se perdem com menos frequência quando a conexão está ruim. As entradas que podem não ter chegado são enviadas de novo um instante depois, e as teclas e os botões do mouse não ficam mais pressionados.</li>
+<li>Quando você arrasta arquivos da tela remota para fora da janela, o nome do primeiro arquivo e a quantidade de arquivos aparecem ao lado do cursor. Isso aparece no aplicativo para Windows, e o computador remoto precisa ser um computador Windows ou um Mac com a versão 0.9.40 ou posterior.</li>
+<li>Aplicativos para Windows e Mac: enquanto arquivos arrastados para fora da tela remota estão sendo recebidos, copiar outros arquivos no computador remoto não interrompe mais o recebimento. Os arquivos recém-copiados são buscados depois que o recebimento em andamento termina.</li>
+<li>As atualizações não são instaladas enquanto a conexão está interrompida por um instante. Elas só são instaladas sozinhas depois de um minuto sem nenhuma conexão.</li>
+<li>Se você desativar Ocultar tela remota e os monitores do computador remoto estiverem desligados, o daldalDesk pergunta se também deve desativar o ajuste automático dos monitores. Isso vale quando o computador remoto usa Windows com a versão 0.9.40 ou posterior.</li>
+<li>O status da transferência de arquivos não fica mais encoberto quando a barra de ferramentas ou um menu está aberto (Windows, Linux).</li>
+<li>Se o login do Google parar no meio, você pode abrir o navegador de novo ou cancelar sem reiniciar o daldalDesk. Depois do login, o daldalDesk mostra que está carregando os seus computadores.</li>
+<li>Controle pela web: depois de uma hora sem entrada, a conexão é encerrada e o computador remoto é bloqueado. Você é avisado um minuto antes.</li>
+<li>Controle pela web: quando a conexão cai, a página avisa e se reconecta sozinha. Se outro computador estiver usando o computador remoto nesse meio-tempo, ele não é derrubado; você só assume ao pressionar <b>[Conectar aqui]</b>.</li>
+<li>Controle pela web: corrigido o problema em que as teclas Shift direita, Hangul/inglês e Hanja não funcionavam em navegadores no Windows. A tecla Windows funciona somente no computador remoto quando <b>[Tela inteira]</b> da barra de ferramentas está em uso (Chrome, Edge) e, nos demais casos, somente no computador que você está usando. <b>[Teclado]</b>, na tela, agora tem botões de volume para o computador remoto.</li>
+<li>Controle pela web e aplicativos para Mac e Linux: corrigido um caso em que a tela remota nunca aparecia depois da conexão.</li>
+<li>Prévia para Mac: no macOS 27.3 e posteriores, o aplicativo explica o novo nome da tela de permissões e a ordem dos passos para ativá-la. Prévia para Linux: a tela é bloqueada quando a conexão termina, mesmo que um jogo ou uma janela de computador virtual tenha capturado o mouse (X11).</li>
+<li>A prévia da 0.9.40 para Linux será publicada assim que suas verificações terminarem. Até lá, a versão disponível para Linux é a 0.9.39, e o que está dito acima sobre o Linux vale a partir da 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Instalador da 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Mais recente</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Se a conexão cair, a janela remota avisa e se reconecta sozinha. Se os dois computadores tiverem a versão 0.9.39 ou posterior, ela tenta por até 2 minutos (antes, 25 segundos). Se não conseguir, a janela continua aberta e mostra o botão <b>[Reconectar]</b>.</li>
 <li>Uma janela que se reconecta sozinha não derruba mais outro computador que tenha se conectado nesse meio-tempo. Ela só assume quando você clica em <b>[Conectar aqui]</b>. Se alguém encerrar a conexão no próprio computador remoto, o computador que estava conectado não se reconecta sozinho. Os dois computadores precisam da versão 0.9.39 ou posterior.</li>

@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Catatan perubahan</h1>
 <p>Catatan perubahan daldalDesk untuk setiap versi. daldalDesk yang terpasang menerima versi baru secara otomatis (mulai 0.9.16). Semua file instalasi juga tersedia di <a href="https://github.com/daldaltown/daldaldesk-web/releases">rilis GitHub</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Terbaru</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Saat ada komputer baru di akun Google yang sama, daldalDesk memberi tahu Anda di jendelanya dan menanyakan <b>[Ini milik saya]</b>, <b>[Blokir]</b>, atau <b>[Nanti]</b>. Komputer yang tidak Anda kenal dapat langsung diblokir, dan sebelum Anda menjawab, koneksi tetap berjalan seperti sebelumnya. Pertama kali setelah pembaruan, program menanyakan satu kali apakah komputer yang sudah Anda pakai semuanya milik Anda.</li>
+<li>Selama komputer yang belum dikonfirmasi sedang terhubung, mengizinkan komputer baru, membuka blokir, dan membuat nomor sekali pakai tidak dapat dilakukan dari jarak jauh. Di depan komputer itu sendiri, semuanya dapat dilakukan seperti sebelumnya. Di Linux, selama ada yang terhubung, hal itu tidak dapat dilakukan bahkan di depan komputer tersebut.</li>
+<li>Di jaringan tempat program keamanan perusahaan memeriksa koneksi terenkripsi, program kini dapat terhubung ke komputer lain dan mengunduh versi baru jika sertifikat perusahaan terpasang di komputer. Masuk ke Google dan daftar komputer saya tetap tidak dihubungkan seperti sebelumnya, untuk melindungi informasi masuk. Jika Anda terhalang karena hal ini, program memberi tahu alasannya dan Anda dapat menyalin permintaan untuk dikirim ke administrator.</li>
+<li>Tombol minimalkan, maksimalkan, dan tutup pada jendela jarak jauh dapat diklik meskipun berada di tempat toolbar. Toolbar yang dilipat tidak menerima klik, dan akan terbuka jika kursor didiamkan sejenak di atasnya. Hal yang sama berlaku pada kontrol via web. Di aplikasi Windows dan Linux, toolbar juga dapat dibuka dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+<li>Mengurangi kejadian penekanan tombol atau klik yang hilang saat kondisi jaringan buruk. Input yang mungkin belum sampai dikirim ulang sesaat kemudian, dan tombol keyboard atau tombol mouse tidak lagi tertinggal dalam keadaan tertekan.</li>
+<li>Saat menyeret file dari layar jarak jauh ke luar jendela, nama file pertama dan jumlah file ditampilkan di samping kursor. Ini tampil di aplikasi Windows, dan komputer jarak jauh harus berupa Windows atau Mac dengan versi 0.9.40 atau lebih baru.</li>
+<li>Aplikasi Windows dan Mac: selama menerima file yang diseret keluar dari layar jarak jauh, file yang sedang diterima tidak terputus meskipun Anda menyalin file lain di komputer jarak jauh. File yang baru disalin diambil setelah file yang sedang diterima selesai.</li>
+<li>Pembaruan tidak dipasang saat koneksi terputus sejenak. Pembaruan baru dipasang dengan sendirinya setelah satu menit berlalu tanpa koneksi.</li>
+<li>Jika Anda menonaktifkan Sembunyikan layar jarak jauh sementara monitor komputer jarak jauh mati, program menanyakan apakah Cocokkan monitor secara otomatis juga akan dinonaktifkan. Ini berlaku jika komputer jarak jauh adalah Windows dengan versi 0.9.40 atau lebih baru.</li>
+<li>Status transfer file tidak lagi tertutup saat toolbar atau menu dibuka (Windows, Linux).</li>
+<li>Jika proses masuk ke Google terhenti di tengah jalan, Anda dapat membuka browser lagi atau membatalkannya tanpa memulai ulang daldalDesk. Setelah Anda masuk, program menampilkan bahwa komputer Anda sedang dimuat.</li>
+<li>Kontrol via web: jika tidak ada input selama 1 jam, koneksi diakhiri dan komputer jarak jauh dikunci. Anda diberi tahu 1 menit sebelumnya.</li>
+<li>Kontrol via web: jika koneksi terputus, Anda diberi tahu di layar dan koneksi tersambung kembali dengan sendirinya. Jika sementara itu komputer lain sedang memakainya, koneksi itu tidak diputus, dan Anda baru mengambil alih setelah menekan <b>[Hubungkan di sini]</b>.</li>
+<li>Kontrol via web: memperbaiki masalah tombol Shift kanan, tombol Korea/Inggris, dan tombol Hanja yang tidak berfungsi di browser pada Windows. Tombol Windows hanya bekerja di komputer jarak jauh saat berada dalam <b>[Layar penuh]</b> di toolbar (Chrome, Edge), dan selain itu hanya bekerja di komputer yang Anda pakai untuk melihat. Tombol volume komputer jarak jauh ditambahkan ke <b>[Keyboard]</b> di layar.</li>
+<li>Kontrol via web serta aplikasi Mac dan Linux: memperbaiki masalah layar jarak jauh yang kadang tidak kunjung muncul setelah terhubung.</li>
+<li>Pratinjau untuk Mac: di macOS 27.3 atau lebih baru, aplikasi menjelaskan nama layar izin yang berubah dan urutan mengaktifkannya. Pratinjau untuk Linux: layar dikunci saat koneksi berakhir meskipun jendela game atau mesin virtual sedang menahan mouse (X11).</li>
+<li>Pratinjau 0.9.40 untuk Linux akan diterbitkan segera setelah pemeriksaannya selesai. Sampai saat itu, versi yang tersedia untuk Linux adalah 0.9.39, dan hal-hal tentang Linux di atas berlaku mulai 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">File instalasi 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Terbaru</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Jika koneksi terputus, jendela jarak jauh memberi tahu dan menghubungkan kembali dengan sendirinya. Jika kedua komputer memakai versi 0.9.39 atau lebih baru, percobaan berlangsung hingga 2 menit (sebelumnya 25 detik). Jika gagal, jendela tetap terbuka dan menampilkan tombol <b>[Hubungkan kembali]</b>.</li>
 <li>Jendela yang terhubung kembali dengan sendirinya tidak lagi memutus komputer lain yang terhubung sementara itu. Jendela hanya mengambil alih jika Anda mengeklik <b>[Hubungkan di sini]</b>. Jika seseorang mengakhiri koneksi di depan komputer jarak jauh, komputer yang tadinya terhubung tidak terhubung kembali dengan sendirinya. Kedua komputer memerlukan versi 0.9.39 atau lebih baru.</li>

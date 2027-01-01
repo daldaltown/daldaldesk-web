@@ -100,7 +100,7 @@
 <li>macOS avvisa che il Mac non potrà più proteggere i dati dell'utente dall'app daldalDesk e mostra un pulsante di conferma per ogni voce. Leggere le voci e confermarle tutte per poter fare clic sul pulsante di consenso in basso. Se ne manca una, l'autorizzazione non viene attivata.</li>
 </ol>
 <p>Per disattivarla, selezionare daldalDesk nello stesso elenco e fare clic su <b>[−]</b>. Secondo alcune segnalazioni non può essere attivata durante una connessione remota: farlo davanti a quel Mac.</p>
-<p>In macOS da 27.0 a 27.2 questa voce si chiama Device Control and Data Access. Non abbiamo verificato se <b>[Apri impostazioni]</b> in daldalDesk 0.9.39 apra direttamente questa schermata in macOS 27. In caso contrario, cercare da sé il nome indicato sopra.</p>
+<p>In macOS da 27.0 a 27.2 questa voce si chiama Device Control and Data Access. Non abbiamo verificato se <b>[Apri impostazioni]</b> in daldalDesk 0.9.40 apra direttamente questa schermata in macOS 27. In caso contrario, cercare da sé il nome indicato sopra.</p>
 </details>
 <p class="note">In Impostazioni di Sistema <b>Accessibilità</b> compare in due punti. In quello dell'elenco a sinistra (con funzioni come VoiceOver e Zoom) non si attiva nulla. Facendo clic su <b>[Apri impostazioni]</b> in daldalDesk si apre direttamente il punto giusto (l'elenco delle app nella privacy): usare questo pulsante invece di cercarlo. Nell'elenco possono esserci altre app: attivare solo daldalDesk e lasciare invariati gli altri interruttori.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Questo è un disegno esplicativo. Il primo riquadro è la scheda delle autorizzazioni di daldalDesk, il secondo l'interruttore da attivare nell'elenco di Impostazioni di Sistema. Le schermate reali possono avere un aspetto diverso.</figcaption>
 </figure>
-<p>La versione 0.9.39 usa solo le cinque autorizzazioni descritte in questa pagina. Non occorre attivare microfono, fotocamera, monitoraggio dell'input né accesso completo al disco.</p>
+<p>La versione 0.9.40 usa solo le cinque autorizzazioni descritte in questa pagina. Non occorre attivare microfono, fotocamera, monitoraggio dell'input né accesso completo al disco.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Se non funziona: cercare in base al sintomo</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Non raggiungibile</b> significa che il computer è spento, in sospensione o senza connessione a Internet. La scheda mostra anche quando è stato visto l'ultima volta, ad esempio «Visto 3 h fa». Dopo lo spegnimento di un computer servono circa 5 minuti perché lo stato cambi.</li>
 <li>Fai <b>doppio clic</b> su una scheda o premi <b>[Connetti]</b> per aprire lo schermo remoto.</li>
 <li>I computer registrati con un codice, senza account Google, compaiono a parte nel gruppo <b>Computer aggiunti tramite codice</b>.</li>
+<li><b>Avviso di nuovo computer</b>: quando nello stesso account Google compare un computer mai visto prima, daldalDesk chiede <b>[È mio]</b>, <b>[Blocca]</b> o <b>[Più tardi]</b>. Finché non rispondi, nell'elenco è indicato come nuovo computer e può comunque connettersi. Se non conosci il computer, premi <b>[Blocca]</b>. Se è connesso, viene disconnesso subito.</li>
+<li>Un computer bloccato può connettersi di nuovo solo dopo che hai premuto <b>[Sblocca]</b> nel suo menu ⋯ nell'elenco.</li>
+<li>Finché è connesso un computer non confermato, non è possibile rispondere a questa domanda da remoto. Anche i computer connessi con un codice o un numero monouso e il controllo web contano come non confermati. Per un computer davanti al quale non c'è nessuno, premi una volta <b>[È mio]</b> la prossima volta che ti trovi lì davanti. Dopo una nuova connessione potrai rispondere anche da remoto.</li>
 </ul>
 <figure class="mshot"><img alt="Schermata con il menu … di una scheda aperto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … della scheda: Connetti, Rinomina, Rimuovi dall'elenco. Per i computer spenti compare anche Accendi da remoto.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Ottieni numero</b>: crea un numero monouso di 6 cifre e comunicalo all'altra persona; le basterà inserirlo insieme al codice perché la connessione sia consentita. Può essere inserito fino a 3 volte entro 5 minuti.</li>
 <li><b>Connetti a un altro computer</b>: inserisci il codice dell'altro computer (e il numero monouso) e fai clic su <b>Aggiungi all'elenco</b>.</li>
 <li>Il numero di verifica deve essere uguale sui due schermi. Se è diverso, il codice non è stato trasmesso correttamente.</li>
-<li>Su Windows e Mac, chi controlla questo computer da remoto può consentire la connessione di altri computer o creare un numero monouso nella finestra di daldalDesk. Consentire la connessione solo a persone fidate.</li>
+<li>Finché è connesso un computer non confermato, non è possibile consentire un nuovo computer, sbloccare un computer né creare un numero monouso da remoto. La connessione e il controllo dello schermo funzionano come sempre. Su Linux queste operazioni non sono possibili nemmeno davanti al computer finché qualcuno è connesso. Consenti la connessione solo a persone di cui ti fidi.</li>
 </ul>
 <h3 id="tray">Icona dell'area di notifica</h3>
 <figure class="mshot"><img alt="Menu daldalDesk nell'area di notifica" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu dell'icona di daldalDesk nell'area di notifica della barra delle applicazioni.</figcaption></figure>
 <p>Anche se chiudi la finestra, daldalDesk resta nell'area di notifica e continua ad accettare connessioni. Fai clic sull'icona per riaprire la finestra. Il servizio resta in esecuzione anche se esci da Windows, quindi la ricezione delle connessioni non ne risente.</p>
 <h2 id="remote">3. Usare lo schermo remoto</h2>
 <figure class="mshot"><img alt="Schermo remoto e barra degli strumenti in alto" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Schermo remoto (modalità finestra). Tutte le funzioni si usano dalla barra degli strumenti in alto al centro.</figcaption></figure>
-<p>Lo schermo remoto si usa come se fossi seduto davanti al computer remoto. Mouse e tastiera vengono trasmessi così come sono, compresi i tasti coreani Hangul/inglese e Hanja e le scorciatoie. La barra degli strumenti in alto al centro si apre al passaggio del mouse e si può trascinare in un'altra posizione.</p>
+<p>Lo schermo remoto si usa come se fossi seduto davanti al computer remoto. Mouse e tastiera vengono trasmessi così come sono, compresi i tasti coreani Hangul/inglese e Hanja e le scorciatoie. La barra degli strumenti in alto al centro si apre al passaggio del mouse e si può trascinare in un'altra posizione. Nelle app per Windows e Linux, finché è ripiegata i clic in quel punto vanno al computer remoto, e si apre anche con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Menu della barra degli strumenti</h3>
 <figure class="mshot"><img alt="Menu Monitor" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitor.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Attiva o disattiva l'invio di mouse e tastiera al computer remoto (per riprendere temporaneamente la tua tastiera e il tuo mouse)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Attiva o disattiva la sola visualizzazione</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Attiva o disattiva il mouse da gioco (blocca il puntatore nella finestra)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Apri la barra degli strumenti (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Invia Ctrl+Alt+Del al computer remoto</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Cronologia connessioni</td><td>Apre la cronologia completa che indica quale computer si è connesso e quando.</td></tr>
 <tr><td rowspan="5">Assistenza</td><td>Segnala un problema</td><td>Raccoglie i registri daldalDesk di questo computer in una cartella. Gli indirizzi e-mail e i dati di accesso vengono rimossi, ma qualcosa può sfuggire; i nomi dei computer, gli indirizzi IP e i percorsi dei file restano. Controllare il contenuto prima di inviarlo.</td></tr>
 <tr><td>Note open source</td><td>Mostra i diritti d'autore e le licenze del software open source utilizzato.</td></tr>
-<tr><td>Aggiornamenti</td><td><b>Installa automaticamente</b> (predefinito) o <b>Chiedi prima di installare</b>. Per cambiarlo serve la conferma dell'amministratore.</td></tr>
+<tr><td>Aggiornamenti</td><td><b>Installa automaticamente</b> (predefinito) o <b>Chiedi prima di installare</b>. Per cambiarlo serve la conferma dell'amministratore. L'installazione automatica inizia solo dopo un minuto senza alcuna connessione.</td></tr>
 <tr><td>Versione attuale</td><td>La versione in uso, il risultato dell'ultimo controllo e quando è stato eseguito. Se una versione scaricata è in attesa di installazione, viene mostrato anche il motivo. <b>[Controlla]</b> cerca subito una nuova versione, senza attendere il controllo automatico (ogni 30 minuti).</td></tr>
 <tr><td>Nuova versione pronta</td><td>Il pulsante [Installa] che appare quando una nuova versione è stata scaricata. Anche con l'installazione automatica, facendo clic si installa senza attendere.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Un tocco equivale a un clic; un tocco prolungato o con due dita equivale al clic destro; far scorrere due dita permette di scorrere e allontanarle permette di ingrandire. Cambiando la <b>Modalità tocco</b> nella barra degli strumenti puoi muovere il cursore come sul touchpad di un notebook. I file si possono scambiare in entrambe le direzioni; quelli copiati sul computer remoto vengono scaricati. L'audio è supportato solo nell'app installata. Nel browser di un computer, con il pulsante ↗ del menu dei monitor puoi aprire ciascun monitor in una nuova scheda.</p>
 <p>Durante la connessione i monitor del computer remoto vengono oscurati e la sua tastiera e il suo mouse bloccati. Gli scorrimenti con tre o più dita sul touchpad (ad esempio per cambiare finestra o mostrare il desktop) potrebbero non essere bloccati. Anche gli input del touchscreen e della penna potrebbero non essere bloccati. È possibile disattivare questa opzione in <b>Altro → Nascondi lo schermo remoto</b> nella barra degli strumenti; la scelta resta valida per le connessioni successive. Lo schermo non viene oscurato quando ci si connette allo strumento di assistenza.</p>
+<p>Dopo un'ora senza input, la connessione termina e il computer remoto viene bloccato. L'avviso arriva un minuto prima. Il tasto Windows va al computer remoto solo mentre è attivo <b>[Schermo intero]</b> della barra degli strumenti (Chrome, Edge). Negli altri casi apri <b>[Tastiera]</b> sullo schermo e premi due volte <b>[Win]</b>. Il volume del computer remoto si cambia con <b>[Volume −]</b>, <b>[Volume +]</b> e <b>[Muto]</b> in <b>[Tastiera]</b>. La barra degli strumenti ripiegata si apre quando il cursore vi resta sopra per un momento o quando la tocchi con il dito.</p>
 <p>Se viene bloccato su un computer aziendale, vedere <a href="work-network.html">Quando viene bloccato su un computer aziendale</a>. Contiene una richiesta da inviare all'amministratore.</p>
 <h3 id="support-tool">Strumento di assistenza (ricevere aiuto senza installare nulla)</h3>
 <figure class="mshot"><img alt="Finestra dello strumento di assistenza" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Strumento di assistenza: mostra un codice e un numero monouso senza installazione.</figcaption></figure>

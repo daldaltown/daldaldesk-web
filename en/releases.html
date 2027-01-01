@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Latest</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>When a new computer appears in the same Google account, daldalDesk tells you in its window and asks <b>[It is mine]</b>, <b>[Block]</b> or <b>[Later]</b>. You can block a computer you do not know right there, and connections work as before until you answer. The first time after the update, it asks once whether the computers you already use are all yours.</li>
+<li>While a computer that has not been confirmed is connected, allowing a new computer, unblocking a computer and creating a one-time number cannot be done remotely. At the computer itself they work as before. On Linux they cannot be done even at the computer while anyone is connected.</li>
+<li>On networks where a company security program inspects encrypted connections, daldalDesk can now connect to other computers and download new versions if the company certificate is installed on the computer. Google sign-in and the list of my computers are still not connected, to protect the sign-in details. If this blocks you, daldalDesk tells you why and lets you copy a request to send to your administrator.</li>
+<li>The minimize, maximize and close buttons of a remote window can be clicked even when they are under the toolbar. The folded toolbar does not take clicks, and it opens when the cursor rests on it for a moment. Web control works the same way. In the Windows and Linux apps <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> opens it too.</li>
+<li>Key presses and clicks are lost less often on a poor connection. Input that may not have arrived is sent again a moment later, and keys and mouse buttons no longer stay pressed.</li>
+<li>When you drag files from the remote screen out of the window, the name of the first file and the number of files are shown next to the cursor. This appears in the Windows app, and the remote computer must be a Windows PC or a Mac with 0.9.40 or later.</li>
+<li>Windows and Mac apps: while files dragged out of the remote screen are being received, copying other files on the remote computer no longer interrupts them. The newly copied files are fetched after the current ones have finished.</li>
+<li>Updates are not installed while a connection has dropped for a moment. They are installed by themselves only after one minute without any connection.</li>
+<li>If you turn off Hide remote screen and the monitors of the remote computer are off, daldalDesk asks whether to turn off automatic monitor matching as well. This applies when the remote computer runs Windows with 0.9.40 or later.</li>
+<li>The file transfer status is no longer covered when the toolbar or a menu is open (Windows, Linux).</li>
+<li>If Google sign-in stops halfway, you can open the browser again or cancel without restarting daldalDesk. After you sign in, daldalDesk shows that it is loading your computers.</li>
+<li>Web control: after one hour without input, the connection ends and the remote computer is locked. You are told one minute before.</li>
+<li>Web control: when the connection drops, the page tells you and reconnects by itself. If another computer is using the remote computer in the meantime, it is not cut off; you take over only by pressing <b>[Connect here]</b>.</li>
+<li>Web control: fixed the right Shift, Hangul and Hanja keys not working in browsers on Windows. The Windows key works only on the remote computer in the toolbar's <b>[Full screen]</b> (Chrome, Edge), and only on the computer you are using otherwise. <b>[Keyboard]</b> on the screen now has volume buttons for the remote computer.</li>
+<li>Web control and the Mac and Linux apps: fixed a case where the remote screen never appeared after connecting.</li>
+<li>Mac preview: on macOS 27.3 and later, the app explains the new name of the permission screen and the steps to turn it on. Linux preview: the screen is locked when the connection ends even if a game or a virtual machine window has grabbed the mouse (X11).</li>
+<li>The Linux preview of 0.9.40 will be published as soon as its checks are finished. Until then, 0.9.39 is the version available for Linux, and what is said above about Linux applies from 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">0.9.40 installer</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Latest</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>If the connection drops, the remote window tells you and reconnects by itself. If both computers have 0.9.39 or later, it keeps trying for up to 2 minutes (25 seconds before). If it cannot reconnect, the window stays open and shows a <b>[Reconnect]</b> button.</li>
 <li>A window that reconnects by itself no longer cuts off another computer that has connected in the meantime. It takes over only when you click <b>[Connect here]</b>. If someone at the remote computer ends the connection, the computer that was connected does not reconnect by itself. Both computers need 0.9.39 or later.</li>

@@ -45,18 +45,19 @@
 </table>
 <h2 id="request">2. 관리자에게 보낼 요청문</h2>
 <div class="request" id="request-text">
-<p>안녕하세요. 원격 제어 프로그램 달달데스크(daldalDesk)를 쓰려고 하는데, 회사의 보안 설정 때문에 연결되지 않는 것 같습니다. 사용이 가능한지 검토해 주시고, 가능하다면 아래와 같이 설정해 주시기를 부탁드립니다.</p>
+<p>안녕하세요. 원격 제어 프로그램 달달데스크(daldalDesk)를 쓰려고 하는데, 회사 보안 프로그램이 암호화된 연결을 검사하면서 인증서가 바뀌어 연결되지 않는 것 같습니다. 사용이 가능한지 검토해 주시고, 가능하다면 아래와 같이 설정해 주시기를 부탁드립니다.</p>
 <p>1. 꼭 필요: 암호화된 연결 검사(SSL/TLS 검사)에서 제외 (TCP 443)</p>
 <p class="line">- <code>oauth2.googleapis.com</code>: Google 로그인</p>
 <p class="line">- <code>www.googleapis.com</code>: 내 컴퓨터 목록(사용자의 Google 드라이브에 저장)</p>
 <p class="line">이 두 주소는 인증서가 바뀌면 프로그램이 연결하지 않습니다. 로그인 정보를 보호하기 위해서입니다.</p>
 <p class="line">- <code>accounts.google.com</code>: 웹 브라우저의 Google 로그인 화면. 연결만 허용하면 됩니다.</p>
-<p>2. 꼭 필요: 연결 허용, 암호화된 연결 검사에서도 제외 (TCP 443, WebSocket 포함)</p>
+<p>2. 꼭 필요: 연결 허용 (TCP 443, WebSocket 포함). 가능하면 검사에서도 제외</p>
 <p class="line">- <code>*.relay.n0.iroh.link</code>: 두 컴퓨터가 직접 연결되지 않을 때 거치는 중계 서버</p>
 <p class="line">- <code>dns.iroh.link</code>: 상대 컴퓨터의 주소 찾기</p>
-<p>3. 있으면 좋음: 연결 허용, 암호화된 연결 검사에서도 제외</p>
+<p>3. 있으면 좋음: 연결 허용</p>
 <p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): 새 버전 확인과 내려받기</p>
 <p class="line">- 밖으로 나가는 UDP: 두 컴퓨터의 직접 연결. 막혀 있으면 중계 서버를 거칩니다.</p>
+<p>2번과 3번의 주소를 검사에서 제외하기 어려우면, 회사 인증서가 컴퓨터의 '로컬 컴퓨터' 저장소에 설치되어 있어야 합니다.</p>
 <p>화면, 키보드와 마우스 입력, 파일은 두 컴퓨터 사이에서 따로 암호화되며 중계 서버도 내용을 볼 수 없습니다.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">요청문 복사</button></p>
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>웹으로 제어할 때 직접 연결할 주소 알아내기(Google과 Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>지금 버전은 회사의 검사 장비가 바꾼 인증서를 받아들이지 않습니다. 그래서 주소를 허용하는 것만으로는 부족하고, 암호화된 연결 검사에서도 제외해야 합니다.</p>
+<p>0.9.40부터는 회사 인증서가 컴퓨터에 설치되어 있으면 2번과 3번의 주소는 검사를 거쳐도 연결합니다. 1번의 Google 주소는 계속 검사에서 제외해야 합니다. 0.9.39까지는 회사의 검사 장비가 바꾼 인증서를 받아들이지 않으므로, 모든 주소를 검사에서 제외해야 합니다.</p>
 <p>회사 환경에 따라 이렇게 설정해도 연결되지 않을 수 있습니다. 그때는 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 으로 알려 주십시오.</p>
 </main>
 <footer class="site-footer">

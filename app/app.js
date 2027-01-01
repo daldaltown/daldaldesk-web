@@ -1,5 +1,6 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, { device_id, parse_code, pair, connect, stop_connecting, set_language } from "./pkg/peerdesk_web.js?v=4efc8ba1d5";
+import init, * as engine from "./pkg/peerdesk_web.js?v=641d41e08c";
+const { device_id, parse_code, pair, connect, stop_connecting, set_language } = engine;
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -291,8 +292,30 @@ function setStatus(text, final = false) {
   const st = $("status");
   st.hidden = !text;
   st.classList.toggle("done", final);
+  st.classList.remove("through");
   $("status-text").textContent = text || "";
   $("status-actions").hidden = !final;
+  $("reconnect").hidden = false;
+  $("reconnect").textContent = L("다시 연결", "Reconnect");
+  $("to-list").textContent = L("목록으로", "Back to list");
+  again = byHand;
+  lineDropped = false;
+}
+
+const byHand = () => startSession(target, true);
+let again = byHand; // what the first button does
+let lineDropped = false; // the message came up by itself, maybe while someone was typing
+
+/** A message about a dropped line. `first`: the first button and what it does; without it
+    the page is trying again. */
+function sayDropped(text, first, action) {
+  setStatus(text, !!first);
+  $("status-actions").hidden = false;
+  $("reconnect").hidden = !first;
+  if (first) $("reconnect").textContent = first;
+  $("to-list").textContent = first ? L("닫기", "Close") : L("연결 종료", "Disconnect");
+  if (action) again = action;
+  lineDropped = true;
 }
 
 function toast(text, action, onAction, ms = 4000) {
@@ -307,15 +330,209 @@ function toast(text, action, onAction, ms = 4000) {
   }
   t.hidden = false;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => (t.hidden = true), ms);
+  toast.timer = setTimeout(() => {
+    t.hidden = true;
+    if (idleText && text !== idleText) showIdle(idleText); // another message came over it
+  }, ms);
 }
 
 // Counts session starts and ends, so a connection that opens after leaving is not used.
 let sessionNo = 0;
 let sessionSince = 0;
-let comebacks = 0; // reconnections by ourselves that did not last
+// Connected again, but no picture yet: keys and the mouse are for a screen that is not seen
+// (it may be locked by now), so they go nowhere. After a while without a picture they do:
+// the computer may only be unable to show its screen.
+const UNSEEN_KEYS = {
+  mouse_move() {}, mouse_button() {}, wheel() {},
+  key: (code) => !!code && code !== "Unidentified",
+};
+const UNSEEN_FOR = 10000;
+let unseen = 0; // timer, while there is no picture yet
+/** `changed`: to another monitor. Clicks and the wheel then wait as long as it takes: the
+ *  picture that is left is of the one before. */
+function waitForPicture(changed = false) {
+  seen();
+  Object.assign(S, UNSEEN_KEYS);
+  unseen = setTimeout(() => {
+    if (changed) {
+      letKeysThrough(["mouse_move", "key"]); // these may wake the screen
+      if (!$("status").hidden) return;
+      setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
+      $("status").classList.add("through");
+      return;
+    }
+    letKeysThrough();
+    sayDropped(L("연결되었습니다. 원격 화면을 기다리는 중입니다", "Connected. Waiting for the remote screen"), L("다시 연결", "Reconnect"), () => { endSession(); comeBack(target); });
+    $("status").classList.remove("done"); // it goes on by itself when the picture comes
+    $("status").classList.add("through");
+    $("to-list").textContent = L("연결 종료", "Disconnect");
+    if (FOLLOWER) followerButtons();
+  }, UNSEEN_FOR);
+}
+function letKeysThrough(which = Object.keys(UNSEEN_KEYS)) {
+  if (S) for (const k of which) if (S[k] === UNSEEN_KEYS[k]) delete S[k];
+}
+/** Keys go nowhere now. A paste must not wait for later either (see keyQueue). */
+const blind = () => S?.key === UNSEEN_KEYS.key;
+/** The picture is here, or the connection is over. */
+function seen() {
+  if (!unseen) return;
+  clearTimeout(unseen);
+  unseen = 0;
+  letKeysThrough();
+}
 
-async function startSession(c) {
+// ----- A session nobody uses ends -----
+// By the app's own rule (crates/core/src/idle.rs). The first tab keeps the watch, for all the
+// tabs of the session and through reconnections by ourselves, which are nobody's input.
+const IDLE_MINUTES = 60;
+// (Right after a release the engine can be an older one: then without a word before.)
+const IdleWatch = engine.IdleWatch ?? class {
+  constructor(now) { this.used(now); }
+  used(now) { this.at = now; }
+  check(now, moved, minutes) { return now >= this.at + minutes * 60000 ? "end" : ""; }
+};
+let idle = null;
+let idleAt = 0; // when it was looked at last (performance.now)
+let idleSaid = ""; // what check() said last
+let idleText = ""; // the notice on this page
+let pageTitle = document.title; // the tab's own, without the notice
+let moved = 0; // bytes of files sent and received so far
+let coming = 0; // the session number under which the page is reconnecting by itself
+
+// Milliseconds that really passed. Ticks do not tell: a tab in the background hardly has any,
+// a sleeping device none, and there performance.now() may stand still too.
+let idleNow = 0, wallAt = Date.now(), runAt = performance.now();
+function idleClock() {
+  const wall = Date.now(), run = performance.now();
+  const byWall = wall - wallAt, byRun = run - runAt;
+  idleNow += byWall > byRun + 1000 ? byWall : byRun;
+  wallAt = wall;
+  runAt = run;
+  return idleNow;
+}
+
+function watchIdle() {
+  idle = new IdleWatch(idleClock());
+  sayIdle("");
+}
+
+/** Ends the session when it is time; true if it did. */
+function checkIdle() {
+  idleAt = performance.now();
+  if (!idle || (!S && coming !== sessionNo)) return false;
+  const now = idle.check(idleClock(), moved, IDLE_MINUTES);
+  if (now !== "end") { sayIdle(now); return false; }
+  const text = L("1시간 동안 입력이 없어 연결을 끊었습니다\n원격 컴퓨터는 잠겼습니다.", "Disconnected after 1 hour without input\nThe remote computer is locked.");
+  endSession(text);
+  sayDropped(text, L("다시 연결", "Reconnect"));
+  return true;
+}
+setInterval(checkIdle, 1000);
+for (const t of ["visibilitychange", "pageshow", "focus"]) addEventListener(t, checkIdle, true);
+
+function sayIdle(now) {
+  if (now === idleSaid) return;
+  idleSaid = now;
+  const text = now === "soon" ? L("1분 뒤 연결을 끊습니다. 계속 쓰려면 화면을 누르거나 마우스를 움직이십시오.", "Disconnecting in 1 minute. Tap the screen or move the mouse to stay connected.")
+    : now === "files" ? L("곧 연결을 끝냅니다. 전송 중인 파일은 중단됩니다. 계속 쓰려면 화면을 누르거나 마우스를 움직이십시오.", "The connection ends soon, and files being transferred will stop. Tap the screen or move the mouse to stay connected.")
+    : "";
+  showIdle(text);
+  if (tabs.size) tabSend({ t: "idle", text });
+}
+function showIdle(text) {
+  if (text) toast(text, null, null, 600000);
+  else if (idleText && $("toast").textContent === idleText) $("toast").hidden = true;
+  idleText = text;
+  setTitle(pageTitle);
+}
+/** The tab's title. The notice takes its place: a tab in the background shows nothing else. */
+function setTitle(text) {
+  pageTitle = text;
+  document.title = idleText || pageTitle;
+}
+
+/** Somebody is at this session, in any of its tabs. */
+function used() {
+  // First whether it was over by then: the first touch after a sleep does not bring it back,
+  // and does not reach the remote computer either.
+  if (checkIdle() || !idle) return;
+  idle.used(idleClock());
+  checkIdle();
+}
+let usedAt = -Infinity, mouseAt = "";
+function noteInput(e) {
+  if (e.type === "pointermove") {
+    // Browsers also report a mouse that stands still while the page changes under it.
+    const at = `${e.clientX},${e.clientY}`;
+    if (at === mouseAt) return;
+    mouseAt = at;
+  }
+  const now = idleClock();
+  if (now - usedAt < 1000) return;
+  usedAt = now;
+  if (!FOLLOWER) used();
+  else if (S) tabSend({ t: "used", from: S.from });
+}
+for (const t of ["pointerdown", "pointermove", "wheel", "keydown", "input", "drop"]) addEventListener(t, noteInput, { capture: true, passive: true });
+
+let comebacks = 0; // reconnections by ourselves that did not last
+let knowsReturning = false; // the computer says when another one uses it
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The line dropped: tries again for a while, as the app does (crates/core/src/reconnect.rs),
+    without taking the computer from another one that has connected meanwhile. */
+async function comeBack(c, switching = false) {
+  const no = coming = ++sessionNo;
+  try { await keepTrying(c, no, switching); } finally { if (coming === no) coming = 0; }
+}
+async function keepTrying(c, no, switching) {
+  stop_connecting();
+  resetVideo();
+  const trying = switching
+    ? L("원격 컴퓨터의 화면을 전환하는 중입니다\n잠시 뒤 자동으로 이어집니다.", "The remote screen is switching\nThe connection continues in a moment.")
+    : L("연결이 끊겨 다시 연결하는 중입니다\n인터넷이 돌아오면 자동으로 이어집니다.", "The connection was lost. Reconnecting\nIt continues automatically when the internet is back.");
+  sayDropped(trying);
+  // A computer that does not know who comes by itself would let us take it: not for long.
+  const until = Date.now() + (knowsReturning && !switching ? 120000 : 25000);
+  const reconnect = L("다시 연결", "Reconnect");
+  let inUse = false;
+  for (;;) {
+    if (checkIdle()) return;
+    let x;
+    try {
+      await openSession(c, no, true, true);
+      return;
+    } catch (e) { x = e; }
+    if (no !== sessionNo) return;
+    if (x.endedThere) {
+      sayDropped(L("연결이 끝났습니다\n원격 컴퓨터 앞의 사용자가 연결을 종료했습니다.", "The connection has ended\nThe person at the remote computer ended it."), reconnect);
+      return;
+    }
+    if (x.declined) { sayDropped(x.text, reconnect); return; }
+    // Looked at twice: the other one may be just leaving, or it is our own dead line.
+    const wasInUse = inUse;
+    inUse = x.inUseBy !== undefined;
+    if (inUse && wasInUse) {
+      const head = x.inUseBy ? LF("'{0}'에서 사용 중입니다", "\"{0}\" is using it", [x.inUseBy]) : L("다른 컴퓨터에서 사용 중입니다", "Another computer is using it");
+      sayDropped(head + "\n" + L("여기서 연결하면 그쪽 연결이 끝납니다.", "If you connect here, that connection will end."), L("여기서 연결", "Connect here"));
+      return;
+    }
+    if (!inUse && Date.now() >= until) {
+      let text = L("다시 연결하지 못했습니다", "Could not reconnect") + "\n" + L("원격 컴퓨터의 전원과 인터넷 연결을 확인하십시오.", "Check that the remote computer is on and connected to the internet.");
+      if (!knowsReturning) text += "\n" + L("다른 컴퓨터에서 사용 중이면 그쪽 연결이 끝납니다.", "If another computer is using it, reconnecting ends that connection.");
+      sayDropped(text, reconnect, () => comeBack(c));
+      return;
+    }
+    if ($("status-text").textContent !== trying) sayDropped(trying); // it had asked the person there
+    await wait(inUse ? 4000 : 1000);
+    if (no !== sessionNo) return;
+  }
+}
+
+/** `again`: after a connection that ended, not from the list. */
+async function startSession(c, again = false) {
   if (!("VideoDecoder" in window)) {
     alert(L("이 브라우저는 원격 화면 재생(WebCodecs)을 지원하지 않습니다.\n최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen (WebCodecs).\nUse a recent Chrome, Edge or Safari (16.4 or later)."));
     return;
@@ -323,26 +540,33 @@ async function startSession(c) {
   const no = ++sessionNo;
   stop_connecting();
   target = c;
+  watchIdle();
+  knowsReturning = false;
   document.body.classList.add("in-session");
   $("session").hidden = false;
   resetVideo();
   setStatus(LF("'{0}'에 연결하는 중입니다…", "Connecting to '{0}'…", [c.name]));
   try {
-    const s = await connect(secret(), c.id, myName(), RELAY, (e) => no === sessionNo && onEvent(e));
-    if (no !== sessionNo) { s.close(); return; }
-    S = s;
-    sessionSince = Date.now();
-    // The computer uncovers its screen whenever a connection ends, so each one asks anew.
-    setPrivacy(store.get("privacy", true));
-    if (hidesScreen) S.privacy?.(true);
-    showDisplay(display); // with the chosen quality
-    if (channel) tabSend({ t: "reset", host: c.id }); // tabs left from the last session join again
+    await openSession(c, no, false, again);
   } catch (x) {
     if (no !== sessionNo) return;
     S = null;
     setStatus(String(x), true);
-    return;
   }
+}
+
+/** Connects as session number `no`. `byItself`: nobody asked for it. */
+async function openSession(c, no, byItself, again) {
+  const s = await connect(secret(), c.id, myName(), RELAY, (e) => no === sessionNo && onEvent(e), byItself);
+  if (no !== sessionNo) { s.close(); return; }
+  S = s;
+  if (again) waitForPicture();
+  sessionSince = Date.now();
+  // The computer uncovers its screen whenever a connection ends, so each one asks anew.
+  setPrivacy(store.get("privacy", true));
+  if (hidesScreen) S.privacy?.(true);
+  showDisplay(display); // with the chosen quality
+  if (channel) tabSend({ t: "reset", host: c.id }); // tabs left from the last session join again
   startDirect(S);
   if (displays.length) setDisplays(displays, display); // now with the new-tab buttons
   try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
@@ -510,6 +734,9 @@ function endSession(text) {
   if (!FOLLOWER && tabs.size) tabSend({ t: "ended", text: text || L("첫 탭에서 연결을 끝냈습니다.", "The connection was ended in the first tab.") });
   tabs.clear();
   stopDirect();
+  seen();
+  idleSaid = "";
+  showIdle("");
   clearInterval(statsTimer);
   $("stats").textContent = "";
   try { S?.release_all(); } catch { /* closed */ }
@@ -524,7 +751,7 @@ function endSession(text) {
   ctx.clearRect(0, 0, screen.width, screen.height);
   $("session").classList.remove("old");
   resetPointer();
-  document.title = PAGE_TITLE;
+  setTitle(PAGE_TITLE);
   if (text) setStatus(text, true);
 }
 
@@ -539,7 +766,10 @@ function leave() {
 
 $("tb-end").addEventListener("click", leave);
 $("to-list").addEventListener("click", leave);
-$("reconnect").addEventListener("click", () => { comebacks = 0; if (target) startSession(target); });
+$("reconnect").addEventListener("click", () => { comebacks = 0; watchIdle(); if (target) again(); });
+// Whoever was typing when the line dropped must not press a button: Enter does nothing
+// here. A click, a tap and the space bar do.
+$("status-actions").addEventListener("keydown", (e) => { if (lineDropped && e.key === "Enter") e.preventDefault(); });
 
 function showStats() {
   if (!S) return;
@@ -553,6 +783,8 @@ function showStats() {
 const DEBUG = params.has("debug");
 function onEvent(e) {
   if (DEBUG && e.type !== "frame" && e.type !== "cursor") console.log("event", e.type, e.text || "");
+  // (In a tab in the background the timer may run once a minute only.)
+  if (performance.now() - idleAt >= 1000 && checkIdle()) return;
   if (performance.now() < quietUntil && ((e.type === "notice" && !e.noPicture) || (e.type === "filesSaved" && !e.count))) {
     quietUntil = 0;
     return;
@@ -563,9 +795,10 @@ function onEvent(e) {
       setStatus(L("원격 컴퓨터에서 연결을 허용하기를 기다리는 중입니다…", "Waiting for the remote computer to allow the connection…"));
       break;
     case "welcome":
-      document.title = `${e.host || target.name} — ${L("달달데스크", "daldalDesk")}`;
-      setDisplays(e.displays, e.streaming);
-      setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
+      setTitle(`${e.host || target.name} — ${L("달달데스크", "daldalDesk")}`);
+      setDisplays(e.displays, e.streaming, true);
+      // After a dropped line the message stays until there is a picture.
+      if (!lineDropped) setStatus(L("화면을 받는 중입니다…", "Receiving the screen…"));
       break;
     case "displays":
       setDisplays(e.displays, e.streaming);
@@ -617,28 +850,56 @@ function onEvent(e) {
     case "rtcAnswer":
       pc?.setRemoteDescription({ type: "answer", sdp: e.sdp }).catch((x) => DEBUG && console.log("webrtc", x));
       break;
+    case "covered":
+      heardPrivacy(e.on);
+      break;
     case "chat":
       toast(LF("메시지: {0}", "Message: {0}", [e.text]), null, null, 8000);
       break;
+    case "knowsReturning":
+      knowsReturning = true;
+      break;
     case "ended": {
+      if (checkIdle()) break;
       // The computer restarted its side (sign-in, lock) or the network dropped: come back
       // by ourselves, as the app does, unless that keeps happening.
       if (Date.now() - sessionSince > 60000) comebacks = 0;
       const back = e.lost && target && comebacks < 3;
       endSession(e.text);
-      if (back) { comebacks++; startSession(target); }
+      if (back) { comebacks++; comeBack(target, e.switching); }
+      else if (e.lost && target) sayDropped(e.text, L("다시 연결", "Reconnect"), () => comeBack(target));
       break;
     }
   }
 }
 
-function setDisplays(list, streaming) {
+let early = null; // the last picture that came for a monitor not on view: { display, at }
+/** Another monitor from now on. What is pressed must not reach it before it is seen. */
+function changeDisplay(d) {
+  resetVideo();
+  if (S) S.release_all(); // the mouse is still on the one before
+  pressed.clear();
+  if (gesture) { // a finger that is still down does nothing more there
+    clearTimeout(gesture.timer);
+    Object.assign(gesture, { dragging: false, moved: true, used: true });
+  }
+  display = d;
+  if (!S) return;
+  $("session").classList.add("old");
+  waitForPicture(true);
+  // Its first picture came before we knew of the change, and a still screen sends no other.
+  if (early?.display === d && performance.now() - early.at < 1000) S.request_keyframe(d);
+  early = null;
+}
+
+/** `first`: the list of a new connection. */
+function setDisplays(list, streaming, first = false) {
   displays = list;
   // With other tabs open, the host's answer names the first of several displays;
   // this tab keeps the one it chose.
   if (!tabs.size) {
-    if (streaming !== display) resetVideo();
-    display = streaming;
+    if (streaming !== display && !first) changeDisplay(streaming);
+    else if (streaming !== display) { resetVideo(); display = streaming; }
   }
   const menu = $("monitor-menu");
   menu.replaceChildren();
@@ -698,15 +959,19 @@ function askKeyframe() {
 function makeDecoder(c) {
   closeDecoder();
   codec = c;
-  decoder = new VideoDecoder({
-    output: drawFrame,
-    error: () => { decoder = null; codec = ""; needKey = true; askKeyframe(); },
+  const mine = decoder = new VideoDecoder({
+    // (Not one of the monitor before, on its way when that decoder was closed.)
+    output: (f) => (mine === decoder ? drawFrame(f) : f.close()),
+    error: () => { if (mine !== decoder) return; decoder = null; codec = ""; needKey = true; askKeyframe(); },
   });
   decoder.configure({ codec: c, optimizeForLatency: true });
 }
 
 function onFrame(e) {
-  if (e.display !== display) return;
+  if (e.display !== display) {
+    if (e.keyframe) early = { display: e.display, at: performance.now() };
+    return;
+  }
   if (e.keyframe && e.codec && (!decoder || decoder.state === "closed" || e.codec !== codec)) {
     makeDecoder(e.codec);
   }
@@ -738,6 +1003,11 @@ function drawFrame(f) {
   ctx.drawImage(f, 0, 0);
   f.close();
   $("session").classList.remove("old");
+  if (unseen) {
+    seen();
+    // After a change the remote mouse is still on the monitor before.
+    if (S && lastSent) sendMove(lastSent);
+  }
   if (!$("status").hidden && !$("status").classList.contains("done")) setStatus("");
 }
 
@@ -947,6 +1217,7 @@ stage.addEventListener("wheel", (e) => {
 // ----- Touch -----
 const touches = new Map(); // pointerId -> {x, y, sx, sy, t}
 let gesture = null;
+const pressed = new Set(); // mouse buttons that are down there
 
 function click(button = 0) { S?.mouse_button(button, true); S?.mouse_button(button, false); }
 
@@ -955,6 +1226,7 @@ stage.addEventListener("pointerdown", (e) => {
   stage.setPointerCapture(e.pointerId);
   if (e.pointerType === "mouse" || e.pointerType === "pen") {
     sendMove(toRemote(e.clientX, e.clientY));
+    if (S.mouse_button !== UNSEEN_KEYS.mouse_button) pressed.add(e.button);
     S.mouse_button(e.button, true);
     return;
   }
@@ -1044,7 +1316,11 @@ stage.addEventListener("pointermove", (e) => {
 
 function pointerEnd(e) {
   if (!S) return;
-  if (e.pointerType === "mouse" || e.pointerType === "pen") { S.mouse_button(e.button, false); return; }
+  if (e.pointerType === "mouse" || e.pointerType === "pen") {
+    // (Not one let go already, when another monitor came on view.)
+    if (pressed.delete(e.button)) S.mouse_button(e.button, false);
+    return;
+  }
   const t = touches.get(e.pointerId);
   touches.delete(e.pointerId);
   if (!t || !gesture) return;
@@ -1221,7 +1497,8 @@ function physical(e, down) {
   if (!S || $("session").hidden) return;
   if (document.activeElement && document.activeElement.closest?.(".menu, dialog")) return;
   const code = keyCodeOf(e);
-  if (!code) return;
+  // The sound keys change this computer's sound whatever the page does. (See #keys for the others'.)
+  if (!code || /^(Audio|Media)/.test(code)) return;
   const isKorean = code === "Lang1" || code === "Lang2";
   // In the text field this computer's input method types: its 한/영 is its own on Windows, and
   // letters come from the field. (The right Shift has no code: see codeless.)
@@ -1352,26 +1629,30 @@ const keyQueue = [];
 
 function sendKey(code, down) {
   if (!S) return false;
-  if (!keyQueue.length) return S.key(code, down);
+  if (!keyQueue.length || blind()) return S.key(code, down);
   keyQueue.push({ code, down });
   return true;
 }
 
 function queuePaste(keys, load, waiting = false) {
   const q = { keys, load, waiting, token: 0, timer: 0 };
+  if (blind()) return q;
   keyQueue.push(q);
   pumpKeys();
   return q;
 }
 
+/** What waits here was pressed while there was a picture. */
+const realKey = (code, down) => Object.getPrototypeOf(S).key.call(S, code, down);
+
 function pumpKeys() {
   while (S && keyQueue.length) {
     const q = keyQueue[0];
     if (q.release) S.release_all();
-    else if (q.code) S.key(q.code, q.down);
+    else if (q.code) realKey(q.code, q.down);
     else if (q.waiting || q.token) return;
     else if (q.load) { putRemote(q); return; }
-    else for (const k of q.keys) S.key(...k);
+    else for (const k of q.keys) realKey(...k);
     keyQueue.shift();
   }
 }
@@ -1460,6 +1741,7 @@ function localIsNewer(c) {
 let refocus = null; // puts the focus back after the paste event
 let missedAt = -1e9; // when the browser last gave no paste event in time
 function pastePressed(keys) {
+  if (blind()) return;
   const q = queuePaste(keys, null, true);
   // Some browsers paste into a text field only.
   const before = document.activeElement;
@@ -1494,6 +1776,7 @@ addEventListener("paste", (e) => {
 
 /** Pastes this device's `c` (see pastedHere) in the place of `q`; null: only the keys. */
 async function pasteLocal(q, c) {
+  if (blind()) return;
   clearTimeout(q.timer);
   q.timer = 0;
   if (c) lastPasted = c.key;
@@ -1752,6 +2035,7 @@ async function sendFiles(files, kind, key = null) {
         if (t.stop) break;
         await out.write(piece);
         t.done += piece.length;
+        moved += piece.length;
         t.slow = !out.is_direct();
         drawTransfers();
       }
@@ -1842,6 +2126,7 @@ async function fetchFiles(to = null) {
           // The browser may keep a Blob on the disk.
           if (heldSize >= 8 * MB) { file.parts.push(new Blob(held)); held = []; heldSize = 0; }
           t.done += piece.length;
+          moved += piece.length;
           t.slow = !f.is_direct();
           drawTransfers();
         }
@@ -2038,13 +2323,33 @@ $("keys").addEventListener("click", (e) => {
 });
 
 // ----- Hiding the remote screen -----
-// How it is in this session; the stored choice is for the next ones. A monitor's own tab
-// asks the first tab, which alone talks to the computer.
+// As in the apps (crates/core/src/hiding.rs). `wanted` was asked for in this session, the
+// stored choice is for the next ones; the computer may say that its screen shows all the
+// same (`off`), and that it was covered since (`had`).
+let hiding = { wanted: true, off: false, had: false };
+// How the menu shows it and what choosing it does. A monitor's own tab is told both by the
+// first tab, which alone talks to the computer.
 let hidesScreen = true;
+let hidesNext = false;
 function setPrivacy(on) {
+  hiding = { wanted: on, off: false, had: false };
+  showPrivacy();
+}
+function heardPrivacy(on) {
+  hiding.off = !on;
+  hiding.had ||= on;
+  showPrivacy();
+}
+function showPrivacy() {
+  const { wanted, off, had } = hiding;
+  // A cover that was lost is asked for once more; one that never came would not come then.
+  markPrivacy(wanted && !off, !wanted || (off && had));
+  if (tabs.size) tabSend({ t: "privacy", on: hidesScreen, next: hidesNext });
+}
+function markPrivacy(on, next) {
   hidesScreen = on;
+  hidesNext = next;
   document.querySelector("[data-act=privacy]").setAttribute("aria-checked", String(on));
-  if (!FOLLOWER && tabs.size) tabSend({ t: "privacy", on });
 }
 function choosePrivacy(on) {
   if (FOLLOWER) return tabSend({ t: "hide", from: S?.from, on });
@@ -2094,7 +2399,7 @@ $("more-menu").addEventListener("click", async (e) => {
       fetchFiles();
       break;
     case "privacy": {
-      const on = !hidesScreen;
+      const on = hidesNext;
       choosePrivacy(on);
       toast(on
         ? L("원격 컴퓨터 화면을 가리고 그 컴퓨터의 키보드·마우스를 막았습니다", "The remote screen is hidden and its keyboard and mouse are blocked")
@@ -2130,8 +2435,6 @@ async function enterFullscreen() {
   toast(coarse
     ? L("전체 화면입니다. 도구 막대의 단추로 나갑니다.", "Full screen. Use the toolbar button to leave.")
     : L("전체 화면입니다. Esc 키를 길게 누르거나 도구 막대의 단추로 나갑니다.", "Full screen. Hold Esc or use the toolbar button to leave."));
-  clearTimeout(dimTimer);
-  dimTimer = setTimeout(() => $("toolbar").classList.add("dim"), 2500);
 }
 async function exitFullscreen() {
   navigator.keyboard?.unlock?.();
@@ -2160,15 +2463,107 @@ $("tb-full").addEventListener("click", () => (fsElement() ? exitFullscreen() : e
 document.addEventListener("fullscreenchange", markFullscreen);
 document.addEventListener("webkitfullscreenchange", markFullscreen);
 
-// Fade the toolbar while the screen is used, so it covers less.
-let dimTimer = 0;
-stage.addEventListener("pointerdown", () => {
-  clearTimeout(dimTimer);
-  dimTimer = setTimeout(() => $("toolbar").classList.add("dim"), 2500);
+// ---------- The toolbar folds away ----------
+// It lies over the remote screen (often over the buttons of a remote window), so it is
+// folded to a tab while the screen is used, and what is under it is the remote computer's:
+// a click there goes on at once. Only a mouse that stays calls it back, at the very top
+// edge in full screen or on the tab; a finger taps the tab. As in the apps (core/toolbar.rs).
+const bar = $("toolbar");
+const FOLD_MS = 600, EDGE_MS = 300, TAB_MS = 500, FIRST_MS = 2500;
+let foldTimer = 0, restTimer = 0, restMs = 0, onBar = false, cameToClick = false, shownAt = 0;
+const barOpen = () => !bar.classList.contains("away");
+const menuOpen = () => [...document.querySelectorAll(".menu")].some((m) => { try { return m.matches(":popover-open"); } catch { return false; } });
+function openBar() {
+  clearTimeout(foldTimer); clearTimeout(restTimer);
+  foldTimer = restTimer = 0;
+  bar.classList.remove("away");
+}
+function foldBar() {
+  foldTimer = 0;
+  if (onBar || menuOpen() || bar.querySelector(":focus-visible") || !$("status").hidden) return;
+  bar.classList.add("away");
+}
+/** Folds it a moment from now; as a session begins it stays long enough to be seen. */
+function foldSoon() {
+  if (foldTimer || !barOpen()) return;
+  foldTimer = setTimeout(foldBar, Math.max(FOLD_MS, shownAt + FIRST_MS - performance.now()));
+}
+/** How long a mouse has to stay at a point to call the folded bar: 0 where it does not. */
+function callsBar(x, y) {
+  const r = $("tb-tab").getBoundingClientRect();
+  if (x < r.left || x >= r.right) return 0;
+  if (fsElement() && y <= 1) return EDGE_MS;
+  return y < r.bottom + 4 ? TAB_MS : 0;
+}
+/** On the open bar, or between it and the top edge. */
+function keepsBar(x, y) {
+  const r = bar.getBoundingClientRect();
+  return x >= r.left && x < r.right && y < r.bottom;
+}
+function barPointer(e) {
+  if (e.pointerType === "touch") {
+    if (e.type === "pointerdown") foldSoon();
+    return;
+  }
+  if (barOpen()) {
+    onBar = e.type !== "pointerleave" && keepsBar(e.clientX, e.clientY);
+    if (!onBar) foldSoon();
+    return;
+  }
+  const ms = e.type === "pointerleave" ? 0 : callsBar(e.clientX, e.clientY);
+  // A button pressed there: the pointer came for what is under the tab.
+  if (ms && (e.type === "pointerdown" || e.buttons)) cameToClick = true;
+  if (!ms) cameToClick = false;
+  if (!ms || cameToClick) { clearTimeout(restTimer); restTimer = restMs = 0; return; }
+  if (restTimer && restMs === ms) return;
+  clearTimeout(restTimer);
+  restMs = ms;
+  restTimer = setTimeout(() => { onBar = true; openBar(); }, ms);
+}
+for (const t of ["pointerdown", "pointermove", "pointerup", "pointerleave"]) stage.addEventListener(t, barPointer);
+// A finger on the tab opens the bar, and that touch is not the remote computer's.
+let tabTapped = false;
+$("session").addEventListener("pointerdown", (e) => {
+  tabTapped = false;
+  if (barOpen() || e.pointerType !== "touch") return;
+  const r = $("tb-tab").getBoundingClientRect();
+  if (e.clientX < r.left - 14 || e.clientX >= r.right + 14 || e.clientY >= Math.max(r.bottom + 4, 28)) return;
+  e.stopPropagation();
+  e.preventDefault();
+  tabTapped = true;
+  openBar();
+}, { capture: true });
+// The click of that touch comes when the bar is there: it is not for the button under it.
+$("session").addEventListener("click", (e) => {
+  if (!tabTapped) return;
+  tabTapped = false;
+  e.stopPropagation();
+  e.preventDefault();
+}, { capture: true });
+bar.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") onBar = true; openBar(); });
+bar.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { onBar = false; foldSoon(); } });
+bar.addEventListener("focusin", openBar);
+// A button pressed with a pointer does not hold the bar once its menu has gone: typing would
+// otherwise mark it as chosen with the keyboard. (Chosen with the keyboard, it keeps the focus.)
+let barByPointer = false;
+bar.addEventListener("pointerdown", openBar);
+bar.addEventListener("click", (e) => { barByPointer = e.pointerType ? true : e.detail > 0; });
+for (const m of document.querySelectorAll(".menu")) m.addEventListener("toggle", () => {
+  if (menuOpen()) return;
+  if (barByPointer && bar.contains(document.activeElement)) document.activeElement.blur();
+  if (!onBar) foldSoon();
 });
-$("toolbar").addEventListener("pointerenter", () => $("toolbar").classList.remove("dim"));
-$("toolbar").addEventListener("focusin", () => $("toolbar").classList.remove("dim"));
-$("toolbar").addEventListener("pointerdown", () => $("toolbar").classList.remove("dim"));
+// Open whenever a session begins or a notice lies over the screen: nothing is used under it
+// then. (As the notice goes, the bar stays long enough to be seen.)
+let barFree = false;
+new MutationObserver(() => {
+  const free = !$("session").hidden && $("status").hidden;
+  if (free === barFree && free) return;
+  barFree = free;
+  shownAt = performance.now();
+  onBar = cameToClick = false;
+  openBar();
+}).observe($("session"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
 
 document.addEventListener("visibilitychange", async () => {
   if (FOLLOWER) S?.visible(document.visibilityState === "visible");
@@ -2215,7 +2610,7 @@ function showDisplay(d) {
     return;
   }
   if (tabs.size) {
-    if (d !== display) { display = d; resetVideo(); setDisplays(displays, d); }
+    if (d !== display) { changeDisplay(d); setDisplays(displays, d); }
     restream();
     return;
   }
@@ -2308,15 +2703,20 @@ function fromFollower(m) {
     case "hello": {
       if (!S) { tabSend({ t: "ended", to: m.from, text: L("연결이 끝났습니다.", "The connection has ended.") }); return; }
       tabs.set(m.from, { display: m.display | 0, visible: !!m.visible, seen: Date.now() });
-      tabSend({ t: "ev", to: m.from, e: { type: "welcome", id: target?.id, host: document.title, displays, streaming: m.display | 0 } });
+      tabSend({ t: "ev", to: m.from, e: { type: "welcome", id: target?.id, host: pageTitle, displays, streaming: m.display | 0 } });
       for (const e of shapes.values()) tabSend({ t: "ev", to: m.from, e });
-      tabSend({ t: "privacy", to: m.from, on: hidesScreen });
+      tabSend({ t: "privacy", to: m.from, on: hidesScreen, next: hidesNext });
+      if (idleText) tabSend({ t: "idle", to: m.from, text: idleText });
       restream();
       break;
     }
     case "ping":
+      checkIdle(); // in the background our own ticks are rare
       if (f) f.seen = Date.now();
       else tabSend({ t: "reset", to: m.from }); // the first tab was reloaded: join again
+      break;
+    case "used":
+      if (f) used();
       break;
     case "want":
       if (f) { f.display = m.display | 0; restream(); relay({ type: "displays", displays }); }
@@ -2334,7 +2734,8 @@ function fromFollower(m) {
         hostText = m.args[0];
         remote = { ...NOTHING, text: hostText };
       } else if (m.name === "clipboard_image_then") remote = NOTHING;
-      S[m.name](...m.args);
+      // (Not our own stand-ins: that tab knows whether it has a picture.)
+      Object.getPrototypeOf(S)[m.name].apply(S, m.args);
       break;
     case "files":
       if (f && S && Array.isArray(m.files)) sendFiles(m.files.filter((x) => x?.file instanceof Blob && typeof x.path === "string"), m.kind >>> 0);
@@ -2397,7 +2798,7 @@ function tabSession() {
   };
 }
 
-function joinTab() {
+function joinTab(again = false) {
   if (!tabChannel()) { setStatus(L("이 브라우저에서는 모니터를 탭으로 나눠 볼 수 없습니다.", "This browser cannot show monitors in separate tabs."), true); followerButtons(); return; }
   display = Math.max(0, Math.min(255, Number(params.get("display")) | 0));
   document.body.classList.add("in-session");
@@ -2408,7 +2809,8 @@ function joinTab() {
   end.title = label;
   resetVideo();
   setStatus(L("첫 탭에서 화면을 받는 중입니다…", "Receiving the screen from the first tab…"));
-  S = tabSession();
+  S = Object.create(tabSession());
+  if (again) waitForPicture();
   const hello = () => tabSend({ t: "hello", from: S.from, display, visible: document.visibilityState === "visible" });
   hello();
   leaderSeen = Date.now();
@@ -2433,7 +2835,7 @@ function fromLeader(m) {
     case "ev":
       if (m.e.type === "frame" && m.e.display !== display) return;
       if (m.e.type === "welcome") {
-        if (m.e.host) document.title = m.e.host;
+        if (m.e.host) setTitle(m.e.host);
         joinTab.host = m.e.id;
         setDisplays(m.e.displays, m.e.streaming);
         return;
@@ -2444,10 +2846,13 @@ function fromLeader(m) {
       lastStats = m.text || "";
       break;
     case "privacy":
-      setPrivacy(!!m.on);
+      markPrivacy(!!m.on, !!m.next);
       break;
     case "transfers":
       showTransfers(m.rows);
+      break;
+    case "idle":
+      showIdle(String(m.text || ""));
       break;
     case "say":
       toast(m.text, null, null, m.ms);
@@ -2459,7 +2864,7 @@ function fromLeader(m) {
       // The first tab is connected again; a tab of another computer stays as it is.
       if (m.host && m.host !== joinTab.host) break;
       if (S) joinTab.hello?.();
-      else joinTab();
+      else joinTab(true);
       break;
     case "ended":
       if (!S) return;
@@ -2490,7 +2895,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=4efc8ba1d5", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=641d41e08c", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();

@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Permintaan untuk dikirim ke administrator</h2>
 <div class="request" id="request-text">
-<p>Halo. Saya ingin menggunakan program kendali jarak jauh daldalDesk, tetapi tampaknya pengaturan keamanan kita membuatnya tidak dapat terhubung. Mohon periksa apakah program ini boleh digunakan dan, jika boleh, terapkan pengaturan berikut.</p>
-<p>1. Wajib: kecualikan dari pemeriksaan koneksi terenkripsi (pemeriksaan SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Masuk ke Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Daftar komputer saya (disimpan di Google Drive pengguna)</p>
-<p class="line">Program tidak terhubung ke kedua alamat ini jika sertifikatnya diganti. Ini untuk melindungi informasi masuk.</p>
-<p class="line">- <code>accounts.google.com</code>: Halaman masuk Google di browser web. Cukup izinkan koneksinya.</p>
-<p>2. Wajib: izinkan koneksi dan kecualikan juga dari pemeriksaan koneksi terenkripsi (TCP 443, termasuk WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Server relai yang digunakan saat kedua komputer tidak dapat terhubung langsung</p>
-<p class="line">- <code>dns.iroh.link</code>: Pencarian alamat komputer lain</p>
-<p>3. Disarankan: izinkan koneksi dan kecualikan juga dari pemeriksaan koneksi terenkripsi</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Pemeriksaan dan pengunduhan versi baru</p>
-<p class="line">- UDP keluar: Koneksi langsung antara kedua komputer. Jika diblokir, server relai digunakan.</p>
-<p>Layar, input keyboard dan mouse, serta file dienkripsi secara terpisah di antara kedua komputer, dan server relai pun tidak dapat melihat isinya.</p>
+<p>Halo. Saya ingin menggunakan program kendali jarak jauh daldalDesk, tetapi tampaknya program ini tidak dapat terhubung karena program keamanan perusahaan memeriksa koneksi terenkripsi dan mengganti sertifikatnya. Mohon tinjau apakah program ini boleh digunakan dan, jika boleh, terapkan pengaturan berikut.</p>
+<p>1. Wajib: kecualikan dari pemeriksaan koneksi terenkripsi (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: masuk dengan Google</p>
+<p class="line">- <code>www.googleapis.com</code>: daftar komputer saya (disimpan di Google Drive pengguna)</p>
+<p class="line">Jika sertifikat diganti, program tidak terhubung ke kedua alamat ini. Ini untuk melindungi informasi masuk.</p>
+<p class="line">- <code>accounts.google.com</code>: halaman masuk Google di browser web. Cukup izinkan koneksinya.</p>
+<p>2. Wajib: izinkan koneksi (TCP 443, termasuk WebSocket). Jika memungkinkan, kecualikan juga dari pemeriksaan</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: server relai yang digunakan saat dua komputer tidak dapat terhubung langsung</p>
+<p class="line">- <code>dns.iroh.link</code>: pencarian alamat komputer lain</p>
+<p>3. Disarankan: izinkan koneksi</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): pemeriksaan dan pengunduhan versi baru</p>
+<p class="line">- UDP keluar: koneksi langsung antara dua komputer. Jika diblokir, server relai digunakan.</p>
+<p>Jika alamat pada nomor 2 dan 3 tidak dapat dikecualikan dari pemeriksaan, sertifikat perusahaan harus dipasang di penyimpanan 'Komputer Lokal' pada komputer.</p>
+<p>Layar, input keyboard dan mouse, serta file dienkripsi secara terpisah di antara kedua komputer, dan server relai tidak dapat melihat isinya.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Salin permintaan</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Mencari alamat untuk koneksi langsung saat memakai kontrol via web (Google dan Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>Versi saat ini tidak menerima sertifikat yang diganti oleh perangkat pemeriksa milik organisasi. Karena itu, mengizinkan alamat saja tidak cukup; alamat tersebut juga harus dikecualikan dari pemeriksaan koneksi terenkripsi.</p>
+<p>Mulai versi 0.9.40, jika sertifikat perusahaan terpasang di komputer, alamat pada nomor 2 dan 3 tetap dihubungkan meskipun melewati pemeriksaan. Alamat Google pada nomor 1 tetap harus dikecualikan dari pemeriksaan. Hingga versi 0.9.39, sertifikat yang diganti oleh perangkat pemeriksa milik perusahaan tidak diterima, sehingga semua alamat harus dikecualikan dari pemeriksaan.</p>
 <p>Bergantung pada lingkungan organisasi Anda, koneksi mungkin tetap gagal dengan pengaturan ini. Jika demikian, beri tahu kami di <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. 发送给管理员的申请内容</h2>
 <div class="request" id="request-text">
-<p>您好。我想使用远程控制程序 daldalDesk，但似乎因单位的安全设置而无法连接。请确认是否可以使用；如果可以，请按以下内容进行设置。</p>
-<p>1. 必需：从加密连接检查（SSL/TLS 检查）中排除（TCP 443）</p>
-<p class="line">- <code>oauth2.googleapis.com</code>：Google 登录</p>
-<p class="line">- <code>www.googleapis.com</code>：我的电脑列表（保存在用户的 Google 云端硬盘中）</p>
+<p>您好。我想使用远程控制程序 daldalDesk，但公司的安全软件在检查加密连接时替换了证书，程序似乎因此无法连接。请评估是否可以使用，如果可以，请进行以下设置。</p>
+<p>1. 必需：从加密连接检查（SSL/TLS 检查）中排除 (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: Google 登录</p>
+<p class="line">- <code>www.googleapis.com</code>: 我的电脑列表（保存在用户的 Google 云端硬盘中）</p>
 <p class="line">如果证书被替换，程序不会连接这两个地址。这是为了保护登录信息。</p>
-<p class="line">- <code>accounts.google.com</code>：网页浏览器中的 Google 登录页面。只需允许连接即可。</p>
-<p>2. 必需：允许连接，并从加密连接检查中排除（TCP 443，包括 WebSocket）</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>：两台电脑无法直接连接时经过的中继服务器</p>
-<p class="line">- <code>dns.iroh.link</code>：查找对方电脑的地址</p>
-<p>3. 建议：允许连接，并从加密连接检查中排除</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443)：检查和下载新版本</p>
-<p class="line">- 出站 UDP：两台电脑的直接连接。如果被阻止，则经过中继服务器。</p>
-<p>画面、键盘和鼠标输入以及文件在两台电脑之间另行加密，中继服务器也无法看到内容。</p>
+<p class="line">- <code>accounts.google.com</code>: 网页浏览器中的 Google 登录页面。只需允许连接即可。</p>
+<p>2. 必需：允许连接（TCP 443，包括 WebSocket）。如果可能，也请从检查中排除</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: 两台电脑无法直接连接时使用的中继服务器</p>
+<p class="line">- <code>dns.iroh.link</code>: 查找对方电脑的地址</p>
+<p>3. 建议：允许连接</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): 检查和下载新版本</p>
+<p class="line">- 出站 UDP：两台电脑之间的直接连接。如果被阻止，则使用中继服务器。</p>
+<p>如果难以将第 2 项和第 3 项的地址从检查中排除，则必须将公司证书安装在电脑的“本地计算机”存储中。</p>
+<p>屏幕、键盘和鼠标输入以及文件在两台电脑之间单独加密，中继服务器也无法看到内容。</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">复制申请内容</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>使用网页控制时获取直接连接所需的地址（Google 和 Cloudflare）</td></tr>
 </tbody>
 </table>
-<p>当前版本不接受被单位检查设备替换的证书。因此仅允许这些地址还不够，还必须将其从加密连接检查中排除。</p>
+<p>从 0.9.40 起，只要电脑上安装了公司证书，第 2 项和第 3 项的地址即使经过检查也会连接。第 1 项的 Google 地址仍须从检查中排除。0.9.39 及更低版本不接受被公司检查设备替换的证书，因此必须将所有地址从检查中排除。</p>
 <p>根据单位的环境，即使这样设置也可能无法连接。此时请通过 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 告诉我们。</p>
 </main>
 <footer class="site-footer">

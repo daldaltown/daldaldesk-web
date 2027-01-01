@@ -31,8 +31,31 @@
 <main class="wrap doc" id="main">
 <h1>Nhật ký thay đổi</h1>
 <p>Nhật ký thay đổi theo từng phiên bản daldalDesk. daldalDesk đã cài đặt tự động nhận phiên bản mới (từ 0.9.16). Bạn cũng có thể tải mọi tệp cài đặt tại <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.40">
+<h2>0.9.40 <span class="tag">Mới nhất</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<ul>
+<li>Khi có máy tính mới xuất hiện trong cùng tài khoản Google, daldalDesk thông báo trong cửa sổ của chương trình và hỏi <b>[Là của tôi]</b>, <b>[Chặn]</b> hay <b>[Để sau]</b>. Bạn có thể chặn ngay máy tính không quen biết, và trước khi bạn trả lời, kết nối vẫn hoạt động như trước. Lần đầu tiên sau khi cập nhật, chương trình hỏi một lần xem các máy tính bạn đang dùng có phải đều là của bạn không.</li>
+<li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể thực hiện từ xa việc cho phép máy tính mới, bỏ chặn và tạo số dùng một lần. Khi ngồi trước máy tính đó, bạn vẫn thực hiện được như trước. Trên Linux, trong khi có người đang kết nối thì ngay cả khi ngồi trước máy tính đó cũng không thực hiện được.</li>
+<li>Trên mạng mà chương trình bảo mật của công ty kiểm tra các kết nối mã hóa, nếu chứng chỉ của công ty đã được cài trên máy tính thì chương trình vẫn kết nối được với máy tính khác và tải được phiên bản mới. Đăng nhập Google và danh sách máy tính của tôi vẫn không kết nối như trước để bảo vệ thông tin đăng nhập. Nếu bị chặn vì lý do này, chương trình cho biết lý do và bạn có thể sao chép nội dung yêu cầu để gửi cho quản trị viên.</li>
+<li>Các nút thu nhỏ, phóng to và đóng của cửa sổ từ xa vẫn nhấn được ngay cả khi nằm ở vị trí của thanh công cụ. Thanh công cụ đang thu gọn không nhận thao tác nhấp và sẽ mở ra khi bạn để con trỏ trên đó một lúc. Điều khiển qua web cũng được áp dụng như vậy. Trong ứng dụng Windows và Linux, bạn cũng có thể mở bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+<li>Đã giảm tình trạng mất thao tác gõ phím hoặc nhấp chuột khi đường truyền kém. Thao tác nhập có thể chưa đến nơi sẽ được gửi lại sau một lát, và phím hay nút chuột không còn bị giữ ở trạng thái nhấn.</li>
+<li>Khi kéo tệp từ màn hình từ xa ra ngoài cửa sổ, tên tệp đầu tiên và số lượng tệp được hiển thị bên cạnh con trỏ. Tính năng này hiển thị trong ứng dụng Windows, và máy tính từ xa phải là Windows hoặc Mac phiên bản 0.9.40 trở lên.</li>
+<li>Ứng dụng Windows và Mac: trong khi đang nhận tệp được kéo ra từ màn hình từ xa, dù bạn sao chép tệp khác trên máy tính từ xa thì tệp đang nhận cũng không bị gián đoạn. Các tệp mới sao chép sẽ được lấy tiếp sau khi các tệp đang nhận hoàn tất.</li>
+<li>Bản cập nhật không được cài đặt trong lúc kết nối bị ngắt tạm thời. Chương trình chỉ tự cài đặt sau khi đã qua 1 phút không có kết nối nào.</li>
+<li>Nếu bạn tắt Ẩn màn hình từ xa mà màn hình của máy tính từ xa đang tắt, chương trình hỏi có tắt luôn Tự động khớp màn hình không. Điều này áp dụng khi máy tính từ xa là Windows phiên bản 0.9.40 trở lên.</li>
+<li>Trạng thái truyền tệp không còn bị che khi mở thanh công cụ hoặc menu (Windows, Linux).</li>
+<li>Nếu việc đăng nhập Google bị dừng giữa chừng, bạn có thể mở lại trình duyệt hoặc hủy mà không cần khởi động lại daldalDesk. Sau khi đăng nhập, chương trình hiển thị rằng đang tải các máy tính của bạn.</li>
+<li>Điều khiển qua web: nếu không có thao tác nhập trong 1 giờ, kết nối sẽ kết thúc và máy tính từ xa bị khóa. Chương trình thông báo trước 1 phút.</li>
+<li>Điều khiển qua web: khi kết nối bị ngắt, trang thông báo trên màn hình và tự kết nối lại. Nếu trong lúc đó có máy tính khác đang sử dụng thì kết nối kia không bị ngắt, và bạn chỉ tiếp quản khi nhấn <b>[Kết nối tại đây]</b>.</li>
+<li>Điều khiển qua web: đã sửa lỗi phím Shift phải, phím chuyển Hàn/Anh và phím Hanja không có tác dụng trong trình duyệt trên Windows. Phím Windows chỉ hoạt động trên máy tính từ xa khi đang ở <b>[Toàn màn hình]</b> của thanh công cụ (Chrome, Edge), còn ngoài ra chỉ hoạt động trên máy tính bạn đang dùng để xem. Đã thêm các nút âm lượng của máy tính từ xa vào <b>[Bàn phím]</b> trên màn hình.</li>
+<li>Điều khiển qua web và ứng dụng Mac, Linux: đã sửa lỗi đôi khi màn hình từ xa không bao giờ hiện ra sau khi kết nối.</li>
+<li>Bản xem trước cho Mac: trên macOS 27.3 trở lên, ứng dụng hướng dẫn tên mới của màn hình cấp quyền và thứ tự bật quyền. Bản xem trước cho Linux: màn hình vẫn được khóa khi kết nối kết thúc ngay cả khi cửa sổ trò chơi hoặc máy ảo đang giữ chuột (X11).</li>
+<li>Bản xem trước 0.9.40 cho Linux sẽ được phát hành ngay khi kiểm tra xong. Cho đến lúc đó, phiên bản có thể tải cho Linux là 0.9.39, và những nội dung về Linux ở trên áp dụng từ 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.40">Tệp cài đặt 0.9.40</a></p>
+</section>
 <section class="release" id="v0.9.39">
-<h2>0.9.39 <span class="tag">Mới nhất</span> <time datetime="2026-12-31">2026-12-31</time></h2>
+<h2>0.9.39 <time datetime="2026-12-31">2026-12-31</time></h2>
 <ul>
 <li>Khi kết nối bị ngắt, cửa sổ từ xa sẽ báo và tự kết nối lại. Nếu cả hai máy tính đều có phiên bản 0.9.39 trở lên, việc thử lại kéo dài tối đa 2 phút (trước đây là 25 giây). Nếu không được, cửa sổ vẫn mở và hiện nút <b>[Kết nối lại]</b>.</li>
 <li>Cửa sổ tự kết nối lại không còn ngắt máy tính khác đã kết nối trong lúc đó. Cửa sổ chỉ tiếp quản khi bạn nhấn <b>[Kết nối tại đây]</b>. Nếu có người kết thúc kết nối ngay tại máy tính từ xa, máy tính đã kết nối sẽ không tự kết nối lại. Cả hai máy tính cần phiên bản 0.9.39 trở lên.</li>

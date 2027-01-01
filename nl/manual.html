@@ -100,7 +100,7 @@
 <li>macOS waarschuwt dat de Mac uw gegevens niet meer kan beschermen tegen de app daldalDesk en toont bij elk onderdeel een bevestigingsknop. Lees de onderdelen en bevestig ze allemaal; pas dan kunt u onderaan op de knop voor toestaan klikken. Ontbreekt er één, dan wordt de machtiging niet ingeschakeld.</li>
 </ol>
 <p>Om de machtiging uit te schakelen selecteert u daldalDesk in dezelfde lijst en klikt u op <b>[−]</b>. Naar verluidt kan de machtiging niet tijdens een externe verbinding worden ingeschakeld, dus doe dit bij die Mac zelf.</p>
-<p>In macOS 27.0 tot en met 27.2 heet dit onderdeel Device Control and Data Access. We hebben niet gecontroleerd of <b>[Instellingen openen]</b> in daldalDesk 0.9.39 dit scherm in macOS 27 direct opent. Zo niet, zoek dan zelf naar de naam hierboven.</p>
+<p>In macOS 27.0 tot en met 27.2 heet dit onderdeel Device Control and Data Access. We hebben niet gecontroleerd of <b>[Instellingen openen]</b> in daldalDesk 0.9.40 dit scherm in macOS 27 direct opent. Zo niet, zoek dan zelf naar de naam hierboven.</p>
 </details>
 <p class="note">In Systeeminstellingen staat <b>Toegankelijkheid</b> op twee plaatsen. Bij die in de lijst links (met functies als VoiceOver en Zoomen) schakelt u niets in. Met <b>[Instellingen openen]</b> in daldalDesk opent u direct de juiste plaats (de lijst met apps onder privacy), dus gebruik die knop in plaats van zelf te zoeken. In de lijst kunnen ook andere apps staan: schakel alleen daldalDesk in en laat de andere schakelaars zoals ze zijn.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Dit is een verklarende tekening. Het eerste vak is de machtigingenkaart in daldalDesk, het tweede de schakelaar die u in de lijst in Systeeminstellingen aanzet. De echte vensters kunnen er anders uitzien.</figcaption>
 </figure>
-<p>Versie 0.9.39 gebruikt alleen de vijf machtigingen die op deze pagina staan. Microfoon, camera, invoermonitoring en volledige schijftoegang hoeft u niet in te schakelen.</p>
+<p>Versie 0.9.40 gebruikt alleen de vijf machtigingen die op deze pagina staan. Microfoon, camera, invoermonitoring en volledige schijftoegang hoeft u niet in te schakelen.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Als het niet lukt: zoeken op symptoom</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Niet bereikbaar</b> betekent dat de computer uit staat, in de slaapstand staat of geen internetverbinding heeft. Op de kaart staat ook wanneer hij voor het laatst is gezien, bijvoorbeeld "Gezien 3 u geleden". Nadat een computer is uitgeschakeld, duurt het ongeveer 5 minuten voordat dit verandert.</li>
 <li><b>Dubbelklik</b> op een kaart of klik op <b>[Verbinden]</b> om het externe scherm te openen.</li>
 <li>Computers die zonder Google-account met een code zijn geregistreerd, staan apart in de groep <b>Computers toegevoegd via code</b>.</li>
+<li><b>Melding van een nieuwe computer</b>: wanneer er in hetzelfde Google-account een computer verschijnt die u nog niet eerder hebt gezien, vraagt daldalDesk <b>[Deze is van mij]</b>, <b>[Blokkeren]</b> of <b>[Later]</b>. Totdat u antwoordt, staat deze in de lijst als nieuwe computer gemarkeerd en kan deze nog steeds verbinden. Kent u de computer niet, druk dan op <b>[Blokkeren]</b>. Als de computer verbonden is, wordt de verbinding direct verbroken.</li>
+<li>Een geblokkeerde computer kan pas weer verbinden nadat u in de lijst in het menu ⋯ van die computer op <b>[Deblokkeren]</b> hebt gedrukt.</li>
+<li>Zolang een niet-bevestigde computer verbonden is, kan deze vraag niet op afstand worden beantwoord. Computers die met een code of een eenmalig nummer zijn verbonden, en webbediening, gelden ook als niet-bevestigd. Druk voor een computer waar niemand bij zit één keer op <b>[Deze is van mij]</b> wanneer u er de volgende keer bij bent. Nadat de computer opnieuw verbinding heeft gemaakt, kunt u ook op afstand antwoorden.</li>
 </ul>
 <figure class="mshot"><img alt="Scherm met het geopende menu … van een kaart" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Het menu … van een kaart: Verbinden, Hernoemen en Uit lijst verwijderen. Bij een computer die uit staat, ziet u ook Op afstand inschakelen.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Eenmalig nummer</b>: maak een nummer van 6 cijfers en geef het door aan de andere persoon. Die hoeft het alleen samen met de code in te voeren en de verbinding is toegestaan. Het nummer kan binnen 5 minuten maximaal 3 keer worden ingevoerd.</li>
 <li><b>Verbinden met een andere computer</b>: voer de code van de andere computer (en het eenmalige nummer) in en klik op <b>Aan lijst toevoegen</b>.</li>
 <li>Het controlenummer moet op beide schermen gelijk zijn. Is het verschillend, dan is de code niet goed doorgegeven.</li>
-<li>Op Windows en Mac kan wie deze computer op afstand bedient, in het venster van daldalDesk andere computers toestaan verbinding te maken of een eenmalig nummer aanmaken. Sta alleen verbindingen toe van mensen die u vertrouwt.</li>
+<li>Zolang een niet-bevestigde computer verbonden is, kunt u niet op afstand een nieuwe computer toestaan, een computer deblokkeren of een eenmalig nummer maken. Verbinden en het scherm bedienen werken zoals gewoonlijk. Op Linux kan dat ook bij de computer zelf niet zolang er iemand verbonden is. Sta alleen verbindingen toe van mensen die u vertrouwt.</li>
 </ul>
 <h3 id="tray">Pictogram in het systeemvak</h3>
 <figure class="mshot"><img alt="Menu van daldalDesk in het systeemvak" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Het menu van het daldalDesk-pictogram in het systeemvak van de taakbalk.</figcaption></figure>
 <p>Ook als u het venster sluit, blijft daldalDesk in het systeemvak actief en worden verbindingen geaccepteerd. Klik op het pictogram om het venster weer te openen. De service blijft ook draaien als u zich bij Windows afmeldt, dus dat heeft geen invloed op het accepteren van verbindingen.</p>
 <h2 id="remote">3. Het externe scherm gebruiken</h2>
 <figure class="mshot"><img alt="Extern scherm met de werkbalk bovenaan" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Extern scherm (venstermodus). Alle functies vindt u in de werkbalk boven in het midden.</figcaption></figure>
-<p>U gebruikt het externe scherm alsof u achter de externe computer zit. Muis en toetsenbord, de toetsen Koreaans/Engels en Hanja en sneltoetsen worden ongewijzigd doorgegeven. De werkbalk boven in het midden klapt open als u de muisaanwijzer erop plaatst en kan naar een andere plek worden gesleept.</p>
+<p>U gebruikt het externe scherm alsof u achter de externe computer zit. Muis en toetsenbord, de toetsen Koreaans/Engels en Hanja en sneltoetsen worden ongewijzigd doorgegeven. De werkbalk boven in het midden klapt open als u de muisaanwijzer erop plaatst en kan naar een andere plek worden gesleept. In de apps voor Windows en Linux gaan klikken op die plek naar de externe computer zolang de werkbalk is ingeklapt, en opent u de werkbalk ook met <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Menu's van de werkbalk</h3>
 <figure class="mshot"><img alt="Menu Monitors" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitors.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Het verzenden van muis en toetsenbord naar de externe computer in- of uitschakelen (uw eigen toetsenbord en muis tijdelijk terugkrijgen)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Alleen weergave in- of uitschakelen</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Gamemuis in- of uitschakelen (aanwijzer in het venster vergrendelen)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Werkbalk openen (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Ctrl+Alt+Del naar de externe computer verzenden</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Verbindingsgeschiedenis</td><td>Opent de volledige geschiedenis van wanneer welke computer verbinding heeft gemaakt.</td></tr>
 <tr><td rowspan="5">Ondersteuning</td><td>Een probleem melden</td><td>Verzamelt de daldalDesk-logbestanden van deze computer in één map. E-mailadressen en aanmeldgegevens worden verwijderd, maar er kan iets worden gemist; computernamen, IP-adressen en bestandspaden blijven staan. Controleer de inhoud voordat u die verstuurt.</td></tr>
 <tr><td>Opensourcevermeldingen</td><td>Toont de auteursrechten en licenties van de gebruikte opensourcesoftware.</td></tr>
-<tr><td>Updates</td><td><b>Automatisch installeren</b> (standaard) of <b>Vragen voor installeren</b>. Om dit te wijzigen is bevestiging van een beheerder nodig.</td></tr>
+<tr><td>Updates</td><td><b>Automatisch installeren</b> (standaard) of <b>Vragen voor installeren</b>. Om dit te wijzigen is bevestiging van een beheerder nodig. Automatisch installeren begint pas na één minuut zonder verbinding.</td></tr>
 <tr><td>Huidige versie</td><td>De gebruikte versie, het resultaat van de laatste controle en wanneer die is gedaan. Wacht een gedownloade versie op installatie, dan ziet u ook de reden. <b>[Controleren]</b> zoekt meteen naar een nieuwe versie, zonder op de automatische controle (elke 30 minuten) te wachten.</td></tr>
 <tr><td>Nieuwe versie klaar</td><td>De knop [Installeren] die verschijnt zodra een nieuwe versie is gedownload. Ook als updates automatisch worden geïnstalleerd, installeert een klik zonder te wachten.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Eén keer tikken is een klik; lang indrukken of tikken met twee vingers is een rechtsklik; met twee vingers schuiven scrolt en spreiden zoomt in. Als u in de werkbalk de <b>Aanraakmodus</b> wijzigt, kunt u de cursor bewegen zoals met het touchpad van een laptop. Bestanden kunnen in beide richtingen worden verzonden; bestanden die op de externe computer zijn gekopieerd, worden gedownload. Geluid wordt alleen in de geïnstalleerde app ondersteund. In de browser van een computer opent u met de knop ↗ in het monitormenu elke monitor in een nieuw tabblad.</p>
 <p>Tijdens de verbinding worden de monitoren van de externe computer bedekt en zijn toetsenbord en muis geblokkeerd. Veegbewegingen met drie of meer vingers op het touchpad (zoals van venster wisselen of het bureaublad tonen) worden mogelijk niet geblokkeerd. Invoer via het aanraakscherm en met de pen wordt mogelijk ook niet geblokkeerd. U kunt dit uitschakelen via <b>Meer → Extern scherm verbergen</b> op de werkbalk; uw keuze blijft gelden voor volgende verbindingen. Het scherm wordt niet bedekt als u verbinding maakt met de hulptool.</p>
+<p>Na één uur zonder invoer wordt de verbinding beëindigd en de externe computer vergrendeld. U krijgt één minuut van tevoren een melding. De Windows-toets gaat alleen naar de externe computer zolang <b>[Volledig scherm]</b> in de werkbalk is ingeschakeld (Chrome, Edge). Open anders <b>[Toetsenbord]</b> op het scherm en druk twee keer op <b>[Win]</b>. Het volume van de externe computer wijzigt u met <b>[Volume −]</b>, <b>[Volume +]</b> en <b>[Dempen]</b> in <b>[Toetsenbord]</b>. De ingeklapte werkbalk klapt open wanneer de aanwijzer er even op rust of wanneer u erop tikt.</p>
 <p>Als het op een werkcomputer wordt geblokkeerd, zie <a href="work-network.html">Wanneer het op een werkcomputer wordt geblokkeerd</a>. Daar staat een verzoek dat u naar uw beheerder kunt sturen.</p>
 <h3 id="support-tool">Hulptool (hulp krijgen zonder installatie)</h3>
 <figure class="mshot"><img alt="Venster van de hulptool" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Hulptool: toont zonder installatie een code en een eenmalig nummer.</figcaption></figure>

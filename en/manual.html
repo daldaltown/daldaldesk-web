@@ -100,7 +100,7 @@
 <li>macOS warns that the Mac will no longer be able to protect your data from the daldalDesk app, and shows a confirm button for each item. Read the items and confirm every one of them before you can press the allow button at the bottom. If one is left out, it is not turned on.</li>
 </ol>
 <p>To turn it off, select daldalDesk in the same list and press <b>[−]</b>. It reportedly cannot be turned on over a remote connection, so do it at that Mac.</p>
-<p>On macOS 27.0 to 27.2 this item is called Device Control and Data Access. We have not checked whether <b>[Open Settings]</b> in daldalDesk 0.9.39 opens this screen directly on macOS 27. If it does not, look for the name above yourself.</p>
+<p>On macOS 27.0 to 27.2 this item is called Device Control and Data Access. We have not checked whether <b>[Open Settings]</b> in daldalDesk 0.9.40 opens this screen directly on macOS 27. If it does not, look for the name above yourself.</p>
 </details>
 <p class="note">System Settings has <b>Accessibility</b> in two places. In the one in the list on the left (with features such as VoiceOver and Zoom) you turn on nothing. Pressing <b>[Open Settings]</b> in daldalDesk opens the right place directly (the list of apps under privacy), so use this button instead of looking for it yourself. Other apps may be in the list too: turn on only daldalDesk and leave the other switches as they are.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>This is an explanatory drawing. The first box is the permissions card in daldalDesk, the second is the switch to turn on in the System Settings list. The real screens may look different.</figcaption>
 </figure>
-<p>0.9.39 uses only the five permissions described on this page. You do not need to turn on microphone, camera, input monitoring or full disk access.</p>
+<p>0.9.40 uses only the five permissions described on this page. You do not need to turn on microphone, camera, input monitoring or full disk access.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">If it does not work: find it by symptom</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Not reachable</b> means the computer is off, asleep or has no internet connection. The card also shows when it was last seen, such as "Last seen 3 h ago". It takes about 5 minutes to change after a computer is turned off.</li>
 <li><b>Double-click</b> a card or press <b>[Connect]</b> to open the remote screen.</li>
 <li>Computers registered by code without a Google account appear separately in the <b>Computers added by code</b> group.</li>
+<li><b>New computer notice</b>: when a computer you have not seen before appears in the same Google account, daldalDesk asks <b>[It is mine]</b>, <b>[Block]</b> or <b>[Later]</b>. Until you answer, it is marked as a new computer in the list, and it can still connect. If you do not know the computer, press <b>[Block]</b>. If it is connected, it is cut off at once.</li>
+<li>A blocked computer can connect again only after you press <b>[Unblock]</b> in its ⋯ menu in the list.</li>
+<li>While a computer that has not been confirmed is connected, this question cannot be answered remotely. Computers connected with a code or a one-time number, and web control, also count as not confirmed. For a computer with nobody at it, press <b>[It is mine]</b> once the next time you are there. After it connects again, you can answer remotely too.</li>
 </ul>
 <figure class="mshot"><img alt="Screen with the … menu of a card open" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>The … menu on a card: Connect, Rename, Remove from list. For a computer that is off, Turn on remotely also appears.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Get number</b>: create a 6-digit one-time number and tell it to the other person. The connection is allowed as soon as they enter it together with the code. It can be entered up to 3 times within 5 minutes.</li>
 <li><b>Connect to another computer</b>: enter the other computer's code (and one-time number) and click <b>Add to list</b>.</li>
 <li>The check number must be the same on both screens. If it differs, the code was not passed on correctly.</li>
-<li>On Windows and Mac, someone who controls this computer remotely can allow other computers to connect or create a one-time number in the daldalDesk window. Allow connections only from people you trust.</li>
+<li>While a computer that has not been confirmed is connected, allowing a new computer, unblocking a computer and creating a one-time number cannot be done remotely. Connecting and controlling the screen work as usual. On Linux they cannot be done even at the computer while anyone is connected. Allow connections only from people you trust.</li>
 </ul>
 <h3 id="tray">Notification area icon</h3>
 <figure class="mshot"><img alt="daldalDesk menu in the notification area" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>The menu of the daldalDesk icon in the taskbar notification area.</figcaption></figure>
 <p>Even if you close the window, daldalDesk stays in the notification area and keeps accepting connections. Click the icon to open the window again. The service keeps running even if you sign out of Windows, so accepting connections is not affected.</p>
 <h2 id="remote">3. Using the remote screen</h2>
 <figure class="mshot"><img alt="The remote screen and the toolbar at the top" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>The remote screen (window mode). Every feature is available from the toolbar at the top center.</figcaption></figure>
-<p>Use the remote screen as if you were sitting in front of the remote computer. The mouse, the keyboard, the Korean/English and Hanja keys, and even shortcuts are all passed through as they are. The toolbar at the top center expands when you hover over it, and you can drag it to another position.</p>
+<p>Use the remote screen as if you were sitting in front of the remote computer. The mouse, the keyboard, the Korean/English and Hanja keys, and even shortcuts are all passed through as they are. The toolbar at the top center expands when you hover over it, and you can drag it to another position. In the Windows and Linux apps, clicks in that spot go to the remote computer while it is folded, and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> opens it too.</p>
 <h3 id="toolbar">Toolbar menus</h3>
 <figure class="mshot"><img alt="Monitors menu" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>The Monitors menu.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Turn Send mouse and keyboard to the remote computer on or off (take back your keyboard and mouse for a moment)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Turn view only on or off</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Turn Game mouse (lock pointer inside the window) on or off</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Open the toolbar (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Send Ctrl+Alt+Del to the remote computer</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Connection history</td><td>Opens the full record of which computer connected and when.</td></tr>
 <tr><td rowspan="5">Support</td><td>Report a problem</td><td>Gathers this computer's daldalDesk logs into one folder. E-mail addresses and sign-in information are removed, but some may be missed, and computer names, IP addresses and file paths remain. Check the contents before you send them.</td></tr>
 <tr><td>Open source notices</td><td>Shows the copyrights and licenses of the open source software used.</td></tr>
-<tr><td>Updates</td><td><b>Install automatically</b> (default) or <b>Ask before installing</b>. Changing it needs administrator approval.</td></tr>
+<tr><td>Updates</td><td><b>Install automatically</b> (default) or <b>Ask before installing</b>. Changing it needs administrator approval. Automatic installation starts only after one minute without any connection.</td></tr>
 <tr><td>Current version</td><td>The version in use, the result of the last check and when it was made. If a downloaded version is waiting to be installed, the reason is shown too. <b>[Check now]</b> looks for a new version right away instead of waiting for the automatic check (every 30 minutes).</td></tr>
 <tr><td>New version ready</td><td>The [Install] button that appears once a new version has been downloaded. Even when updates install automatically, clicking it installs without waiting.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Tap once to click, long-press or tap with two fingers to right-click, slide with two fingers to scroll, and spread two fingers to zoom. Change the <b>Touch mode</b> in the toolbar to move the cursor like a laptop touchpad. Files can be sent both ways; files copied on the remote computer are downloaded. Sound is supported only in the installed app. In a computer's browser, you can open each monitor in a new tab with the ↗ button in the monitor menu.</p>
 <p>While you are connected, the remote computer's monitors are covered and its keyboard and mouse are blocked. Touchpad swipes with three or more fingers (such as switching windows or showing the desktop) may not be blocked. Touch screen and pen input may not be blocked either. You can turn this off under <b>More → Hide the remote screen</b> on the toolbar, and your choice is kept for later connections. The screen is not covered when you connect to the support tool.</p>
+<p>After one hour without input, the connection ends and the remote computer is locked. You are told one minute before. The Windows key goes to the remote computer only while the toolbar's <b>[Full screen]</b> is on (Chrome, Edge). Otherwise open <b>[Keyboard]</b> on the screen and press <b>[Win]</b> twice. Change the volume of the remote computer with <b>[Volume −]</b>, <b>[Volume +]</b> and <b>[Mute]</b> in <b>[Keyboard]</b>. The folded toolbar opens when the cursor rests on it for a moment or when you tap it.</p>
 <p>If a work computer is blocked, see <a href="work-network.html">When a work computer is blocked</a>. It includes a request you can send to your administrator.</p>
 <h3 id="support-tool">Support tool (get help without installing)</h3>
 <figure class="mshot"><img alt="Support tool window" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Support tool: shows a code and a one-time number without installation.</figcaption></figure>

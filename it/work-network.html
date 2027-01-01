@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Richiesta da inviare all'amministratore</h2>
 <div class="request" id="request-text">
-<p>Buongiorno. Vorrei usare il programma di controllo remoto daldalDesk, ma sembra che le nostre impostazioni di sicurezza ne impediscano la connessione. Potreste verificare se è possibile usarlo e, in tal caso, applicare le impostazioni seguenti?</p>
-<p>1. Necessario: escludere dall'ispezione delle connessioni cifrate (ispezione SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Accesso a Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Elenco dei miei computer (salvato nel Google Drive dell'utente)</p>
-<p class="line">Il programma non si connette a questi due indirizzi se il certificato è stato sostituito, per proteggere i dati di accesso.</p>
-<p class="line">- <code>accounts.google.com</code>: Pagina di accesso a Google nel browser web. Basta consentire la connessione.</p>
-<p>2. Necessario: consentire la connessione ed escludere anche dall'ispezione delle connessioni cifrate (TCP 443, incluso WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Server relay usato quando i due computer non possono connettersi direttamente</p>
-<p class="line">- <code>dns.iroh.link</code>: Ricerca dell'indirizzo dell'altro computer</p>
-<p>3. Consigliato: consentire la connessione ed escludere anche dall'ispezione delle connessioni cifrate</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Ricerca e download di nuove versioni</p>
-<p class="line">- UDP in uscita: Connessione diretta tra i due computer. Se è bloccato, si usa un server relay.</p>
-<p>Schermo, input di tastiera e mouse e file vengono cifrati separatamente tra i due computer e nemmeno il server relay può vederne il contenuto.</p>
+<p>Buongiorno. Vorrei usare il programma di controllo remoto daldalDesk, ma sembra che non riesca a connettersi perché il programma di sicurezza aziendale ispeziona le connessioni crittografate e sostituisce i certificati. Vi chiedo di valutare se può essere usato e, in tal caso, di applicare le seguenti impostazioni.</p>
+<p>1. Obbligatorio: escludere dall'ispezione delle connessioni crittografate (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: accesso a Google</p>
+<p class="line">- <code>www.googleapis.com</code>: elenco dei miei computer (conservato nel Google Drive dell'utente)</p>
+<p class="line">Se il certificato viene sostituito, il programma non si connette a questi due indirizzi. Questo protegge i dati di accesso.</p>
+<p class="line">- <code>accounts.google.com</code>: la pagina di accesso a Google nel browser. È sufficiente consentire la connessione.</p>
+<p>2. Obbligatorio: consentire le connessioni (TCP 443, incluso WebSocket). Se possibile, escludere anche dall'ispezione</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: server relay usati quando due computer non possono connettersi direttamente</p>
+<p class="line">- <code>dns.iroh.link</code>: ricerca dell'indirizzo dell'altro computer</p>
+<p>3. Consigliato: consentire le connessioni</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): ricerca e download delle nuove versioni</p>
+<p class="line">- UDP in uscita: connessione diretta tra due computer. Se è bloccato, viene usato un server relay.</p>
+<p>Se gli indirizzi ai punti 2 e 3 non possono essere esclusi dall'ispezione, il certificato aziendale deve essere installato nell'archivio 'Computer locale' del computer.</p>
+<p>Lo schermo, gli input di tastiera e mouse e i file sono crittografati separatamente tra i due computer e i server relay non possono vederne il contenuto.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Copia richiesta</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Ricerca dell'indirizzo per la connessione diretta con il controllo web (Google e Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>La versione attuale non accetta certificati sostituiti dagli apparati di ispezione di un'azienda. Consentire gli indirizzi quindi non basta: occorre anche escluderli dall'ispezione delle connessioni cifrate.</p>
+<p>Dalla versione 0.9.40, se il certificato aziendale è installato sul computer, la connessione agli indirizzi dei punti 2 e 3 avviene anche quando sono sottoposti a ispezione. Gli indirizzi Google del punto 1 devono comunque essere esclusi dall'ispezione. Fino alla versione 0.9.39 i certificati sostituiti dall'apparato di ispezione aziendale non vengono accettati, quindi tutti gli indirizzi devono essere esclusi dall'ispezione.</p>
 <p>A seconda dell'ambiente dell'organizzazione, la connessione potrebbe non riuscire anche con queste impostazioni. In tal caso, scrivere a <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

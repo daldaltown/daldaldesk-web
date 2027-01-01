@@ -100,7 +100,7 @@
 <li>macOS memperingatkan bahwa Mac tidak akan lagi dapat melindungi data Anda dari aplikasi daldalDesk, dan menampilkan tombol konfirmasi untuk tiap butir. Baca butir-butirnya dan konfirmasi semuanya agar tombol izinkan di bagian bawah dapat ditekan. Jika ada satu yang terlewat, izin tidak diaktifkan.</li>
 </ol>
 <p>Untuk mematikannya, pilih daldalDesk dalam daftar yang sama lalu tekan <b>[−]</b>. Menurut laporan, izin ini tidak dapat diaktifkan selama koneksi jarak jauh, jadi lakukan langsung di Mac tersebut.</p>
-<p>Di macOS 27.0 sampai 27.2, butir ini bernama Device Control and Data Access. Kami belum memeriksa apakah <b>[Buka pengaturan]</b> di daldalDesk 0.9.39 langsung membuka layar ini di macOS 27. Jika tidak, cari sendiri nama di atas.</p>
+<p>Di macOS 27.0 sampai 27.2, butir ini bernama Device Control and Data Access. Kami belum memeriksa apakah <b>[Buka pengaturan]</b> di daldalDesk 0.9.40 langsung membuka layar ini di macOS 27. Jika tidak, cari sendiri nama di atas.</p>
 </details>
 <p class="note">Di Pengaturan Sistem, <b>Aksesibilitas</b> ada di dua tempat. Di tempat yang ada dalam daftar sebelah kiri (berisi fitur seperti VoiceOver dan Zoom) tidak ada yang perlu diaktifkan. Menekan <b>[Buka pengaturan]</b> di daldalDesk langsung membuka tempat yang benar (daftar aplikasi di bagian privasi), jadi gunakan tombol ini daripada mencarinya sendiri. Dalam daftar mungkin ada aplikasi lain: aktifkan hanya daldalDesk dan biarkan sakelar lainnya apa adanya.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Ini gambar penjelasan. Kotak pertama adalah kartu izin di daldalDesk, kotak kedua adalah sakelar yang perlu dinyalakan dalam daftar Pengaturan Sistem. Tampilan sebenarnya dapat berbeda.</figcaption>
 </figure>
-<p>Versi 0.9.39 hanya memakai lima izin yang dijelaskan di halaman ini. Mikrofon, kamera, pemantauan input, dan akses disk penuh tidak perlu diaktifkan.</p>
+<p>Versi 0.9.40 hanya memakai lima izin yang dijelaskan di halaman ini. Mikrofon, kamera, pemantauan input, dan akses disk penuh tidak perlu diaktifkan.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Jika tidak berhasil: cari menurut gejala</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Tidak terjangkau</b> berarti komputer mati, dalam mode tidur, atau tidak terhubung ke internet. Kartu juga menampilkan kapan komputer terakhir terlihat, misalnya "Terlihat 3 jam lalu". Setelah komputer dimatikan, perlu sekitar 5 menit sampai statusnya berubah.</li>
 <li><b>Klik dua kali</b> kartu atau tekan <b>[Hubungkan]</b> untuk membuka layar jarak jauh.</li>
 <li>Komputer yang didaftarkan dengan kode tanpa akun Google muncul terpisah dalam grup <b>Komputer yang ditambahkan dengan kode</b>.</li>
+<li><b>Pemberitahuan komputer baru</b>: saat ada komputer yang belum pernah terlihat di akun Google yang sama, program menanyakan <b>[Ini milik saya]</b>, <b>[Blokir]</b>, atau <b>[Nanti]</b>. Sampai Anda menjawab, komputer itu ditandai sebagai komputer baru di daftar, dan selama itu tetap dapat terhubung. Jika Anda tidak mengenal komputer itu, tekan <b>[Blokir]</b>. Jika sedang terhubung, koneksinya langsung diputus.</li>
+<li>Komputer yang diblokir baru dapat terhubung lagi setelah Anda menekan <b>[Buka blokir]</b> di menu ⋯ miliknya pada daftar.</li>
+<li>Selama komputer yang belum dikonfirmasi sedang terhubung, pertanyaan ini tidak dapat dijawab dari jarak jauh. Komputer yang terhubung dengan kode atau nomor sekali pakai, serta kontrol via web, juga termasuk komputer yang belum dikonfirmasi. Untuk komputer yang tidak ditunggui siapa pun, tekan <b>[Ini milik saya]</b> satu kali saat Anda berada di depannya lain kali. Setelah itu, jika terhubung lagi, Anda juga dapat menjawab dari jarak jauh.</li>
 </ul>
 <figure class="mshot"><img alt="Layar dengan menu … pada kartu terbuka" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … pada kartu: Hubungkan, Ganti nama, Hapus dari daftar. Pada komputer yang mati juga muncul Nyalakan dari jarak jauh.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Nomor sekali pakai</b>: buat nomor 6 digit dan beritahukan kepada pihak lain. Koneksi diizinkan cukup dengan mereka memasukkannya bersama kode. Nomor dapat dimasukkan hingga 3 kali dalam 5 menit.</li>
 <li><b>Hubungkan ke komputer lain</b>: masukkan kode (dan nomor sekali pakai) komputer lain, lalu klik <b>Tambahkan ke daftar</b>.</li>
 <li>Nomor pemeriksa harus sama di kedua layar. Jika berbeda, kode tidak tersampaikan dengan benar.</li>
-<li>Di Windows dan Mac, orang yang mengendalikan komputer ini dari jarak jauh dapat mengizinkan komputer lain terhubung atau membuat nomor sekali pakai di jendela daldalDesk. Izinkan koneksi hanya dari orang yang Anda percayai.</li>
+<li>Selama komputer yang belum dikonfirmasi sedang terhubung, mengizinkan komputer baru, membuka blokir, dan membuat nomor sekali pakai tidak dapat dilakukan dari jarak jauh. Koneksi dan pengendalian layar tetap berjalan seperti biasa. Di Linux, selama ada yang terhubung, hal itu tidak dapat dilakukan bahkan di depan komputer tersebut. Izinkan koneksi hanya kepada orang yang Anda percayai.</li>
 </ul>
 <h3 id="tray">Ikon area notifikasi</h3>
 <figure class="mshot"><img alt="Menu daldalDesk di area notifikasi" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu ikon daldalDesk di area notifikasi bilah tugas.</figcaption></figure>
 <p>Meskipun jendela ditutup, daldalDesk tetap berada di area notifikasi dan terus menerima koneksi. Klik ikonnya untuk membuka jendela kembali. Layanan tetap berjalan meskipun Anda keluar dari Windows, sehingga penerimaan koneksi tidak terpengaruh.</p>
 <h2 id="remote">3. Menggunakan layar jarak jauh</h2>
 <figure class="mshot"><img alt="Layar jarak jauh dan toolbar di bagian atas" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Layar jarak jauh (mode jendela). Semua fitur digunakan melalui toolbar di tengah atas.</figcaption></figure>
-<p>Layar jarak jauh digunakan seolah-olah Anda duduk di depan komputer jarak jauh. Mouse, keyboard, tombol Korea/Inggris dan Hanja, hingga pintasan diteruskan apa adanya. Toolbar di tengah atas terbuka saat mouse diarahkan ke sana dan dapat diseret ke posisi lain.</p>
+<p>Layar jarak jauh digunakan seolah-olah Anda duduk di depan komputer jarak jauh. Mouse, keyboard, tombol Korea/Inggris dan Hanja, hingga pintasan diteruskan apa adanya. Toolbar di tengah atas terbuka saat mouse diarahkan ke sana dan dapat diseret ke posisi lain. Di aplikasi Windows dan Linux, selama toolbar dilipat, klik di tempat itu diteruskan ke komputer jarak jauh, dan toolbar juga dapat dibuka dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
 <h3 id="toolbar">Menu toolbar</h3>
 <figure class="mshot"><img alt="Menu Monitor" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitor.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Aktifkan atau nonaktifkan pengiriman mouse dan keyboard ke komputer jarak jauh (ambil kembali keyboard dan mouse Anda untuk sementara)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Aktifkan atau nonaktifkan mode hanya lihat</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Aktifkan atau nonaktifkan mouse game (kunci penunjuk di dalam jendela)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Buka bilah alat (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Kirim Ctrl+Alt+Del ke komputer jarak jauh</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Riwayat koneksi</td><td>Membuka seluruh riwayat tentang komputer mana yang terhubung dan kapan.</td></tr>
 <tr><td rowspan="5">Dukungan</td><td>Laporkan masalah</td><td>Mengumpulkan log daldalDesk komputer ini ke dalam satu folder. Alamat email dan informasi masuk dihapus, tetapi mungkin ada yang terlewat; nama komputer, alamat IP, dan jalur file tetap ada. Periksa isinya sebelum mengirim.</td></tr>
 <tr><td>Pemberitahuan sumber terbuka</td><td>Menampilkan hak cipta dan lisensi perangkat lunak sumber terbuka yang digunakan.</td></tr>
-<tr><td>Pembaruan</td><td><b>Pasang otomatis</b> (bawaan) atau <b>Tanya sebelum memasang</b>. Mengubahnya memerlukan konfirmasi administrator.</td></tr>
+<tr><td>Pembaruan</td><td><b>Pasang otomatis</b> (bawaan) atau <b>Tanya sebelum memasang</b>. Mengubahnya memerlukan konfirmasi administrator. Dengan Pasang otomatis, pembaruan baru dipasang setelah satu menit berlalu tanpa koneksi.</td></tr>
 <tr><td>Versi saat ini</td><td>Versi yang digunakan, hasil pemeriksaan terakhir, dan waktunya. Jika versi yang sudah diunduh menunggu dipasang, alasannya juga ditampilkan. <b>[Periksa]</b> langsung mencari versi baru tanpa menunggu pemeriksaan otomatis (setiap 30 menit).</td></tr>
 <tr><td>Versi baru siap</td><td>Tombol [Pasang] yang muncul setelah versi baru diunduh. Meskipun diatur untuk memasang otomatis, mengekliknya akan memasang tanpa menunggu.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Ketuk sekali untuk mengklik, tekan lama atau ketuk dengan dua jari untuk klik kanan, geser dengan dua jari untuk menggulir, dan rentangkan jari untuk memperbesar. Jika Anda mengubah <b>Mode sentuh</b> di toolbar, kursor dapat digerakkan seperti pada touchpad laptop. File dapat dikirim dua arah; file yang disalin di komputer jarak jauh diunduh. Suara hanya didukung di aplikasi yang dipasang. Di browser komputer, Anda dapat membuka setiap monitor di tab baru dengan tombol ↗ di menu monitor.</p>
 <p>Selama terhubung, monitor komputer jarak jauh ditutupi serta keyboard dan mouse-nya diblokir. Gerakan mengusap dengan tiga jari atau lebih di touchpad (seperti beralih jendela atau menampilkan desktop) mungkin tidak diblokir. Input dari layar sentuh dan pena juga mungkin tidak diblokir. Anda dapat mematikannya di <b>Lainnya → Sembunyikan layar jarak jauh</b> pada bilah alat, dan pilihan Anda tetap dipakai untuk koneksi berikutnya. Layar tidak ditutupi saat terhubung ke alat bantuan.</p>
+<p>Jika tidak ada input selama 1 jam, koneksi diakhiri dan komputer jarak jauh dikunci. Anda diberi tahu 1 menit sebelumnya. Tombol Windows hanya diteruskan ke komputer jarak jauh selama <b>[Layar penuh]</b> di toolbar aktif (Chrome, Edge). Selain itu, buka <b>[Keyboard]</b> di layar dan tekan <b>[Win]</b> dua kali. Ubah volume komputer jarak jauh dengan <b>[Volume −]</b>, <b>[Volume +]</b>, dan <b>[Bisukan]</b> di <b>[Keyboard]</b>. Toolbar yang dilipat terbuka jika kursor didiamkan sejenak di atasnya atau jika diketuk dengan jari.</p>
 <p>Jika diblokir di komputer kantor, lihat <a href="work-network.html">Saat diblokir di komputer kantor</a>. Di sana ada permintaan untuk dikirim ke administrator.</p>
 <h3 id="support-tool">Alat bantuan (menerima bantuan tanpa memasang apa pun)</h3>
 <figure class="mshot"><img alt="Jendela alat bantuan" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Alat bantuan: menampilkan kode dan nomor sekali pakai tanpa instalasi.</figcaption></figure>

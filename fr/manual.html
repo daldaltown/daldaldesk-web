@@ -100,7 +100,7 @@
 <li>macOS avertit que le Mac ne pourra plus protéger vos données contre l'app daldalDesk et affiche un bouton de confirmation pour chaque élément. Lisez les éléments et confirmez-les tous pour pouvoir cliquer sur le bouton d'autorisation en bas. S'il en manque un, l'autorisation n'est pas activée.</li>
 </ol>
 <p>Pour la désactiver, sélectionnez daldalDesk dans la même liste et cliquez sur <b>[−]</b>. D'après des témoignages, elle ne peut pas être activée pendant une connexion à distance : faites-le devant ce Mac.</p>
-<p>Sous macOS 27.0 à 27.2, cet élément s'appelle Device Control and Data Access. Nous n'avons pas vérifié si <b>[Ouvrir les réglages]</b> dans daldalDesk 0.9.39 ouvre directement cet écran sous macOS 27. Si ce n'est pas le cas, cherchez vous-même le nom indiqué ci-dessus.</p>
+<p>Sous macOS 27.0 à 27.2, cet élément s'appelle Device Control and Data Access. Nous n'avons pas vérifié si <b>[Ouvrir les réglages]</b> dans daldalDesk 0.9.40 ouvre directement cet écran sous macOS 27. Si ce n'est pas le cas, cherchez vous-même le nom indiqué ci-dessus.</p>
 </details>
 <p class="note">Dans les Réglages Système, <b>Accessibilité</b> figure à deux endroits. Dans celui de la liste de gauche (avec des fonctions comme VoiceOver et le zoom), il n'y a rien à activer. Un clic sur <b>[Ouvrir les réglages]</b> dans daldalDesk ouvre directement le bon endroit (la liste des apps dans la confidentialité) : utilisez ce bouton plutôt que de chercher vous-même. D'autres apps peuvent figurer dans la liste : activez uniquement daldalDesk et laissez les autres interrupteurs tels quels.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Ceci est un dessin explicatif. Le premier cadre est la carte des autorisations de daldalDesk ; le second, l'interrupteur à activer dans la liste des Réglages Système. Les écrans réels peuvent avoir un autre aspect.</figcaption>
 </figure>
-<p>La version 0.9.39 n'utilise que les cinq autorisations décrites sur cette page. Il n'est pas nécessaire d'activer le micro, l'appareil photo, la surveillance de l'entrée ni l'accès complet au disque.</p>
+<p>La version 0.9.40 n'utilise que les cinq autorisations décrites sur cette page. Il n'est pas nécessaire d'activer le micro, l'appareil photo, la surveillance de l'entrée ni l'accès complet au disque.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">En cas de problème : chercher par symptôme</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Injoignable</b> signifie que l'ordinateur est éteint, en veille ou sans connexion Internet. La carte indique aussi quand il a été vu pour la dernière fois, par exemple « Vu il y a 3 h ». Après l'extinction d'un ordinateur, il faut environ 5 minutes pour que l'état change.</li>
 <li><b>Double-cliquez</b> sur une carte ou appuyez sur <b>[Connecter]</b> pour ouvrir l'écran distant.</li>
 <li>Les ordinateurs enregistrés par code, sans compte Google, apparaissent à part dans le groupe <b>Ordinateurs ajoutés par code</b>.</li>
+<li><b>Avis de nouvel ordinateur</b> : lorsqu'un ordinateur que vous n'avez jamais vu apparaît dans le même compte Google, daldalDesk vous propose <b>[C'est le mien]</b>, <b>[Bloquer]</b> ou <b>[Plus tard]</b>. Tant que vous n'avez pas répondu, il est signalé comme nouvel ordinateur dans la liste et peut toujours se connecter. Si vous ne connaissez pas cet ordinateur, appuyez sur <b>[Bloquer]</b>. S'il est connecté, il est coupé immédiatement.</li>
+<li>Un ordinateur bloqué ne peut se reconnecter qu'une fois que vous avez appuyé sur <b>[Débloquer]</b> dans son menu ⋯ de la liste.</li>
+<li>Tant qu'un ordinateur non confirmé est connecté, il n'est pas possible de répondre à cette question à distance. Les ordinateurs connectés avec un code ou un numéro à usage unique, ainsi que le contrôle web, comptent aussi comme non confirmés. Pour un ordinateur devant lequel il n'y a personne, appuyez une fois sur <b>[C'est le mien]</b> la prochaine fois que vous serez devant lui. Après une nouvelle connexion, vous pourrez aussi répondre à distance.</li>
 </ul>
 <figure class="mshot"><img alt="Écran avec le menu … d'une carte ouvert" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … d'une carte : Connecter, Renommer, Supprimer de la liste. Pour un ordinateur éteint, Allumer à distance apparaît également.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Obtenir un numéro</b> : créez un numéro à usage unique à 6 chiffres et communiquez-le à l'autre personne ; il lui suffit de le saisir avec le code pour que la connexion soit autorisée. Il peut être saisi jusqu'à 3 fois en 5 minutes.</li>
 <li><b>Se connecter à un autre ordinateur</b> : saisissez le code de l'autre ordinateur (et le numéro à usage unique), puis cliquez sur <b>Ajouter à la liste</b>.</li>
 <li>Le numéro de vérification doit être identique sur les deux écrans. S'il est différent, le code n'a pas été transmis correctement.</li>
-<li>Sous Windows et sur Mac, une personne qui contrôle cet ordinateur à distance peut autoriser la connexion d'autres ordinateurs ou créer un numéro à usage unique dans la fenêtre de daldalDesk. N'autorisez la connexion qu'aux personnes de confiance.</li>
+<li>Tant qu'un ordinateur non confirmé est connecté, il n'est pas possible, à distance, d'autoriser un nouvel ordinateur, de débloquer un ordinateur ni de créer un numéro à usage unique. La connexion et le contrôle de l'écran fonctionnent comme d'habitude. Sous Linux, ces opérations sont impossibles même devant l'ordinateur tant que quelqu'un est connecté. N'autorisez la connexion qu'aux personnes de confiance.</li>
 </ul>
 <h3 id="tray">Icône de la zone de notification</h3>
 <figure class="mshot"><img alt="Menu daldalDesk dans la zone de notification" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Menu de l'icône daldalDesk dans la zone de notification de la barre des tâches.</figcaption></figure>
 <p>Même si vous fermez la fenêtre, daldalDesk reste dans la zone de notification et continue d'accepter les connexions. Cliquez sur l'icône pour rouvrir la fenêtre. Le service continue de fonctionner même si vous fermez votre session Windows ; la réception des connexions n'est donc pas affectée.</p>
 <h2 id="remote">3. Utiliser l'écran distant</h2>
 <figure class="mshot"><img alt="Écran distant et barre d'outils en haut" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Écran distant (mode fenêtre). Toutes les fonctions sont accessibles depuis la barre d'outils en haut au centre.</figcaption></figure>
-<p>L'écran distant s'utilise comme si vous étiez assis devant l'ordinateur distant. La souris et le clavier sont transmis tels quels, y compris les touches coréennes Hangul/anglais et Hanja et les raccourcis. La barre d'outils en haut au centre se déploie au passage de la souris et peut être déplacée ailleurs par glissement.</p>
+<p>L'écran distant s'utilise comme si vous étiez assis devant l'ordinateur distant. La souris et le clavier sont transmis tels quels, y compris les touches coréennes Hangul/anglais et Hanja et les raccourcis. La barre d'outils en haut au centre se déploie au passage de la souris et peut être déplacée ailleurs par glissement. Dans les applications Windows et Linux, les clics à cet endroit vont à l'ordinateur distant tant qu'elle est repliée, et <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> l'ouvre aussi.</p>
 <h3 id="toolbar">Menus de la barre d'outils</h3>
 <figure class="mshot"><img alt="Menu Moniteurs" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Moniteurs.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Activer ou désactiver l'envoi de la souris et du clavier à l'ordinateur distant (reprendre temporairement votre clavier et votre souris)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Activer ou désactiver la lecture seule</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Activer ou désactiver la souris de jeu (verrouille le pointeur dans la fenêtre)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Ouvrir la barre d'outils (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Envoyer Ctrl+Alt+Del à l'ordinateur distant</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Historique des connexions</td><td>Ouvre l'historique complet indiquant quel ordinateur s'est connecté et quand.</td></tr>
 <tr><td rowspan="5">Assistance</td><td>Signaler un problème</td><td>Rassemble les journaux daldalDesk de cet ordinateur dans un seul dossier. Les adresses e-mail et les informations de connexion au compte sont retirées, mais certaines peuvent subsister ; les noms d'ordinateur, les adresses IP et les chemins de fichiers sont conservés. Vérifiez le contenu avant de l'envoyer.</td></tr>
 <tr><td>Mentions open source</td><td>Affiche les droits d'auteur et les licences des logiciels open source utilisés.</td></tr>
-<tr><td>Mises à jour</td><td><b>Installer automatiquement</b> (par défaut) ou <b>Demander avant d'installer</b>. La modification nécessite une confirmation de l'administrateur.</td></tr>
+<tr><td>Mises à jour</td><td><b>Installer automatiquement</b> (par défaut) ou <b>Demander avant d'installer</b>. La modification nécessite une confirmation de l'administrateur. L'installation automatique ne commence qu'après une minute sans aucune connexion.</td></tr>
 <tr><td>Version actuelle</td><td>La version utilisée, le résultat de la dernière vérification et le moment où elle a eu lieu. Si une version téléchargée attend d'être installée, la raison est aussi indiquée. <b>[Vérifier]</b> recherche tout de suite une nouvelle version, sans attendre la vérification automatique (toutes les 30 minutes).</td></tr>
 <tr><td>Nouvelle version prête</td><td>Le bouton [Installer] qui apparaît une fois une nouvelle version téléchargée. Même si les mises à jour s'installent automatiquement, un clic l'installe sans attendre.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Un appui correspond à un clic ; un appui long ou un appui à deux doigts, à un clic droit ; faire glisser deux doigts permet de défiler et les écarter permet de zoomer. En changeant le <b>Mode tactile</b> dans la barre d'outils, vous pouvez déplacer le curseur comme avec le pavé tactile d'un ordinateur portable. Les fichiers peuvent être échangés dans les deux sens ; ceux copiés sur l'ordinateur distant sont téléchargés. Le son n'est pris en charge que dans l'application installée. Dans le navigateur d'un ordinateur, le bouton ↗ du menu des moniteurs ouvre chaque moniteur dans un nouvel onglet.</p>
 <p>Pendant la connexion, les écrans de l'ordinateur distant sont masqués et son clavier et sa souris sont bloqués. Les balayages à trois doigts ou plus sur le pavé tactile (changer de fenêtre, afficher le bureau, etc.) peuvent ne pas être bloqués. Les saisies sur l'écran tactile et au stylet peuvent ne pas l'être non plus. Vous pouvez désactiver cette option dans <b>Plus → Masquer l'écran distant</b>, dans la barre d'outils ; votre choix est conservé pour les connexions suivantes. L'écran n'est pas masqué lorsque vous vous connectez à l'outil d'assistance.</p>
+<p>Après une heure sans saisie, la connexion prend fin et l'ordinateur distant est verrouillé. Vous êtes prévenu une minute avant. La touche Windows n'est transmise à l'ordinateur distant que lorsque <b>[Plein écran]</b> de la barre d'outils est activé (Chrome, Edge). Dans les autres cas, ouvrez <b>[Clavier]</b> à l'écran et appuyez deux fois sur <b>[Win]</b>. Pour régler le volume de l'ordinateur distant, utilisez <b>[Volume −]</b>, <b>[Volume +]</b> et <b>[Muet]</b> dans <b>[Clavier]</b>. La barre d'outils repliée se déploie lorsque le curseur reste un instant dessus ou lorsque vous la touchez du doigt.</p>
 <p>En cas de blocage sur un ordinateur professionnel, consultez <a href="work-network.html">En cas de blocage sur un ordinateur professionnel</a>. Vous y trouverez une demande à envoyer à l'administrateur.</p>
 <h3 id="support-tool">Outil d'assistance (se faire aider sans rien installer)</h3>
 <figure class="mshot"><img alt="Fenêtre de l'outil d'assistance" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Outil d'assistance : affiche un code et un numéro à usage unique, sans installation.</figcaption></figure>

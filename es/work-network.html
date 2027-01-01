@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Solicitud para el administrador</h2>
 <div class="request" id="request-text">
-<p>Hola. Me gustaría usar el programa de control remoto daldalDesk, pero parece que nuestra configuración de seguridad impide que se conecte. ¿Podrían comprobar si se puede usar y, en ese caso, aplicar la configuración siguiente?</p>
-<p>1. Necesario: excluir de la inspección de conexiones cifradas (inspección SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code>: Inicio de sesión en Google</p>
-<p class="line">- <code>www.googleapis.com</code>: Lista de mis equipos (guardada en el Google Drive del usuario)</p>
-<p class="line">El programa no se conecta a estas dos direcciones si se ha sustituido el certificado. Así se protegen los datos de inicio de sesión.</p>
-<p class="line">- <code>accounts.google.com</code>: Página de inicio de sesión de Google en el navegador web. Basta con permitir la conexión.</p>
-<p>2. Necesario: permitir la conexión y excluir también de la inspección de conexiones cifradas (TCP 443, incluido WebSocket)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>: Servidor de retransmisión que se usa cuando los dos equipos no pueden conectarse directamente</p>
-<p class="line">- <code>dns.iroh.link</code>: Búsqueda de la dirección del otro equipo</p>
-<p>3. Recomendado: permitir la conexión y excluir también de la inspección de conexiones cifradas</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): Búsqueda y descarga de versiones nuevas</p>
-<p class="line">- UDP saliente: Conexión directa entre los dos equipos. Si está bloqueado, se usa un servidor de retransmisión.</p>
-<p>La pantalla, la entrada de teclado y ratón y los archivos se cifran por separado entre los dos equipos, y ni siquiera el servidor de retransmisión puede ver su contenido.</p>
+<p>Hola. Quiero usar el programa de control remoto daldalDesk, pero parece que no puede conectarse porque el programa de seguridad de la empresa inspecciona las conexiones cifradas y sustituye los certificados. Le ruego que valore si se puede usar y, en ese caso, que aplique la siguiente configuración.</p>
+<p>1. Obligatorio: excluir de la inspección de conexiones cifradas (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: inicio de sesión de Google</p>
+<p class="line">- <code>www.googleapis.com</code>: lista de mis equipos (guardada en el Google Drive del usuario)</p>
+<p class="line">Si se sustituye el certificado, el programa no se conecta a estas dos direcciones. Así se protegen los datos de inicio de sesión.</p>
+<p class="line">- <code>accounts.google.com</code>: la página de inicio de sesión de Google en el navegador. Basta con permitir la conexión.</p>
+<p>2. Obligatorio: permitir las conexiones (TCP 443, incluido WebSocket). Si es posible, excluir también de la inspección</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: servidores de retransmisión que se usan cuando dos equipos no pueden conectarse directamente</p>
+<p class="line">- <code>dns.iroh.link</code>: búsqueda de la dirección del otro equipo</p>
+<p>3. Recomendado: permitir las conexiones</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): búsqueda y descarga de nuevas versiones</p>
+<p class="line">- UDP saliente: conexión directa entre dos equipos. Si está bloqueado, se usa un servidor de retransmisión.</p>
+<p>Si las direcciones de los puntos 2 y 3 no se pueden excluir de la inspección, el certificado de la empresa debe estar instalado en el almacén 'Equipo local' del equipo.</p>
+<p>La pantalla, las entradas de teclado y ratón y los archivos se cifran por separado entre los dos equipos, y los servidores de retransmisión no pueden ver su contenido.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Copiar solicitud</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Averiguar la dirección para la conexión directa al usar el control web (Google y Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>La versión actual no acepta certificados sustituidos por los equipos de inspección de una empresa. Por eso no basta con permitir las direcciones: también hay que excluirlas de la inspección de conexiones cifradas.</p>
+<p>A partir de la versión 0.9.40, si el certificado de la empresa está instalado en el equipo, las direcciones de los puntos 2 y 3 se conectan aunque pasen por la inspección. Las direcciones de Google del punto 1 deben seguir excluidas de la inspección. Hasta la versión 0.9.39 no se aceptan los certificados sustituidos por el equipo de inspección de la empresa, por lo que todas las direcciones deben excluirse de la inspección.</p>
 <p>Según el entorno de su organización, es posible que no se conecte ni siquiera con esta configuración. En ese caso, avísenos en <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">

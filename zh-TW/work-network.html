@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. 傳送給管理員的申請內容</h2>
 <div class="request" id="request-text">
-<p>您好。我想使用遠端控制程式 daldalDesk，但似乎因公司的安全設定而無法連線。請確認是否可以使用；如果可以，請依以下內容進行設定。</p>
-<p>1. 必要：從加密連線檢查（SSL/TLS 檢查）中排除（TCP 443）</p>
-<p class="line">- <code>oauth2.googleapis.com</code>：Google 登入</p>
-<p class="line">- <code>www.googleapis.com</code>：我的電腦清單（儲存在使用者的 Google 雲端硬碟中）</p>
+<p>您好。我想使用遠端控制程式 daldalDesk，但公司的安全軟體在檢查加密連線時替換了憑證，程式似乎因此無法連線。請評估是否可以使用，如果可以，請進行以下設定。</p>
+<p>1. 必要：從加密連線檢查（SSL/TLS 檢查）中排除 (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: Google 登入</p>
+<p class="line">- <code>www.googleapis.com</code>: 我的電腦清單（儲存在使用者的 Google 雲端硬碟中）</p>
 <p class="line">如果憑證被替換，程式不會連線到這兩個位址。這是為了保護登入資訊。</p>
-<p class="line">- <code>accounts.google.com</code>：網頁瀏覽器中的 Google 登入頁面。只需允許連線即可。</p>
-<p>2. 必要：允許連線，並從加密連線檢查中排除（TCP 443，包括 WebSocket）</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code>：兩台電腦無法直接連線時經過的中繼伺服器</p>
-<p class="line">- <code>dns.iroh.link</code>：尋找對方電腦的位址</p>
-<p>3. 建議：允許連線，並從加密連線檢查中排除</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443)：檢查和下載新版本</p>
-<p class="line">- 對外 UDP：兩台電腦的直接連線。如果被封鎖，則經過中繼伺服器。</p>
-<p>畫面、鍵盤和滑鼠輸入以及檔案在兩台電腦之間另行加密，中繼伺服器也無法看到內容。</p>
+<p class="line">- <code>accounts.google.com</code>: 網頁瀏覽器中的 Google 登入頁面。只要允許連線即可。</p>
+<p>2. 必要：允許連線（TCP 443，包括 WebSocket）。如果可能，也請從檢查中排除</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: 兩台電腦無法直接連線時使用的中繼伺服器</p>
+<p class="line">- <code>dns.iroh.link</code>: 尋找對方電腦的位址</p>
+<p>3. 建議：允許連線</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): 檢查和下載新版本</p>
+<p class="line">- 對外 UDP：兩台電腦之間的直接連線。如果被封鎖，則使用中繼伺服器。</p>
+<p>如果難以將第 2 項和第 3 項的位址從檢查中排除，則必須將公司憑證安裝在電腦的「本機電腦」存放區中。</p>
+<p>螢幕、鍵盤和滑鼠輸入以及檔案在兩台電腦之間單獨加密，中繼伺服器也無法看到內容。</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">複製申請內容</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>使用網頁控制時取得直接連線所需的位址（Google 和 Cloudflare）</td></tr>
 </tbody>
 </table>
-<p>目前的版本不接受被公司檢查設備替換的憑證。因此僅允許這些位址還不夠，還必須將其從加密連線檢查中排除。</p>
+<p>從 0.9.40 起，只要電腦上安裝了公司憑證，第 2 項和第 3 項的位址即使經過檢查也會連線。第 1 項的 Google 位址仍須從檢查中排除。0.9.39 及更舊版本不接受被公司檢查設備替換的憑證，因此必須將所有位址從檢查中排除。</p>
 <p>視公司的環境而定，即使這樣設定也可能無法連線。此時請透過 <a href="mailto:info@daldaltown.com">info@daldaltown.com</a> 告訴我們。</p>
 </main>
 <footer class="site-footer">

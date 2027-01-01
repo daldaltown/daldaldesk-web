@@ -100,7 +100,7 @@
 <li>macOS, Mac’in verilerinizi daldalDesk uygulamasından artık koruyamayacağı konusunda uyarır ve her madde için bir onay düğmesi gösterir. Maddeleri okuyun ve hepsini onaylayın, ancak ondan sonra en alttaki izin ver düğmesine basabilirsiniz. Biri eksik kalırsa izin açılmaz.</li>
 </ol>
 <p>Kapatmak için aynı listede daldalDesk’i seçin ve <b>[−]</b> düğmesine basın. Bildirilenlere göre uzak bağlantı sırasında açılamaz, bu nedenle o Mac’in başında yapın.</p>
-<p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.39’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
+<p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.40’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
 </details>
 <p class="note">Sistem Ayarları’nda <b>Erişilebilirlik</b> iki yerde bulunur. Soldaki listede olanında (VoiceOver ve Büyütme gibi özelliklerin olduğu yer) hiçbir şey açmazsınız. daldalDesk’te <b>[Ayarları aç]</b> düğmesine basmak doğru yeri (gizlilik bölümündeki uygulama listesi) doğrudan açar; kendiniz aramak yerine bu düğmeyi kullanın. Listede başka uygulamalar da olabilir: yalnızca daldalDesk’i açın, diğer anahtarlara dokunmayın.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Bu bir açıklama çizimidir. İlk kutu daldalDesk’teki izin kartı, ikincisi Sistem Ayarları’ndaki listede açılacak anahtardır. Gerçek ekranlar farklı görünebilir.</figcaption>
 </figure>
-<p>0.9.39 sürümü yalnızca bu sayfada anlatılan beş izni kullanır. Mikrofon, kamera, giriş izleme ve tam disk erişimi izinlerini açmanız gerekmez.</p>
+<p>0.9.40 sürümü yalnızca bu sayfada anlatılan beş izni kullanır. Mikrofon, kamera, giriş izleme ve tam disk erişimi izinlerini açmanız gerekmez.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Çalışmazsa: belirtiye göre bulun</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -188,6 +188,9 @@
 <li><b>Ulaşılamıyor</b>, bilgisayarın kapalı olduğu, uyku modunda olduğu veya internet bağlantısının olmadığı anlamına gelir. Kartta bilgisayarın en son ne zaman görüldüğü de yazar, örneğin "Son görülme 3 sa önce". Bilgisayar kapatıldıktan sonra durumun değişmesi yaklaşık 5 dakika sürer.</li>
 <li>Uzak ekranı açmak için kartı <b>çift tıklayın</b> veya <b>[Bağlan]</b>'a basın.</li>
 <li>Google hesabı olmadan kodla kaydedilen bilgisayarlar <b>Kodla eklenen bilgisayarlar</b> grubunda ayrıca gösterilir.</li>
+<li><b>Yeni bilgisayar bildirimi</b>: aynı Google hesabında daha önce görmediğiniz bir bilgisayar belirdiğinde daldalDesk <b>[Bu benim]</b>, <b>[Engelle]</b> veya <b>[Daha sonra]</b> seçeneklerinden birini seçmenizi ister. Siz yanıt verene kadar bilgisayar listede yeni bilgisayar olarak işaretlenir ve bu sırada da bağlanabilir. Bilgisayarı tanımıyorsanız <b>[Engelle]</b> düğmesine basın. Bağlıysa bağlantısı hemen kesilir.</li>
+<li>Engellenen bir bilgisayar, ancak siz listedeki ⋯ menüsünde <b>[Engeli kaldır]</b> düğmesine bastıktan sonra yeniden bağlanabilir.</li>
+<li>Onaylanmamış bir bilgisayar bağlıyken bu soru uzaktan yanıtlanamaz. Kodla veya tek kullanımlık numarayla bağlanan bilgisayarlar ve web denetimi de onaylanmamış sayılır. Başında kimse olmayan bir bilgisayar için, bir sonraki sefer başına geçtiğinizde bir kez <b>[Bu benim]</b> düğmesine basın. Bundan sonra yeniden bağlandığınızda uzaktan da yanıtlayabilirsiniz.</li>
 </ul>
 <figure class="mshot"><img alt="Kartın … menüsünün açık olduğu ekran" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Kartın … menüsü: Bağlan, Yeniden adlandır, Listeden kaldır. Kapalı bilgisayarlarda Uzaktan aç da görünür.</figcaption></figure>
 <table>
@@ -214,14 +217,14 @@
 <li><b>Tek kullanımlık numara</b>: 6 haneli bir numara oluşturup karşı tarafa bildirin. Karşı tarafın bunu kodla birlikte girmesi bağlantıya izin verilmesi için yeterlidir. Numara 5 dakika içinde en fazla 3 kez girilebilir.</li>
 <li><b>Başka bir bilgisayara bağlan</b>: diğer bilgisayarın kodunu (ve tek kullanımlık numarasını) girip <b>Listeye ekle</b>'ye tıklayın.</li>
 <li>Doğrulama numarası iki ekranda da aynı olmalıdır. Farklıysa kod yanlış iletilmiştir.</li>
-<li>Windows ve Mac’te bu bilgisayarı uzaktan denetleyen kişi, daldalDesk penceresinde başka bilgisayarların bağlanmasına izin verebilir veya tek kullanımlık numara oluşturabilir. Yalnızca güvendiğiniz kişilerin bağlanmasına izin verin.</li>
+<li>Onaylanmamış bir bilgisayar bağlıyken yeni bir bilgisayara izin verme, engeli kaldırma ve tek kullanımlık numara oluşturma işlemleri uzaktan yapılamaz. Bağlanma ve ekranı denetleme eskisi gibi çalışır. Linux’ta, biri bağlıyken bilgisayarın başında da yapılamaz. Yalnızca güvendiğiniz kişilerin bağlanmasına izin verin.</li>
 </ul>
 <h3 id="tray">Bildirim alanı simgesi</h3>
 <figure class="mshot"><img alt="Bildirim alanındaki daldalDesk menüsü" height="69" loading="lazy" src="../assets/manual/en-10-tray.webp" width="469"/><figcaption>Görev çubuğunun bildirim alanındaki daldalDesk simgesinin menüsü.</figcaption></figure>
 <p>Pencereyi kapatsanız bile daldalDesk bildirim alanında kalır ve bağlantı kabul etmeyi sürdürür. Simgeye tıkladığınızda pencere yeniden açılır. Windows oturumunu kapatsanız da hizmet çalışmaya devam ettiği için bağlantı kabulü etkilenmez.</p>
 <h2 id="remote">3. Uzak ekranı kullanma</h2>
 <figure class="mshot"><img alt="Uzak ekran ve üstteki araç çubuğu" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Uzak ekran (pencere modu). Tüm özellikler üst ortadaki araç çubuğundan kullanılır.</figcaption></figure>
-<p>Uzak ekranı, uzak bilgisayarın başında oturuyormuş gibi kullanırsınız. Fare, klavye, Korece/İngilizce ve Hanja tuşları ile kısayollar olduğu gibi iletilir. Üst ortadaki araç çubuğu, fareyi üzerine getirdiğinizde açılır ve sürüklenerek başka bir yere taşınabilir.</p>
+<p>Uzak ekranı, uzak bilgisayarın başında oturuyormuş gibi kullanırsınız. Fare, klavye, Korece/İngilizce ve Hanja tuşları ile kısayollar olduğu gibi iletilir. Üst ortadaki araç çubuğu, fareyi üzerine getirdiğinizde açılır ve sürüklenerek başka bir yere taşınabilir. Windows ve Linux uygulamalarında araç çubuğu katlanmışken o noktadaki tıklamalar uzak bilgisayara gider; araç çubuğu <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> ile de açılır.</p>
 <h3 id="toolbar">Araç çubuğu menüleri</h3>
 <figure class="mshot"><img alt="Monitörler menüsü" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Monitörler menüsü.</figcaption></figure>
 <table>
@@ -261,6 +264,7 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Fare ve klavyeyi uzak bilgisayara göndermeyi aç/kapat (klavyenizi ve farenizi geçici olarak geri alın)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Yalnızca görüntülemeyi aç/kapat</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Oyun faresini aç/kapat (işaretçiyi pencerenin içine kilitler)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Araç çubuğunu aç (Windows, Linux)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>End</kbd></td><td>Uzak bilgisayara Ctrl+Alt+Del gönder</td></tr>
 </tbody>
 </table>
@@ -298,7 +302,7 @@
 <tr><td>Bağlantı geçmişi</td><td>Hangi bilgisayarın ne zaman bağlandığını gösteren tüm geçmişi açar.</td></tr>
 <tr><td rowspan="5">Destek</td><td>Sorun bildir</td><td>Bu bilgisayarın daldalDesk günlüklerini tek bir klasörde toplar. E-posta adresleri ve oturum açma bilgileri çıkarılır ancak gözden kaçan olabilir; bilgisayar adları, IP adresleri ve dosya yolları kalır. Göndermeden önce içeriği kontrol edin.</td></tr>
 <tr><td>Açık kaynak bildirimleri</td><td>Kullanılan açık kaynak yazılımların telif haklarını ve lisanslarını gösterir.</td></tr>
-<tr><td>Güncellemeler</td><td><b>Otomatik yükle</b> (varsayılan) veya <b>Yüklemeden önce sor</b>. Değiştirmek için yönetici onayı gerekir.</td></tr>
+<tr><td>Güncellemeler</td><td><b>Otomatik yükle</b> (varsayılan) veya <b>Yüklemeden önce sor</b>. Değiştirmek için yönetici onayı gerekir. Otomatik yükleme, ancak 1 dakika boyunca hiç bağlantı olmadığında yapılır.</td></tr>
 <tr><td>Geçerli sürüm</td><td>Kullanılan sürüm, son denetimin sonucu ve zamanı. İndirilen bir sürüm yüklenmeyi bekliyorsa nedeni de gösterilir. <b>[Denetle]</b>, otomatik denetimi (30 dakikada bir) beklemeden hemen yeni sürüm arar.</td></tr>
 <tr><td>Yeni sürüm hazır</td><td>Yeni sürüm indirildiğinde görünen [Yükle] düğmesi. Otomatik yükleme seçiliyken de tıklandığında beklemeden yükler.</td></tr>
 </tbody>
@@ -315,6 +319,7 @@
 </ol>
 <p>Bir kez dokunmak tıklamadır; uzun basmak veya iki parmakla dokunmak sağ tıklamadır; iki parmakla kaydırmak kaydırma, parmakları açmak yakınlaştırmadır. Araç çubuğundaki <b>Dokunmatik mod</b>'u değiştirirseniz imleci dizüstü bilgisayarın dokunmatik yüzeyi gibi hareket ettirebilirsiniz. Dosyalar iki yönde de gönderilebilir; uzak bilgisayarda kopyalanan dosyalar indirilir. Ses yalnızca kurulu uygulamada desteklenir. Bilgisayarın tarayıcısında, monitör menüsündeki ↗ düğmesiyle her monitörü yeni bir sekmede açabilirsiniz.</p>
 <p>Bağlantı sırasında uzak bilgisayarın monitörleri örtülür, klavyesi ve faresi engellenir. Dokunmatik yüzeyde üç veya daha fazla parmakla kaydırma hareketleri (pencere değiştirme, masaüstünü gösterme gibi) engellenmeyebilir. Dokunmatik ekran ve kalem girişi de engellenmeyebilir. Bunu araç çubuğundaki <b>Diğer → Uzak ekranı gizle</b> seçeneğinden kapatabilirsiniz; seçiminiz sonraki bağlantılarda da geçerli olur. Destek aracına bağlanırken ekran örtülmez.</p>
+<p>1 saat boyunca hiçbir giriş olmazsa bağlantı sonlandırılır ve uzak bilgisayar kilitlenir. 1 dakika önce bildirilir. Windows tuşu yalnızca araç çubuğundaki <b>[Tam ekran]</b> açıkken uzak bilgisayara gider (Chrome, Edge). Bunun dışında ekrandaki <b>[Klavye]</b> bölümünü açın ve <b>[Win]</b> düğmesine iki kez basın. Uzak bilgisayarın ses düzeyini <b>[Klavye]</b> bölümündeki <b>[Ses −]</b>, <b>[Ses +]</b> ve <b>[Sessiz]</b> düğmeleriyle değiştirin. Katlanmış araç çubuğu, işaretçiyi üzerinde kısa bir süre tuttuğunuzda veya parmağınızla dokunduğunuzda açılır.</p>
 <p>İş bilgisayarında engellenirse <a href="work-network.html">İş bilgisayarında engellendiğinde</a> sayfasına bakın. Yöneticiye gönderilecek bir talep metni vardır.</p>
 <h3 id="support-tool">Destek aracı (kurulum yapmadan yardım alma)</h3>
 <figure class="mshot"><img alt="Destek aracı penceresi" height="435" loading="lazy" src="../assets/manual/en-18-support.webp" width="575"/><figcaption>Destek aracı: kurulum gerektirmeden kodu ve tek kullanımlık numarayı gösterir.</figcaption></figure>

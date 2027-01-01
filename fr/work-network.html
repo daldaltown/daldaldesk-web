@@ -45,19 +45,20 @@
 </table>
 <h2 id="request">2. Demande à envoyer à l'administrateur</h2>
 <div class="request" id="request-text">
-<p>Bonjour. Je souhaite utiliser le programme de contrôle à distance daldalDesk, mais nos réglages de sécurité semblent l'empêcher de se connecter. Pourriez-vous vérifier si son utilisation est possible et, si oui, appliquer les réglages ci-dessous ?</p>
-<p>1. Indispensable : exclure de l'inspection des connexions chiffrées (inspection SSL/TLS) (TCP 443)</p>
-<p class="line">- <code>oauth2.googleapis.com</code> : Connexion à Google</p>
-<p class="line">- <code>www.googleapis.com</code> : Liste de mes ordinateurs (enregistrée dans le Google Drive de l'utilisateur)</p>
-<p class="line">Le programme ne se connecte pas à ces deux adresses si le certificat a été remplacé, afin de protéger les informations de connexion.</p>
-<p class="line">- <code>accounts.google.com</code> : Page de connexion à Google dans le navigateur web. Il suffit d'autoriser la connexion.</p>
-<p>2. Indispensable : autoriser la connexion et exclure aussi de l'inspection des connexions chiffrées (TCP 443, WebSocket compris)</p>
-<p class="line">- <code>*.relay.n0.iroh.link</code> : Serveur relais utilisé lorsque les deux ordinateurs ne peuvent pas se connecter directement</p>
-<p class="line">- <code>dns.iroh.link</code> : Recherche de l'adresse de l'autre ordinateur</p>
-<p>3. Recommandé : autoriser la connexion et exclure aussi de l'inspection des connexions chiffrées</p>
-<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443) : Recherche et téléchargement des nouvelles versions</p>
-<p class="line">- UDP sortant : Connexion directe entre les deux ordinateurs. En cas de blocage, un serveur relais est utilisé.</p>
-<p>L'écran, les saisies au clavier et à la souris et les fichiers sont chiffrés séparément entre les deux ordinateurs, et même le serveur relais ne peut pas en voir le contenu.</p>
+<p>Bonjour. Je souhaite utiliser le programme de contrôle à distance daldalDesk, mais il semble ne pas pouvoir se connecter, car le programme de sécurité de l'entreprise inspecte les connexions chiffrées et remplace les certificats. Merci d'examiner si son utilisation est possible et, le cas échéant, d'appliquer les réglages suivants.</p>
+<p>1. Indispensable : exclure de l'inspection des connexions chiffrées (SSL/TLS) (TCP 443)</p>
+<p class="line">- <code>oauth2.googleapis.com</code>: connexion à Google</p>
+<p class="line">- <code>www.googleapis.com</code>: liste de mes ordinateurs (conservée dans le Google Drive de l'utilisateur)</p>
+<p class="line">Si le certificat est remplacé, le programme ne se connecte pas à ces deux adresses. Cela protège les informations de connexion.</p>
+<p class="line">- <code>accounts.google.com</code>: la page de connexion Google dans le navigateur. Il suffit d'autoriser la connexion.</p>
+<p>2. Indispensable : autoriser les connexions (TCP 443, WebSocket compris). Si possible, exclure aussi de l'inspection</p>
+<p class="line">- <code>*.relay.n0.iroh.link</code>: serveurs relais utilisés lorsque deux ordinateurs ne peuvent pas se connecter directement</p>
+<p class="line">- <code>dns.iroh.link</code>: recherche de l'adresse de l'autre ordinateur</p>
+<p>3. Recommandé : autoriser les connexions</p>
+<p class="line">- <code>api.github.com, github.com, release-assets.githubusercontent.com</code> (TCP 443): recherche et téléchargement des nouvelles versions</p>
+<p class="line">- UDP sortant : connexion directe entre deux ordinateurs. S'il est bloqué, un serveur relais est utilisé.</p>
+<p>Si les adresses des points 2 et 3 ne peuvent pas être exclues de l'inspection, le certificat de l'entreprise doit être installé dans le magasin 'Ordinateur local' de l'ordinateur.</p>
+<p>L'écran, les saisies au clavier et à la souris et les fichiers sont chiffrés séparément entre les deux ordinateurs ; les serveurs relais ne peuvent pas en voir le contenu.</p>
 </div>
 <p><button class="btn btn-primary" id="copy-request" type="button">Copier la demande</button></p>
 <div role="status">
@@ -79,7 +80,7 @@
 <tr><td data-keep="">3</td><td data-keep=""><code>stun.l.google.com</code> UDP 19302<br/><code>stun.cloudflare.com</code> UDP 3478</td><td>Recherche de l'adresse pour la connexion directe lors du contrôle web (Google et Cloudflare)</td></tr>
 </tbody>
 </table>
-<p>La version actuelle n'accepte pas les certificats remplacés par les équipements d'inspection d'une entreprise. Autoriser les adresses ne suffit donc pas : il faut aussi les exclure de l'inspection des connexions chiffrées.</p>
+<p>À partir de la version 0.9.40, si le certificat de l'entreprise est installé sur l'ordinateur, la connexion aux adresses des points 2 et 3 s'établit même lorsqu'elles sont inspectées. Les adresses Google du point 1 doivent toujours être exclues de l'inspection. Jusqu'à la version 0.9.39, les certificats remplacés par l'équipement d'inspection de l'entreprise ne sont pas acceptés ; toutes les adresses doivent donc être exclues de l'inspection.</p>
 <p>Selon l'environnement de votre organisation, la connexion peut échouer même avec ces réglages. Dans ce cas, écrivez-nous à <a href="mailto:info@daldaltown.com">info@daldaltown.com</a>.</p>
 </main>
 <footer class="site-footer">
