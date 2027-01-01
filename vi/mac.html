@@ -47,13 +47,25 @@
 <li>Trong <b>Quyền</b> ở mục <b>Máy tính hiện tại</b> của cửa sổ daldalDesk, nhấn <b>[Mở cài đặt]</b> của <b>Ghi màn hình</b> rồi bật daldalDesk trong danh sách của Cài đặt hệ thống. Quyền này cho máy tính đã kết nối thấy màn hình của máy này.</li>
 <li>Tiếp theo, bật <b>Trợ năng</b> theo cách tương tự. Quyền này cho máy tính đã kết nối dùng chuột và bàn phím của họ để điều khiển máy này. Sau khi bật, daldalDesk sẽ hiện <b>Đã cho phép</b> trong vài giây.</li>
 </ol>
-<p>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó.</p>
+<p class="note"><b>Trên macOS 27.3 trở lên, tên gọi và các bước có khác.</b> Bạn bật quyền trong <b>System &amp; App Protection Override</b> chứ không phải trong <b>Trợ năng</b>. Trên máy Mac đã được cho phép từ trước khi cập nhật lên 27.3, quyền đó vẫn được giữ, nên thường không cần bật lại.</p>
+<p>Khi bật, macOS cảnh báo rằng máy Mac sẽ không còn bảo vệ được dữ liệu của bạn trước ứng dụng daldalDesk. Cảnh báo này là đúng. Ứng dụng có quyền này có thể đọc nội dung của các ứng dụng khác và điều khiển các ứng dụng và cài đặt khác trên máy Mac này. daldalDesk dùng quyền này để đưa thao tác chuột và bàn phím của máy tính đã kết nối vào máy Mac này, và để biết tệp được kéo thả vào thư mục nào của Finder. Nếu bạn chỉ xem các máy tính khác từ máy Mac này thì đừng bật. Nếu bật, chỉ cho phép những máy tính bạn tin tưởng kết nối.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Các bước trên macOS 27.3 trở lên</summary>
+<ol>
+<li>Trong Cài đặt hệ thống, ở phần quyền riêng tư và bảo mật, hãy mở <b>System &amp; App Protection Override</b>. Ban đầu danh sách trống.</li>
+<li>Nhấn <b>[+]</b> rồi chọn daldalDesk trong các yêu cầu gần đây. Nếu được đề nghị chỉ chọn một số ứng dụng, bạn phải cho phép tất cả ứng dụng thì mới điều khiển từ xa được.</li>
+<li>macOS cảnh báo rằng máy Mac sẽ không còn bảo vệ được dữ liệu của bạn trước ứng dụng daldalDesk, và hiện nút xác nhận cho từng mục. Hãy đọc các mục và xác nhận tất cả thì mới nhấn được nút cho phép ở dưới cùng. Thiếu một mục thì quyền sẽ không được bật.</li>
+</ol>
+<p>Để tắt, chọn daldalDesk trong cùng danh sách rồi nhấn <b>[−]</b>. Theo một số báo cáo, không thể bật quyền này trong khi đang kết nối từ xa, nên hãy làm ngay tại máy Mac đó.</p>
+<p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.39 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
+</details>
+<p>Nếu đã bật trong Cài đặt hệ thống mà daldalDesk vẫn không hiện <b>Đã cho phép</b>, hãy nhấn <b>[Mở cài đặt]</b>, sau đó nhấn <b>[Đặt lại và cho phép lại]</b> xuất hiện bên dưới rồi bật lại. Điều này xảy ra khi còn sót quyền của phiên bản trước. Không thể nhấn nút này trong khi kết nối từ xa, nên hãy nhấn ngay tại máy Mac đó. Trên macOS 27.3 trở lên, khi nhấn nút này bạn phải làm lại các bước ở trên.</p>
 <p>macOS sẽ hỏi về <b>Mạng cục bộ</b> (khi kết nối trực tiếp với máy tính cùng mạng và bật máy tính đang tắt), <b>Tệp và thư mục</b> (khi trao đổi tệp trong thư mục Màn hình nền, Tài liệu và Tải về) và <b>Tự động hóa</b> (khi khởi động lại hoặc tắt máy này từ máy khác) ở lần dùng đầu tiên. Khi đó hãy cho phép.</p>
 <p>Từ macOS 15, hệ thống có thể hỏi có cho phép tìm thiết bị trên mạng cục bộ và có tiếp tục cho phép ghi màn hình hay không. Hãy cho phép để kết nối hoạt động tốt.</p>
 <h2 id="login">4. Đăng nhập bằng tài khoản Google</h2>
 <p>Trong cửa sổ daldalDesk, nhấn <b>Đăng nhập bằng Google</b> rồi chọn tài khoản trong trình duyệt. Đăng nhập bằng cùng tài khoản đó trên máy tính còn lại, và mỗi máy sẽ xuất hiện trong danh sách <b>Máy tính của tôi</b> của máy kia.</p>
 <h2 id="check">5. Kiểm tra xem có kết nối được không</h2>
-<p>Trên máy tính khác, nhấn vào máy này trong danh sách <b>Máy tính của tôi</b> để kết nối. Nếu thấy màn hình, chuột và bàn phím hoạt động thì việc thiết lập đã xong. Nếu không, hãy xem <a href="manual.html#trouble">7. Khắc phục sự cố</a>.</p>
+<p>Trên máy tính khác, nhấn vào máy này trong danh sách <b>Máy tính của tôi</b> để kết nối. Nếu thấy màn hình, chuột và bàn phím hoạt động thì việc thiết lập đã xong. Nếu không, hãy xem <a href="manual.html#trouble">Hướng dẫn sử dụng</a>.</p>
 <p>Giải thích chi tiết và cách khắc phục sự cố có trong <a href="manual.html#install-mac">Hướng dẫn sử dụng</a>.</p>
 <h2 id="limits">Điều cần biết</h2>
 <ul>

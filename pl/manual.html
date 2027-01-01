@@ -85,7 +85,19 @@
 <li>W oknie daldalDesk, w sekcji <b>Uprawnienia</b> w obszarze <b>Ten komputer</b>, kliknij <b>[Otwórz ustawienia]</b> przy pozycji <b>Nagrywanie ekranu</b> i włącz daldalDesk na liście w Ustawieniach systemowych. To uprawnienie pokazuje ekran tego komputera połączonemu komputerowi.</li>
 <li>Następnie w ten sam sposób włącz <b>Dostępność</b>. To uprawnienie pozwala połączonemu komputerowi sterować tym komputerem za pomocą własnej myszy i klawiatury. Po włączeniu daldalDesk w ciągu kilku sekund pokaże <b>Zezwolono</b>.</li>
 </ol>
-<p>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac.</p>
+<p class="note"><b>W macOS 27.3 i nowszych nazwa i kroki są inne.</b> Uprawnienie włącza się w sekcji <b>System &amp; App Protection Override</b>, a nie <b>Dostępność</b>. Na komputerze Mac, na którym przyznano je przed aktualizacją do 27.3, uprawnienie zostaje zachowane, więc zwykle nie trzeba włączać go ponownie.</p>
+<p>Podczas włączania macOS ostrzega, że Mac nie będzie już mógł chronić Twoich danych przed aplikacją daldalDesk. To ostrzeżenie jest prawdziwe. Aplikacja z tym uprawnieniem może odczytywać zawartość innych aplikacji oraz sterować innymi aplikacjami i ustawieniami na tym komputerze Mac. daldalDesk używa go, aby przekazywać na ten komputer Mac działania myszy i klawiatury połączonego komputera oraz aby ustalić, na który folder Findera upuszczono przeciągany plik. Jeśli z tego komputera Mac tylko oglądasz inne komputery, nie włączaj go. Jeśli je włączysz, zezwalaj na połączenie tylko zaufanym komputerom.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Kroki w macOS 27.3 i nowszych</summary>
+<ol>
+<li>W Ustawieniach systemowych, w sekcji prywatności i ochrony, otwórz <b>System &amp; App Protection Override</b>. Na początku lista jest pusta.</li>
+<li>Kliknij <b>[+]</b> i wybierz daldalDesk spośród ostatnich próśb. Jeśli pojawi się możliwość wybrania tylko niektórych aplikacji, do zdalnego sterowania trzeba zezwolić na wszystkie aplikacje.</li>
+<li>macOS ostrzega, że Mac nie będzie już mógł chronić Twoich danych przed aplikacją daldalDesk, i pokazuje przycisk potwierdzenia przy każdej pozycji. Przeczytaj pozycje i potwierdź wszystkie, dopiero wtedy można kliknąć przycisk zezwolenia na dole. Jeśli którejś zabraknie, uprawnienie nie zostanie włączone.</li>
+</ol>
+<p>Aby je wyłączyć, zaznacz daldalDesk na tej samej liście i kliknij <b>[−]</b>. Według doniesień nie można go włączyć podczas połączenia zdalnego, więc zrób to przy tym komputerze Mac.</p>
+<p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.39 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
+</details>
+<p>Jeśli daldalDesk nie pokazuje <b>Zezwolono</b>, mimo że uprawnienie jest włączone w Ustawieniach systemowych, kliknij <b>[Otwórz ustawienia]</b>, a potem <b>[Zresetuj i zezwól ponownie]</b>, które pojawi się poniżej, i włącz je ponownie. Dzieje się tak, gdy pozostało uprawnienie z wcześniejszej wersji. Przycisku nie można użyć podczas połączenia zdalnego, więc kliknij go przy tym komputerze Mac. W macOS 27.3 i nowszych po kliknięciu trzeba ponownie przejść powyższe kroki.</p>
 <p>O uprawnienia <b>Sieć lokalna</b> (bezpośrednie łączenie z komputerami w tej samej sieci i ich włączanie), <b>Pliki i foldery</b> (wymiana plików z folderów Biurko, Dokumenty i Pobrane) oraz <b>Automatyzacja</b> (ponowne uruchamianie lub wyłączanie tego komputera z innego) macOS pyta przy pierwszym użyciu każdego z nich. Wtedy na nie zezwól.</p>
 </details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">

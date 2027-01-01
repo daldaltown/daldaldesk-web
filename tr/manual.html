@@ -85,7 +85,19 @@
 <li>daldalDesk penceresinde <b>Geçerli bilgisayar</b> altındaki <b>İzinler</b> bölümünde <b>Ekran Kaydı</b> için <b>[Ayarları aç]</b> düğmesine basın ve Sistem Ayarları’ndaki listede daldalDesk’i açın. Bu izin, bu bilgisayarın ekranını bağlanan bilgisayara gösterir.</li>
 <li>Ardından <b>Erişilebilirlik</b> iznini de aynı şekilde açın. Bu izin, bağlanan bilgisayarın kendi faresi ve klavyesiyle bu bilgisayarı kullanmasını sağlar. Açıldıktan sonra daldalDesk birkaç saniye içinde <b>İzin verildi</b> gösterir.</li>
 </ol>
-<p>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın.</p>
+<p class="note"><b>macOS 27.3 ve sonrasında ad ve adımlar farklıdır.</b> İzin, <b>Erişilebilirlik</b> bölümünde değil <b>System &amp; App Protection Override</b> bölümünde açılır. 27.3’e güncellemeden önce izin verilmiş bir Mac’te izin korunur, bu yüzden genellikle yeniden açmanız gerekmez.</p>
+<p>İzni açarken macOS, Mac’in verilerinizi daldalDesk uygulamasından artık koruyamayacağı konusunda uyarır. Bu uyarı doğrudur. Bu izne sahip bir uygulama, diğer uygulamaların içeriğini okuyabilir ve bu Mac’teki diğer uygulamaları ve ayarları denetleyebilir. daldalDesk bu izni, bağlanan bilgisayarın fare ve klavye girişini bu Mac’e aktarmak ve sürüklenen bir dosyanın Finder’da hangi klasöre bırakıldığını öğrenmek için kullanır. Bu Mac’ten yalnızca başka bilgisayarları görüntüleyecekseniz açmayın. Açarsanız yalnızca güvendiğiniz bilgisayarların bağlanmasına izin verin.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">macOS 27.3 ve sonrasındaki adımlar</summary>
+<ol>
+<li>Sistem Ayarları’nda gizlilik ve güvenlik bölümünde <b>System &amp; App Protection Override</b> öğesini açın. Liste başlangıçta boştur.</li>
+<li><b>[+]</b> düğmesine basın ve son istekler arasından daldalDesk’i seçin. Yalnızca bazı uygulamaları seçme seçeneği sunulursa, uzaktan denetim için tüm uygulamalara izin verilmesi gerekir.</li>
+<li>macOS, Mac’in verilerinizi daldalDesk uygulamasından artık koruyamayacağı konusunda uyarır ve her madde için bir onay düğmesi gösterir. Maddeleri okuyun ve hepsini onaylayın, ancak ondan sonra en alttaki izin ver düğmesine basabilirsiniz. Biri eksik kalırsa izin açılmaz.</li>
+</ol>
+<p>Kapatmak için aynı listede daldalDesk’i seçin ve <b>[−]</b> düğmesine basın. Bildirilenlere göre uzak bağlantı sırasında açılamaz, bu nedenle o Mac’in başında yapın.</p>
+<p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.39’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
+</details>
+<p>Sistem Ayarları’nda açık olduğu hâlde daldalDesk <b>İzin verildi</b> göstermiyorsa <b>[Ayarları aç]</b> düğmesine, ardından altında beliren <b>[Sıfırla ve yeniden izin ver]</b> düğmesine basın ve izni yeniden açın. Bu, önceki bir sürümden kalan izin olduğunda görülür. Uzak bağlantı sırasında bu düğmeye basılamaz, bu nedenle o Mac’in başında basın. macOS 27.3 ve sonrasında bu düğmeye bastığınızda yukarıdaki adımları yeniden yapmanız gerekir.</p>
 <p>macOS, <b>Yerel Ağ</b> (aynı ağdaki bilgisayarlara doğrudan bağlanma ve onları açma), <b>Dosyalar ve Klasörler</b> (Masaüstü, Belgeler ve İndirilenler klasörlerindeki dosyaları alıp verme) ve <b>Otomasyon</b> (bu bilgisayarı başka bir bilgisayardan yeniden başlatma veya kapatma) izinlerini ilk kullanımda sorar. O sırada izin verin.</p>
 </details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">

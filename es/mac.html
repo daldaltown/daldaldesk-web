@@ -47,13 +47,25 @@
 <li>En <b>Permisos</b>, dentro de <b>Este equipo</b> en la ventana de daldalDesk, pulse <b>[Abrir configuración]</b> en <b>Grabación de pantalla</b> y active daldalDesk en la lista de Ajustes del Sistema. Este permiso muestra la pantalla de este equipo al equipo conectado.</li>
 <li>Después active <b>Accesibilidad</b> del mismo modo. Este permiso deja que el equipo conectado use su ratón y su teclado en este equipo. Una vez activado, daldalDesk muestra <b>Permitido</b> en unos segundos.</li>
 </ol>
-<p>Si daldalDesk no muestra <b>Permitido</b> aunque esté activado en Ajustes del Sistema, pulse <b>[Abrir configuración]</b>, después pulse <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo, y actívelo de nuevo. Ocurre cuando queda un permiso de una versión anterior. No se puede pulsar durante una conexión remota, así que hágalo delante de ese Mac.</p>
+<p class="note"><b>En macOS 27.3 y posteriores, el nombre y los pasos son distintos.</b> Se activa en <b>System &amp; App Protection Override</b>, no en <b>Accesibilidad</b>. En un Mac en el que ya estaba permitido antes de actualizar a 27.3, el permiso se conserva, así que normalmente no hace falta activarlo de nuevo.</p>
+<p>Al activarlo, macOS advierte de que el Mac ya no podrá proteger sus datos frente a la aplicación daldalDesk. Esta advertencia es cierta. Una aplicación con este permiso puede leer el contenido de otras aplicaciones y controlar otras aplicaciones y ajustes de este Mac. daldalDesk lo usa para introducir en este Mac la entrada del ratón y del teclado del equipo conectado, y para saber sobre qué carpeta del Finder se suelta un archivo arrastrado. Si solo va a ver otros equipos desde este Mac, no lo active. Si lo activa, permita la conexión solo a equipos de confianza.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Pasos en macOS 27.3 y posteriores</summary>
+<ol>
+<li>En Ajustes del Sistema, dentro de privacidad y seguridad, abra <b>System &amp; App Protection Override</b>. Al principio la lista está vacía.</li>
+<li>Pulse <b>[+]</b> y elija daldalDesk entre las solicitudes recientes. Si se le ofrece elegir solo algunas aplicaciones, hay que permitir todas para que el control remoto funcione.</li>
+<li>macOS advierte de que el Mac ya no podrá proteger sus datos frente a la aplicación daldalDesk y muestra un botón de confirmación en cada elemento. Lea los elementos y confírmelos todos para poder pulsar el botón de permitir de la parte inferior. Si falta alguno, no se activa.</li>
+</ol>
+<p>Para desactivarlo, seleccione daldalDesk en la misma lista y pulse <b>[−]</b>. Según se ha informado, no se puede activar durante una conexión remota, así que hágalo delante de ese Mac.</p>
+<p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.39 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
+</details>
+<p>Si daldalDesk no muestra <b>Permitido</b> aunque esté activado en Ajustes del Sistema, pulse <b>[Abrir configuración]</b>, después pulse <b>[Restablecer y permitir de nuevo]</b>, que aparece debajo, y actívelo de nuevo. Ocurre cuando queda un permiso de una versión anterior. No se puede pulsar durante una conexión remota, así que hágalo delante de ese Mac. En macOS 27.3 y posteriores, al pulsarlo hay que repetir los pasos anteriores.</p>
 <p>macOS pregunta por <b>Red local</b> (conectarse directamente a equipos de la misma red y encenderlos), <b>Archivos y carpetas</b> (intercambiar archivos de las carpetas Escritorio, Documentos y Descargas) y <b>Automatización</b> (reiniciar o apagar este equipo desde otro) la primera vez que se usa cada uno. Permítalos entonces.</p>
 <p>Desde macOS 15, puede que se le pregunte si la aplicación puede buscar dispositivos en la red local y si quiere seguir permitiendo la grabación de pantalla. Permítalo para que la conexión funcione bien.</p>
 <h2 id="login">4. Iniciar sesión con la cuenta de Google</h2>
 <p>En la ventana de daldalDesk, pulse <b>Iniciar sesión con Google</b> y elija su cuenta en el navegador. Inicie sesión con la misma cuenta también en el otro equipo, y cada uno aparecerá en la lista <b>Mis equipos</b> del otro.</p>
 <h2 id="check">5. Comprobar que se conecta</h2>
-<p>En otro equipo, pulse este equipo en la lista <b>Mis equipos</b> para conectarse. Si ve la pantalla y el ratón y el teclado funcionan, la configuración ha terminado. Si no, consulte <a href="manual.html#trouble">7. Solución de problemas</a>.</p>
+<p>En otro equipo, pulse este equipo en la lista <b>Mis equipos</b> para conectarse. Si ve la pantalla y el ratón y el teclado funcionan, la configuración ha terminado. Si no, consulte <a href="manual.html#trouble">Manual de usuario</a>.</p>
 <p>Encontrará más detalles y la solución de problemas en el <a href="manual.html#install-mac">Manual de usuario</a>.</p>
 <h2 id="limits">Conviene saber</h2>
 <ul>

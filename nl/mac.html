@@ -47,13 +47,25 @@
 <li>Klik in het venster van daldalDesk onder <b>Huidige computer</b> bij <b>Toegangsrechten</b> op <b>[Instellingen openen]</b> voor <b>Schermopname</b> en schakel daldalDesk in de lijst in Systeeminstellingen in. Deze machtiging toont het scherm van deze computer aan de verbonden computer.</li>
 <li>Schakel daarna <b>Toegankelijkheid</b> op dezelfde manier in. Met deze machtiging kan de verbonden computer hier zijn muis en toetsenbord gebruiken. Na het inschakelen toont daldalDesk binnen enkele seconden <b>Toegestaan</b>.</li>
 </ol>
-<p>Toont daldalDesk niet <b>Toegestaan</b> terwijl de machtiging in Systeeminstellingen is ingeschakeld, klik dan op <b>[Instellingen openen]</b>, daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt, en schakel de machtiging opnieuw in. Dat gebeurt wanneer er een machtiging van een eerdere versie is achtergebleven. De knop werkt niet tijdens een externe verbinding, dus klik erop bij die Mac zelf.</p>
+<p class="note"><b>In macOS 27.3 en nieuwer zijn de naam en de stappen anders.</b> U schakelt de machtiging in onder <b>System &amp; App Protection Override</b>, niet onder <b>Toegankelijkheid</b>. Op een Mac waarop dit al was toegestaan vóór de update naar 27.3 blijft de machtiging behouden; meestal hoeft u die dus niet opnieuw in te schakelen.</p>
+<p>Bij het inschakelen waarschuwt macOS dat de Mac uw gegevens niet meer kan beschermen tegen de app daldalDesk. Deze waarschuwing klopt. Een app met deze machtiging kan de inhoud van andere apps lezen en andere apps en instellingen op deze Mac bedienen. daldalDesk gebruikt de machtiging om de muis- en toetsenbordinvoer van de verbonden computer op deze Mac uit te voeren, en om te bepalen op welke Finder-map een gesleept bestand wordt neergezet. Bekijkt u vanaf deze Mac alleen andere computers, schakel de machtiging dan niet in. Schakelt u de machtiging wel in, sta dan alleen verbindingen toe van computers die u vertrouwt.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Stappen in macOS 27.3 en nieuwer</summary>
+<ol>
+<li>Open in Systeeminstellingen, onder privacy en beveiliging, <b>System &amp; App Protection Override</b>. De lijst is eerst leeg.</li>
+<li>Klik op <b>[+]</b> en kies daldalDesk bij de recente verzoeken. Krijgt u de keuze om alleen bepaalde apps te kiezen, dan moeten voor bediening op afstand alle apps worden toegestaan.</li>
+<li>macOS waarschuwt dat de Mac uw gegevens niet meer kan beschermen tegen de app daldalDesk en toont bij elk onderdeel een bevestigingsknop. Lees de onderdelen en bevestig ze allemaal; pas dan kunt u onderaan op de knop voor toestaan klikken. Ontbreekt er één, dan wordt de machtiging niet ingeschakeld.</li>
+</ol>
+<p>Om de machtiging uit te schakelen selecteert u daldalDesk in dezelfde lijst en klikt u op <b>[−]</b>. Naar verluidt kan de machtiging niet tijdens een externe verbinding worden ingeschakeld, dus doe dit bij die Mac zelf.</p>
+<p>In macOS 27.0 tot en met 27.2 heet dit onderdeel Device Control and Data Access. We hebben niet gecontroleerd of <b>[Instellingen openen]</b> in daldalDesk 0.9.39 dit scherm in macOS 27 direct opent. Zo niet, zoek dan zelf naar de naam hierboven.</p>
+</details>
+<p>Toont daldalDesk niet <b>Toegestaan</b> terwijl de machtiging in Systeeminstellingen is ingeschakeld, klik dan op <b>[Instellingen openen]</b>, daarna op <b>[Opnieuw instellen en toestaan]</b>, dat eronder verschijnt, en schakel de machtiging opnieuw in. Dat gebeurt wanneer er een machtiging van een eerdere versie is achtergebleven. De knop werkt niet tijdens een externe verbinding, dus klik erop bij die Mac zelf. In macOS 27.3 en nieuwer moet u na het klikken de bovenstaande stappen opnieuw doorlopen.</p>
 <p>macOS vraagt om <b>Lokaal netwerk</b> (rechtstreeks verbinden met computers in hetzelfde netwerk en die aanzetten), <b>Bestanden en mappen</b> (bestanden uitwisselen in de mappen Bureaublad, Documenten en Downloads) en <b>Automatisering</b> (deze computer vanaf een andere opnieuw opstarten of uitschakelen) wanneer elk voor het eerst wordt gebruikt. Sta ze dan toe.</p>
 <p>Vanaf macOS 15 kan worden gevraagd of de app apparaten in het lokale netwerk mag zoeken en of u schermopname wilt blijven toestaan. Sta dit toe zodat de verbinding goed werkt.</p>
 <h2 id="login">4. Aanmelden met een Google-account</h2>
 <p>Klik in het venster van daldalDesk op <b>Aanmelden met Google</b> en kies uw account in de browser. Meld u op de andere computer met hetzelfde account aan; elk van beide verschijnt dan in de lijst <b>Mijn computers</b> van de ander.</p>
 <h2 id="check">5. Controleren of verbinden lukt</h2>
-<p>Klik op een andere computer in de lijst <b>Mijn computers</b> op deze computer om te verbinden. Ziet u het scherm en werken muis en toetsenbord, dan is de installatie klaar. Zo niet, zie dan <a href="manual.html#trouble">7. Problemen oplossen</a>.</p>
+<p>Klik op een andere computer in de lijst <b>Mijn computers</b> op deze computer om te verbinden. Ziet u het scherm en werken muis en toetsenbord, dan is de installatie klaar. Zo niet, zie dan <a href="manual.html#trouble">Gebruikershandleiding</a>.</p>
 <p>Meer uitleg en het oplossen van problemen vindt u in de <a href="manual.html#install-mac">Gebruikershandleiding</a>.</p>
 <h2 id="limits">Goed om te weten</h2>
 <ul>

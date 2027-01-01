@@ -85,7 +85,19 @@
 <li>In <b>Autorizzazioni</b>, sotto <b>Computer attuale</b> nella finestra di daldalDesk, fare clic su <b>[Apri impostazioni]</b> per <b>Registrazione schermo</b> e attivare daldalDesk nell'elenco di Impostazioni di Sistema. Questa autorizzazione mostra lo schermo di questo computer al computer connesso.</li>
 <li>Attivare poi <b>Accessibilità</b> allo stesso modo. Questa autorizzazione consente al computer connesso di usare qui il proprio mouse e la propria tastiera. Una volta attivata, daldalDesk mostra <b>Consentito</b> entro pochi secondi.</li>
 </ol>
-<p>Se daldalDesk non mostra <b>Consentito</b> anche se l'autorizzazione è attiva in Impostazioni di Sistema, fare clic su <b>[Apri impostazioni]</b>, poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto, e attivarla di nuovo. Succede quando resta un'autorizzazione di una versione precedente. Il pulsante non si può usare durante una connessione remota: fare clic davanti a quel Mac.</p>
+<p class="note"><b>In macOS 27.3 e versioni successive il nome e i passaggi sono diversi.</b> L'attivazione avviene in <b>System &amp; App Protection Override</b>, non in <b>Accessibilità</b>. Su un Mac su cui l'autorizzazione era già stata concessa prima dell'aggiornamento a 27.3, l'autorizzazione resta: di norma non occorre attivarla di nuovo.</p>
+<p>Durante l'attivazione macOS avvisa che il Mac non potrà più proteggere i dati dell'utente dall'app daldalDesk. Questo avviso è vero. Un'app con questa autorizzazione può leggere il contenuto di altre app e controllare altre app e impostazioni di questo Mac. daldalDesk la usa per immettere in questo Mac l'input di mouse e tastiera del computer connesso e per sapere su quale cartella del Finder viene rilasciato un file trascinato. Se da questo Mac si guardano soltanto altri computer, non attivarla. Se la si attiva, consentire la connessione solo a computer fidati.</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">Passaggi in macOS 27.3 e versioni successive</summary>
+<ol>
+<li>In Impostazioni di Sistema, nella sezione privacy e sicurezza, aprire <b>System &amp; App Protection Override</b>. All'inizio l'elenco è vuoto.</li>
+<li>Fare clic su <b>[+]</b> e scegliere daldalDesk tra le richieste recenti. Se viene proposto di scegliere solo alcune app, per il controllo remoto occorre consentire tutte le app.</li>
+<li>macOS avvisa che il Mac non potrà più proteggere i dati dell'utente dall'app daldalDesk e mostra un pulsante di conferma per ogni voce. Leggere le voci e confermarle tutte per poter fare clic sul pulsante di consenso in basso. Se ne manca una, l'autorizzazione non viene attivata.</li>
+</ol>
+<p>Per disattivarla, selezionare daldalDesk nello stesso elenco e fare clic su <b>[−]</b>. Secondo alcune segnalazioni non può essere attivata durante una connessione remota: farlo davanti a quel Mac.</p>
+<p>In macOS da 27.0 a 27.2 questa voce si chiama Device Control and Data Access. Non abbiamo verificato se <b>[Apri impostazioni]</b> in daldalDesk 0.9.39 apra direttamente questa schermata in macOS 27. In caso contrario, cercare da sé il nome indicato sopra.</p>
+</details>
+<p>Se daldalDesk non mostra <b>Consentito</b> anche se l'autorizzazione è attiva in Impostazioni di Sistema, fare clic su <b>[Apri impostazioni]</b>, poi su <b>[Reimposta e consenti di nuovo]</b>, che compare sotto, e attivarla di nuovo. Succede quando resta un'autorizzazione di una versione precedente. Il pulsante non si può usare durante una connessione remota: fare clic davanti a quel Mac. In macOS 27.3 e versioni successive, facendo clic occorre ripetere i passaggi indicati sopra.</p>
 <p>macOS chiede di <b>Rete locale</b> (connettersi direttamente ai computer della stessa rete e accenderli), <b>File e cartelle</b> (scambiare file delle cartelle Scrivania, Documenti e Download) e <b>Automazione</b> (riavviare o spegnere questo computer da un altro) al primo utilizzo di ciascuna. Consentirle in quel momento.</p>
 </details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">

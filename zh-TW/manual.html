@@ -85,7 +85,19 @@
 <li>在 daldalDesk 視窗的<b>目前電腦</b>中的<b>權限</b>裡，按一下<b>螢幕錄製</b>的<b>[開啟設定]</b>，然後在系統設定的列表中開啟 daldalDesk。這是向已連線的電腦顯示這台電腦螢幕的權限。</li>
 <li>接著用同樣的方法開啟<b>輔助使用</b>。這是讓已連線的電腦用其滑鼠和鍵盤操作這台電腦的權限。開啟後，幾秒內 daldalDesk 會顯示<b>已允許</b>。</li>
 </ol>
-<p>如果已在系統設定中開啟，但 daldalDesk 仍未顯示<b>已允許</b>，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>，然後重新開啟。舊版本允許的權限殘留時會出現這種情況。遠端連線期間無法按下，請在那台 Mac 前操作。</p>
+<p class="note"><b>在 macOS 27.3 以上版本中，名稱和步驟有所不同。</b>不是在<b>輔助使用</b>中開啟，而是在 <b>System &amp; App Protection Override</b> 中開啟。更新到 27.3 之前已經允許的 Mac 會保留該許可，通常不需重新開啟。</p>
+<p>開啟時，macOS 會警告 Mac 將無法保護您的資料不被 daldalDesk App 取用。這個警告是真實的。取得此權限的 App 可以讀取其他 App 的內容，並操作這台 Mac 上的其他 App 和設定。daldalDesk 使用此權限把已連線電腦的滑鼠和鍵盤輸入送入這台 Mac，以及在拖放檔案時確定放下位置所在的 Finder 檔案夾。如果只是用這台 Mac 查看其他電腦，請不要開啟。如果開啟，請只允許您信任的電腦連線。</p>
+<details id="macos-27-3">
+<summary style="cursor:pointer;font-weight:700;padding:10px 0">在 macOS 27.3 以上版本中開啟的步驟</summary>
+<ol>
+<li>在系統設定的隱私權與安全性中開啟 <b>System &amp; App Protection Override</b>。一開始列表是空的。</li>
+<li>按一下<b>[+]</b>，在最近的要求中選擇 daldalDesk。如果出現只選擇部分 App 的選項，需要允許所有 App 才能遠端操作。</li>
+<li>macOS 會警告 Mac 將無法保護您的資料不被 daldalDesk App 取用，並為每個項目顯示確認按鈕。請閱讀各個項目並全部確認，之後才能按下最下方的允許按鈕。漏掉任何一項都不會開啟。</li>
+</ol>
+<p>要關閉，請在同一列表中選擇 daldalDesk 並按一下<b>[−]</b>。據說在遠端連線期間無法開啟，請在那台 Mac 前操作。</p>
+<p>在 macOS 27.0 至 27.2 中，此項目的名稱是 Device Control and Data Access。daldalDesk 0.9.39 的<b>[開啟設定]</b>在 macOS 27 上是否會直接開啟此畫面，尚未確認。如果沒有開啟，請自行尋找上述名稱。</p>
+</details>
+<p>如果已在系統設定中開啟，但 daldalDesk 仍未顯示<b>已允許</b>，請按一下<b>[開啟設定]</b>，再按其下方出現的<b>[重設並重新允許]</b>，然後重新開啟。舊版本允許的權限殘留時會出現這種情況。遠端連線期間無法按下，請在那台 Mac 前操作。在 macOS 27.3 以上版本中，按下後需要重新完成上述步驟。</p>
 <p><b>區域網路</b>（直接連線到同一網路中的電腦以及喚醒已關機的電腦時）、<b>檔案與檔案夾</b>（收發桌面、文件、下載項目資料夾中的檔案時）、<b>自動化</b>（從其他電腦重新啟動或關閉這台電腦時）會在首次使用時由 macOS 詢問。屆時允許即可。</p>
 </details>
 <details data-os="linux" id="install-linux" open="" style="border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0">
