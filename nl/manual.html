@@ -100,7 +100,7 @@
 <li>macOS waarschuwt dat de Mac uw gegevens niet meer kan beschermen tegen de app daldalDesk en toont bij elk onderdeel een bevestigingsknop. Lees de onderdelen en bevestig ze allemaal; pas dan kunt u onderaan op de knop voor toestaan klikken. Ontbreekt er één, dan wordt de machtiging niet ingeschakeld.</li>
 </ol>
 <p>Om de machtiging uit te schakelen selecteert u daldalDesk in dezelfde lijst en klikt u op <b>[−]</b>. Naar verluidt kan de machtiging niet tijdens een externe verbinding worden ingeschakeld, dus doe dit bij die Mac zelf.</p>
-<p>In macOS 27.0 tot en met 27.2 heet dit onderdeel Device Control and Data Access. We hebben niet gecontroleerd of <b>[Instellingen openen]</b> in daldalDesk 0.9.40 dit scherm in macOS 27 direct opent. Zo niet, zoek dan zelf naar de naam hierboven.</p>
+<p>In macOS 27.0 tot en met 27.2 heet dit onderdeel Device Control and Data Access. We hebben niet gecontroleerd of <b>[Instellingen openen]</b> in daldalDesk 0.9.41 dit scherm in macOS 27 direct opent. Zo niet, zoek dan zelf naar de naam hierboven.</p>
 </details>
 <p class="note">In Systeeminstellingen staat <b>Toegankelijkheid</b> op twee plaatsen. Bij die in de lijst links (met functies als VoiceOver en Zoomen) schakelt u niets in. Met <b>[Instellingen openen]</b> in daldalDesk opent u direct de juiste plaats (de lijst met apps onder privacy), dus gebruik die knop in plaats van zelf te zoeken. In de lijst kunnen ook andere apps staan: schakel alleen daldalDesk in en laat de andere schakelaars zoals ze zijn.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Dit is een verklarende tekening. Het eerste vak is de machtigingenkaart in daldalDesk, het tweede de schakelaar die u in de lijst in Systeeminstellingen aanzet. De echte vensters kunnen er anders uitzien.</figcaption>
 </figure>
-<p>Versie 0.9.40 gebruikt alleen de vijf machtigingen die op deze pagina staan. Microfoon, camera, invoermonitoring en volledige schijftoegang hoeft u niet in te schakelen.</p>
+<p>De machtigingen die 0.9.41 gebruikt, zijn de vijf die op deze pagina staan en de microfoon, waarnaar wordt gevraagd wanneer u <b>[Mijn microfoon verzenden]</b> inschakelt. Camera, Invoercontrole en Volledige schijftoegang hoeft u niet in te schakelen.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Als het niet lukt: zoeken op symptoom</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Melding van een nieuwe computer</b>: wanneer er in hetzelfde Google-account een computer verschijnt die u nog niet eerder hebt gezien, vraagt daldalDesk <b>[Deze is van mij]</b>, <b>[Blokkeren]</b> of <b>[Later]</b>. Totdat u antwoordt, staat deze in de lijst als nieuwe computer gemarkeerd en kan deze nog steeds verbinden. Kent u de computer niet, druk dan op <b>[Blokkeren]</b>. Als de computer verbonden is, wordt de verbinding direct verbroken.</li>
 <li>Een geblokkeerde computer kan pas weer verbinden nadat u in de lijst in het menu ⋯ van die computer op <b>[Deblokkeren]</b> hebt gedrukt.</li>
 <li>Zolang een niet-bevestigde computer verbonden is, kan deze vraag niet op afstand worden beantwoord. Computers die met een code of een eenmalig nummer zijn verbonden, en webbediening, gelden ook als niet-bevestigd. Druk voor een computer waar niemand bij zit één keer op <b>[Deze is van mij]</b> wanneer u er de volgende keer bij bent. Nadat de computer opnieuw verbinding heeft gemaakt, kunt u ook op afstand antwoorden.</li>
+<li>Het bevestigingsvenster verschijnt niet zolang een niet-bevestigde computer verbonden is, en over een computer waarnaar al is gevraagd, wordt binnen een dag niet opnieuw gevraagd. U kunt de computer op elk moment in de lijst bevestigen of blokkeren.</li>
+<li>Een computer van hetzelfde account die daadwerkelijk met deze computer verbonden is geweest voordat hij in de bevestigingslijst van 0.9.40 of nieuwer stond, wordt in 0.9.41 één keer automatisch bevestigd met <b>[Deze is van mij]</b>. Als twee of meer computers in de lijst dezelfde naam hebben, moet u computers met die naam zelf bevestigen.</li>
 </ul>
 <figure class="mshot"><img alt="Scherm met het geopende menu … van een kaart" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Het menu … van een kaart: Verbinden, Hernoemen en Uit lijst verwijderen. Bij een computer die uit staat, ziet u ook Op afstand inschakelen.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Scherm Verbinden met code" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Verbinden met code: twee computers wisselen codes uit en maken verbinding zonder Google-account.</figcaption></figure>
 <ul>
 <li><b>Verbindingen met deze computer toestaan</b>: geef de code van deze computer aan de andere persoon, ontvang diens code en klik op [Toestaan]. Sta alleen codes toe die u rechtstreeks hebt ontvangen.</li>
-<li><b>Eenmalig nummer</b>: maak een nummer van 6 cijfers en geef het door aan de andere persoon. Die hoeft het alleen samen met de code in te voeren en de verbinding is toegestaan. Het nummer kan binnen 5 minuten maximaal 3 keer worden ingevoerd.</li>
-<li><b>Verbinden met een andere computer</b>: voer de code van de andere computer (en het eenmalige nummer) in en klik op <b>Aan lijst toevoegen</b>.</li>
+<li><b>Eenmalig nummer</b>: maak een nummer van 6 cijfers en geef het door aan de andere persoon. Die hoeft het alleen samen met de code in te voeren en de verbinding is toegestaan. Het nummer kan binnen 5 minuten maximaal 3 keer worden ingevoerd. Zolang er een nummer is, kopieert <b>[Code en nummer kopiëren]</b> de code en het nummer in één keer. Op Windows en Linux maakt u een nieuw nummer met <b>[Nieuw nummer]</b>.</li>
+<li><b>Verbinden met een andere computer</b>: voer de code van de andere computer (en het eenmalige nummer) in en klik op <b>Aan lijst toevoegen</b>. Als u de gekopieerde tekst in het codeveld plakt, wordt ook het nummerveld ingevuld.</li>
 <li>Het controlenummer moet op beide schermen gelijk zijn. Is het verschillend, dan is de code niet goed doorgegeven.</li>
 <li>Zolang een niet-bevestigde computer verbonden is, kunt u niet op afstand een nieuwe computer toestaan, een computer deblokkeren of een eenmalig nummer maken. Verbinden en het scherm bedienen werken zoals gewoonlijk. Op Linux kan dat ook bij de computer zelf niet zolang er iemand verbonden is. Sta alleen verbindingen toe van mensen die u vertrouwt.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Ook als u het venster sluit, blijft daldalDesk in het systeemvak actief en worden verbindingen geaccepteerd. Klik op het pictogram om het venster weer te openen. De service blijft ook draaien als u zich bij Windows afmeldt, dus dat heeft geen invloed op het accepteren van verbindingen.</p>
 <h2 id="remote">3. Het externe scherm gebruiken</h2>
 <figure class="mshot"><img alt="Extern scherm met de werkbalk bovenaan" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Extern scherm (venstermodus). Alle functies vindt u in de werkbalk boven in het midden.</figcaption></figure>
-<p>U gebruikt het externe scherm alsof u achter de externe computer zit. Muis en toetsenbord, de toetsen Koreaans/Engels en Hanja en sneltoetsen worden ongewijzigd doorgegeven. De werkbalk boven in het midden klapt open als u de muisaanwijzer erop plaatst en kan naar een andere plek worden gesleept. In de apps voor Windows en Linux gaan klikken op die plek naar de externe computer zolang de werkbalk is ingeklapt, en opent u de werkbalk ook met <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>U gebruikt het externe scherm alsof u achter de externe computer zit. Muis en toetsenbord, de toetsen Koreaans/Engels en Hanja en sneltoetsen worden ongewijzigd doorgegeven. De werkbalk boven in het midden klapt open als u de muisaanwijzer erop plaatst en kan naar een andere plek worden gesleept. In de apps voor Windows en Linux gaan klikken op die plek naar de externe computer zolang de werkbalk is ingeklapt, en opent u de werkbalk ook met <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Beweeg op volledig scherm in de apps voor Windows en Linux en in webbediening de muis naar het midden bovenaan om de greep te tonen en laat de muis er even (0,1 s) op rusten om de werkbalk te openen. Als in de apps voor Windows en Linux de werkbalk al opengaat terwijl u op een externe knop onder de greep wilt klikken, sleep dan de greep opzij.</p>
 <h3 id="toolbar">Menu's van de werkbalk</h3>
 <figure class="mshot"><img alt="Menu Monitors" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitors.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Scherm waarin een externe computer vanuit de browser wordt bediend" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Webbediening: bedien uw computer in de browser, zonder installatie.</figcaption></figure>
 <ol>
 <li>Open op uw telefoon of in een browser op een andere computer de pagina <a href="../app/?lang=nl">Webbediening</a>.</li>
-<li>Bekijk de eerste keer op de pagina <b>Verbinden met code</b> van de te bedienen computer de <b>Code van deze computer</b> en het <b>Eenmalig nummer</b>, en voer beide in bij <b>Computer toevoegen</b> op de webpagina.</li>
+<li>Bekijk de eerste keer op de pagina <b>Verbinden met code</b> van de te bedienen computer de <b>Code van deze computer</b> en het <b>Eenmalig nummer</b>, en voer beide in bij <b>Computer toevoegen</b> op de webpagina. Als u de gekopieerde code en het nummer in een veld op de webpagina plakt, worden beide velden ingevuld.</li>
 <li>Daarna tikt u in de lijst op de computer om direct te verbinden. Staat er in de statusweergave <b>Directe verbinding</b>, dan bent u via de snelste route verbonden.</li>
 </ol>
 <p>Eén keer tikken is een klik; lang indrukken of tikken met twee vingers is een rechtsklik; met twee vingers schuiven scrolt en spreiden zoomt in. Als u in de werkbalk de <b>Aanraakmodus</b> wijzigt, kunt u de cursor bewegen zoals met het touchpad van een laptop. Bestanden kunnen in beide richtingen worden verzonden; bestanden die op de externe computer zijn gekopieerd, worden gedownload. Geluid wordt alleen in de geïnstalleerde app ondersteund. In de browser van een computer opent u met de knop ↗ in het monitormenu elke monitor in een nieuw tabblad.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Twee computers verbinden zonder Google-account</h3>
 <ol>
-<li>Op de computer die de verbinding accepteert: klik onder <b>Verbinden met code</b> bij <b>Code van deze computer</b> op [Kopiëren] en maak een <b>Eenmalig nummer</b>.</li>
+<li>Computer die hulp krijgt: maak in <b>Verbinden met code</b> een nummer met <b>[Nummer ophalen]</b>, druk op <b>[Code en nummer kopiëren]</b> en stuur het naar de persoon die gaat helpen.</li>
 <li>Geef de code en het nummer door aan de computer die verbinding maakt, bijvoorbeeld via een berichtenapp.</li>
 <li>Op de computer die verbinding maakt: voer onder <b>Verbinden met code → Verbinden met een andere computer</b> de code en het nummer in en klik op <b>Aan lijst toevoegen</b>. Daarna verbindt u met een dubbelklik in de lijst Mijn computers.</li>
 </ol>

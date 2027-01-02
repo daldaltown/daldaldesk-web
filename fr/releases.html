@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Notes de version</h1>
 <p>Historique des modifications de chaque version de daldalDesk. daldalDesk installé récupère automatiquement les nouvelles versions (à partir de la 0.9.16). Tous les programmes d'installation sont également disponibles dans les <a href="https://github.com/daldaltown/daldaldesk-web/releases">versions GitHub</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Dernière</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>La fenêtre qui demande si un ordinateur est le vôtre ne réapparaît plus sans cesse. Elle ne pose pas la question tant qu'un ordinateur non confirmé est connecté, et un ordinateur au sujet duquel la question vous a été posée ne fait pas l'objet d'une nouvelle question avant un jour.</li>
+<li>Un ordinateur du même compte qui s'est réellement connecté à cet ordinateur avant de figurer dans la liste de confirmation de la version 0.9.40 ou ultérieure est automatiquement confirmé comme le vôtre, une seule fois. Les ordinateurs bloqués, ceux qui ne se sont jamais connectés et ceux qui apparaissent plus tard ne sont pas confirmés. Si la liste contient deux ordinateurs ou plus portant le même nom, les ordinateurs de ce nom ne sont pas confirmés automatiquement.</li>
+<li>Correction d'un problème où, lors du contrôle simultané de plusieurs ordinateurs distants, les fenêtres se déconnectaient mutuellement et se figeaient toutes les quelques secondes (connexions passant par un serveur relais). Seul le côté qui contrôle doit avoir la version 0.9.41. Il en va de même pour plusieurs onglets du contrôle web.</li>
+<li>Tant qu'il existe un numéro à usage unique, <b>[Copier le code et le numéro]</b> copie le code et le numéro en une fois. Le collage du texte copié remplit les deux champs. L'ajout d'un ordinateur dans le contrôle web fonctionne de la même façon.</li>
+<li>Barre d'outils : laisser la souris un instant (0.1 s) sur la poignée l'ouvre aussitôt, et la poignée en plein écran a désormais le même aspect qu'en mode fenêtre. Les clics dans les 0.3 s qui suivent son ouverture automatique sont ignorés (Windows, Linux, contrôle web).</li>
+<li>Correction des fenêtres d'information qui se chevauchaient et clignotaient lors du changement d'écran distant ou de l'adaptation de la résolution (Windows, Linux).</li>
+<li>Vous êtes averti lorsque vous vous connectez avec le microphone activé (Windows, Linux).</li>
+<li>L'écran des réglages peut aussi être parcouru au clavier (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Votre moniteur reste allumé pendant que vous regardez l'écran distant. <b>[Afficher les raccourcis]</b> dans le menu Saisie affiche de nouveau le guide des raccourcis (Windows, Linux).</li>
+<li>Préversion pour Mac : ajout de l'affichage en taille réelle, de l'envoi de mon microphone et de la souris de jeu. Le numéro à usage unique est masqué plus vite lorsqu'un ordinateur inconnu se connecte.</li>
+<li>Aucun fichier temporaire contenant des données de connexion ne subsiste, même si l'application est fermée de force pendant la connexion au compte (Windows).</li>
+<li>Après un changement du moniteur affiché, les clics et la molette ne sont pas envoyés tant que la nouvelle image n'est pas apparue (Windows, Linux).</li>
+<li>Contrôle web : l'écran ralentit moins pendant un instant au début d'un transfert de fichiers. Pour recevoir des fichiers, l'ordinateur distant doit aussi avoir la version 0.9.41.</li>
+<li>Linux : si aucune fonction de verrouillage de l'écran n'est trouvée sur le bureau, vous en êtes averti avant toute connexion.</li>
+<li>Linux : correction du lancement inutile du programme de verrouillage de GNOME sur d'autres environnements de bureau où GNOME est également installé.</li>
+<li>Ce qui est indiqué ci-dessus à propos de l'application Linux s'applique à partir de la version 0.9.41 de la préversion pour Linux. La version actuellement disponible pour Linux est la 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Programme d'installation 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Dernière</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Lorsqu'un nouvel ordinateur apparaît dans le même compte Google, daldalDesk vous en informe dans sa fenêtre et vous propose <b>[C'est le mien]</b>, <b>[Bloquer]</b> ou <b>[Plus tard]</b>. Vous pouvez bloquer sur-le-champ un ordinateur que vous ne connaissez pas, et les connexions fonctionnent comme avant tant que vous n'avez pas répondu. La première fois après la mise à jour, daldalDesk vous demande une seule fois si les ordinateurs que vous utilisez déjà sont tous les vôtres.</li>
 <li>Tant qu'un ordinateur non confirmé est connecté, il n'est pas possible, à distance, d'autoriser un nouvel ordinateur, de débloquer un ordinateur ni de créer un numéro à usage unique. Devant l'ordinateur lui-même, ces opérations restent possibles comme avant. Sous Linux, elles sont impossibles même devant l'ordinateur tant que quelqu'un est connecté.</li>

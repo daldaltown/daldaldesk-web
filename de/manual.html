@@ -100,7 +100,7 @@
 <li>macOS warnt, dass der Mac Ihre Daten nicht mehr vor der App daldalDesk schützen kann, und zeigt bei jedem Punkt eine Bestätigungstaste. Lesen Sie die Punkte und bestätigen Sie alle, erst dann lässt sich die Erlauben-Taste ganz unten anklicken. Fehlt einer, wird die Berechtigung nicht eingeschaltet.</li>
 </ol>
 <p>Zum Ausschalten wählen Sie daldalDesk in derselben Liste aus und klicken auf <b>[−]</b>. Berichten zufolge lässt sich die Berechtigung nicht über eine Fernverbindung einschalten, tun Sie es also direkt an diesem Mac.</p>
-<p>Unter macOS 27.0 bis 27.2 heißt dieser Eintrag Device Control and Data Access. Ob <b>[Einstellungen öffnen]</b> in daldalDesk 0.9.40 dieses Fenster unter macOS 27 direkt öffnet, haben wir nicht geprüft. Falls nicht, suchen Sie den oben genannten Namen selbst.</p>
+<p>Unter macOS 27.0 bis 27.2 heißt dieser Eintrag Device Control and Data Access. Ob <b>[Einstellungen öffnen]</b> in daldalDesk 0.9.41 dieses Fenster unter macOS 27 direkt öffnet, haben wir nicht geprüft. Falls nicht, suchen Sie den oben genannten Namen selbst.</p>
 </details>
 <p class="note">In den Systemeinstellungen gibt es <b>Bedienungshilfen</b> an zwei Stellen. An der Stelle in der linken Liste (mit Funktionen wie VoiceOver und Zoom) schalten Sie nichts ein. Ein Klick auf <b>[Einstellungen öffnen]</b> in daldalDesk öffnet direkt die richtige Stelle (die App-Liste im Bereich Datenschutz). Verwenden Sie also diese Taste, statt selbst zu suchen. In der Liste können auch andere Apps stehen: Schalten Sie nur daldalDesk ein und lassen Sie die anderen Schalter unverändert.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Dies ist eine erklärende Zeichnung. Das erste Feld ist die Berechtigungskarte in daldalDesk, das zweite der Schalter, der in der Liste der Systemeinstellungen einzuschalten ist. Die echten Fenster können anders aussehen.</figcaption>
 </figure>
-<p>Version 0.9.40 verwendet nur die fünf auf dieser Seite beschriebenen Berechtigungen. Mikrofon, Kamera, Eingabeüberwachung und Festplattenvollzugriff müssen Sie nicht einschalten.</p>
+<p>Version 0.9.41 verwendet die fünf auf dieser Seite beschriebenen Berechtigungen und das Mikrofon, nach dem beim Einschalten von <b>[Mein Mikrofon senden]</b> gefragt wird. Kamera, Eingabeüberwachung und Festplattenvollzugriff müssen Sie nicht einschalten.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Wenn es nicht klappt: nach Symptom suchen</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Hinweis auf neue Computer</b>: Wenn im selben Google-Konto ein Computer erscheint, den Sie noch nicht gesehen haben, fragt daldalDesk nach <b>[Gehört mir]</b>, <b>[Blockieren]</b> oder <b>[Später]</b>. Bis Sie antworten, ist er in der Liste als neuer Computer gekennzeichnet und kann sich weiterhin verbinden. Wenn Sie den Computer nicht kennen, drücken Sie auf <b>[Blockieren]</b>. Ist er gerade verbunden, wird er sofort getrennt.</li>
 <li>Ein blockierter Computer kann sich erst wieder verbinden, nachdem Sie in der Liste in seinem Menü ⋯ auf <b>[Blockierung aufheben]</b> gedrückt haben.</li>
 <li>Solange ein nicht bestätigter Computer verbunden ist, lässt sich diese Frage nicht aus der Ferne beantworten. Auch Computer, die mit einem Code oder einer Einmalnummer verbunden sind, und die Websteuerung gelten als nicht bestätigt. Bei einem Computer, vor dem niemand sitzt, drücken Sie einmal auf <b>[Gehört mir]</b>, wenn Sie das nächste Mal dort sind. Nach einer erneuten Verbindung können Sie auch aus der Ferne antworten.</li>
+<li>Das Bestätigungsfenster erscheint nicht, solange ein nicht bestätigter Computer verbunden ist, und nach einem Computer, zu dem Sie bereits gefragt wurden, wird innerhalb eines Tages nicht erneut gefragt. Sie können ihn jederzeit in der Liste bestätigen oder blockieren.</li>
+<li>Ein Computer desselben Kontos, der sich tatsächlich mit diesem Computer verbunden hat, bevor er in der Bestätigungsliste von Version 0.9.40 oder neuer stand, wird in Version 0.9.41 einmalig automatisch mit <b>[Gehört mir]</b> bestätigt. Stehen zwei oder mehr Computer mit demselben Namen in der Liste, müssen Sie Computer mit diesem Namen selbst bestätigen.</li>
 </ul>
 <figure class="mshot"><img alt="Ansicht mit geöffnetem Menü … einer Karte" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Das Menü … der Karte: Verbinden, Umbenennen, Aus Liste entfernen. Bei ausgeschalteten Computern erscheint zusätzlich Aus der Ferne einschalten.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Ansicht Mit Code verbinden" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Mit Code verbinden: Zwei Computer verbinden sich ohne Google-Konto, indem sie Codes austauschen.</figcaption></figure>
 <ul>
 <li><b>Verbindungen zu diesem Computer zulassen</b>: Geben Sie den Code dieses Computers an die andere Person weiter, lassen Sie sich deren Code geben und klicken Sie auf [Zulassen]. Lassen Sie nur Codes zu, die Sie direkt erhalten haben.</li>
-<li><b>Nummer abrufen</b>: Erstellen Sie eine 6-stellige Einmalnummer und teilen Sie sie der anderen Person mit. Gibt diese sie zusammen mit dem Code ein, ist die Verbindung bereits zugelassen. Die Nummer kann innerhalb von 5 Minuten bis zu 3-mal eingegeben werden.</li>
-<li><b>Mit anderem Computer verbinden</b>: Geben Sie den Code des anderen Computers (und die Einmalnummer) ein und klicken Sie auf <b>Zur Liste hinzufügen</b>.</li>
+<li><b>Nummer abrufen</b>: Erstellen Sie eine 6-stellige Einmalnummer und teilen Sie sie der anderen Person mit. Gibt diese sie zusammen mit dem Code ein, ist die Verbindung bereits zugelassen. Die Nummer kann innerhalb von 5 Minuten bis zu 3-mal eingegeben werden. Solange eine Nummer vorhanden ist, kopiert <b>[Code und Nummer kopieren]</b> Code und Nummer in einem Schritt. Unter Windows und Linux erstellen Sie mit <b>[Neue Nummer]</b> eine neue Nummer.</li>
+<li><b>Mit anderem Computer verbinden</b>: Geben Sie den Code des anderen Computers (und die Einmalnummer) ein und klicken Sie auf <b>Zur Liste hinzufügen</b>. Wenn Sie den kopierten Text in das Codefeld einfügen, wird auch das Nummernfeld ausgefüllt.</li>
 <li>Die Prüfnummer muss auf beiden Bildschirmen gleich sein. Weicht sie ab, wurde der Code falsch übermittelt.</li>
 <li>Solange ein nicht bestätigter Computer verbunden ist, ist es aus der Ferne nicht möglich, einen neuen Computer zuzulassen, eine Blockierung aufzuheben oder eine Einmalnummer zu erstellen. Das Verbinden und die Bedienung des Bildschirms funktionieren wie gewohnt. Unter Linux ist es auch direkt am Computer nicht möglich, solange jemand verbunden ist. Lassen Sie Verbindungen nur für Personen zu, denen Sie vertrauen.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Auch wenn Sie das Fenster schließen, bleibt daldalDesk im Infobereich und nimmt weiterhin Verbindungen an. Mit einem Klick auf das Symbol öffnet sich das Fenster wieder. Auch wenn Sie sich von Windows abmelden, läuft der Dienst weiter, sodass die Annahme von Verbindungen nicht beeinträchtigt wird.</p>
 <h2 id="remote">3. Den Remotebildschirm verwenden</h2>
 <figure class="mshot"><img alt="Remotebildschirm mit Symbolleiste am oberen Rand" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Remotebildschirm (Fenstermodus). Alle Funktionen erreichen Sie über die Symbolleiste oben in der Mitte.</figcaption></figure>
-<p>Den Remotebildschirm bedienen Sie, als säßen Sie direkt vor dem Remotecomputer. Maus und Tastatur werden unverändert übertragen, einschließlich der koreanischen Tasten Hangul/Englisch und Hanja sowie der Tastenkombinationen. Die Symbolleiste oben in der Mitte klappt auf, wenn Sie den Mauszeiger darauf bewegen, und lässt sich an eine andere Stelle ziehen. In den Apps für Windows und Linux gehen Klicks an dieser Stelle an den Remotecomputer, solange sie eingeklappt ist, und auch <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> öffnet die Symbolleiste.</p>
+<p>Den Remotebildschirm bedienen Sie, als säßen Sie direkt vor dem Remotecomputer. Maus und Tastatur werden unverändert übertragen, einschließlich der koreanischen Tasten Hangul/Englisch und Hanja sowie der Tastenkombinationen. Die Symbolleiste oben in der Mitte klappt auf, wenn Sie den Mauszeiger darauf bewegen, und lässt sich an eine andere Stelle ziehen. In den Apps für Windows und Linux gehen Klicks an dieser Stelle an den Remotecomputer, solange sie eingeklappt ist, und auch <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> öffnet die Symbolleiste. Bewegen Sie im Vollbild in den Apps für Windows und Linux und in der Websteuerung die Maus nach oben in die Mitte, um den Griff einzublenden, und lassen Sie sie kurz (0.1 s) darauf ruhen, um die Symbolleiste zu öffnen. Wenn sich in den Apps für Windows und Linux zuerst die Symbolleiste öffnet, obwohl Sie auf eine Remote-Schaltfläche unter dem Griff klicken möchten, ziehen Sie den Griff zur Seite.</p>
 <h3 id="toolbar">Menüs der Symbolleiste</h3>
 <figure class="mshot"><img alt="Menü Monitore" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menü Monitore.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Steuerung eines Remotecomputers im Browser" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Websteuerung: Steuern Sie Ihre Computer ohne Installation im Browser.</figcaption></figure>
 <ol>
 <li>Öffnen Sie auf Ihrem Smartphone oder in einem Browser auf einem anderen Computer die Seite <a href="../app/?lang=de">Websteuerung</a>.</li>
-<li>Beim ersten Mal lesen Sie auf der Seite <b>Mit Code verbinden</b> des zu steuernden Computers den <b>Code dieses Computers</b> und die <b>Einmalnummer</b> ab und geben beides auf der Webseite unter <b>Computer hinzufügen</b> ein.</li>
+<li>Beim ersten Mal lesen Sie auf der Seite <b>Mit Code verbinden</b> des zu steuernden Computers den <b>Code dieses Computers</b> und die <b>Einmalnummer</b> ab und geben beides auf der Webseite unter <b>Computer hinzufügen</b> ein. Wenn Sie den kopierten Code und die Nummer in ein Feld der Webseite einfügen, werden beide Felder ausgefüllt.</li>
 <li>Danach tippen Sie in der Liste einfach auf den Computer, um sich zu verbinden. Zeigt der Status <b>Direkt</b> an, sind Sie über den schnellsten Weg verbunden.</li>
 </ol>
 <p>Tippen ist ein Klick; langes Drücken oder Tippen mit zwei Fingern ist ein Rechtsklick; mit zwei Fingern wischen scrollt, und Spreizen zoomt. Wenn Sie in der Symbolleiste den <b>Touch-Modus</b> ändern, bewegen Sie den Cursor wie mit dem Touchpad eines Notebooks. Dateien lassen sich in beide Richtungen übertragen; auf dem Remotecomputer kopierte Dateien werden heruntergeladen. Ton wird nur in der installierten App unterstützt. Im Browser eines Computers können Sie mit der Schaltfläche ↗ im Monitormenü jeden Monitor in einem neuen Tab öffnen.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Zwei Computer ohne Google-Konto verbinden</h3>
 <ol>
-<li>Auf dem Computer, der die Verbindung annimmt: Klicken Sie unter <b>Mit Code verbinden</b> bei <b>Code dieses Computers</b> auf [Kopieren] und erstellen Sie mit <b>Nummer abrufen</b> eine Einmalnummer.</li>
+<li>Computer, dem geholfen wird: Erstellen Sie unter <b>Mit Code verbinden</b> mit <b>[Nummer abrufen]</b> eine Nummer, drücken Sie <b>[Code und Nummer kopieren]</b> und senden Sie beides an die helfende Person.</li>
 <li>Übermitteln Sie Code und Nummer per Messenger oder auf anderem Weg an den Computer, der sich verbindet.</li>
 <li>Auf dem Computer, der sich verbindet: Geben Sie Code und Nummer unter <b>Mit Code verbinden → Mit anderem Computer verbinden</b> ein und klicken Sie auf <b>Zur Liste hinzufügen</b>. Danach verbinden Sie sich per Doppelklick in der Liste Meine Computer.</li>
 </ol>

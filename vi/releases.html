@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Nhật ký thay đổi</h1>
 <p>Nhật ký thay đổi theo từng phiên bản daldalDesk. daldalDesk đã cài đặt tự động nhận phiên bản mới (từ 0.9.16). Bạn cũng có thể tải mọi tệp cài đặt tại <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Mới nhất</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Cửa sổ hỏi một máy tính có phải của bạn không sẽ không còn hiện lặp đi lặp lại. Cửa sổ này không hỏi trong khi có máy tính chưa được xác nhận đang kết nối, và máy tính đã được hỏi một lần sẽ không bị hỏi lại trong vòng một ngày.</li>
+<li>Máy tính cùng tài khoản đã thực sự kết nối tới máy tính này trước khi được đưa vào danh sách xác nhận của phiên bản 0.9.40 trở lên sẽ được tự động xác nhận là của bạn, chỉ một lần. Máy tính bị chặn, máy tính chưa từng kết nối và máy tính xuất hiện sau đó không được xác nhận. Nếu trong danh sách có từ hai máy tính trở lên trùng tên, các máy tính mang tên đó sẽ không được tự động xác nhận.</li>
+<li>Đã sửa lỗi khi điều khiển cùng lúc nhiều máy tính từ xa, các cửa sổ ngắt kết nối của nhau và bị đứng vài giây một lần (kết nối qua máy chủ chuyển tiếp). Chỉ cần máy điều khiển dùng phiên bản 0.9.41. Nhiều thẻ điều khiển qua web cũng như vậy.</li>
+<li>Trong khi có số dùng một lần, <b>[Sao chép mã và số]</b> sao chép cả mã và số cùng lúc. Khi dán nội dung đã sao chép, cả hai ô được điền. Việc thêm máy tính trong điều khiển qua web cũng tương tự.</li>
+<li>Thanh công cụ: để chuột trên tay nắm một lát (0,1 giây) là thanh công cụ mở ra, và tay nắm ở chế độ toàn màn hình giờ trông giống như ở chế độ cửa sổ. Thao tác nhấp trong 0,3 giây đầu sau khi thanh công cụ tự mở sẽ không được nhận (Windows, Linux, điều khiển qua web).</li>
+<li>Đã sửa lỗi các cửa sổ thông báo chồng lên nhau và nhấp nháy khi chuyển màn hình từ xa hoặc khớp độ phân giải (Windows, Linux).</li>
+<li>Bạn sẽ được thông báo khi kết nối trong lúc micrô đang bật (Windows, Linux).</li>
+<li>Màn hình cài đặt cũng có thể di chuyển bằng bàn phím (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Màn hình máy tính của bạn không tắt trong khi bạn đang xem màn hình từ xa. Dùng <b>[Hiện phím tắt]</b> trong menu Nhập liệu để xem lại hướng dẫn phím tắt (Windows, Linux).</li>
+<li>Bản xem trước cho Mac: đã thêm xem kích thước thực, gửi micrô của tôi và chuột chơi game. Số dùng một lần được ẩn nhanh hơn khi có máy tính lạ kết nối.</li>
+<li>Tệp tạm chứa thông tin đăng nhập không còn bị sót lại, ngay cả khi ứng dụng bị buộc đóng trong lúc đăng nhập (Windows).</li>
+<li>Sau khi bạn chuyển sang xem màn hình khác, thao tác bấm và cuộn chuột không được gửi cho đến khi hình ảnh mới xuất hiện (Windows, Linux).</li>
+<li>Điều khiển qua web: giảm hiện tượng màn hình bị chậm trong chốc lát khi bắt đầu truyền tệp. Khi nhận tệp, máy tính từ xa cũng cần dùng phiên bản 0.9.41.</li>
+<li>Linux: nếu không tìm thấy chức năng khóa màn hình trên môi trường máy tính để bàn, bạn sẽ được thông báo trước khi có người kết nối.</li>
+<li>Linux: đã sửa lỗi chương trình khóa màn hình của GNOME bị khởi chạy vô ích trên các môi trường máy tính để bàn khác có cài cả GNOME.</li>
+<li>Những nội dung về ứng dụng Linux ở trên áp dụng từ phiên bản 0.9.41 của bản xem trước cho Linux. Phiên bản hiện có thể tải cho Linux là 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Tệp cài đặt 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Mới nhất</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Khi có máy tính mới xuất hiện trong cùng tài khoản Google, daldalDesk thông báo trong cửa sổ của chương trình và hỏi <b>[Là của tôi]</b>, <b>[Chặn]</b> hay <b>[Để sau]</b>. Bạn có thể chặn ngay máy tính không quen biết, và trước khi bạn trả lời, kết nối vẫn hoạt động như trước. Lần đầu tiên sau khi cập nhật, chương trình hỏi một lần xem các máy tính bạn đang dùng có phải đều là của bạn không.</li>
 <li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể thực hiện từ xa việc cho phép máy tính mới, bỏ chặn và tạo số dùng một lần. Khi ngồi trước máy tính đó, bạn vẫn thực hiện được như trước. Trên Linux, trong khi có người đang kết nối thì ngay cả khi ngồi trước máy tính đó cũng không thực hiện được.</li>

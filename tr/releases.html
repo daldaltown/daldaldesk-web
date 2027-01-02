@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Sürüm notları</h1>
 <p>daldalDesk'in sürümlere göre değişiklik notları. Kurulu daldalDesk yeni sürümleri otomatik alır (0.9.16'dan itibaren). Tüm kurulum dosyalarını <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub sürümlerinden</a> de indirebilirsiniz.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">En son</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Bir bilgisayarın size ait olup olmadığını soran pencere artık tekrar tekrar açılmıyor. Onaylanmamış bir bilgisayar bağlıyken sorulmaz ve bir kez sorulan bilgisayar bir gün içinde yeniden sorulmaz.</li>
+<li>Aynı hesaba ait olup 0.9.40 veya sonraki sürümün onay listesine girmeden önce bu bilgisayara gerçekten bağlanmış bir bilgisayar, yalnızca bir kez otomatik olarak sizin olarak onaylanır. Engellenen bilgisayarlar, hiç bağlanmamış bilgisayarlar ve sonradan beliren bilgisayarlar onaylanmaz. Listede aynı ada sahip iki veya daha fazla bilgisayar varsa bu ada sahip bilgisayarlar otomatik olarak onaylanmaz.</li>
+<li>Birkaç uzak bilgisayar aynı anda denetlendiğinde pencerelerin birbirinin bağlantısını kesip birkaç saniyede bir donmasına yol açan sorun giderildi (aktarma sunucusu üzerinden kurulan bağlantılar). Yalnızca denetleyen tarafta 0.9.41 olması yeterlidir. Web denetiminin birden fazla sekmesi için de aynısı geçerlidir.</li>
+<li>Tek kullanımlık numara olduğu sürece <b>[Kodu ve numarayı kopyala]</b> düğmesi kodu ve numarayı tek seferde kopyalar. Kopyalanan metin yapıştırıldığında iki alan da dolar. Web denetiminde bilgisayar ekleme de aynı şekilde çalışır.</li>
+<li>Araç çubuğu: fareyi tutamacın üzerinde kısa bir süre (0,1 sn) tutmak araç çubuğunu açar ve tam ekrandaki tutamaç artık pencere modundakiyle aynı görünür. Kendiliğinden açıldıktan sonraki ilk 0,3 sn içindeki tıklamalar dikkate alınmaz (Windows, Linux, web denetimi).</li>
+<li>Uzak ekran değiştirilirken veya çözünürlük eşleştirilirken bildirim pencerelerinin üst üste binip titremesi sorunu giderildi (Windows, Linux).</li>
+<li>Mikrofon açıkken bağlandığınızda size bildirilir (Windows, Linux).</li>
+<li>Ayarlar ekranında klavyeyle de (Page Up/Down, Home, End) gezinilebilir (Windows, Linux).</li>
+<li>Uzak ekranı izlerken bilgisayarınızın monitörü kapanmaz. Giriş menüsündeki <b>[Kısayolları göster]</b> seçeneği kısayol kılavuzunu yeniden gösterir (Windows, Linux).</li>
+<li>Mac önizlemesi: gerçek boyutta görüntüleme, mikrofon sesini gönderme ve oyun faresi eklendi. Tanınmayan bir bilgisayar bağlandığında tek kullanımlık numara daha hızlı gizlenir.</li>
+<li>Oturum açma sırasında uygulama zorla kapatılsa bile oturum açma verilerini içeren geçici dosya artık geride kalmaz (Windows).</li>
+<li>Görüntülediğiniz monitörü değiştirdikten sonra, yeni görüntü gelene kadar tıklamalar ve fare tekerleği hareketleri gönderilmez (Windows, Linux).</li>
+<li>Web denetimi: dosya aktarımı başlarken ekranın kısa süreliğine yavaşlaması azaltıldı. Dosya alırken uzak bilgisayarda da 0.9.41 gerekir.</li>
+<li>Linux: masaüstünde ekran kilitleme özelliği bulunamazsa, biri bağlanmadan önce size bildirilir.</li>
+<li>Linux: GNOME’un da kurulu olduğu başka masaüstlerinde GNOME kilit programının boş yere başlatılması sorunu giderildi.</li>
+<li>Yukarıda Linux uygulaması ile ilgili anlatılanlar, Linux önizlemesinin 0.9.41 sürümünden itibaren geçerlidir. Linux için şu anda indirilebilen sürüm 0.9.40’tır.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">0.9.41 kurulum dosyası</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">En son</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Aynı Google hesabında yeni bir bilgisayar belirdiğinde daldalDesk bunu penceresinde bildirir ve <b>[Bu benim]</b>, <b>[Engelle]</b> veya <b>[Daha sonra]</b> seçeneklerinden birini seçmenizi ister. Tanımadığınız bir bilgisayarı hemen orada engelleyebilirsiniz; siz yanıt vermeden önce de bağlantılar eskisi gibi çalışır. Güncellemeden sonra ilk seferde bir kez, zaten kullandığınız bilgisayarların hepsinin size ait olup olmadığını sorar.</li>
 <li>Onaylanmamış bir bilgisayar bağlıyken yeni bir bilgisayara izin verme, engeli kaldırma ve tek kullanımlık numara oluşturma işlemleri uzaktan yapılamaz. Bilgisayarın başında bunlar eskisi gibi yapılabilir. Linux’ta, biri bağlıyken bilgisayarın başında da yapılamaz.</li>

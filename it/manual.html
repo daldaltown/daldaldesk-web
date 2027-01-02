@@ -100,7 +100,7 @@
 <li>macOS avvisa che il Mac non potrà più proteggere i dati dell'utente dall'app daldalDesk e mostra un pulsante di conferma per ogni voce. Leggere le voci e confermarle tutte per poter fare clic sul pulsante di consenso in basso. Se ne manca una, l'autorizzazione non viene attivata.</li>
 </ol>
 <p>Per disattivarla, selezionare daldalDesk nello stesso elenco e fare clic su <b>[−]</b>. Secondo alcune segnalazioni non può essere attivata durante una connessione remota: farlo davanti a quel Mac.</p>
-<p>In macOS da 27.0 a 27.2 questa voce si chiama Device Control and Data Access. Non abbiamo verificato se <b>[Apri impostazioni]</b> in daldalDesk 0.9.40 apra direttamente questa schermata in macOS 27. In caso contrario, cercare da sé il nome indicato sopra.</p>
+<p>In macOS da 27.0 a 27.2 questa voce si chiama Device Control and Data Access. Non abbiamo verificato se <b>[Apri impostazioni]</b> in daldalDesk 0.9.41 apra direttamente questa schermata in macOS 27. In caso contrario, cercare da sé il nome indicato sopra.</p>
 </details>
 <p class="note">In Impostazioni di Sistema <b>Accessibilità</b> compare in due punti. In quello dell'elenco a sinistra (con funzioni come VoiceOver e Zoom) non si attiva nulla. Facendo clic su <b>[Apri impostazioni]</b> in daldalDesk si apre direttamente il punto giusto (l'elenco delle app nella privacy): usare questo pulsante invece di cercarlo. Nell'elenco possono esserci altre app: attivare solo daldalDesk e lasciare invariati gli altri interruttori.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Questo è un disegno esplicativo. Il primo riquadro è la scheda delle autorizzazioni di daldalDesk, il secondo l'interruttore da attivare nell'elenco di Impostazioni di Sistema. Le schermate reali possono avere un aspetto diverso.</figcaption>
 </figure>
-<p>La versione 0.9.40 usa solo le cinque autorizzazioni descritte in questa pagina. Non occorre attivare microfono, fotocamera, monitoraggio dell'input né accesso completo al disco.</p>
+<p>Le autorizzazioni usate dalla versione 0.9.41 sono le cinque elencate in questa pagina e il microfono, richiesto quando si attiva <b>[Invia il mio microfono]</b>. Non è necessario attivare Fotocamera, Monitoraggio input o Accesso completo al disco.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Se non funziona: cercare in base al sintomo</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Avviso di nuovo computer</b>: quando nello stesso account Google compare un computer mai visto prima, daldalDesk chiede <b>[È mio]</b>, <b>[Blocca]</b> o <b>[Più tardi]</b>. Finché non rispondi, nell'elenco è indicato come nuovo computer e può comunque connettersi. Se non conosci il computer, premi <b>[Blocca]</b>. Se è connesso, viene disconnesso subito.</li>
 <li>Un computer bloccato può connettersi di nuovo solo dopo che hai premuto <b>[Sblocca]</b> nel suo menu ⋯ nell'elenco.</li>
 <li>Finché è connesso un computer non confermato, non è possibile rispondere a questa domanda da remoto. Anche i computer connessi con un codice o un numero monouso e il controllo web contano come non confermati. Per un computer davanti al quale non c'è nessuno, premi una volta <b>[È mio]</b> la prossima volta che ti trovi lì davanti. Dopo una nuova connessione potrai rispondere anche da remoto.</li>
+<li>La finestra di conferma non compare finché è connesso un computer non confermato, e per un computer già sottoposto alla domanda non viene ripetuta entro un giorno. È possibile confermarlo o bloccarlo dall'elenco in qualsiasi momento.</li>
+<li>Un computer dello stesso account che si è effettivamente connesso a questo computer prima di essere inserito nell'elenco di conferma della versione 0.9.40 o successiva viene confermato in automatico con <b>[È mio]</b>, una sola volta, nella versione 0.9.41. Se nell'elenco due o più computer hanno lo stesso nome, quelli con tale nome vanno confermati manualmente.</li>
 </ul>
 <figure class="mshot"><img alt="Schermata con il menu … di una scheda aperto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … della scheda: Connetti, Rinomina, Rimuovi dall'elenco. Per i computer spenti compare anche Accendi da remoto.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Schermata Connessione con codice" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Connessione con codice: due computer si connettono scambiandosi i codici, senza account Google.</figcaption></figure>
 <ul>
 <li><b>Consenti le connessioni a questo computer</b>: invia il codice di questo computer all'altra persona, ricevi il suo e premi [Consenti]. Consenti solo i codici ricevuti direttamente.</li>
-<li><b>Ottieni numero</b>: crea un numero monouso di 6 cifre e comunicalo all'altra persona; le basterà inserirlo insieme al codice perché la connessione sia consentita. Può essere inserito fino a 3 volte entro 5 minuti.</li>
-<li><b>Connetti a un altro computer</b>: inserisci il codice dell'altro computer (e il numero monouso) e fai clic su <b>Aggiungi all'elenco</b>.</li>
+<li><b>Ottieni numero</b>: crea un numero monouso di 6 cifre e comunicalo all'altra persona; le basterà inserirlo insieme al codice perché la connessione sia consentita. Può essere inserito fino a 3 volte entro 5 minuti. Finché esiste un numero, <b>[Copia codice e numero]</b> copia in una sola volta il codice e il numero. Su Windows e Linux, per creare un nuovo numero usare <b>[Nuovo numero]</b>.</li>
+<li><b>Connetti a un altro computer</b>: inserisci il codice dell'altro computer (e il numero monouso) e fai clic su <b>Aggiungi all'elenco</b>. Incollando il testo copiato nel campo del codice viene compilato anche il campo del numero.</li>
 <li>Il numero di verifica deve essere uguale sui due schermi. Se è diverso, il codice non è stato trasmesso correttamente.</li>
 <li>Finché è connesso un computer non confermato, non è possibile consentire un nuovo computer, sbloccare un computer né creare un numero monouso da remoto. La connessione e il controllo dello schermo funzionano come sempre. Su Linux queste operazioni non sono possibili nemmeno davanti al computer finché qualcuno è connesso. Consenti la connessione solo a persone di cui ti fidi.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Anche se chiudi la finestra, daldalDesk resta nell'area di notifica e continua ad accettare connessioni. Fai clic sull'icona per riaprire la finestra. Il servizio resta in esecuzione anche se esci da Windows, quindi la ricezione delle connessioni non ne risente.</p>
 <h2 id="remote">3. Usare lo schermo remoto</h2>
 <figure class="mshot"><img alt="Schermo remoto e barra degli strumenti in alto" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Schermo remoto (modalità finestra). Tutte le funzioni si usano dalla barra degli strumenti in alto al centro.</figcaption></figure>
-<p>Lo schermo remoto si usa come se fossi seduto davanti al computer remoto. Mouse e tastiera vengono trasmessi così come sono, compresi i tasti coreani Hangul/inglese e Hanja e le scorciatoie. La barra degli strumenti in alto al centro si apre al passaggio del mouse e si può trascinare in un'altra posizione. Nelle app per Windows e Linux, finché è ripiegata i clic in quel punto vanno al computer remoto, e si apre anche con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>Lo schermo remoto si usa come se fossi seduto davanti al computer remoto. Mouse e tastiera vengono trasmessi così come sono, compresi i tasti coreani Hangul/inglese e Hanja e le scorciatoie. La barra degli strumenti in alto al centro si apre al passaggio del mouse e si può trascinare in un'altra posizione. Nelle app per Windows e Linux, finché è ripiegata i clic in quel punto vanno al computer remoto, e si apre anche con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. A schermo intero nelle app per Windows e Linux e nel controllo web, portare il mouse in alto al centro per vedere la maniglia e lasciarlo su di essa per un momento (0,1 s) per aprire la barra degli strumenti. Nelle app per Windows e Linux, se la barra si apre prima che si riesca a fare clic su un pulsante remoto sotto la maniglia, trascinare la maniglia di lato.</p>
 <h3 id="toolbar">Menu della barra degli strumenti</h3>
 <figure class="mshot"><img alt="Menu Monitor" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitor.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Schermata di controllo di un computer remoto dal browser" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Controllo web: controlla i tuoi computer dal browser, senza installare nulla.</figcaption></figure>
 <ol>
 <li>Da uno smartphone o dal browser di un altro computer, apri la pagina <a href="../app/?lang=it">Controllo web</a>.</li>
-<li>La prima volta, nella pagina <b>Connessione con codice</b> del computer da controllare, controlla il <b>Codice di questo computer</b> e il <b>numero monouso</b> e inseriscili in <b>Aggiungi computer</b> nella pagina web.</li>
+<li>La prima volta, nella pagina <b>Connessione con codice</b> del computer da controllare, controlla il <b>Codice di questo computer</b> e il <b>numero monouso</b> e inseriscili in <b>Aggiungi computer</b> nella pagina web. Incollando il codice e il numero copiati in un campo della pagina web vengono compilati entrambi i campi.</li>
 <li>In seguito ti basta toccare il computer nell'elenco per connetterti subito. Se lo stato indica <b>Diretta</b>, sei connesso tramite il percorso più veloce.</li>
 </ol>
 <p>Un tocco equivale a un clic; un tocco prolungato o con due dita equivale al clic destro; far scorrere due dita permette di scorrere e allontanarle permette di ingrandire. Cambiando la <b>Modalità tocco</b> nella barra degli strumenti puoi muovere il cursore come sul touchpad di un notebook. I file si possono scambiare in entrambe le direzioni; quelli copiati sul computer remoto vengono scaricati. L'audio è supportato solo nell'app installata. Nel browser di un computer, con il pulsante ↗ del menu dei monitor puoi aprire ciascun monitor in una nuova scheda.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Collegare due computer senza account Google</h3>
 <ol>
-<li>Sul computer che riceve la connessione: in <b>Connessione con codice</b>, fai clic su [Copia] per il <b>Codice di questo computer</b> e crea un numero monouso con <b>Ottieni numero</b>.</li>
+<li>Computer da assistere: in <b>Connessione con codice</b>, creare il numero con <b>[Ottieni numero]</b>, premere <b>[Copia codice e numero]</b> e inviare il tutto a chi presterà aiuto.</li>
 <li>Invia il codice e il numero al computer che si connette, via messenger o in altro modo.</li>
 <li>Sul computer che si connette: inserisci il codice e il numero in <b>Connessione con codice → Connetti a un altro computer</b> e fai clic su <b>Aggiungi all'elenco</b>. In seguito connettiti con un doppio clic dall'elenco I miei computer.</li>
 </ol>

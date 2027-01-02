@@ -100,7 +100,7 @@
 <li>macOS avertit que le Mac ne pourra plus protéger vos données contre l'app daldalDesk et affiche un bouton de confirmation pour chaque élément. Lisez les éléments et confirmez-les tous pour pouvoir cliquer sur le bouton d'autorisation en bas. S'il en manque un, l'autorisation n'est pas activée.</li>
 </ol>
 <p>Pour la désactiver, sélectionnez daldalDesk dans la même liste et cliquez sur <b>[−]</b>. D'après des témoignages, elle ne peut pas être activée pendant une connexion à distance : faites-le devant ce Mac.</p>
-<p>Sous macOS 27.0 à 27.2, cet élément s'appelle Device Control and Data Access. Nous n'avons pas vérifié si <b>[Ouvrir les réglages]</b> dans daldalDesk 0.9.40 ouvre directement cet écran sous macOS 27. Si ce n'est pas le cas, cherchez vous-même le nom indiqué ci-dessus.</p>
+<p>Sous macOS 27.0 à 27.2, cet élément s'appelle Device Control and Data Access. Nous n'avons pas vérifié si <b>[Ouvrir les réglages]</b> dans daldalDesk 0.9.41 ouvre directement cet écran sous macOS 27. Si ce n'est pas le cas, cherchez vous-même le nom indiqué ci-dessus.</p>
 </details>
 <p class="note">Dans les Réglages Système, <b>Accessibilité</b> figure à deux endroits. Dans celui de la liste de gauche (avec des fonctions comme VoiceOver et le zoom), il n'y a rien à activer. Un clic sur <b>[Ouvrir les réglages]</b> dans daldalDesk ouvre directement le bon endroit (la liste des apps dans la confidentialité) : utilisez ce bouton plutôt que de chercher vous-même. D'autres apps peuvent figurer dans la liste : activez uniquement daldalDesk et laissez les autres interrupteurs tels quels.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Ceci est un dessin explicatif. Le premier cadre est la carte des autorisations de daldalDesk ; le second, l'interrupteur à activer dans la liste des Réglages Système. Les écrans réels peuvent avoir un autre aspect.</figcaption>
 </figure>
-<p>La version 0.9.40 n'utilise que les cinq autorisations décrites sur cette page. Il n'est pas nécessaire d'activer le micro, l'appareil photo, la surveillance de l'entrée ni l'accès complet au disque.</p>
+<p>Les autorisations utilisées par la version 0.9.41 sont les cinq décrites sur cette page et celle du microphone, demandée lorsque vous activez <b>[Envoyer mon microphone]</b>. Il n'est pas nécessaire d'activer l'appareil photo, la surveillance de l'entrée ni l'accès complet au disque.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">En cas de problème : chercher par symptôme</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Avis de nouvel ordinateur</b> : lorsqu'un ordinateur que vous n'avez jamais vu apparaît dans le même compte Google, daldalDesk vous propose <b>[C'est le mien]</b>, <b>[Bloquer]</b> ou <b>[Plus tard]</b>. Tant que vous n'avez pas répondu, il est signalé comme nouvel ordinateur dans la liste et peut toujours se connecter. Si vous ne connaissez pas cet ordinateur, appuyez sur <b>[Bloquer]</b>. S'il est connecté, il est coupé immédiatement.</li>
 <li>Un ordinateur bloqué ne peut se reconnecter qu'une fois que vous avez appuyé sur <b>[Débloquer]</b> dans son menu ⋯ de la liste.</li>
 <li>Tant qu'un ordinateur non confirmé est connecté, il n'est pas possible de répondre à cette question à distance. Les ordinateurs connectés avec un code ou un numéro à usage unique, ainsi que le contrôle web, comptent aussi comme non confirmés. Pour un ordinateur devant lequel il n'y a personne, appuyez une fois sur <b>[C'est le mien]</b> la prochaine fois que vous serez devant lui. Après une nouvelle connexion, vous pourrez aussi répondre à distance.</li>
+<li>La fenêtre de confirmation n'apparaît pas tant qu'un ordinateur non confirmé est connecté, et un ordinateur au sujet duquel la question vous a été posée ne fait pas l'objet d'une nouvelle question avant un jour. Vous pouvez le confirmer ou le bloquer à tout moment dans la liste.</li>
+<li>Un ordinateur du même compte qui s'est réellement connecté à cet ordinateur avant de figurer dans la liste de confirmation de la version 0.9.40 ou ultérieure est confirmé avec <b>[C'est le mien]</b> automatiquement, une seule fois, dans la version 0.9.41. Si la liste contient deux ordinateurs ou plus portant le même nom, vous devez confirmer vous-même les ordinateurs de ce nom.</li>
 </ul>
 <figure class="mshot"><img alt="Écran avec le menu … d'une carte ouvert" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … d'une carte : Connecter, Renommer, Supprimer de la liste. Pour un ordinateur éteint, Allumer à distance apparaît également.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Écran Connexion avec un code" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Connexion avec un code : deux ordinateurs se connectent en échangeant des codes, sans compte Google.</figcaption></figure>
 <ul>
 <li><b>Autoriser les connexions vers cet ordinateur</b> : transmettez le code de cet ordinateur à l'autre personne, recevez le sien, puis cliquez sur [Autoriser]. N'autorisez que les codes que vous avez reçus directement.</li>
-<li><b>Obtenir un numéro</b> : créez un numéro à usage unique à 6 chiffres et communiquez-le à l'autre personne ; il lui suffit de le saisir avec le code pour que la connexion soit autorisée. Il peut être saisi jusqu'à 3 fois en 5 minutes.</li>
-<li><b>Se connecter à un autre ordinateur</b> : saisissez le code de l'autre ordinateur (et le numéro à usage unique), puis cliquez sur <b>Ajouter à la liste</b>.</li>
+<li><b>Obtenir un numéro</b> : créez un numéro à usage unique à 6 chiffres et communiquez-le à l'autre personne ; il lui suffit de le saisir avec le code pour que la connexion soit autorisée. Il peut être saisi jusqu'à 3 fois en 5 minutes. Tant qu'il existe un numéro, <b>[Copier le code et le numéro]</b> copie le code et le numéro en une fois. Sous Windows et Linux, créez un nouveau numéro avec <b>[Nouveau numéro]</b>.</li>
+<li><b>Se connecter à un autre ordinateur</b> : saisissez le code de l'autre ordinateur (et le numéro à usage unique), puis cliquez sur <b>Ajouter à la liste</b>. Le collage du texte copié dans le champ du code remplit aussi le champ du numéro.</li>
 <li>Le numéro de vérification doit être identique sur les deux écrans. S'il est différent, le code n'a pas été transmis correctement.</li>
 <li>Tant qu'un ordinateur non confirmé est connecté, il n'est pas possible, à distance, d'autoriser un nouvel ordinateur, de débloquer un ordinateur ni de créer un numéro à usage unique. La connexion et le contrôle de l'écran fonctionnent comme d'habitude. Sous Linux, ces opérations sont impossibles même devant l'ordinateur tant que quelqu'un est connecté. N'autorisez la connexion qu'aux personnes de confiance.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Même si vous fermez la fenêtre, daldalDesk reste dans la zone de notification et continue d'accepter les connexions. Cliquez sur l'icône pour rouvrir la fenêtre. Le service continue de fonctionner même si vous fermez votre session Windows ; la réception des connexions n'est donc pas affectée.</p>
 <h2 id="remote">3. Utiliser l'écran distant</h2>
 <figure class="mshot"><img alt="Écran distant et barre d'outils en haut" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Écran distant (mode fenêtre). Toutes les fonctions sont accessibles depuis la barre d'outils en haut au centre.</figcaption></figure>
-<p>L'écran distant s'utilise comme si vous étiez assis devant l'ordinateur distant. La souris et le clavier sont transmis tels quels, y compris les touches coréennes Hangul/anglais et Hanja et les raccourcis. La barre d'outils en haut au centre se déploie au passage de la souris et peut être déplacée ailleurs par glissement. Dans les applications Windows et Linux, les clics à cet endroit vont à l'ordinateur distant tant qu'elle est repliée, et <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> l'ouvre aussi.</p>
+<p>L'écran distant s'utilise comme si vous étiez assis devant l'ordinateur distant. La souris et le clavier sont transmis tels quels, y compris les touches coréennes Hangul/anglais et Hanja et les raccourcis. La barre d'outils en haut au centre se déploie au passage de la souris et peut être déplacée ailleurs par glissement. Dans les applications Windows et Linux, les clics à cet endroit vont à l'ordinateur distant tant qu'elle est repliée, et <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> l'ouvre aussi. En plein écran dans les applications Windows et Linux et dans le contrôle web, amenez la souris en haut au centre pour afficher la poignée, puis laissez-la un instant (0.1 s) dessus pour ouvrir la barre d'outils. Dans les applications Windows et Linux, si la barre d'outils s'ouvre d'abord alors que vous voulez cliquer sur un bouton distant situé sous la poignée, faites glisser la poignée sur le côté.</p>
 <h3 id="toolbar">Menus de la barre d'outils</h3>
 <figure class="mshot"><img alt="Menu Moniteurs" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Moniteurs.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Écran de contrôle d'un ordinateur distant depuis un navigateur" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Contrôle web : contrôlez vos ordinateurs depuis un navigateur, sans rien installer.</figcaption></figure>
 <ol>
 <li>Depuis un téléphone ou le navigateur d'un autre ordinateur, ouvrez la page <a href="../app/?lang=fr">Contrôle web</a>.</li>
-<li>La première fois, sur la page <b>Connexion avec un code</b> de l'ordinateur à contrôler, relevez le <b>Code de cet ordinateur</b> et le <b>numéro à usage unique</b>, puis saisissez-les dans <b>Ajouter un ordinateur</b> sur la page web.</li>
+<li>La première fois, sur la page <b>Connexion avec un code</b> de l'ordinateur à contrôler, relevez le <b>Code de cet ordinateur</b> et le <b>numéro à usage unique</b>, puis saisissez-les dans <b>Ajouter un ordinateur</b> sur la page web. Le collage du code et du numéro copiés dans un champ de la page web remplit les deux champs.</li>
 <li>Ensuite, il suffit de toucher l'ordinateur dans la liste pour vous connecter directement. Si l'état indique <b>Directe</b>, vous êtes connecté par le chemin le plus rapide.</li>
 </ol>
 <p>Un appui correspond à un clic ; un appui long ou un appui à deux doigts, à un clic droit ; faire glisser deux doigts permet de défiler et les écarter permet de zoomer. En changeant le <b>Mode tactile</b> dans la barre d'outils, vous pouvez déplacer le curseur comme avec le pavé tactile d'un ordinateur portable. Les fichiers peuvent être échangés dans les deux sens ; ceux copiés sur l'ordinateur distant sont téléchargés. Le son n'est pris en charge que dans l'application installée. Dans le navigateur d'un ordinateur, le bouton ↗ du menu des moniteurs ouvre chaque moniteur dans un nouvel onglet.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Connecter deux ordinateurs sans compte Google</h3>
 <ol>
-<li>Sur l'ordinateur qui reçoit la connexion : dans <b>Connexion avec un code</b>, cliquez sur [Copier] pour le <b>Code de cet ordinateur</b>, puis créez un numéro à usage unique avec <b>Obtenir un numéro</b>.</li>
+<li>Ordinateur à dépanner : dans <b>Connexion avec un code</b>, créez un numéro avec <b>[Obtenir un numéro]</b>, appuyez sur <b>[Copier le code et le numéro]</b> et envoyez le tout à la personne qui va vous aider.</li>
 <li>Transmettez le code et le numéro à l'ordinateur qui se connecte, par messagerie ou autrement.</li>
 <li>Sur l'ordinateur qui se connecte : saisissez le code et le numéro dans <b>Connexion avec un code → Se connecter à un autre ordinateur</b>, puis cliquez sur <b>Ajouter à la liste</b>. Ensuite, connectez-vous par un double-clic dans la liste Mes ordinateurs.</li>
 </ol>

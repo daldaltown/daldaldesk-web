@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Catatan perubahan</h1>
 <p>Catatan perubahan daldalDesk untuk setiap versi. daldalDesk yang terpasang menerima versi baru secara otomatis (mulai 0.9.16). Semua file instalasi juga tersedia di <a href="https://github.com/daldaltown/daldaldesk-web/releases">rilis GitHub</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Terbaru</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Jendela yang menanyakan apakah suatu komputer milik Anda tidak lagi muncul berulang-ulang. Jendela ini tidak bertanya selama komputer yang belum dikonfirmasi sedang terhubung, dan komputer yang sudah ditanyakan tidak ditanyakan lagi dalam satu hari.</li>
+<li>Komputer dari akun yang sama yang benar-benar pernah terhubung ke komputer ini sebelum tercantum dalam daftar konfirmasi versi 0.9.40 atau lebih baru dikonfirmasi sebagai milik Anda secara otomatis, satu kali saja. Komputer yang diblokir, komputer yang tidak pernah terhubung, dan komputer yang muncul belakangan tidak dikonfirmasi. Jika ada dua komputer atau lebih dengan nama yang sama dalam daftar, komputer dengan nama tersebut tidak dikonfirmasi secara otomatis.</li>
+<li>Memperbaiki masalah ketika beberapa komputer jarak jauh dikendalikan sekaligus, jendela-jendelanya saling memutus koneksi dan berhenti setiap beberapa detik (koneksi melalui server relai). Hanya sisi pengendali yang perlu memakai versi 0.9.41. Beberapa tab kontrol via web juga sama.</li>
+<li>Selama ada nomor sekali pakai, <b>[Salin kode dan nomor]</b> menyalin kode dan nomor sekaligus. Saat teks yang disalin ditempelkan, kedua kolom terisi. Menambahkan komputer di kontrol via web juga sama.</li>
+<li>Toolbar: mendiamkan mouse sejenak (0,1 detik) pada gagang akan membukanya, dan gagang dalam layar penuh kini tampil sama seperti dalam mode jendela. Klik dalam 0,3 detik pertama setelah toolbar terbuka sendiri diabaikan (Windows, Linux, kontrol via web).</li>
+<li>Memperbaiki jendela pemberitahuan yang bertumpuk dan berkedip saat layar jarak jauh beralih atau resolusi dicocokkan (Windows, Linux).</li>
+<li>Anda diberi tahu saat terhubung dengan mikrofon menyala (Windows, Linux).</li>
+<li>Layar pengaturan juga dapat digeser dengan keyboard (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Monitor Anda tetap menyala selama Anda melihat layar jarak jauh. <b>[Tampilkan pintasan]</b> di menu Input menampilkan kembali panduan pintasan (Windows, Linux).</li>
+<li>Pratinjau untuk Mac: menambahkan tampilan ukuran asli, pengiriman mikrofon saya, dan mouse game. Nomor sekali pakai disembunyikan lebih cepat saat komputer yang tidak dikenal terhubung.</li>
+<li>File sementara berisi data masuk tidak lagi tertinggal meskipun aplikasi ditutup paksa saat proses masuk (Windows).</li>
+<li>Setelah Anda mengganti monitor yang dilihat, klik dan roda mouse tidak dikirim sampai gambar baru muncul (Windows, Linux).</li>
+<li>Kontrol via web: layar tidak lagi terlalu tersendat sesaat ketika transfer file dimulai. Saat menerima file, komputer jarak jauh juga memerlukan versi 0.9.41.</li>
+<li>Linux: jika fitur pengunci layar tidak ditemukan di desktop, Anda diberi tahu sebelum ada yang terhubung.</li>
+<li>Linux: memperbaiki masalah program pengunci layar GNOME dijalankan dengan sia-sia di desktop lain yang juga memiliki GNOME.</li>
+<li>Hal-hal tentang aplikasi Linux di atas berlaku mulai versi 0.9.41 dari Pratinjau untuk Linux. Versi yang saat ini tersedia untuk Linux adalah 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">File instalasi 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Terbaru</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Saat ada komputer baru di akun Google yang sama, daldalDesk memberi tahu Anda di jendelanya dan menanyakan <b>[Ini milik saya]</b>, <b>[Blokir]</b>, atau <b>[Nanti]</b>. Komputer yang tidak Anda kenal dapat langsung diblokir, dan sebelum Anda menjawab, koneksi tetap berjalan seperti sebelumnya. Pertama kali setelah pembaruan, program menanyakan satu kali apakah komputer yang sudah Anda pakai semuanya milik Anda.</li>
 <li>Selama komputer yang belum dikonfirmasi sedang terhubung, mengizinkan komputer baru, membuka blokir, dan membuat nomor sekali pakai tidak dapat dilakukan dari jarak jauh. Di depan komputer itu sendiri, semuanya dapat dilakukan seperti sebelumnya. Di Linux, selama ada yang terhubung, hal itu tidak dapat dilakukan bahkan di depan komputer tersebut.</li>
