@@ -100,7 +100,7 @@
 <li>macOS advierte de que el Mac ya no podrá proteger sus datos frente a la aplicación daldalDesk y muestra un botón de confirmación en cada elemento. Lea los elementos y confírmelos todos para poder pulsar el botón de permitir de la parte inferior. Si falta alguno, no se activa.</li>
 </ol>
 <p>Para desactivarlo, seleccione daldalDesk en la misma lista y pulse <b>[−]</b>. Según se ha informado, no se puede activar durante una conexión remota, así que hágalo delante de ese Mac.</p>
-<p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.40 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
+<p>En macOS 27.0 a 27.2 este elemento se llama Device Control and Data Access. No hemos comprobado si <b>[Abrir configuración]</b> en daldalDesk 0.9.41 abre directamente esta pantalla en macOS 27. Si no lo hace, busque usted mismo el nombre indicado arriba.</p>
 </details>
 <p class="note">En Ajustes del Sistema, <b>Accesibilidad</b> aparece en dos sitios. En el de la lista de la izquierda (con funciones como VoiceOver y Zoom) no hay que activar nada. Al pulsar <b>[Abrir configuración]</b> en daldalDesk se abre directamente el sitio correcto (la lista de aplicaciones dentro de privacidad), así que use este botón en lugar de buscarlo. En la lista puede haber otras aplicaciones: active solo daldalDesk y deje los demás interruptores como están.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Es un dibujo explicativo. El primer recuadro es la tarjeta de permisos de daldalDesk; el segundo, el interruptor que hay que activar en la lista de Ajustes del Sistema. Las pantallas reales pueden tener otro aspecto.</figcaption>
 </figure>
-<p>La versión 0.9.40 solo usa los cinco permisos descritos en esta página. No hace falta activar el micrófono, la cámara, la supervisión de entrada ni el acceso total al disco.</p>
+<p>Los permisos que usa la versión 0.9.41 son los cinco descritos en esta página y el del micrófono, que se pide al activar <b>[Enviar mi micrófono]</b>. No hace falta activar la cámara, la supervisión de entrada ni el acceso total al disco.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Si no funciona: buscar por síntoma</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Aviso de equipo nuevo</b>: cuando aparece en la misma cuenta de Google un equipo que no se había visto antes, se le pregunta <b>[Es mío]</b>, <b>[Bloquear]</b> o <b>[Más tarde]</b>. Hasta que responda, aparece en la lista como equipo nuevo y, mientras tanto, puede conectarse. Si no conoce el equipo, pulse <b>[Bloquear]</b>. Si está conectado, se corta de inmediato.</li>
 <li>Un equipo bloqueado solo puede volver a conectarse después de que usted pulse <b>[Desbloquear]</b> en el menú ⋯ de la lista.</li>
 <li>Mientras esté conectado un equipo que no se ha confirmado, esta pregunta no se puede responder de forma remota. Los equipos conectados con un código o un número de un solo uso y el control web también cuentan como no confirmados. En un equipo sin nadie delante, pulse <b>[Es mío]</b> una vez la próxima vez que esté delante de él. Después, si se vuelve a conectar, también podrá responder de forma remota.</li>
+<li>La ventana de confirmación no aparece mientras esté conectado un equipo que no se ha confirmado, y no se vuelve a preguntar en el plazo de un día por un equipo por el que ya se le preguntó. Puede confirmarlo o bloquearlo en la lista en cualquier momento.</li>
+<li>Un equipo de la misma cuenta que se haya conectado realmente a este equipo antes de figurar en la lista de confirmación de la versión 0.9.40 o posterior se confirma con <b>[Es mío]</b> automáticamente, una sola vez, en la versión 0.9.41. Si en la lista hay dos o más equipos con el mismo nombre, debe confirmar usted mismo los equipos con ese nombre.</li>
 </ul>
 <figure class="mshot"><img alt="Pantalla con el menú … de una tarjeta abierto" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menú … de la tarjeta: Conectar, Cambiar nombre y Eliminar de la lista. En los equipos apagados aparece también Encender de forma remota.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Pantalla Conectar con código" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Conectar con código: dos equipos se conectan intercambiando códigos, sin cuenta de Google.</figcaption></figure>
 <ul>
 <li><b>Permitir conexiones a este equipo</b>: envíe el código de este equipo a la otra persona, reciba el suyo y pulse [Permitir]. Permita únicamente códigos que haya recibido directamente.</li>
-<li><b>Obtener número</b>: genere un número de un solo uso de 6 dígitos y comuníqueselo a la otra persona; bastará con que lo introduzca junto con el código para que la conexión quede permitida. Se puede introducir hasta 3 veces durante 5 minutos.</li>
-<li><b>Conectar con otro equipo</b>: introduzca el código del otro equipo (y el número de un solo uso) y pulse <b>Añadir a la lista</b>.</li>
+<li><b>Obtener número</b>: genere un número de un solo uso de 6 dígitos y comuníqueselo a la otra persona; bastará con que lo introduzca junto con el código para que la conexión quede permitida. Se puede introducir hasta 3 veces durante 5 minutos. Mientras haya un número, <b>[Copiar código y número]</b> copia el código y el número a la vez. En Windows y Linux, genere un número nuevo con <b>[Número nuevo]</b>.</li>
+<li><b>Conectar con otro equipo</b>: introduzca el código del otro equipo (y el número de un solo uso) y pulse <b>Añadir a la lista</b>. Al pegar el texto copiado en el campo del código, también se rellena el campo del número.</li>
 <li>El número de verificación debe ser el mismo en las dos pantallas. Si es distinto, el código no se ha transmitido correctamente.</li>
 <li>Mientras esté conectado un equipo que no se ha confirmado, no se puede permitir un equipo nuevo, desbloquear un equipo ni crear un número de un solo uso de forma remota. La conexión y el control de la pantalla funcionan como siempre. En Linux tampoco se puede hacer delante del equipo mientras haya alguien conectado. Permita la conexión solo a personas de confianza.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Aunque cierre la ventana, daldalDesk permanece en el área de notificación y sigue recibiendo conexiones. Pulse el icono para volver a abrir la ventana. Aunque cierre la sesión de Windows, el servicio sigue en ejecución, por lo que la recepción de conexiones no se ve afectada.</p>
 <h2 id="remote">3. Usar la pantalla remota</h2>
 <figure class="mshot"><img alt="Pantalla remota y barra de herramientas en la parte superior" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Pantalla remota (modo ventana). Todas las funciones están en la barra de herramientas del centro de la parte superior.</figcaption></figure>
-<p>La pantalla remota se usa como si estuviera sentado frente al equipo remoto. Se transmiten tal cual el ratón y el teclado, incluidas las teclas coreanas Hangul/inglés y Hanja y los métodos abreviados. La barra de herramientas del centro de la parte superior se despliega al pasar el ratón sobre ella y se puede arrastrar a otra posición. En las aplicaciones de Windows y Linux, mientras está plegada, los clics en ese lugar van al equipo remoto, y también se abre con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>La pantalla remota se usa como si estuviera sentado frente al equipo remoto. Se transmiten tal cual el ratón y el teclado, incluidas las teclas coreanas Hangul/inglés y Hanja y los métodos abreviados. La barra de herramientas del centro de la parte superior se despliega al pasar el ratón sobre ella y se puede arrastrar a otra posición. En las aplicaciones de Windows y Linux, mientras está plegada, los clics en ese lugar van al equipo remoto, y también se abre con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. En pantalla completa en las aplicaciones de Windows y Linux y en el control web, lleve el ratón a la parte superior central para mostrar el tirador y déjelo un momento (0.1 s) sobre él para abrir la barra de herramientas. En las aplicaciones de Windows y Linux, si la barra de herramientas se abre antes cuando quiere hacer clic en un botón remoto situado debajo del tirador, arrastre el tirador hacia un lado.</p>
 <h3 id="toolbar">Menús de la barra de herramientas</h3>
 <figure class="mshot"><img alt="Menú Monitores" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menú Monitores.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Pantalla de control de un equipo remoto desde el navegador" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Control web: controle sus equipos desde el navegador, sin instalar nada.</figcaption></figure>
 <ol>
 <li>Abra la página de <a href="../app/?lang=es">control web</a> en el navegador de un móvil o de otro equipo.</li>
-<li>La primera vez, en la página <b>Conectar con código</b> del equipo que quiere controlar, consulte el <b>Código de este equipo</b> y el <b>número de un solo uso</b>, e introdúzcalos en <b>Añadir equipo</b> en la página web.</li>
+<li>La primera vez, en la página <b>Conectar con código</b> del equipo que quiere controlar, consulte el <b>Código de este equipo</b> y el <b>número de un solo uso</b>, e introdúzcalos en <b>Añadir equipo</b> en la página web. Al pegar el código y el número copiados en un campo de la página web se rellenan los dos campos.</li>
 <li>A partir de entonces, basta con pulsar el equipo en la lista para conectarse. Si el estado indica <b>Directa</b>, está conectado por la ruta más rápida.</li>
 </ol>
 <p>Un toque equivale a un clic; una pulsación larga o un toque con dos dedos, a un clic derecho; deslizar con dos dedos, a desplazarse; y separarlos, a ampliar. Si cambia el <b>Modo táctil</b> en la barra de herramientas, puede mover el cursor como en el panel táctil de un portátil. Los archivos se pueden enviar en ambos sentidos; los copiados en el equipo remoto se descargan. El sonido solo se admite en la app instalada. En el navegador de un equipo, puede abrir cada monitor en una pestaña nueva con el botón ↗ del menú de monitores.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Conectar dos equipos sin cuenta de Google</h3>
 <ol>
-<li>En el equipo que recibirá la conexión: en <b>Conectar con código</b>, pulse [Copiar] en <b>Código de este equipo</b> y genere un número de un solo uso con <b>Obtener número</b>.</li>
+<li>Equipo que recibe ayuda: en <b>Conectar con código</b>, genere un número con <b>[Obtener número]</b>, pulse <b>[Copiar código y número]</b> y envíelo a la persona que le va a ayudar.</li>
 <li>Haga llegar el código y el número al equipo que se conectará, por mensajería u otro medio.</li>
 <li>En el equipo que se conecta: introduzca el código y el número en <b>Conectar con código → Conectar con otro equipo</b> y pulse <b>Añadir a la lista</b>. A partir de entonces, conéctese con doble clic desde la lista Mis equipos.</li>
 </ol>

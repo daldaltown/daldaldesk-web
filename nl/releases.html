@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Wijzigingslogboek</h1>
 <p>Wijzigingen per daldalDesk-versie. Geïnstalleerde daldalDesk-versies ontvangen nieuwe versies automatisch (vanaf 0.9.16). Alle installatiebestanden zijn ook beschikbaar op <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Nieuwste</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Het venster dat vraagt of een computer van u is, verschijnt niet meer steeds opnieuw. Er wordt niets gevraagd zolang een niet-bevestigde computer verbonden is, en over een computer waarnaar al is gevraagd, wordt binnen een dag niet opnieuw gevraagd.</li>
+<li>Een computer van hetzelfde account die daadwerkelijk met deze computer verbonden is geweest voordat hij in de bevestigingslijst van 0.9.40 of nieuwer stond, wordt één keer automatisch als de uwe bevestigd. Geblokkeerde computers, computers die nooit verbinding hebben gemaakt en computers die later verschijnen, worden niet bevestigd. Als twee of meer computers in de lijst dezelfde naam hebben, worden computers met die naam niet automatisch bevestigd.</li>
+<li>Opgelost: bij het tegelijk bedienen van meerdere externe computers verbraken vensters elkaars verbinding en liepen ze om de paar seconden vast (verbindingen via een relayserver). Alleen de bedienende kant heeft 0.9.41 nodig. Voor meerdere tabbladen met webbediening geldt hetzelfde.</li>
+<li>Zolang er een eenmalig nummer is, kopieert <b>[Code en nummer kopiëren]</b> de code en het nummer in één keer. Als u de gekopieerde tekst plakt, worden beide velden ingevuld. Een computer toevoegen in webbediening werkt op dezelfde manier.</li>
+<li>Werkbalk: als u de muis even (0,1 s) op de greep laat rusten, gaat de werkbalk open, en de greep op volledig scherm ziet er nu hetzelfde uit als in de venstermodus. Klikken in de eerste 0,3 s nadat de werkbalk vanzelf is geopend, worden genegeerd (Windows, Linux, webbediening).</li>
+<li>Opgelost: meldingsvensters overlapten elkaar en flikkerden terwijl het externe scherm werd gewisseld of de resolutie werd afgestemd (Windows, Linux).</li>
+<li>U krijgt een melding wanneer u verbinding maakt terwijl de microfoon aan staat (Windows, Linux).</li>
+<li>Door het instellingenscherm kunt u ook met het toetsenbord bladeren (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Uw monitor blijft aan terwijl u naar het externe scherm kijkt. Met <b>[Sneltoetsen tonen]</b> in het menu Invoer ziet u de uitleg over sneltoetsen opnieuw (Windows, Linux).</li>
+<li>Preview voor Mac: weergave op werkelijke grootte, het verzenden van uw eigen microfoon en de gamemuis toegevoegd. Het eenmalige nummer wordt sneller verborgen wanneer een onbekende computer verbinding maakt.</li>
+<li>Er blijft geen tijdelijk bestand met aanmeldgegevens meer achter, ook niet als de app tijdens het aanmelden geforceerd wordt gesloten (Windows).</li>
+<li>Nadat u van bekeken monitor wisselt, worden klikken en het scrollwiel pas verzonden als het nieuwe beeld verschijnt (Windows, Linux).</li>
+<li>Webbediening: het scherm hapert nu minder wanneer een bestandsoverdracht begint. Om bestanden te ontvangen heeft de externe computer ook 0.9.41 nodig.</li>
+<li>Linux: als op het bureaublad geen functie voor schermvergrendeling wordt gevonden, krijgt u een melding voordat iemand verbinding maakt.</li>
+<li>Linux: opgelost dat het vergrendelprogramma van GNOME onnodig werd gestart op andere bureaubladomgevingen waarop ook GNOME is geïnstalleerd.</li>
+<li>Wat hierboven over de Linux-app staat, geldt vanaf versie 0.9.41 van de Linux-preview. De versie die nu voor Linux beschikbaar is, is 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Installatiebestand 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Nieuwste</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Wanneer er in hetzelfde Google-account een nieuwe computer verschijnt, meldt daldalDesk dat in het venster en vraagt het <b>[Deze is van mij]</b>, <b>[Blokkeren]</b> of <b>[Later]</b>. Een computer die u niet kent, kunt u daar meteen blokkeren. Totdat u antwoordt, werken verbindingen zoals voorheen. De eerste keer na de update wordt één keer gevraagd of de computers die u al gebruikt allemaal van u zijn.</li>
 <li>Zolang een niet-bevestigde computer verbonden is, kunt u niet op afstand een nieuwe computer toestaan, een computer deblokkeren of een eenmalig nummer maken. Bij de computer zelf kan dat zoals voorheen. Op Linux kan dat ook bij de computer zelf niet zolang er iemand verbonden is.</li>

@@ -1,5 +1,5 @@
 // PeerDesk in the browser: the computer list, adding a computer, and the remote screen.
-import init, * as engine from "./pkg/peerdesk_web.js?v=641d41e08c";
+import init, * as engine from "./pkg/peerdesk_web.js?v=b2325825f7";
 const { device_id, parse_code, pair, connect, stop_connecting, set_language } = engine;
 
 const $ = (id) => document.getElementById(id);
@@ -188,6 +188,22 @@ function openAdd() {
 $("add-open").addEventListener("click", openAdd);
 $("add-open-2").addEventListener("click", openAdd);
 $("add-cancel").addEventListener("click", () => $("add").close());
+
+// A message with a code, as the other computer's [Copy code and number] makes it, fills
+// both boxes. Nothing is added by itself.
+for (const box of [$("add-code"), $("add-pin")]) {
+  box.addEventListener("paste", (e) => {
+    // (Right after a release the engine can be an older one: then it pastes as before.)
+    const p = engine.read_pasted?.(e.clipboardData.getData("text"));
+    if (!p) return;
+    e.preventDefault();
+    const code = $("add-code");
+    if (box === code) code.setRangeText(p.code, code.selectionStart, code.selectionEnd, "end");
+    else if (!code.value.trim()) code.value = p.code;
+    // The code and its number are a pair: one left over from before goes.
+    if (p.number) $("add-pin").value = p.number;
+  });
+}
 
 $("add-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -2466,11 +2482,14 @@ document.addEventListener("webkitfullscreenchange", markFullscreen);
 // ---------- The toolbar folds away ----------
 // It lies over the remote screen (often over the buttons of a remote window), so it is
 // folded to a tab while the screen is used, and what is under it is the remote computer's:
-// a click there goes on at once. Only a mouse that stays calls it back, at the very top
-// edge in full screen or on the tab; a finger taps the tab. As in the apps (core/toolbar.rs).
+// a click there goes on at once. A mouse that touches the tab calls it back, too short to be
+// felt as a wait but long enough that a hand passing over does not; a finger taps the tab.
+// As in the apps (core/toolbar.rs).
 const bar = $("toolbar");
-const FOLD_MS = 600, EDGE_MS = 300, TAB_MS = 500, FIRST_MS = 2500;
-let foldTimer = 0, restTimer = 0, restMs = 0, onBar = false, cameToClick = false, shownAt = 0;
+const FOLD_MS = 600, OPEN_MS = 100, PRESS_MS = 300, FIRST_MS = 2500;
+// When the bar last came up by itself, under a pointer that rested there.
+let rose = -PRESS_MS;
+let foldTimer = 0, restTimer = 0, restAt = null, onBar = false, cameToClick = false, shownAt = 0;
 const barOpen = () => !bar.classList.contains("away");
 const menuOpen = () => [...document.querySelectorAll(".menu")].some((m) => { try { return m.matches(":popover-open"); } catch { return false; } });
 function openBar() {
@@ -2488,12 +2507,12 @@ function foldSoon() {
   if (foldTimer || !barOpen()) return;
   foldTimer = setTimeout(foldBar, Math.max(FOLD_MS, shownAt + FIRST_MS - performance.now()));
 }
-/** How long a mouse has to stay at a point to call the folded bar: 0 where it does not. */
+/** Whether a point calls the folded bar: on the tab or a little around it, and from the
+ * edge down where the screen ends above it (full screen). */
 function callsBar(x, y) {
   const r = $("tb-tab").getBoundingClientRect();
-  if (x < r.left || x >= r.right) return 0;
-  if (fsElement() && y <= 1) return EDGE_MS;
-  return y < r.bottom + 4 ? TAB_MS : 0;
+  if (x < r.left - 12 || x >= r.right + 12 || y >= r.bottom + 6) return false;
+  return !!fsElement() || y >= r.top - 6;
 }
 /** On the open bar, or between it and the top edge. */
 function keepsBar(x, y) {
@@ -2510,15 +2529,16 @@ function barPointer(e) {
     if (!onBar) foldSoon();
     return;
   }
-  const ms = e.type === "pointerleave" ? 0 : callsBar(e.clientX, e.clientY);
+  const calls = e.type !== "pointerleave" && callsBar(e.clientX, e.clientY);
   // A button pressed there: the pointer came for what is under the tab.
-  if (ms && (e.type === "pointerdown" || e.buttons)) cameToClick = true;
-  if (!ms) cameToClick = false;
-  if (!ms || cameToClick) { clearTimeout(restTimer); restTimer = restMs = 0; return; }
-  if (restTimer && restMs === ms) return;
+  if (calls && (e.type === "pointerdown" || e.buttons)) cameToClick = true;
+  if (!calls) cameToClick = false;
+  if (!calls || cameToClick) { clearTimeout(restTimer); restTimer = 0; return; }
+  // One that moves on is not here for the bar.
+  if (restTimer && Math.abs(e.clientX - restAt[0]) <= 6 && Math.abs(e.clientY - restAt[1]) <= 6) return;
   clearTimeout(restTimer);
-  restMs = ms;
-  restTimer = setTimeout(() => { onBar = true; openBar(); }, ms);
+  restAt = [e.clientX, e.clientY];
+  restTimer = setTimeout(() => { onBar = true; rose = performance.now(); openBar(); }, OPEN_MS);
 }
 for (const t of ["pointerdown", "pointermove", "pointerup", "pointerleave"]) stage.addEventListener(t, barPointer);
 // A finger on the tab opens the bar, and that touch is not the remote computer's.
@@ -2547,6 +2567,12 @@ bar.addEventListener("focusin", openBar);
 // otherwise mark it as chosen with the keyboard. (Chosen with the keyboard, it keeps the focus.)
 let barByPointer = false;
 bar.addEventListener("pointerdown", openBar);
+// A click just as it came up was meant for what was there, not for the button now under it.
+bar.addEventListener("click", (e) => {
+  if (performance.now() - rose >= PRESS_MS) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+}, { capture: true });
 bar.addEventListener("click", (e) => { barByPointer = e.pointerType ? true : e.detail > 0; });
 for (const m of document.querySelectorAll(".menu")) m.addEventListener("toggle", () => {
   if (menuOpen()) return;
@@ -2895,7 +2921,7 @@ async function main() {
     n.textContent = L("이 브라우저에서는 원격 화면을 재생할 수 없습니다. 최신 Chrome, Edge 또는 Safari(16.4 이상)를 사용하십시오.", "This browser cannot play the remote screen. Use a recent Chrome, Edge or Safari (16.4 or later).");
     n.hidden = false;
   }
-  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=641d41e08c", import.meta.url) });
+  await init({ module_or_path: new URL("./pkg/peerdesk_web_bg.wasm?v=b2325825f7", import.meta.url) });
   set_language(LANG);
   if (FOLLOWER) { joinTab(); window.peerdesk = { ready: true }; return; }
   renderMe();

@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Änderungsprotokoll</h1>
 <p>Änderungen in den einzelnen daldalDesk-Versionen. Installiertes daldalDesk lädt neue Versionen automatisch herunter (ab 0.9.16). Alle Installationsdateien finden Sie auch unter <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Neueste</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Das Fenster mit der Frage, ob ein Computer Ihnen gehört, erscheint nicht mehr immer wieder. Es wird nicht gefragt, solange ein nicht bestätigter Computer verbunden ist, und nach einem Computer, zu dem Sie bereits gefragt wurden, wird innerhalb eines Tages nicht erneut gefragt.</li>
+<li>Ein Computer desselben Kontos, der sich tatsächlich mit diesem Computer verbunden hat, bevor er in der Bestätigungsliste von Version 0.9.40 oder neuer stand, wird einmalig automatisch als Ihr eigener bestätigt. Blockierte Computer, Computer, die sich nie verbunden haben, und später hinzugekommene Computer werden nicht bestätigt. Stehen zwei oder mehr Computer mit demselben Namen in der Liste, werden Computer mit diesem Namen nicht automatisch bestätigt.</li>
+<li>Behoben: Wenn mehrere Remotecomputer gleichzeitig gesteuert wurden, trennten sich die Fenster gegenseitig die Verbindung und blieben alle paar Sekunden stehen (Verbindungen über einen Relay-Server). Nur die steuernde Seite benötigt 0.9.41. Für mehrere Tabs der Websteuerung gilt dasselbe.</li>
+<li>Solange eine Einmalnummer vorhanden ist, kopiert <b>[Code und Nummer kopieren]</b> Code und Nummer in einem Schritt. Beim Einfügen des kopierten Textes werden beide Felder ausgefüllt. Beim Hinzufügen eines Computers in der Websteuerung funktioniert das genauso.</li>
+<li>Symbolleiste: Wenn die Maus kurz (0.1 s) auf dem Griff ruht, öffnet sie sich sofort, und der Griff im Vollbild sieht jetzt so aus wie im Fenstermodus. Klicks in den ersten 0.3 s nach dem automatischen Öffnen werden ignoriert (Windows, Linux, Websteuerung).</li>
+<li>Behoben: Hinweisfenster überlappten sich und flackerten, während der Remotebildschirm gewechselt oder die Auflösung angepasst wurde (Windows, Linux).</li>
+<li>Sie werden darauf hingewiesen, wenn Sie sich mit eingeschaltetem Mikrofon verbinden (Windows, Linux).</li>
+<li>Die Einstellungsansicht lässt sich auch mit der Tastatur (Page Up/Down, Home, End) bewegen (Windows, Linux).</li>
+<li>Ihr Monitor bleibt eingeschaltet, während Sie den Remotebildschirm ansehen. Mit <b>[Tastenkombinationen anzeigen]</b> im Menü Eingabe wird die Übersicht der Tastenkombinationen erneut angezeigt (Windows, Linux).</li>
+<li>Mac-Vorschau: Ansicht in Originalgröße, Senden des eigenen Mikrofons und Spielmaus hinzugefügt. Die Einmalnummer wird schneller ausgeblendet, wenn sich ein unbekannter Computer verbindet.</li>
+<li>Auch wenn die App während der Anmeldung zwangsweise beendet wird, bleibt keine temporäre Datei mit Anmeldedaten mehr zurück (Windows).</li>
+<li>Nachdem Sie den angezeigten Monitor gewechselt haben, werden Klicks und Mausrad erst gesendet, wenn das neue Bild erscheint (Windows, Linux).</li>
+<li>Websteuerung: Der Bildschirm wird beim Start einer Dateiübertragung kurzzeitig nicht mehr so stark verzögert. Zum Empfangen von Dateien benötigt auch der Remotecomputer 0.9.41.</li>
+<li>Linux: Wenn auf dem Desktop keine Funktion zum Sperren des Bildschirms gefunden wird, werden Sie informiert, bevor sich jemand verbindet.</li>
+<li>Linux: Behoben, dass das Sperrprogramm von GNOME auf anderen Desktops, auf denen auch GNOME installiert ist, unnötig gestartet wurde.</li>
+<li>Was oben zur Linux-App steht, gilt ab Version 0.9.41 der Linux-Vorschau. Derzeit ist für Linux die Version 0.9.40 verfügbar.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Installationsdatei 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Neueste</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Wenn im selben Google-Konto ein neuer Computer erscheint, weist daldalDesk Sie in seinem Fenster darauf hin und fragt nach <b>[Gehört mir]</b>, <b>[Blockieren]</b> oder <b>[Später]</b>. Einen unbekannten Computer können Sie sofort blockieren, und bis Sie antworten, funktionieren Verbindungen wie bisher. Beim ersten Mal nach dem Update fragt daldalDesk einmal, ob die bereits verwendeten Computer alle Ihnen gehören.</li>
 <li>Solange ein nicht bestätigter Computer verbunden ist, ist es aus der Ferne nicht möglich, einen neuen Computer zuzulassen, eine Blockierung aufzuheben oder eine Einmalnummer zu erstellen. Direkt am Computer ist das wie bisher möglich. Unter Linux ist es auch direkt am Computer nicht möglich, solange jemand verbunden ist.</li>

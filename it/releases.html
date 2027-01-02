@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Note di rilascio</h1>
 <p>Cronologia delle modifiche di ogni versione di daldalDesk. daldalDesk installato scarica automaticamente le nuove versioni (a partire dalla 0.9.16). Tutti i programmi di installazione sono disponibili anche nelle <a href="https://github.com/daldaltown/daldaldesk-web/releases">release di GitHub</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Ultima</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>La finestra che chiede se un computer è proprio non compare più ripetutamente. Non viene mostrata finché è connesso un computer non confermato, e per un computer già sottoposto alla domanda non viene ripetuta entro un giorno.</li>
+<li>Un computer dello stesso account che si è effettivamente connesso a questo computer prima di essere inserito nell'elenco di conferma della versione 0.9.40 o successiva viene confermato come proprio in automatico, una sola volta. I computer bloccati, quelli che non si sono mai connessi e quelli comparsi in seguito non vengono confermati. Se nell'elenco due o più computer hanno lo stesso nome, quelli con tale nome non vengono confermati in automatico.</li>
+<li>Risolto un problema per cui, controllando contemporaneamente più computer remoti, le finestre si disconnettevano a vicenda e si bloccavano ogni pochi secondi (connessioni tramite un server relay). È sufficiente che il computer che controlla abbia la versione 0.9.41. Lo stesso vale per più schede del controllo web.</li>
+<li>Finché esiste un numero monouso, <b>[Copia codice e numero]</b> copia in una sola volta il codice e il numero. Incollando il testo copiato vengono compilati entrambi i campi. Lo stesso vale per l'aggiunta di un computer nel controllo web.</li>
+<li>Barra degli strumenti: lasciando il mouse sulla maniglia per un momento (0,1 s) la barra si apre, e a schermo intero la maniglia ha ora lo stesso aspetto della modalità finestra. I clic nei primi 0,3 s dopo l'apertura automatica vengono ignorati (Windows, Linux, controllo web).</li>
+<li>Risolto un problema per cui le finestre di avviso si sovrapponevano e sfarfallavano durante il cambio dello schermo remoto o l'adattamento della risoluzione (Windows, Linux).</li>
+<li>Viene mostrato un avviso quando ci si connette con il microfono acceso (Windows, Linux).</li>
+<li>La schermata delle impostazioni si può scorrere anche con la tastiera (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Mentre si guarda lo schermo remoto, il monitor del computer in uso resta acceso. Con <b>[Mostra scorciatoie]</b> nel menu Input si può rivedere la guida alle scorciatoie (Windows, Linux).</li>
+<li>Anteprima per Mac: aggiunti la visualizzazione a dimensioni reali, l'invio del proprio microfono e il mouse da gioco. Quando si connette un computer sconosciuto, il numero monouso viene nascosto più rapidamente.</li>
+<li>Non rimane più un file temporaneo con i dati di accesso, nemmeno se l'app viene chiusa forzatamente durante l'accesso (Windows).</li>
+<li>Dopo aver cambiato il monitor visualizzato, i clic e la rotellina non vengono inviati finché non compare la nuova immagine (Windows, Linux).</li>
+<li>Controllo web: all'avvio di un trasferimento di file lo schermo non rallenta più così tanto per un momento. Per ricevere file, anche il computer remoto deve avere la versione 0.9.41.</li>
+<li>Linux: se sul desktop non viene trovata una funzione di blocco dello schermo, si viene avvisati prima che qualcuno si connetta.</li>
+<li>Linux: risolto l'avvio inutile del programma di blocco di GNOME su altri ambienti desktop in cui è installato anche GNOME.</li>
+<li>Quanto indicato sopra per l'app per Linux vale a partire dalla versione 0.9.41 dell'anteprima per Linux. La versione attualmente disponibile per Linux è la 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Programma di installazione 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Ultima</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Quando nello stesso account Google compare un nuovo computer, daldalDesk lo segnala nella propria finestra e chiede <b>[È mio]</b>, <b>[Blocca]</b> o <b>[Più tardi]</b>. Un computer sconosciuto si può bloccare subito, e finché non si risponde le connessioni funzionano come prima. La prima volta dopo l'aggiornamento, daldalDesk chiede una sola volta se i computer già in uso sono tutti propri.</li>
 <li>Finché è connesso un computer non confermato, non è possibile consentire un nuovo computer, sbloccare un computer né creare un numero monouso da remoto. Davanti al computer stesso queste operazioni restano possibili come prima. Su Linux non sono possibili nemmeno davanti al computer finché qualcuno è connesso.</li>

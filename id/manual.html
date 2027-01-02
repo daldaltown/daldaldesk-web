@@ -100,7 +100,7 @@
 <li>macOS memperingatkan bahwa Mac tidak akan lagi dapat melindungi data Anda dari aplikasi daldalDesk, dan menampilkan tombol konfirmasi untuk tiap butir. Baca butir-butirnya dan konfirmasi semuanya agar tombol izinkan di bagian bawah dapat ditekan. Jika ada satu yang terlewat, izin tidak diaktifkan.</li>
 </ol>
 <p>Untuk mematikannya, pilih daldalDesk dalam daftar yang sama lalu tekan <b>[−]</b>. Menurut laporan, izin ini tidak dapat diaktifkan selama koneksi jarak jauh, jadi lakukan langsung di Mac tersebut.</p>
-<p>Di macOS 27.0 sampai 27.2, butir ini bernama Device Control and Data Access. Kami belum memeriksa apakah <b>[Buka pengaturan]</b> di daldalDesk 0.9.40 langsung membuka layar ini di macOS 27. Jika tidak, cari sendiri nama di atas.</p>
+<p>Di macOS 27.0 sampai 27.2, butir ini bernama Device Control and Data Access. Kami belum memeriksa apakah <b>[Buka pengaturan]</b> di daldalDesk 0.9.41 langsung membuka layar ini di macOS 27. Jika tidak, cari sendiri nama di atas.</p>
 </details>
 <p class="note">Di Pengaturan Sistem, <b>Aksesibilitas</b> ada di dua tempat. Di tempat yang ada dalam daftar sebelah kiri (berisi fitur seperti VoiceOver dan Zoom) tidak ada yang perlu diaktifkan. Menekan <b>[Buka pengaturan]</b> di daldalDesk langsung membuka tempat yang benar (daftar aplikasi di bagian privasi), jadi gunakan tombol ini daripada mencarinya sendiri. Dalam daftar mungkin ada aplikasi lain: aktifkan hanya daldalDesk dan biarkan sakelar lainnya apa adanya.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Ini gambar penjelasan. Kotak pertama adalah kartu izin di daldalDesk, kotak kedua adalah sakelar yang perlu dinyalakan dalam daftar Pengaturan Sistem. Tampilan sebenarnya dapat berbeda.</figcaption>
 </figure>
-<p>Versi 0.9.40 hanya memakai lima izin yang dijelaskan di halaman ini. Mikrofon, kamera, pemantauan input, dan akses disk penuh tidak perlu diaktifkan.</p>
+<p>Izin yang dipakai versi 0.9.41 adalah lima izin yang tercantum di halaman ini dan mikrofon, yang diminta saat Anda menyalakan <b>[Kirim mikrofon saya]</b>. Anda tidak perlu mengaktifkan Kamera, Pemantauan Input, atau Akses Disk Penuh.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Jika tidak berhasil: cari menurut gejala</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Pemberitahuan komputer baru</b>: saat ada komputer yang belum pernah terlihat di akun Google yang sama, program menanyakan <b>[Ini milik saya]</b>, <b>[Blokir]</b>, atau <b>[Nanti]</b>. Sampai Anda menjawab, komputer itu ditandai sebagai komputer baru di daftar, dan selama itu tetap dapat terhubung. Jika Anda tidak mengenal komputer itu, tekan <b>[Blokir]</b>. Jika sedang terhubung, koneksinya langsung diputus.</li>
 <li>Komputer yang diblokir baru dapat terhubung lagi setelah Anda menekan <b>[Buka blokir]</b> di menu ⋯ miliknya pada daftar.</li>
 <li>Selama komputer yang belum dikonfirmasi sedang terhubung, pertanyaan ini tidak dapat dijawab dari jarak jauh. Komputer yang terhubung dengan kode atau nomor sekali pakai, serta kontrol via web, juga termasuk komputer yang belum dikonfirmasi. Untuk komputer yang tidak ditunggui siapa pun, tekan <b>[Ini milik saya]</b> satu kali saat Anda berada di depannya lain kali. Setelah itu, jika terhubung lagi, Anda juga dapat menjawab dari jarak jauh.</li>
+<li>Jendela konfirmasi tidak muncul selama komputer yang belum dikonfirmasi sedang terhubung, dan komputer yang sudah ditanyakan tidak ditanyakan lagi dalam satu hari. Anda dapat mengonfirmasi atau memblokirnya di daftar kapan saja.</li>
+<li>Komputer dari akun yang sama yang benar-benar pernah terhubung ke komputer ini sebelum tercantum dalam daftar konfirmasi versi 0.9.40 atau lebih baru dikonfirmasi dengan <b>[Ini milik saya]</b> secara otomatis, satu kali saja, di versi 0.9.41. Jika ada dua komputer atau lebih dengan nama yang sama dalam daftar, Anda perlu mengonfirmasi sendiri komputer dengan nama tersebut.</li>
 </ul>
 <figure class="mshot"><img alt="Layar dengan menu … pada kartu terbuka" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … pada kartu: Hubungkan, Ganti nama, Hapus dari daftar. Pada komputer yang mati juga muncul Nyalakan dari jarak jauh.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Layar Hubungkan dengan kode" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Hubungkan dengan kode: dua komputer terhubung dengan bertukar kode, tanpa akun Google.</figcaption></figure>
 <ul>
 <li><b>Izinkan koneksi ke komputer ini</b>: kirimkan kode komputer ini kepada pihak lain, lalu terima kode mereka dan klik [Izinkan]. Izinkan hanya kode yang Anda terima secara langsung.</li>
-<li><b>Nomor sekali pakai</b>: buat nomor 6 digit dan beritahukan kepada pihak lain. Koneksi diizinkan cukup dengan mereka memasukkannya bersama kode. Nomor dapat dimasukkan hingga 3 kali dalam 5 menit.</li>
-<li><b>Hubungkan ke komputer lain</b>: masukkan kode (dan nomor sekali pakai) komputer lain, lalu klik <b>Tambahkan ke daftar</b>.</li>
+<li><b>Nomor sekali pakai</b>: buat nomor 6 digit dan beritahukan kepada pihak lain. Koneksi diizinkan cukup dengan mereka memasukkannya bersama kode. Nomor dapat dimasukkan hingga 3 kali dalam 5 menit. Selama ada nomor, <b>[Salin kode dan nomor]</b> menyalin kode dan nomor sekaligus. Di Windows dan Linux, buat nomor baru dengan <b>[Nomor baru]</b>.</li>
+<li><b>Hubungkan ke komputer lain</b>: masukkan kode (dan nomor sekali pakai) komputer lain, lalu klik <b>Tambahkan ke daftar</b>. Menempelkan teks yang disalin ke kolom kode juga mengisi kolom nomor.</li>
 <li>Nomor pemeriksa harus sama di kedua layar. Jika berbeda, kode tidak tersampaikan dengan benar.</li>
 <li>Selama komputer yang belum dikonfirmasi sedang terhubung, mengizinkan komputer baru, membuka blokir, dan membuat nomor sekali pakai tidak dapat dilakukan dari jarak jauh. Koneksi dan pengendalian layar tetap berjalan seperti biasa. Di Linux, selama ada yang terhubung, hal itu tidak dapat dilakukan bahkan di depan komputer tersebut. Izinkan koneksi hanya kepada orang yang Anda percayai.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Meskipun jendela ditutup, daldalDesk tetap berada di area notifikasi dan terus menerima koneksi. Klik ikonnya untuk membuka jendela kembali. Layanan tetap berjalan meskipun Anda keluar dari Windows, sehingga penerimaan koneksi tidak terpengaruh.</p>
 <h2 id="remote">3. Menggunakan layar jarak jauh</h2>
 <figure class="mshot"><img alt="Layar jarak jauh dan toolbar di bagian atas" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Layar jarak jauh (mode jendela). Semua fitur digunakan melalui toolbar di tengah atas.</figcaption></figure>
-<p>Layar jarak jauh digunakan seolah-olah Anda duduk di depan komputer jarak jauh. Mouse, keyboard, tombol Korea/Inggris dan Hanja, hingga pintasan diteruskan apa adanya. Toolbar di tengah atas terbuka saat mouse diarahkan ke sana dan dapat diseret ke posisi lain. Di aplikasi Windows dan Linux, selama toolbar dilipat, klik di tempat itu diteruskan ke komputer jarak jauh, dan toolbar juga dapat dibuka dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>Layar jarak jauh digunakan seolah-olah Anda duduk di depan komputer jarak jauh. Mouse, keyboard, tombol Korea/Inggris dan Hanja, hingga pintasan diteruskan apa adanya. Toolbar di tengah atas terbuka saat mouse diarahkan ke sana dan dapat diseret ke posisi lain. Di aplikasi Windows dan Linux, selama toolbar dilipat, klik di tempat itu diteruskan ke komputer jarak jauh, dan toolbar juga dapat dibuka dengan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Dalam layar penuh di aplikasi Windows dan Linux serta di kontrol via web, gerakkan mouse ke tengah atas untuk menampilkan gagang, lalu diamkan sejenak (0,1 detik) di atasnya untuk membuka toolbar. Di aplikasi Windows dan Linux, jika toolbar terbuka lebih dulu saat Anda ingin mengklik tombol jarak jauh di bawah gagang, seret gagang ke samping.</p>
 <h3 id="toolbar">Menu toolbar</h3>
 <figure class="mshot"><img alt="Menu Monitor" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitor.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Layar mengendalikan komputer jarak jauh dari browser" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Kontrol via web: kendalikan komputer Anda dari browser tanpa memasang apa pun.</figcaption></figure>
 <ol>
 <li>Buka halaman <a href="../app/?lang=id">Kontrol via web</a> di browser ponsel atau komputer lain.</li>
-<li>Cukup sekali di awal, periksa <b>Kode komputer ini</b> dan <b>Nomor sekali pakai</b> di halaman <b>Hubungkan dengan kode</b> pada komputer yang akan dikendalikan, lalu masukkan di <b>Tambah komputer</b> pada halaman web.</li>
+<li>Cukup sekali di awal, periksa <b>Kode komputer ini</b> dan <b>Nomor sekali pakai</b> di halaman <b>Hubungkan dengan kode</b> pada komputer yang akan dikendalikan, lalu masukkan di <b>Tambah komputer</b> pada halaman web. Menempelkan kode dan nomor yang disalin ke salah satu kolom di halaman web akan mengisi kedua kolom.</li>
 <li>Setelah itu, ketuk komputer di daftar untuk langsung terhubung. Jika status menampilkan <b>Langsung</b>, Anda terhubung melalui rute tercepat.</li>
 </ol>
 <p>Ketuk sekali untuk mengklik, tekan lama atau ketuk dengan dua jari untuk klik kanan, geser dengan dua jari untuk menggulir, dan rentangkan jari untuk memperbesar. Jika Anda mengubah <b>Mode sentuh</b> di toolbar, kursor dapat digerakkan seperti pada touchpad laptop. File dapat dikirim dua arah; file yang disalin di komputer jarak jauh diunduh. Suara hanya didukung di aplikasi yang dipasang. Di browser komputer, Anda dapat membuka setiap monitor di tab baru dengan tombol ↗ di menu monitor.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Menghubungkan dua komputer tanpa akun Google</h3>
 <ol>
-<li>Komputer yang menerima koneksi: di <b>Hubungkan dengan kode</b>, [Salin] <b>Kode komputer ini</b> dan buat <b>Nomor sekali pakai</b>.</li>
+<li>Komputer yang akan dibantu: di <b>Hubungkan dengan kode</b>, buat nomor dengan <b>[Dapatkan nomor]</b>, tekan <b>[Salin kode dan nomor]</b>, lalu kirimkan kepada orang yang akan membantu.</li>
 <li>Kirimkan kode dan nomor ke komputer yang akan terhubung melalui aplikasi pesan atau sejenisnya.</li>
 <li>Komputer yang akan terhubung: masukkan kode dan nomor di <b>Hubungkan dengan kode → Hubungkan ke komputer lain</b>, lalu klik <b>Tambahkan ke daftar</b>. Setelah itu, cukup klik dua kali di daftar Komputer saya untuk terhubung.</li>
 </ol>

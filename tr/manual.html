@@ -100,7 +100,7 @@
 <li>macOS, Mac’in verilerinizi daldalDesk uygulamasından artık koruyamayacağı konusunda uyarır ve her madde için bir onay düğmesi gösterir. Maddeleri okuyun ve hepsini onaylayın, ancak ondan sonra en alttaki izin ver düğmesine basabilirsiniz. Biri eksik kalırsa izin açılmaz.</li>
 </ol>
 <p>Kapatmak için aynı listede daldalDesk’i seçin ve <b>[−]</b> düğmesine basın. Bildirilenlere göre uzak bağlantı sırasında açılamaz, bu nedenle o Mac’in başında yapın.</p>
-<p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.40’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
+<p>macOS 27.0 - 27.2 sürümlerinde bu öğenin adı Device Control and Data Access’tir. daldalDesk 0.9.41’daki <b>[Ayarları aç]</b> düğmesinin macOS 27’de bu ekranı doğrudan açıp açmadığını denetlemedik. Açmazsa yukarıdaki adı kendiniz arayın.</p>
 </details>
 <p class="note">Sistem Ayarları’nda <b>Erişilebilirlik</b> iki yerde bulunur. Soldaki listede olanında (VoiceOver ve Büyütme gibi özelliklerin olduğu yer) hiçbir şey açmazsınız. daldalDesk’te <b>[Ayarları aç]</b> düğmesine basmak doğru yeri (gizlilik bölümündeki uygulama listesi) doğrudan açar; kendiniz aramak yerine bu düğmeyi kullanın. Listede başka uygulamalar da olabilir: yalnızca daldalDesk’i açın, diğer anahtarlara dokunmayın.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Bu bir açıklama çizimidir. İlk kutu daldalDesk’teki izin kartı, ikincisi Sistem Ayarları’ndaki listede açılacak anahtardır. Gerçek ekranlar farklı görünebilir.</figcaption>
 </figure>
-<p>0.9.40 sürümü yalnızca bu sayfada anlatılan beş izni kullanır. Mikrofon, kamera, giriş izleme ve tam disk erişimi izinlerini açmanız gerekmez.</p>
+<p>0.9.41 sürümünün kullandığı izinler, bu sayfada listelenen beş izin ile <b>[Mikrofonumu (sesimi) gönder]</b> seçeneğini açtığınızda istenen mikrofon iznidir. Kamera, Giriş İzleme veya Tam Disk Erişimi izinlerini açmanız gerekmez.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Çalışmazsa: belirtiye göre bulun</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Yeni bilgisayar bildirimi</b>: aynı Google hesabında daha önce görmediğiniz bir bilgisayar belirdiğinde daldalDesk <b>[Bu benim]</b>, <b>[Engelle]</b> veya <b>[Daha sonra]</b> seçeneklerinden birini seçmenizi ister. Siz yanıt verene kadar bilgisayar listede yeni bilgisayar olarak işaretlenir ve bu sırada da bağlanabilir. Bilgisayarı tanımıyorsanız <b>[Engelle]</b> düğmesine basın. Bağlıysa bağlantısı hemen kesilir.</li>
 <li>Engellenen bir bilgisayar, ancak siz listedeki ⋯ menüsünde <b>[Engeli kaldır]</b> düğmesine bastıktan sonra yeniden bağlanabilir.</li>
 <li>Onaylanmamış bir bilgisayar bağlıyken bu soru uzaktan yanıtlanamaz. Kodla veya tek kullanımlık numarayla bağlanan bilgisayarlar ve web denetimi de onaylanmamış sayılır. Başında kimse olmayan bir bilgisayar için, bir sonraki sefer başına geçtiğinizde bir kez <b>[Bu benim]</b> düğmesine basın. Bundan sonra yeniden bağlandığınızda uzaktan da yanıtlayabilirsiniz.</li>
+<li>Onay penceresi, onaylanmamış bir bilgisayar bağlıyken açılmaz ve bir kez sorulan bilgisayar bir gün içinde yeniden sorulmaz. Listeden istediğiniz zaman onaylayabilir veya engelleyebilirsiniz.</li>
+<li>Aynı hesaba ait olup 0.9.40 veya sonraki sürümün onay listesine girmeden önce bu bilgisayara gerçekten bağlanmış bir bilgisayar, 0.9.41 sürümünde yalnızca bir kez otomatik olarak <b>[Bu benim]</b> olarak onaylanır. Listede aynı ada sahip iki veya daha fazla bilgisayar varsa bu ada sahip bilgisayarları kendiniz onaylamanız gerekir.</li>
 </ul>
 <figure class="mshot"><img alt="Kartın … menüsünün açık olduğu ekran" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Kartın … menüsü: Bağlan, Yeniden adlandır, Listeden kaldır. Kapalı bilgisayarlarda Uzaktan aç da görünür.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Kodla bağlan ekranı" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Kodla bağlan: iki bilgisayar, Google hesabı olmadan kodlarını değiştirerek bağlanır.</figcaption></figure>
 <ul>
 <li><b>Bu bilgisayara bağlantılara izin ver</b>: bu bilgisayarın kodunu karşı tarafa iletin, karşı tarafın kodunu alıp [İzin ver]'e basın. Yalnızca doğrudan aldığınız kodlara izin verin.</li>
-<li><b>Tek kullanımlık numara</b>: 6 haneli bir numara oluşturup karşı tarafa bildirin. Karşı tarafın bunu kodla birlikte girmesi bağlantıya izin verilmesi için yeterlidir. Numara 5 dakika içinde en fazla 3 kez girilebilir.</li>
-<li><b>Başka bir bilgisayara bağlan</b>: diğer bilgisayarın kodunu (ve tek kullanımlık numarasını) girip <b>Listeye ekle</b>'ye tıklayın.</li>
+<li><b>Tek kullanımlık numara</b>: 6 haneli bir numara oluşturup karşı tarafa bildirin. Karşı tarafın bunu kodla birlikte girmesi bağlantıya izin verilmesi için yeterlidir. Numara 5 dakika içinde en fazla 3 kez girilebilir. Numara olduğu sürece <b>[Kodu ve numarayı kopyala]</b> düğmesi kodu ve numarayı tek seferde kopyalar. Windows ve Linux’ta yeni numarayı <b>[Yeni numara]</b> düğmesiyle oluşturun.</li>
+<li><b>Başka bir bilgisayara bağlan</b>: diğer bilgisayarın kodunu (ve tek kullanımlık numarasını) girip <b>Listeye ekle</b>'ye tıklayın. Kopyalanan metni kod alanına yapıştırdığınızda numara alanı da dolar.</li>
 <li>Doğrulama numarası iki ekranda da aynı olmalıdır. Farklıysa kod yanlış iletilmiştir.</li>
 <li>Onaylanmamış bir bilgisayar bağlıyken yeni bir bilgisayara izin verme, engeli kaldırma ve tek kullanımlık numara oluşturma işlemleri uzaktan yapılamaz. Bağlanma ve ekranı denetleme eskisi gibi çalışır. Linux’ta, biri bağlıyken bilgisayarın başında da yapılamaz. Yalnızca güvendiğiniz kişilerin bağlanmasına izin verin.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Pencereyi kapatsanız bile daldalDesk bildirim alanında kalır ve bağlantı kabul etmeyi sürdürür. Simgeye tıkladığınızda pencere yeniden açılır. Windows oturumunu kapatsanız da hizmet çalışmaya devam ettiği için bağlantı kabulü etkilenmez.</p>
 <h2 id="remote">3. Uzak ekranı kullanma</h2>
 <figure class="mshot"><img alt="Uzak ekran ve üstteki araç çubuğu" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Uzak ekran (pencere modu). Tüm özellikler üst ortadaki araç çubuğundan kullanılır.</figcaption></figure>
-<p>Uzak ekranı, uzak bilgisayarın başında oturuyormuş gibi kullanırsınız. Fare, klavye, Korece/İngilizce ve Hanja tuşları ile kısayollar olduğu gibi iletilir. Üst ortadaki araç çubuğu, fareyi üzerine getirdiğinizde açılır ve sürüklenerek başka bir yere taşınabilir. Windows ve Linux uygulamalarında araç çubuğu katlanmışken o noktadaki tıklamalar uzak bilgisayara gider; araç çubuğu <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> ile de açılır.</p>
+<p>Uzak ekranı, uzak bilgisayarın başında oturuyormuş gibi kullanırsınız. Fare, klavye, Korece/İngilizce ve Hanja tuşları ile kısayollar olduğu gibi iletilir. Üst ortadaki araç çubuğu, fareyi üzerine getirdiğinizde açılır ve sürüklenerek başka bir yere taşınabilir. Windows ve Linux uygulamalarında araç çubuğu katlanmışken o noktadaki tıklamalar uzak bilgisayara gider; araç çubuğu <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> ile de açılır. Windows ve Linux uygulamalarında ve web denetiminde tam ekrandayken tutamacı göstermek için fareyi üst ortaya götürün, araç çubuğunu açmak için de tutamacın üzerinde kısa bir süre (0,1 sn) bekletin. Windows ve Linux uygulamalarında, tutamacın altındaki bir uzak düğmeye tıklamak isterken önce araç çubuğu açılıyorsa tutamacı yana sürükleyin.</p>
 <h3 id="toolbar">Araç çubuğu menüleri</h3>
 <figure class="mshot"><img alt="Monitörler menüsü" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Monitörler menüsü.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Tarayıcıdan uzak bilgisayarı denetleme ekranı" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Web denetimi: kurulum yapmadan bilgisayarınızı tarayıcıdan denetleyin.</figcaption></figure>
 <ol>
 <li>Telefonunuzun veya başka bir bilgisayarın tarayıcısında <a href="../app/?lang=tr">Web denetimi</a> sayfasını açın.</li>
-<li>İlk seferde, denetleyeceğiniz bilgisayarın <b>Kodla bağlan</b> sayfasındaki <b>Bu bilgisayarın kodu</b>'nu ve <b>Tek kullanımlık numara</b>'yı kontrol edip web sayfasındaki <b>Bilgisayar ekle</b> alanına girin.</li>
+<li>İlk seferde, denetleyeceğiniz bilgisayarın <b>Kodla bağlan</b> sayfasındaki <b>Bu bilgisayarın kodu</b>'nu ve <b>Tek kullanımlık numara</b>'yı kontrol edip web sayfasındaki <b>Bilgisayar ekle</b> alanına girin. Kopyalanan kod ve numarayı web sayfasındaki bir alana yapıştırdığınızda iki alan da dolar.</li>
 <li>Sonrasında listeden bilgisayara dokunarak doğrudan bağlanırsınız. Durum göstergesinde <b>Doğrudan</b> yazıyorsa en hızlı yoldan bağlanmışsınız demektir.</li>
 </ol>
 <p>Bir kez dokunmak tıklamadır; uzun basmak veya iki parmakla dokunmak sağ tıklamadır; iki parmakla kaydırmak kaydırma, parmakları açmak yakınlaştırmadır. Araç çubuğundaki <b>Dokunmatik mod</b>'u değiştirirseniz imleci dizüstü bilgisayarın dokunmatik yüzeyi gibi hareket ettirebilirsiniz. Dosyalar iki yönde de gönderilebilir; uzak bilgisayarda kopyalanan dosyalar indirilir. Ses yalnızca kurulu uygulamada desteklenir. Bilgisayarın tarayıcısında, monitör menüsündeki ↗ düğmesiyle her monitörü yeni bir sekmede açabilirsiniz.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Google hesabı olmadan iki bilgisayarı bağlama</h3>
 <ol>
-<li>Bağlantıyı alacak bilgisayar: <b>Kodla bağlan</b> bölümünde <b>Bu bilgisayarın kodu</b>'nu [Kopyala]'yın ve <b>Tek kullanımlık numara</b> oluşturun.</li>
+<li>Yardım alacak bilgisayar: <b>Kodla bağlan</b> bölümünde <b>[Numara al]</b> düğmesiyle numara oluşturun, <b>[Kodu ve numarayı kopyala]</b> düğmesine basın ve yardım edecek kişiye gönderin.</li>
 <li>Kodu ve numarayı mesajlaşma uygulamasıyla veya benzeri bir yolla bağlanacak bilgisayara iletin.</li>
 <li>Bağlanacak bilgisayar: <b>Kodla bağlan → Başka bir bilgisayara bağlan</b> bölümüne kodu ve numarayı girip <b>Listeye ekle</b>'ye tıklayın. Sonrasında Bilgisayarlarım listesinden çift tıklayarak bağlanırsınız.</li>
 </ol>

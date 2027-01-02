@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Novedades de cada versión</h1>
 <p>Novedades de cada versión de daldalDesk. El daldalDesk instalado recibe automáticamente las versiones nuevas (a partir de la 0.9.16). También puede descargar todos los instaladores en <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Última</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>La ventana que pregunta si un equipo es suyo ya no aparece una y otra vez. No pregunta mientras esté conectado un equipo que no se ha confirmado, y no vuelve a preguntar en el plazo de un día por un equipo por el que ya se le preguntó.</li>
+<li>Un equipo de la misma cuenta que se haya conectado realmente a este equipo antes de figurar en la lista de confirmación de la versión 0.9.40 o posterior se confirma automáticamente como suyo, una sola vez. No se confirman los equipos bloqueados, los que nunca se han conectado ni los que aparezcan más tarde. Si en la lista hay dos o más equipos con el mismo nombre, los equipos con ese nombre no se confirman automáticamente.</li>
+<li>Se ha corregido que, al controlar varios equipos remotos a la vez, las ventanas se desconectaran entre sí y se congelaran cada pocos segundos (conexiones a través de un servidor de retransmisión). Solo el lado que controla necesita la versión 0.9.41. Lo mismo ocurre con varias pestañas del control web.</li>
+<li>Mientras haya un número de un solo uso, <b>[Copiar código y número]</b> copia el código y el número a la vez. Al pegar el texto copiado se rellenan los dos campos. Añadir un equipo en el control web funciona igual.</li>
+<li>Barra de herramientas: al dejar el ratón un momento (0.1 s) sobre el tirador se abre enseguida, y el tirador en pantalla completa tiene ahora el mismo aspecto que en modo ventana. Se ignoran los clics en los primeros 0.3 s después de que se abra sola (Windows, Linux, control web).</li>
+<li>Se ha corregido que las ventanas de aviso se superpusieran y parpadearan al cambiar de pantalla remota o al ajustar la resolución (Windows, Linux).</li>
+<li>Se le avisa cuando se conecta con el micrófono activado (Windows, Linux).</li>
+<li>La pantalla de configuración también se puede recorrer con el teclado (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Su monitor permanece encendido mientras ve la pantalla remota. Con <b>[Mostrar métodos abreviados]</b> en el menú Entrada puede volver a ver la guía de métodos abreviados (Windows, Linux).</li>
+<li>Versión preliminar para Mac: se han añadido la vista a tamaño real, el envío de su micrófono y el ratón para juegos. El número de un solo uso se oculta antes cuando se conecta un equipo desconocido.</li>
+<li>Ya no queda un archivo temporal con datos de inicio de sesión aunque la aplicación se cierre a la fuerza mientras se inicia sesión (Windows).</li>
+<li>Después de cambiar el monitor que está viendo, los clics y la rueda no se envían hasta que aparece la nueva imagen (Windows, Linux).</li>
+<li>Control web: la pantalla ya no se ralentiza tanto durante un momento al iniciar una transferencia de archivos. Para recibir archivos, el equipo remoto también necesita la versión 0.9.41.</li>
+<li>Linux: si no se encuentra una función de bloqueo de pantalla en el escritorio, se le avisa antes de que alguien se conecte.</li>
+<li>Linux: se ha corregido que el programa de bloqueo de GNOME se iniciara inútilmente en otros escritorios que también tienen GNOME instalado.</li>
+<li>Lo que se indica arriba sobre la aplicación de Linux se aplica a partir de la versión 0.9.41 de la versión preliminar para Linux. La versión disponible ahora para Linux es la 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Instalador de la 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Última</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Cuando aparece un equipo nuevo en la misma cuenta de Google, daldalDesk le avisa en su ventana y le pregunta <b>[Es mío]</b>, <b>[Bloquear]</b> o <b>[Más tarde]</b>. Puede bloquear allí mismo un equipo que no conozca, y las conexiones siguen funcionando como antes hasta que responda. La primera vez tras la actualización, pregunta una sola vez si todos los equipos que ya usaba son suyos.</li>
 <li>Mientras esté conectado un equipo que no se ha confirmado, no se puede permitir un equipo nuevo, desbloquear un equipo ni crear un número de un solo uso de forma remota. Delante del propio equipo se puede hacer como antes. En Linux tampoco se puede hacer delante del equipo mientras haya alguien conectado.</li>

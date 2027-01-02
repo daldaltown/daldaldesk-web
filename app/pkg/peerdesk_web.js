@@ -716,6 +716,19 @@ export function parse_code(text) {
 }
 
 /**
+ * The code in a pasted message and the one-time number after it: `{ code, number }`,
+ * `number` as it is shown ("123 456") or null. Null: the message holds no code.
+ * @param {string} text
+ * @returns {any}
+ */
+export function read_pasted(text) {
+    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.read_pasted(ptr0, len0);
+    return ret;
+}
+
+/**
  * Speak the language with this code ("ko", "en", "ja", …) in messages from now on.
  * @param {string} code
  */
@@ -1267,7 +1280,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3860, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3862, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke___wasm_bindgen_b24a03359e675b8a___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_b24a03359e675b8a___JsError___true_);
             return ret;
         },
@@ -1297,7 +1310,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000008: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 3840, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 3842, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_b24a03359e675b8a___convert__closures_____invoke_______true__3_);
             return ret;
         },

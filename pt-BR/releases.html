@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Notas de versão</h1>
 <p>Notas de versão de cada versão do daldalDesk. O daldalDesk instalado recebe automaticamente as novas versões (a partir da 0.9.16). Todos os instaladores também estão disponíveis em <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Mais recente</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>A janela que pergunta se um computador é seu não aparece mais repetidas vezes. Ela não pergunta enquanto um computador não confirmado está conectado, e um computador sobre o qual você já foi consultado não é perguntado de novo no prazo de um dia.</li>
+<li>Um computador da mesma conta que realmente se conectou a este computador antes de constar na lista de confirmação da versão 0.9.40 ou posterior é confirmado automaticamente como seu, uma única vez. Computadores bloqueados, computadores que nunca se conectaram e computadores que aparecerem depois não são confirmados. Se houver dois ou mais computadores com o mesmo nome na lista, os computadores com esse nome não são confirmados automaticamente.</li>
+<li>Corrigido o problema em que, ao controlar vários computadores remotos ao mesmo tempo, as janelas desconectavam umas às outras e congelavam a cada poucos segundos (conexões por um servidor de retransmissão). Somente o lado que controla precisa da versão 0.9.41. O mesmo vale para várias abas do controle pela web.</li>
+<li>Enquanto houver um número de uso único, <b>[Copiar código e número]</b> copia o código e o número de uma só vez. Ao colar o texto copiado, os dois campos são preenchidos. Adicionar um computador no controle pela web funciona da mesma forma.</li>
+<li>Barra de ferramentas: ao deixar o mouse por um instante (0.1 s) sobre a alça, ela se abre na hora, e a alça em tela inteira agora tem a mesma aparência do modo janela. Cliques nos primeiros 0.3 s depois que ela se abre sozinha são ignorados (Windows, Linux, controle pela web).</li>
+<li>Corrigidas as janelas de aviso que se sobrepunham e piscavam ao trocar de tela remota ou ajustar a resolução (Windows, Linux).</li>
+<li>Você é avisado quando se conecta com o microfone ligado (Windows, Linux).</li>
+<li>A tela de configurações também pode ser percorrida pelo teclado (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Seu monitor permanece ligado enquanto você vê a tela remota. <b>[Mostrar atalhos]</b> no menu Entrada mostra novamente o guia de atalhos (Windows, Linux).</li>
+<li>Prévia para Mac: adicionados a visualização em tamanho real, o envio do seu microfone e o mouse para jogos. O número de uso único é ocultado mais rápido quando um computador desconhecido se conecta.</li>
+<li>Não sobra mais um arquivo temporário com dados de login, mesmo que o aplicativo seja fechado à força durante o login (Windows).</li>
+<li>Depois de trocar o monitor que você está vendo, os cliques e a roda do mouse não são enviados até que a nova imagem apareça (Windows, Linux).</li>
+<li>Controle pela web: a tela não fica mais tão lenta por um instante quando começa uma transferência de arquivos. Para receber arquivos, o computador remoto também precisa da versão 0.9.41.</li>
+<li>Linux: se nenhum recurso de bloqueio de tela for encontrado na área de trabalho, você será avisado antes que alguém se conecte.</li>
+<li>Linux: corrigido o problema em que o programa de bloqueio do GNOME era iniciado à toa em outros ambientes de trabalho que também têm o GNOME instalado.</li>
+<li>O que está dito acima sobre o aplicativo para Linux vale a partir da versão 0.9.41 da prévia para Linux. A versão disponível agora para Linux é a 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Instalador da 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Mais recente</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Quando um computador novo aparece na mesma conta do Google, o daldalDesk avisa na própria janela e pergunta <b>[É meu]</b>, <b>[Bloquear]</b> ou <b>[Mais tarde]</b>. Você pode bloquear ali mesmo um computador que não conhece, e as conexões funcionam como antes até você responder. Na primeira vez depois da atualização, ele pergunta uma única vez se os computadores que você já usa são todos seus.</li>
 <li>Enquanto um computador não confirmado está conectado, não é possível permitir um computador novo, desbloquear um computador nem gerar um número de uso único remotamente. Na frente do próprio computador, tudo isso funciona como antes. No Linux, não é possível fazer isso nem na frente do computador enquanto alguém estiver conectado.</li>

@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Release notes</h1>
 <p>Release notes for each version of daldalDesk. Installed copies of daldalDesk receive new versions automatically (from 0.9.16). All installers are also available from <a href="https://github.com/daldaltown/daldaldesk-web/releases">GitHub Releases</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Latest</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>The window asking whether a computer is yours no longer appears again and again. It does not ask while a computer that has not been confirmed is connected, and a computer you were asked about is not asked about again within a day.</li>
+<li>A computer of the same account that actually connected to this computer before it was listed in the confirmation list of 0.9.40 or later is confirmed as yours automatically, once. Blocked computers, computers that never connected and computers that appear later are not confirmed. If two or more computers in the list have the same name, computers with that name are not confirmed automatically.</li>
+<li>Fixed windows disconnecting each other and freezing every few seconds when several remote computers were controlled at once (connections through a relay server). Only the controlling side needs 0.9.41. Several tabs of web control behave the same.</li>
+<li>While there is a one-time number, <b>[Copy code and number]</b> copies the code and the number at once. Pasting the copied text fills both fields. Adding a computer in web control works the same way.</li>
+<li>Toolbar: resting the mouse on the handle for a moment (0.1 s) opens it, and the handle in full screen now looks like the one in window mode. Clicks in the first 0.3 s after it opens by itself are ignored (Windows, Linux, web control).</li>
+<li>Fixed the notice windows overlapping and flickering while the remote screen switches or the resolution is matched (Windows, Linux).</li>
+<li>You are told when you connect with the microphone on (Windows, Linux).</li>
+<li>The settings screen can also be moved with the keyboard (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Your monitor stays on while you are watching the remote screen. <b>[Show shortcuts]</b> in the input menu shows the shortcut guide again (Windows, Linux).</li>
+<li>Mac preview: added viewing at actual size, sending my microphone and the game mouse. The one-time number is hidden faster when an unknown computer connects.</li>
+<li>A temporary file with sign-in data is no longer left behind even if the app is forced to close during sign-in (Windows).</li>
+<li>After you switch the monitor you are viewing, clicks and the wheel are not sent until the new picture appears (Windows, Linux).</li>
+<li>Web control: the screen no longer lags as much for a moment when a file transfer starts. When receiving files, the remote computer also needs 0.9.41.</li>
+<li>Linux: if no screen locking feature is found on the desktop, you are told before anyone connects.</li>
+<li>Linux: fixed the GNOME lock program being started for nothing on other desktops that also have GNOME installed.</li>
+<li>What is said above about the Linux app applies from version 0.9.41 of the Linux preview. The version available for Linux now is 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">0.9.41 installer</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Latest</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>When a new computer appears in the same Google account, daldalDesk tells you in its window and asks <b>[It is mine]</b>, <b>[Block]</b> or <b>[Later]</b>. You can block a computer you do not know right there, and connections work as before until you answer. The first time after the update, it asks once whether the computers you already use are all yours.</li>
 <li>While a computer that has not been confirmed is connected, allowing a new computer, unblocking a computer and creating a one-time number cannot be done remotely. At the computer itself they work as before. On Linux they cannot be done even at the computer while anyone is connected.</li>

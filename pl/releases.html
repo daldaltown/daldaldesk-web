@@ -31,8 +31,30 @@
 <main class="wrap doc" id="main">
 <h1>Lista zmian</h1>
 <p>Lista zmian daldalDesk według wersji. Zainstalowany daldalDesk pobiera nowe wersje automatycznie (od wersji 0.9.16). Wszystkie instalatory można też pobrać z <a href="https://github.com/daldaltown/daldaldesk-web/releases">wydań GitHub</a>.</p>
+<section class="release" id="v0.9.41">
+<h2>0.9.41 <span class="tag">Najnowsza</span> <time datetime="2027-01-03">2027-01-03</time></h2>
+<ul>
+<li>Okno z pytaniem, czy komputer jest Twój, nie pojawia się już raz za razem. Program nie pyta, dopóki połączony jest niepotwierdzony komputer, a o komputer, o który już pytano, nie pyta ponownie w ciągu doby.</li>
+<li>Komputer z tego samego konta, który rzeczywiście łączył się z tym komputerem, zanim znalazł się na liście potwierdzeń wersji 0.9.40 lub nowszej, jest jednorazowo i automatycznie potwierdzany jako Twój. Komputery zablokowane, komputery, które nigdy się nie łączyły, i komputery, które pojawią się później, nie są potwierdzane. Jeśli na liście są co najmniej dwa komputery o tej samej nazwie, komputery o tej nazwie nie są potwierdzane automatycznie.</li>
+<li>Naprawiono błąd, przez który przy jednoczesnym sterowaniu kilkoma komputerami zdalnymi okna rozłączały się nawzajem i zawieszały co kilka sekund (połączenia przez serwer przekaźnikowy). Wersja 0.9.41 jest potrzebna tylko po stronie sterującej. To samo dotyczy kilku kart sterowania przez Internet.</li>
+<li>Dopóki istnieje numer jednorazowy, przycisk <b>[Kopiuj kod i numer]</b> kopiuje jednocześnie kod i numer. Wklejenie skopiowanego tekstu wypełnia oba pola. Dodawanie komputera w sterowaniu przez Internet działa tak samo.</li>
+<li>Pasek narzędzi: zatrzymanie myszy na chwilę (0,1 s) na uchwycie rozwija pasek, a uchwyt na pełnym ekranie wygląda teraz tak jak w trybie okna. Kliknięcia w ciągu pierwszych 0,3 s po samoczynnym rozwinięciu są ignorowane (Windows, Linux, sterowanie przez Internet).</li>
+<li>Naprawiono nakładanie się i miganie okien powiadomień podczas przełączania ekranu zdalnego lub dopasowywania rozdzielczości (Windows, Linux).</li>
+<li>Program informuje, gdy łączysz się z włączonym mikrofonem (Windows, Linux).</li>
+<li>Ekran ustawień można przewijać także za pomocą klawiatury (Page Up/Down, Home, End) (Windows, Linux).</li>
+<li>Gdy oglądasz ekran zdalny, monitor Twojego komputera się nie wyłącza. Opcja <b>[Pokaż skróty]</b> w menu „Wprowadzanie” ponownie pokazuje podpowiedź o skrótach (Windows, Linux).</li>
+<li>Wersja zapoznawcza dla Mac: dodano wyświetlanie w rzeczywistym rozmiarze, wysyłanie dźwięku z mikrofonu i mysz do gier. Gdy łączy się nieznany komputer, numer jednorazowy jest ukrywany szybciej.</li>
+<li>Plik tymczasowy z danymi logowania nie pozostaje już na dysku, nawet jeśli aplikacja zostanie wymuszenie zamknięta podczas logowania (Windows).</li>
+<li>Po przełączeniu oglądanego monitora kliknięcia i ruchy kółka nie są wysyłane, dopóki nie pojawi się nowy obraz (Windows, Linux).</li>
+<li>Sterowanie przez Internet: ekran nie spowalnia już tak bardzo na chwilę po rozpoczęciu przesyłania plików. Przy odbieraniu plików komputer zdalny również musi mieć wersję 0.9.41.</li>
+<li>Linux: jeśli w środowisku pulpitu nie zostanie znaleziona funkcja blokady ekranu, otrzymasz o tym informację, zanim ktoś się połączy.</li>
+<li>Linux: naprawiono niepotrzebne uruchamianie programu blokującego GNOME w innych środowiskach pulpitu, w których zainstalowano także GNOME.</li>
+<li>To, co napisano wyżej o aplikacji dla Linux, dotyczy wersji zapoznawczej dla Linux od 0.9.41. Obecnie dla systemu Linux dostępna jest wersja 0.9.40.</li>
+</ul>
+<p class="dl-old"><a href="https://github.com/daldaltown/daldaldesk-web/releases/tag/v0.9.41">Instalator 0.9.41</a></p>
+</section>
 <section class="release" id="v0.9.40">
-<h2>0.9.40 <span class="tag">Najnowsza</span> <time datetime="2027-01-01">2027-01-01</time></h2>
+<h2>0.9.40 <time datetime="2027-01-01">2027-01-01</time></h2>
 <ul>
 <li>Gdy na tym samym koncie Google pojawi się nowy komputer, daldalDesk poinformuje o tym w swoim oknie i zapyta: <b>[To mój komputer]</b>, <b>[Zablokuj]</b> czy <b>[Później]</b>. Nieznany komputer możesz od razu zablokować, a dopóki nie odpowiesz, połączenia działają jak dotąd. Za pierwszym razem po aktualizacji program pyta jednorazowo, czy wszystkie dotychczas używane komputery są Twoje.</li>
 <li>Dopóki połączony jest niepotwierdzony komputer, nie można zdalnie zezwolić na nowy komputer, odblokować komputera ani utworzyć numeru jednorazowego. Przy samym komputerze można to zrobić jak dotąd. W systemie Linux nie można tego zrobić nawet przy komputerze, dopóki ktokolwiek jest połączony.</li>

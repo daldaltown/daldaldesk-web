@@ -2449,10 +2449,10 @@ yazi 0.2.2 (Linux)
 yoke 0.8.4 (Windows, Mac, Linux, Web)
     Unicode-3.0
     https://github.com/unicode-org/icu4x
-zbus 6.10.0 (Linux)
+zbus 6.12.0 (Linux)
     MIT
     https://github.com/z-galaxy/zbus/
-zbus_utils 6.2.1 (Linux)
+zbus_utils 6.3.0 (Linux)
     MIT
     https://github.com/z-galaxy/zbus/
 zcheapstr 1.4.0 (Linux)
@@ -2479,9 +2479,6 @@ zerovec 0.11.9 (Windows, Mac, Linux, Web)
 zmij 1.0.23 (Windows, Mac, Linux)
     MIT
     https://github.com/dtolnay/zmij
-zocket 0.2.2 (Linux)
-    MIT
-    https://github.com/z-galaxy/zocket
 zocket 0.3.0 (Linux)
     MIT
     https://github.com/z-galaxy/zocket
@@ -3264,7 +3261,7 @@ xmltree 0.10.3:
 yasna 0.6.0:
     Copyright (c) 2016 Masaki Hara
 
-zbus 6.10.0, zbus_utils 6.2.1:
+zbus 6.12.0, zbus_utils 6.3.0:
     Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
 zcheapstr 1.4.0:
@@ -3276,7 +3273,7 @@ zerocopy 0.8.66:
 zeroize 1.9.2:
     Copyright (c) 2018-2026 The RustCrypto Project Developers
 
-zocket 0.2.2, zocket 0.3.0:
+zocket 0.3.0:
     Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

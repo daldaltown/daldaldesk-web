@@ -100,7 +100,7 @@
 <li>macOS cảnh báo rằng máy Mac sẽ không còn bảo vệ được dữ liệu của bạn trước ứng dụng daldalDesk, và hiện nút xác nhận cho từng mục. Hãy đọc các mục và xác nhận tất cả thì mới nhấn được nút cho phép ở dưới cùng. Thiếu một mục thì quyền sẽ không được bật.</li>
 </ol>
 <p>Để tắt, chọn daldalDesk trong cùng danh sách rồi nhấn <b>[−]</b>. Theo một số báo cáo, không thể bật quyền này trong khi đang kết nối từ xa, nên hãy làm ngay tại máy Mac đó.</p>
-<p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.40 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
+<p>Trên macOS 27.0 đến 27.2, mục này có tên Device Control and Data Access. Chúng tôi chưa kiểm tra xem <b>[Mở cài đặt]</b> trong daldalDesk 0.9.41 có mở thẳng màn hình này trên macOS 27 hay không. Nếu không, hãy tự tìm tên nêu trên.</p>
 </details>
 <p class="note">Trong Cài đặt hệ thống, <b>Trợ năng</b> có ở hai nơi. Ở mục trong danh sách bên trái (có các tính năng như VoiceOver và Thu phóng), bạn không cần bật gì. Nhấn <b>[Mở cài đặt]</b> trong daldalDesk sẽ mở thẳng đúng nơi (danh sách ứng dụng trong phần quyền riêng tư), vì vậy hãy dùng nút này thay vì tự tìm. Trong danh sách có thể có ứng dụng khác: chỉ bật daldalDesk và để nguyên các công tắc khác.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>Đây là hình minh họa. Khung thứ nhất là thẻ quyền trong daldalDesk, khung thứ hai là công tắc cần bật trong danh sách của Cài đặt hệ thống. Màn hình thật có thể trông khác.</figcaption>
 </figure>
-<p>Phiên bản 0.9.40 chỉ dùng năm quyền nêu trên trang này. Không cần bật micrô, camera, giám sát đầu vào hay toàn quyền truy cập ổ đĩa.</p>
+<p>Các quyền mà phiên bản 0.9.41 sử dụng là năm quyền ghi trên trang này và quyền micrô, được hỏi khi bạn bật <b>[Gửi micrô của tôi]</b>. Bạn không cần bật Camera, Giám sát đầu vào hay Truy cập toàn bộ ổ đĩa.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Khi không được: tìm theo hiện tượng</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Thông báo máy tính mới</b>: khi có máy tính lần đầu xuất hiện trong cùng tài khoản Google, chương trình hỏi <b>[Là của tôi]</b>, <b>[Chặn]</b> hay <b>[Để sau]</b>. Cho đến khi bạn trả lời, máy tính đó được đánh dấu là máy tính mới trong danh sách và trong thời gian đó vẫn kết nối được. Nếu là máy tính không quen biết, hãy nhấn <b>[Chặn]</b>. Nếu máy tính đó đang kết nối, kết nối sẽ bị ngắt ngay.</li>
 <li>Máy tính đã bị chặn chỉ kết nối lại được sau khi bạn nhấn <b>[Bỏ chặn]</b> trong menu ⋯ của máy tính đó trong danh sách.</li>
 <li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể trả lời câu hỏi này từ xa. Máy tính kết nối bằng mã hoặc số dùng một lần và điều khiển qua web cũng được tính là máy tính chưa được xác nhận. Với máy tính không có người ngồi trước, lần tới khi đến trước máy tính đó, hãy nhấn <b>[Là của tôi]</b> một lần. Sau đó, khi kết nối lại, bạn cũng có thể trả lời từ xa.</li>
+<li>Cửa sổ xác nhận không hiện trong khi có máy tính chưa được xác nhận đang kết nối, và máy tính đã được hỏi một lần sẽ không bị hỏi lại trong vòng một ngày. Bạn có thể xác nhận hoặc chặn máy tính đó trong danh sách bất cứ lúc nào.</li>
+<li>Máy tính cùng tài khoản đã thực sự kết nối tới máy tính này trước khi được đưa vào danh sách xác nhận của phiên bản 0.9.40 trở lên sẽ được tự động xác nhận bằng <b>[Là của tôi]</b>, chỉ một lần, trong phiên bản 0.9.41. Nếu trong danh sách có từ hai máy tính trở lên trùng tên, bạn cần tự xác nhận các máy tính mang tên đó.</li>
 </ul>
 <figure class="mshot"><img alt="Màn hình khi mở menu … của thẻ" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … của thẻ: Kết nối, Đổi tên, Xóa khỏi danh sách. Với máy tính đang tắt còn có mục Bật từ xa.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Màn hình Kết nối bằng mã" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Kết nối bằng mã: hai máy tính trao đổi mã để kết nối mà không cần tài khoản Google.</figcaption></figure>
 <ul>
 <li><b>Cho phép kết nối tới máy tính này</b>: gửi mã của máy tính này cho người kia, rồi nhận mã của họ và nhấn [Cho phép]. Chỉ cho phép những mã bạn trực tiếp nhận được.</li>
-<li><b>Số dùng một lần</b>: tạo một số gồm 6 chữ số và báo cho người kia. Họ chỉ cần nhập số này cùng với mã là kết nối được cho phép. Có thể nhập tối đa 3 lần trong vòng 5 phút.</li>
-<li><b>Kết nối tới máy tính khác</b>: nhập mã (và số dùng một lần) của máy tính kia rồi nhấn <b>Thêm vào danh sách</b>.</li>
+<li><b>Số dùng một lần</b>: tạo một số gồm 6 chữ số và báo cho người kia. Họ chỉ cần nhập số này cùng với mã là kết nối được cho phép. Có thể nhập tối đa 3 lần trong vòng 5 phút. Trong khi có số, <b>[Sao chép mã và số]</b> sao chép cả mã và số cùng lúc. Trên Windows và Linux, tạo số mới bằng <b>[Số mới]</b>.</li>
+<li><b>Kết nối tới máy tính khác</b>: nhập mã (và số dùng một lần) của máy tính kia rồi nhấn <b>Thêm vào danh sách</b>. Khi dán nội dung đã sao chép vào ô mã, ô số cũng được điền.</li>
 <li>Số xác nhận trên hai màn hình phải giống nhau. Nếu khác nhau, mã đã được chuyển sai.</li>
 <li>Trong khi có máy tính chưa được xác nhận đang kết nối, không thể thực hiện từ xa việc cho phép máy tính mới, bỏ chặn và tạo số dùng một lần. Việc kết nối và điều khiển màn hình vẫn hoạt động bình thường. Trên Linux, trong khi có người đang kết nối thì ngay cả khi ngồi trước máy tính đó cũng không thực hiện được. Chỉ cho phép kết nối với người mà bạn tin tưởng.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Dù bạn đóng cửa sổ, daldalDesk vẫn ở trong khu vực thông báo và tiếp tục nhận kết nối. Nhấn vào biểu tượng để mở lại cửa sổ. Dịch vụ vẫn chạy ngay cả khi bạn đăng xuất khỏi Windows nên việc nhận kết nối không bị ảnh hưởng.</p>
 <h2 id="remote">3. Sử dụng màn hình từ xa</h2>
 <figure class="mshot"><img alt="Màn hình từ xa và thanh công cụ phía trên" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Màn hình từ xa (chế độ cửa sổ). Mọi tính năng đều dùng được từ thanh công cụ ở giữa phía trên.</figcaption></figure>
-<p>Bạn dùng màn hình từ xa như đang ngồi trước máy tính từ xa. Chuột, bàn phím, phím chuyển Hàn/Anh, phím Hanja và cả phím tắt đều được truyền nguyên vẹn. Thanh công cụ ở giữa phía trên mở ra khi bạn di chuột lên và có thể kéo tới vị trí khác. Trong ứng dụng Windows và Linux, khi thanh công cụ đang thu gọn, thao tác nhấp tại vị trí đó được chuyển tới máy tính từ xa, và bạn cũng có thể mở thanh công cụ bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>Bạn dùng màn hình từ xa như đang ngồi trước máy tính từ xa. Chuột, bàn phím, phím chuyển Hàn/Anh, phím Hanja và cả phím tắt đều được truyền nguyên vẹn. Thanh công cụ ở giữa phía trên mở ra khi bạn di chuột lên và có thể kéo tới vị trí khác. Trong ứng dụng Windows và Linux, khi thanh công cụ đang thu gọn, thao tác nhấp tại vị trí đó được chuyển tới máy tính từ xa, và bạn cũng có thể mở thanh công cụ bằng <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Ở chế độ toàn màn hình trong ứng dụng Windows và Linux và trong điều khiển qua web, đưa chuột lên giữa phía trên để hiện tay nắm, rồi để chuột trên đó một lát (0,1 giây) để mở thanh công cụ. Trong ứng dụng Windows và Linux, nếu thanh công cụ mở ra trước khi bạn kịp nhấp vào một nút từ xa nằm dưới tay nắm, hãy kéo tay nắm sang một bên.</p>
 <h3 id="toolbar">Các menu trên thanh công cụ</h3>
 <figure class="mshot"><img alt="Menu Màn hình" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Màn hình.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Màn hình điều khiển máy tính từ xa trong trình duyệt" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Điều khiển qua web: điều khiển máy tính của bạn từ trình duyệt mà không cần cài đặt.</figcaption></figure>
 <ol>
 <li>Mở trang <a href="../app/?lang=vi">Điều khiển qua web</a> trong trình duyệt trên điện thoại hoặc máy tính khác.</li>
-<li>Lần đầu tiên, trên trang <b>Kết nối bằng mã</b> của máy tính cần điều khiển, hãy xem <b>Mã của máy tính này</b> và <b>Số dùng một lần</b>, rồi nhập vào <b>Thêm máy tính</b> trên trang web.</li>
+<li>Lần đầu tiên, trên trang <b>Kết nối bằng mã</b> của máy tính cần điều khiển, hãy xem <b>Mã của máy tính này</b> và <b>Số dùng một lần</b>, rồi nhập vào <b>Thêm máy tính</b> trên trang web. Khi dán mã và số đã sao chép vào một ô trên trang web, cả hai ô được điền.</li>
 <li>Từ lần sau, chỉ cần chạm vào máy tính trong danh sách để kết nối ngay. Nếu trạng thái hiển thị <b>Trực tiếp</b> thì bạn đang kết nối theo tuyến nhanh nhất.</li>
 </ol>
 <p>Chạm một lần để nhấp, nhấn giữ hoặc chạm bằng hai ngón tay để nhấp chuột phải, vuốt bằng hai ngón tay để cuộn, và mở hai ngón tay ra để phóng to. Nếu đổi <b>Chế độ cảm ứng</b> trên thanh công cụ, bạn có thể di chuyển con trỏ giống như bàn di chuột của máy tính xách tay. Có thể gửi tệp theo cả hai chiều; tệp sao chép trên máy tính từ xa sẽ được tải xuống. Âm thanh chỉ được hỗ trợ trong ứng dụng cài đặt. Trên trình duyệt máy tính, bạn có thể mở từng màn hình trong tab mới bằng nút ↗ trong menu màn hình.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Kết nối hai máy tính không cần tài khoản Google</h3>
 <ol>
-<li>Máy tính nhận kết nối: trong <b>Kết nối bằng mã</b>, nhấn [Sao chép] <b>Mã của máy tính này</b> và tạo <b>Số dùng một lần</b>.</li>
+<li>Máy tính cần được hỗ trợ: trong <b>Kết nối bằng mã</b>, tạo số bằng <b>[Lấy số]</b>, nhấn <b>[Sao chép mã và số]</b> rồi gửi cho người sẽ hỗ trợ.</li>
 <li>Gửi mã và số tới máy tính cần kết nối qua ứng dụng nhắn tin hoặc cách tương tự.</li>
 <li>Máy tính thực hiện kết nối: nhập mã và số vào <b>Kết nối bằng mã → Kết nối tới máy tính khác</b> rồi nhấn <b>Thêm vào danh sách</b>. Từ lần sau, chỉ cần nhấp đúp trong danh sách Máy tính của tôi để kết nối.</li>
 </ol>

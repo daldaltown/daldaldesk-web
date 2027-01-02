@@ -100,7 +100,7 @@
 <li>macOS ostrzega, że Mac nie będzie już mógł chronić Twoich danych przed aplikacją daldalDesk, i pokazuje przycisk potwierdzenia przy każdej pozycji. Przeczytaj pozycje i potwierdź wszystkie, dopiero wtedy można kliknąć przycisk zezwolenia na dole. Jeśli którejś zabraknie, uprawnienie nie zostanie włączone.</li>
 </ol>
 <p>Aby je wyłączyć, zaznacz daldalDesk na tej samej liście i kliknij <b>[−]</b>. Według doniesień nie można go włączyć podczas połączenia zdalnego, więc zrób to przy tym komputerze Mac.</p>
-<p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.40 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
+<p>W macOS od 27.0 do 27.2 ta pozycja nazywa się Device Control and Data Access. Nie sprawdziliśmy, czy <b>[Otwórz ustawienia]</b> w daldalDesk 0.9.41 otwiera ten ekran bezpośrednio w macOS 27. Jeśli nie, poszukaj samodzielnie nazwy podanej wyżej.</p>
 </details>
 <p class="note">W Ustawieniach systemowych pozycja <b>Dostępność</b> występuje w dwóch miejscach. W tym na liście po lewej stronie (z funkcjami takimi jak VoiceOver i Zoom) niczego się nie włącza. Kliknięcie <b>[Otwórz ustawienia]</b> w daldalDesk otwiera od razu właściwe miejsce (listę aplikacji w sekcji prywatności), dlatego użyj tego przycisku zamiast szukać samodzielnie. Na liście mogą być też inne aplikacje: włącz tylko daldalDesk, a pozostałe przełączniki zostaw bez zmian.</p>
 <figure style="margin:16px 0">
@@ -118,7 +118,7 @@
 </div>
 <figcaption>To rysunek poglądowy. Pierwsze pole to karta uprawnień w daldalDesk, drugie to przełącznik, który trzeba włączyć na liście w Ustawieniach systemowych. Prawdziwe okna mogą wyglądać inaczej.</figcaption>
 </figure>
-<p>Wersja 0.9.40 używa tylko pięciu uprawnień opisanych na tej stronie. Nie trzeba włączać mikrofonu, kamery, monitorowania wejścia ani pełnego dostępu do dysku.</p>
+<p>Wersja 0.9.41 korzysta z pięciu uprawnień wymienionych na tej stronie oraz z mikrofonu, o który pyta po włączeniu opcji <b>[Wysyłaj dźwięk z mojego mikrofonu]</b>. Nie musisz włączać uprawnień Aparat, Monitorowanie wejścia ani Pełny dostęp do dysku.</p>
 <details>
 <summary style="cursor:pointer;font-weight:700;padding:10px 0">Gdy coś nie działa: szukaj według objawu</summary>
 <div role="region" style="overflow-x:auto" tabindex="0">
@@ -191,6 +191,8 @@
 <li><b>Powiadomienie o nowym komputerze</b>: gdy na tym samym koncie Google pojawi się komputer, którego wcześniej nie było, daldalDesk zapyta: <b>[To mój komputer]</b>, <b>[Zablokuj]</b> czy <b>[Później]</b>. Dopóki nie odpowiesz, jest on oznaczony na liście jako nowy komputer i nadal może się łączyć. Jeśli nie znasz tego komputera, naciśnij <b>[Zablokuj]</b>. Jeśli jest połączony, zostanie natychmiast rozłączony.</li>
 <li>Zablokowany komputer może połączyć się ponownie dopiero wtedy, gdy na liście w jego menu ⋯ naciśniesz <b>[Odblokuj]</b>.</li>
 <li>Dopóki połączony jest niepotwierdzony komputer, na to pytanie nie można odpowiedzieć zdalnie. Komputery połączone za pomocą kodu lub numeru jednorazowego oraz sterowanie przez Internet również są uznawane za niepotwierdzone. W przypadku komputera, przy którym nikogo nie ma, naciśnij <b>[To mój komputer]</b> jeden raz, gdy następnym razem przy nim będziesz. Po ponownym połączeniu można odpowiadać także zdalnie.</li>
+<li>Okno potwierdzenia nie pojawia się, dopóki połączony jest niepotwierdzony komputer, a o komputer, o który już pytano, program nie pyta ponownie w ciągu doby. Na liście możesz go w każdej chwili potwierdzić lub zablokować.</li>
+<li>Komputer z tego samego konta, który rzeczywiście łączył się z tym komputerem, zanim znalazł się na liście potwierdzeń wersji 0.9.40 lub nowszej, w wersji 0.9.41 jest jednorazowo i automatycznie potwierdzany jako <b>[To mój komputer]</b>. Jeśli na liście są co najmniej dwa komputery o tej samej nazwie, komputery o tej nazwie musisz potwierdzić samodzielnie.</li>
 </ul>
 <figure class="mshot"><img alt="Ekran z otwartym menu … karty" height="789" loading="lazy" src="../assets/manual/en-02-card-menu.webp" width="1127"/><figcaption>Menu … karty: Połącz, Zmień nazwę, Usuń z listy. Przy wyłączonym komputerze widać też Włącz zdalnie.</figcaption></figure>
 <table>
@@ -214,8 +216,8 @@
 <figure class="mshot"><img alt="Ekran Połącz za pomocą kodu" height="789" loading="lazy" src="../assets/manual/en-04-code.webp" width="1127"/><figcaption>Połącz za pomocą kodu: dwa komputery wymieniają się kodami i łączą się bez konta Google.</figcaption></figure>
 <ul>
 <li><b>Zezwalaj na połączenia z tym komputerem</b>: przekaż kod tego komputera drugiej osobie, odbierz jej kod i kliknij [Zezwól]. Zezwalaj tylko na kody otrzymane bezpośrednio.</li>
-<li><b>Numer jednorazowy</b>: utwórz 6-cyfrowy numer i podaj go drugiej osobie. Wystarczy, że wpisze go razem z kodem, a połączenie zostanie dozwolone. Numer można wpisać do 3 razy w ciągu 5 minut.</li>
-<li><b>Połącz z innym komputerem</b>: wpisz kod drugiego komputera (i numer jednorazowy), a następnie kliknij <b>Dodaj do listy</b>.</li>
+<li><b>Numer jednorazowy</b>: utwórz 6-cyfrowy numer i podaj go drugiej osobie. Wystarczy, że wpisze go razem z kodem, a połączenie zostanie dozwolone. Numer można wpisać do 3 razy w ciągu 5 minut. Dopóki istnieje numer, przycisk <b>[Kopiuj kod i numer]</b> kopiuje jednocześnie kod i numer. W systemach Windows i Linux nowy numer utworzysz przyciskiem <b>[Nowy numer]</b>.</li>
+<li><b>Połącz z innym komputerem</b>: wpisz kod drugiego komputera (i numer jednorazowy), a następnie kliknij <b>Dodaj do listy</b>. Wklejenie skopiowanego tekstu w pole kodu wypełnia także pole numeru.</li>
 <li>Numer kontrolny musi być taki sam na obu ekranach. Jeśli się różni, kod został przekazany błędnie.</li>
 <li>Dopóki połączony jest niepotwierdzony komputer, nie można zdalnie zezwolić na nowy komputer, odblokować komputera ani utworzyć numeru jednorazowego. Łączenie i sterowanie ekranem działają jak zwykle. W systemie Linux nie można tego zrobić nawet przy komputerze, dopóki ktokolwiek jest połączony. Zezwalaj na połączenia tylko osobom, którym ufasz.</li>
 </ul>
@@ -224,7 +226,7 @@
 <p>Nawet po zamknięciu okna daldalDesk pozostaje w obszarze powiadomień i nadal przyjmuje połączenia. Kliknij ikonę, aby ponownie otworzyć okno. Usługa działa także po wylogowaniu z systemu Windows, więc nie ma to wpływu na przyjmowanie połączeń.</p>
 <h2 id="remote">3. Korzystanie z ekranu zdalnego</h2>
 <figure class="mshot"><img alt="Ekran zdalny z paskiem narzędzi u góry" height="867" loading="lazy" src="../assets/manual/en-11-viewer.webp" width="1484"/><figcaption>Ekran zdalny (tryb okna). Wszystkie funkcje są dostępne na pasku narzędzi pośrodku u góry.</figcaption></figure>
-<p>Z ekranu zdalnego korzystasz tak samo jak bezpośrednio przy komputerze zdalnym. Mysz, klawiatura, klawisze hangul/angielski i hanja oraz skróty są przekazywane bez zmian. Pasek narzędzi pośrodku u góry rozwija się po najechaniu wskaźnikiem i można go przeciągnąć w inne miejsce. W aplikacjach dla Windows i Linux kliknięcia w tym miejscu trafiają do komputera zdalnego, gdy pasek jest zwinięty, a otwiera go także skrót <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</p>
+<p>Z ekranu zdalnego korzystasz tak samo jak bezpośrednio przy komputerze zdalnym. Mysz, klawiatura, klawisze hangul/angielski i hanja oraz skróty są przekazywane bez zmian. Pasek narzędzi pośrodku u góry rozwija się po najechaniu wskaźnikiem i można go przeciągnąć w inne miejsce. W aplikacjach dla Windows i Linux kliknięcia w tym miejscu trafiają do komputera zdalnego, gdy pasek jest zwinięty, a otwiera go także skrót <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Na pełnym ekranie w aplikacjach dla Windows i Linux oraz w sterowaniu przez Internet przesuń mysz na górę pośrodku, aby zobaczyć uchwyt, i zatrzymaj ją na nim na chwilę (0,1 s), aby rozwinąć pasek narzędzi. Jeśli w aplikacjach dla Windows i Linux pasek otwiera się, zanim zdążysz kliknąć zdalny przycisk pod uchwytem, przeciągnij uchwyt w bok.</p>
 <h3 id="toolbar">Menu paska narzędzi</h3>
 <figure class="mshot"><img alt="Menu Monitory" height="439" loading="lazy" src="../assets/manual/en-12-monitor.webp" width="778"/><figcaption>Menu Monitory.</figcaption></figure>
 <table>
@@ -314,7 +316,7 @@
 <figure class="mshot"><img alt="Ekran sterowania komputerem zdalnym w przeglądarce" height="838" loading="lazy" src="../assets/manual/en-20-web.webp" width="1285"/><figcaption>Sterowanie przez Internet: steruj swoim komputerem w przeglądarce, bez instalacji.</figcaption></figure>
 <ol>
 <li>W przeglądarce na telefonie lub innym komputerze otwórz stronę <a href="../app/?lang=pl">sterowania przez Internet</a>.</li>
-<li>Za pierwszym razem na stronie <b>Połącz za pomocą kodu</b> sterowanego komputera sprawdź <b>Kod tego komputera</b> i <b>Numer jednorazowy</b>, a następnie wpisz je w sekcji <b>Dodaj komputer</b> na stronie internetowej.</li>
+<li>Za pierwszym razem na stronie <b>Połącz za pomocą kodu</b> sterowanego komputera sprawdź <b>Kod tego komputera</b> i <b>Numer jednorazowy</b>, a następnie wpisz je w sekcji <b>Dodaj komputer</b> na stronie internetowej. Wklejenie skopiowanego kodu i numeru w pole na stronie internetowej wypełnia oba pola.</li>
 <li>Potem wystarczy wybrać komputer z listy, aby się połączyć. Jeśli wskaźnik stanu pokazuje <b>Połączenie bezpośrednie</b>, używana jest najszybsza droga.</li>
 </ol>
 <p>Jedno dotknięcie to kliknięcie, długie dotknięcie lub dotknięcie dwoma palcami to kliknięcie prawym przyciskiem, przesunięcie dwoma palcami to przewijanie, a rozsunięcie palców to powiększenie. Po zmianie opcji <b>Tryb dotyku</b> na pasku narzędzi możesz poruszać kursorem jak na touchpadzie laptopa. Pliki można przesyłać w obie strony; pliki skopiowane na komputerze zdalnym są pobierane. Dźwięk jest obsługiwany tylko w zainstalowanej aplikacji. W przeglądarce na komputerze przycisk ↗ w menu monitorów otwiera każdy monitor w nowej karcie.</p>
@@ -399,7 +401,7 @@
 <section class="scenario" id="no-account">
 <h3>Łączenie dwóch komputerów bez konta Google</h3>
 <ol>
-<li>Na komputerze przyjmującym połączenie: w sekcji <b>Połącz za pomocą kodu</b> kliknij [Kopiuj] przy <b>Kod tego komputera</b> i utwórz <b>Numer jednorazowy</b>.</li>
+<li>Komputer, któremu potrzebna jest pomoc: w sekcji <b>Połącz za pomocą kodu</b> utwórz numer przyciskiem <b>[Numer jednorazowy]</b>, naciśnij <b>[Kopiuj kod i numer]</b> i wyślij to osobie, która pomoże.</li>
 <li>Przekaż kod i numer na komputer, z którego będziesz się łączyć, na przykład komunikatorem.</li>
 <li>Na komputerze, z którego się łączysz: w sekcji <b>Połącz za pomocą kodu → Połącz z innym komputerem</b> wpisz kod i numer i kliknij <b>Dodaj do listy</b>. Potem łączysz się dwukrotnym kliknięciem na liście Moje komputery.</li>
 </ol>
